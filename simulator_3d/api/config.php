@@ -197,7 +197,7 @@ function ensure_schema($pdo)
 function seed_default_students($pdo)
 {
     $count = (int)$pdo->query('SELECT COUNT(*) FROM lab_students')->fetchColumn();
-    if ($count >= 20) {
+    if ($count >= 25) {
         return;
     }
 
@@ -212,8 +212,8 @@ function seed_default_students($pdo)
 
     $driver = db_driver($pdo);
     $sql = ($driver === 'sqlite')
-        ? 'INSERT OR IGNORE INTO lab_students (student_id, full_name, faculty, major, section, credits_info, gpa) VALUES (?, ?, ?, ?, ?, ?, ?)'
-        : 'INSERT IGNORE INTO lab_students (student_id, full_name, faculty, major, section, credits_info, gpa) VALUES (?, ?, ?, ?, ?, ?, ?)';
+        ? 'INSERT OR REPLACE INTO lab_students (student_id, full_name, faculty, major, section, credits_info, gpa) VALUES (?, ?, ?, ?, ?, ?, ?)'
+        : 'INSERT INTO lab_students (student_id, full_name, faculty, major, section, credits_info, gpa) VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE full_name=VALUES(full_name), major=VALUES(major), section=VALUES(section), credits_info=VALUES(credits_info), gpa=VALUES(gpa)';
 
     $stmt = $pdo->prepare($sql);
     foreach ($raw['students'] as $st) {

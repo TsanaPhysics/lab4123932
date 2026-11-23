@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMART SCIENCE &amp; ALGORITHM 3D PORTAL — ศูนย์กลางระบบเกมจำลองและห้องปฏิบัติการ 3 มิติ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050918;
+      --card: rgba(15, 23, 42, 0.82);
+      --border: rgba(56, 189, 248, 0.28);
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --pink: #ec4899;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Outfit', sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0f2942 0%, #050918 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 18px 60px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+
+    /* Top Navigation & Quick Menu Bar */
+    .navbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: rgba(10, 18, 38, 0.85); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 20px; backdrop-filter: blur(18px); margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9, #8b5cf6);
+      display: grid; place-items: center; font-size: 23px;
+      box-shadow: 0 0 20px rgba(16,185,129,0.4);
+    }
+    .nav-brand h1 { font-family: 'Outfit', 'Sarabun', sans-serif; font-size: 19px; font-weight: 800; color: #fff; }
+    .nav-brand span { font-size: 12.5px; color: var(--muted); display: block; }
+    .nav-menu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-pill {
+      padding: 7px 13px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.75); color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-family: inherit;
+    }
+    .nav-pill:hover { border-color: var(--cyan); color: #fff; transform: translateY(-1px); }
+    .nav-pill.accent { background: linear-gradient(135deg, #10b981, #0ea5e9); border: none; color: #fff; }
+    .nav-pill.add-btn { border-color: rgba(236,72,153,0.5); background: rgba(236,72,153,0.18); color: #fbcfe8; }
+
+    /* Hero Banner */
+    .hero {
+      border-radius: 22px; padding: 28px; margin-bottom: 26px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(14,165,233,0.16), rgba(168,85,247,0.16));
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center;
+    }
+    .hero-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 99px;
+      background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.45);
+      color: #6ee7b7; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h2 {
+      font-family: 'Outfit', 'Sarabun', sans-serif; font-size: 30px; line-height: 1.25; margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, #7dd3fc, #6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 16px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .kpi-box { background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .kpi-box strong { font-family: 'Outfit', sans-serif; font-size: 21px; color: #38bdf8; display: block; }
+    .kpi-box small { font-size: 11.5px; color: var(--muted); }
+    .hero-preview { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 14px 36px rgba(0,0,0,0.5); }
+
+    /* Category Filter & Add Card Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.65); color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #fff; border-color: transparent; }
+
+    /* Portal Cards Grid */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(355px, 1fr)); gap: 20px; }
+    .portal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column; transition: all 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.38); position: relative;
+    }
+    .portal-card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 16px 40px rgba(14,165,233,0.24); }
+    .card-thumb { width: 100%; height: 195px; object-fit: cover; border-bottom: 1px solid rgba(148,163,184,0.2); }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 9px; }
+    .card-badges { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill-tag { padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+    .portal-card h3 { font-size: 18px; color: #fff; line-height: 1.3; }
+    .portal-card p { font-size: 13.5px; color: #cbd5e1; flex: 1; }
+    .feature-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+    .feature-list li { font-size: 11.5px; padding: 3px 8px; border-radius: 7px; background: rgba(2,6,23,0.6); color: #93c5fd; border: 1px solid rgba(56,189,248,0.2); }
+    .card-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-launch {
+      flex: 1; padding: 10px 14px; border-radius: 11px; border: none;
+      background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff;
+      font-family: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none;
+      text-align: center; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-launch:hover { opacity: 0.92; }
+    .btn-sub {
+      padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(15,23,42,0.8); color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+
+    /* Add New Card Placeholder */
+    .add-card-tile {
+      border: 2px dashed rgba(56,189,248,0.38); background: rgba(15,23,42,0.45);
+      border-radius: 20px; min-height: 360px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; padding: 24px;
+      text-align: center; cursor: pointer; transition: all 0.2s; color: var(--muted);
+    }
+    .add-card-tile:hover { border-color: var(--pink); color: #fff; background: rgba(236,72,153,0.1); }
+    .add-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(56,189,248,0.18); display: grid; place-items: center; font-size: 28px; color: var(--cyan); }
+
+    /* Modal for Adding Future Cards */
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,0.78); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; }
+    .modal-card { width: min(520px, 95vw); background: #0f172a; border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; color: #7dd3fc; margin-bottom: 4px; font-weight: 600; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: #050918; color: #fff; font-family: inherit; font-size: 13.5px;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <div class="nav-logo">🏛️</div>
+        <div>
+          <h1>RBRU 3D Interactive Simulation &amp; OBE STEAM Portal</h1>
+          <span>ศูนย์กลางห้องปฏิบัติการวิทยาศาสตร์สากล 3 มิติ · บอร์ดเกม Gen Z · การออกแบบขั้นตอนวิธี</span>
+        </div>
+      </div>
+      <nav class="nav-menu" id="top-dynamic-menu">
+        <a href="simulator_3d/index.html" class="nav-pill">🧪 1. 3D Lab Simulator</a>
+        <a href="simulator_3d/boardgame_manual.html" class="nav-pill">🎲 2. บอร์ดเกม 10 ปฏิบัติการ</a>
+        <a href="method_3d_game/index.html" class="nav-pill">🚀 3. เกมขั้นตอนวิธี 3D (05_method)</a>
+        <a href="index.html" class="nav-pill">📚 บทเรียน 15 สัปดาห์</a>
+        <a href="simulator_3d/teacher.html" class="nav-pill accent">👨‍🏫 ทะเบียน 25 คน &amp; Google Sheets</a>
+        <button id="btn-open-add" class="nav-pill add-btn">➕ เพิ่มการ์ดเพจใหม่</button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <span class="hero-tag">คณะครุศาสตร์ มหาวิทยาลัยราชภัฏรำไพพรรณี · ภาคการศึกษา 2/2569</span>
+        <h2>ระบบนิเวศเกมจำลอง 3 มิติ &amp; การประเมินผล OBE × STEAM</h2>
+        <p>เชื่อมโยงทั้ง <strong>3 ระบบเกมและสื่อปฏิบัติการ 3 มิติ</strong> เข้ากับฐานข้อมูลนักศึกษา <strong>25 คน (สาขาวิทยาศาสตร์ทั่วไป 20 คน + สาขาฟิสิกส์ 5 คน)</strong> พร้อมสถาปัตยกรรมแบบ Extensible Portal ที่สามารถเพิ่มการ์ดและเมนูเชื่อมต่อเพจใหม่ในอนาคตได้ทันที</p>
+        <div class="kpi-strip">
+          <div class="kpi-box"><strong>3</strong><small>เกมจำลอง 3D หลัก</small></div>
+          <div class="kpi-box"><strong>25</strong><small>นักศึกษา (วิทย์ 20 + ฟิสิกส์ 5)</small></div>
+          <div class="kpi-box"><strong>16</strong><small>ภารกิจ 3D &amp; ขั้นตอนวิธี</small></div>
+          <div class="kpi-box"><strong>OBE+STEAM</strong><small>ระบบประเมินผลเรียลไทม์</small></div>
+        </div>
+      </div>
+      <img src="simulator_3d/assets/lab_cards/board_master_4zones.png" alt="3D Simulation Portal Preview" class="hero-preview">
+    </section>
+
+    <!-- Filter & Extensible Card Controls -->
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-cat="all">🌟 ทั้งหมด</button>
+        <button class="tab-btn" data-cat="3d-lab">🧪 ห้องปฏิบัติการ 3 มิติ</button>
+        <button class="tab-btn" data-cat="boardgame">🎲 บอร์ดเกม Gen Z</button>
+        <button class="tab-btn" data-cat="algorithm">🚀 ขั้นตอนวิธี OBE STEAM</button>
+        <button class="tab-btn" data-cat="admin">👨‍🏫 ระบบฐานข้อมูลและบทเรียน</button>
+      </div>
+      <button id="btn-reset-cards" class="nav-pill" style="font-size:12px;">🔄 รีเซ็ตการ์ดเริ่มต้น</button>
+    </div>
+
+    <!-- Dynamic Cards Grid -->
+    <main class="cards-grid" id="portal-cards-grid"></main>
+  </div>
+
+  <!-- Modal: Add Custom Card / Menu Link for Future Pages -->
+  <div id="add-modal" class="modal-bg hidden">
+    <div class="modal-card">
+      <h3 style="margin-bottom:14px;color:#7dd3fc;">➕ เพิ่มการ์ดและเมนูเชื่อมต่อเพจใหม่ในอนาคต</h3>
+      <div class="form-group">
+        <label>ชื่อระบบ / เกมจำลอง / รายวิชาใหม่</label>
+        <input type="text" id="inp-title" placeholder="เช่น ฟิสิกส์ยุคใหม่ 3D Simulator หรือ Smart Farm AIoT">
+      </div>
+      <div class="form-group">
+        <label>หมวดหมู่</label>
+        <select id="inp-cat">
+          <option value="3d-lab">🧪 ห้องปฏิบัติการ 3 มิติ</option>
+          <option value="boardgame">🎲 บอร์ดเกม Gen Z</option>
+          <option value="algorithm">🚀 ขั้นตอนวิธี OBE STEAM</option>
+          <option value="admin">👨‍🏫 ระบบฐานข้อมูลและบทเรียน</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ลิงก์ปลายทาง (URL หรือ Path ของไฟล์ .html / .php)</label>
+        <input type="text" id="inp-url" placeholder="เช่น ../CS2027/index.html หรือ https://...">
+      </div>
+      <div class="form-group">
+        <label>คำอธิบายย่อ</label>
+        <textarea id="inp-desc" rows="2" placeholder="ระบุรายละเอียดและผลลัพธ์การเรียนรู้ของเพจนี้..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>ป้ายกำกับ (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
+        <input type="text" id="inp-tags" placeholder="เช่น Three.js 3D, OBE STEAM, WebAR">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button id="btn-cancel-add" class="nav-pill">ยกเลิก</button>
+        <button id="btn-save-card" class="nav-pill accent">💾 บันทึกการ์ดเข้าสู่ Portal</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CARDS = [
+      {
+        id: 'game1_3d_lab',
+        cat: '3d-lab',
+        badge: 'GAME 01 · 3D VIRTUAL LAB',
+        badgeColor: 'background:rgba(16,185,129,0.2);color:#6ee7b7;',
+        title: '3D Science Laboratory Simulator (10 ปฏิบัติการ)',
+        desc: 'ห้องปฏิบัติการวิทยาศาสตร์เสมือนจริง 3 มิติ พร้อมตัวละครนักวิทยาศาสตร์ชาย/หญิง บังคับเดินด้วย WASD/เมาส์ โมเดล .glb กล้องจุลทรรศน์และเชื้อ BSL-2 ครบ 4 โซน (เคมี ชีวะ/จุลชีวะ ฟิสิกส์ ห้องเรียน) และโหมด AR / AI มือ',
+        img: 'simulator_3d/assets/lab_cards/card_chem_lab.png',
+        url: 'simulator_3d/index.html',
+        subUrl: 'simulator_3d/teacher.html',
+        subLabel: '🗂️ ตรวจงาน',
+        tags: ['Three.js PBR + .glb', 'ตัวละครชาย/หญิง WASD', '3D / AR / MediaPipe', 'CLO 1–5']
+      },
+      {
+        id: 'game2_boardgame',
+        cat: 'boardgame',
+        badge: 'GAME 02 · GEN Z BOARD GAME',
+        badgeColor: 'background:rgba(245,158,11,0.2);color:#fcd34d;',
+        title: 'LAB GUARDIAN 3D — บอร์ดเกม 10 ปฏิบัติการสำหรับ Gen Z',
+        desc: 'ชุดคู่มือและกระดานบอร์ดเกม 3 มิติสมจริง ครอบคลุมห้องเคมี ชีววิทยา จุลชีววิทยา ฟิสิกส์ และห้องเรียน พร้อมการ์ดสายอาชีพ 4 บทบาท การ์ดวิกฤต Plot Twist และระบบ Safety HP พร้อมพิมพ์ PDF',
+        img: 'simulator_3d/assets/lab_cards/board_master_4zones.png',
+        url: 'simulator_3d/boardgame_manual.html',
+        subUrl: 'simulator_3d/index.html',
+        subLabel: '🧊 เล่นใน 3D',
+        tags: ['10 Lab Manuals', '4 Player Roles', 'Plot Twist Cards', 'Printable PDF']
+      },
+      {
+        id: 'game3_algo_method',
+        cat: 'algorithm',
+        badge: 'GAME 03 · 05_method OBE × STEAM',
+        badgeColor: 'background:rgba(236,72,153,0.22);color:#f472b6;',
+        title: 'ALGO-QUEST 3D — เกมจำลองการออกแบบขั้นตอนวิธีเรียลไทม์',
+        desc: 'พัฒนาจากเนื้อหา 05_method.pdf (สสวท.) สู่เกม 3D สีสันสดใสเข้าใจง่าย 6 ด่าน: IPO เลือกอาหาร, ระบบรดน้ำต้นไม้ H<40%, หาค่าต่ำสุด Min, พิกัดกากบาท (x,y), ลูปนับสินค้า X<=M และหาค่า Smax พร้อมประเมินผล OBE × STEAM 5 แกน',
+        img: 'simulator_3d/assets/lab_cards/card_physics_lab.png',
+        url: 'method_3d_game/index.html',
+        subUrl: 'simulator_3d/teacher.html',
+        subLabel: '📊 ผลคะแนน',
+        tags: ['05_method.pdf ครบ 14 หน้า', '6 ด่าน 3D Realtime', 'OBE × STEAM 5 แกน', 'เชื่อมฐานข้อมูล 25 คน']
+      },
+      {
+        id: 'page_course_15weeks',
+        cat: 'admin',
+        badge: 'CURRICULUM · 15 WEEKS',
+        badgeColor: 'background:rgba(56,189,248,0.2);color:#7dd3fc;',
+        title: 'บทเรียนออนไลน์ 15 สัปดาห์ (4123932 มคอ.3)',
+        desc: 'เนื้อหาบทเรียนรายสัปดาห์ครบ 15 สัปดาห์ โหมดสลับมุมมองผู้เรียน/ครูผู้สอน (Pedagogy Guide) เครื่องคำนวณความเข้มข้นสารเคมี และแบบทดสอบวินิจฉัยรายบท',
+        img: 'simulator_3d/assets/lab_cards/card_classroom_boss.png',
+        url: 'index.html',
+        subUrl: 'courses.md',
+        subLabel: '📄 มคอ.3',
+        tags: ['15 Weeks JSON', 'Dual-Role Pedagogy', 'Interactive Quiz', 'Lab Calculator']
+      },
+      {
+        id: 'page_teacher_db',
+        cat: 'admin',
+        badge: 'DATABASE · 25 STUDENTS + GSHEETS',
+        badgeColor: 'background:rgba(168,85,247,0.22);color:#d8b4fe;',
+        title: 'ระบบทะเบียนนักศึกษา 25 คน (วิทย์ 20 + ฟิสิกส์ 5) & Google Sheets',
+        desc: 'แดชบอร์ดอาจารย์ผู้สอน เชื่อมต่อฐานข้อมูล MySQL / SQLite และ Google Sheets อัตโนมัติ ตรวจสอบสถานะการส่งงาน ให้คะแนนรายคน และส่งออกไฟล์ CSV',
+        img: 'simulator_3d/assets/lab_cards/card_bio_micro_lab.png',
+        url: 'simulator_3d/teacher.html',
+        subUrl: 'https://docs.google.com/spreadsheets/d/19hYzsCglQL_Jz5pE3tyVBM64A8AmcosFCgtFuqPw1fw/edit',
+        subLabel: '📊 Google Sheets',
+        tags: ['วิทย์ทั่วไป 20 คน', 'ฟิสิกส์ 5 คน', 'MySQL / SQLite / GSheets', 'PIN: physicss']
+      }
+    ];
+
+    let activeCat = 'all';
+
+    function getCards() {
+      const custom = JSON.parse(localStorage.getItem('rbru_portal_custom_cards') || '[]');
+      return [...DEFAULT_CARDS, ...custom];
+    }
+
+    function renderPortal() {
+      const grid = document.getElementById('portal-cards-grid');
+      const cards = getCards().filter(c => activeCat === 'all' || c.cat === activeCat);
+
+      const cardsHtml = cards.map(c => `
+        <article class="portal-card">
+          <img src="${c.img || 'simulator_3d/assets/lab_cards/board_master_4zones.png'}" alt="${c.title}" class="card-thumb">
+          <div class="card-body">
+            <div class="card-badges">
+              <span class="pill-tag" style="${c.badgeColor || 'background:rgba(56,189,248,0.2);color:#7dd3fc;'}">${c.badge || 'CUSTOM MODULE'}</span>
+              ${c.isCustom ? `<button onclick="deleteCustomCard('${c.id}')" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:12px;">🗑️ ลบ</button>` : ''}
+            </div>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+            <ul class="feature-list">
+              ${(c.tags || []).map(t => `<li>${t}</li>`).join('')}
+            </ul>
+            <div class="card-actions">
+              <a href="${c.url}" class="btn-launch">🚀 เปิดเข้าใช้งาน</a>
+              ${c.subUrl ? `<a href="${c.subUrl}" target="_blank" class="btn-sub">${c.subLabel || '🔗 ลิงก์เสริม'}</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const addTileHtml = `
+        <div class="add-card-tile" onclick="document.getElementById('add-modal').classList.remove('hidden')">
+          <div class="add-icon">➕</div>
+          <h3 style="color:#e2e8f0;font-size:17px;">เพิ่มการ์ด / เมนูเชื่อมต่อเพจใหม่</h3>
+          <p style="font-size:13px;max-width:270px;">คลิกเพื่อเพิ่มการ์ดเกมจำลอง 3 มิติ บทเรียน หรือระบบเว็บอื่นๆ ที่พัฒนาเพิ่มเติมในอนาคต</p>
+        </div>
+      `;
+
+      grid.innerHTML = cardsHtml + addTileHtml;
+    }
+
+    window.deleteCustomCard = (id) => {
+      const custom = JSON.parse(localStorage.getItem('rbru_portal_custom_cards') || '[]').filter(c => c.id !== id);
+      localStorage.setItem('rbru_portal_custom_cards', JSON.stringify(custom));
+      renderPortal();
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        activeCat = btn.dataset.cat;
+        renderPortal();
+      };
+    });
+
+    document.getElementById('btn-open-add').onclick = () => {
+      document.getElementById('add-modal').classList.remove('hidden');
+    };
+    document.getElementById('btn-cancel-add').onclick = () => {
+      document.getElementById('add-modal').classList.add('hidden');
+    };
+    document.getElementById('btn-reset-cards').onclick = () => {
+      localStorage.removeItem('rbru_portal_custom_cards');
+      renderPortal();
+    };
+
+    document.getElementById('btn-save-card').onclick = () => {
+      const title = document.getElementById('inp-title').value.trim();
+      const cat = document.getElementById('inp-cat').value;
+      const url = document.getElementById('inp-url').value.trim() || '#';
+      const desc = document.getElementById('inp-desc').value.trim() || 'โมดูลเชื่อมต่อเพิ่มเติมในระบบนิเวศการเรียนรู้ 3 มิติ';
+      const tags = document.getElementById('inp-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!title) return;
+
+      const custom = JSON.parse(localStorage.getItem('rbru_portal_custom_cards') || '[]');
+      custom.push({
+        id: 'custom_' + Date.now(),
+        cat,
+        badge: 'EXTENDED MODULE',
+        title,
+        desc,
+        url,
+        tags: tags.length ? tags : ['3D Module', 'OBE STEAM'],
+        isCustom: true
+      });
+      localStorage.setItem('rbru_portal_custom_cards', JSON.stringify(custom));
+      document.getElementById('add-modal').classList.add('hidden');
+      renderPortal();
+    };
+
+    renderPortal();
+  </script>
+</body>
+</html>

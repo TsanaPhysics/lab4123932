@@ -40,11 +40,12 @@
     <header class="topbar">
       <div>
         <h1>👨‍🏫 ระบบบริหารฐานข้อมูลนักศึกษาและตรวจงาน 3D Virtual Lab</h1>
-        <p>รายวิชา 4123932-62 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล · SEC 1 · ภาคการศึกษา 2/2569 · ศูนย์จันทบุรี (20 คน)</p>
+        <p>รายวิชา 4123932-62 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล · ภาคการศึกษา 2/2569 · ศูนย์จันทบุรี (วิทย์ทั่วไป 20 + ฟิสิกส์ 5 = 25 คน)</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="index.html" class="btn">🧪 กลับห้องแล็บ 3 มิติ</a>
-        <a href="https://docs.google.com/spreadsheets/d/19hYzsCglQL_Jz5pE3tyVBM64A8AmcosFCgtFuqPw1fw/edit" target="_blank" class="btn primary">📊 เปิด Google Sheets (20 คน)</a>
+        <a href="../portal.html" class="btn">🏛️ หน้าหลัก Portal</a>
+        <a href="index.html" class="btn">🧪 ห้องแล็บ 3 มิติ</a>
+        <a href="https://docs.google.com/spreadsheets/d/19hYzsCglQL_Jz5pE3tyVBM64A8AmcosFCgtFuqPw1fw/edit" target="_blank" class="btn primary">📊 เปิด Google Sheets (25 คน)</a>
         <a href="api/admin.php?action=export_csv" id="btn-csv" class="btn hidden">📥 ส่งออก CSV</a>
         <button id="btn-logout" class="btn hidden">ออกจากระบบ</button>
       </div>
@@ -159,7 +160,7 @@
         return `
           <tr>
             <td>${i + 1}</td>
-            <td><strong>${r.student_id}</strong></td>
+            <td><strong>${r.student_id}</strong> <span style="font-size:11px;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,0.14);color:#7dd3fc;">${r.major || 'วิทย์'}</span></td>
             <td>${r.full_name}</td>
             <td style="color:#94a3b8;">${r.credits_info || '-'} · GPA ${r.gpa !== null ? Number(r.gpa).toFixed(2) : '-'}</td>
             <td>${r.latest_completed !== null ? r.latest_completed + ' / 10' : '0 / 10'}</td>
