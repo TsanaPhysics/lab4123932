@@ -1,0 +1,250 @@
+/**
+ * assets/css/interactive-3d.css
+ * NextGen 3D Virtual Lab & WebAR Suite Styling
+ * Built according to interactive-3d-lab-builder architecture
+ */
+
+/* ==========================================================================
+   Full-Screen 3D Canvas Stage & Dark Lab Theme
+   ========================================================================== */
+.lab-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  background: radial-gradient(circle at center, #0d1e2d 0%, #060b13 100%);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(30, 142, 109, 0.2);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  margin: 2rem 0;
+}
+
+.lab-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   Ultra-Glassmorphism Floating HUD Panels
+   ========================================================================== */
+.hud-glass-panel {
+  position: absolute;
+  background: rgba(6, 12, 28, 0.65);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  border-radius: var(--radius-lg);
+  color: #e2e8f0;
+  z-index: 20;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Top Floating Navigation Dock */
+.hud-top-dock {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+
+.hud-dock-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-family-th);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.hud-dock-btn:hover {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: #00f0ff;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.hud-dock-btn.active {
+  background: linear-gradient(135deg, #0f4c3a 0%, #1e8e6d 100%);
+  border-color: #34d399;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.4);
+}
+
+/* Left Controls Panel */
+.hud-panel-left {
+  top: 75px;
+  left: 16px;
+  bottom: 16px;
+  width: clamp(260px, 24vw, 320px);
+  padding: 1.25rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.hud-panel-left.collapsed {
+  transform: translateX(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Right Telemetry Panel */
+.hud-panel-right {
+  top: 75px;
+  right: 16px;
+  bottom: 16px;
+  width: clamp(260px, 24vw, 320px);
+  padding: 1.25rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.hud-panel-right.collapsed {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Floating Edge Pill Triggers when panels are collapsed */
+.floating-edge-pill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(6, 12, 28, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  color: #00f0ff;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 25;
+  display: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.floating-edge-pill.show {
+  display: block;
+}
+
+.floating-edge-pill.left-pill { left: 14px; }
+.floating-edge-pill.right-pill { right: 14px; }
+
+.floating-edge-pill:hover {
+  background: #00f0ff;
+  color: #060c1c;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.6);
+}
+
+/* Panel Headers & Collapsers */
+.hud-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.hud-panel-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.btn-collapse-hud {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #94a3b8;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.btn-collapse-hud:hover {
+  background: rgba(0, 240, 255, 0.25);
+  color: #fff;
+}
+
+/* Telemetry Metrics List */
+.telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.45rem;
+  font-size: 0.85rem;
+  border-left: 2px solid #0284c7;
+}
+
+.telemetry-label {
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.telemetry-val {
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+/* Sliders and Controls */
+.hud-control-group {
+  margin-bottom: 1.15rem;
+}
+
+.hud-control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.hud-slider {
+  width: 100%;
+  accent-color: #10b981;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  outline: none;
+}
+
+/* Zen Mode (Clean screen) */
+.lab-3d-viewport.zen-mode .hud-panel-left,
+.lab-3d-viewport.zen-mode .hud-panel-right {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}

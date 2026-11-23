@@ -1,0 +1,167 @@
+{
+  "courseCode": "4123932",
+  "courseNameTh": "การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล",
+  "courseNameEn": "International Science Laboratory Management",
+  "credits": "3(2-2-5)",
+  "institution": "คณะครุศาสตร์ มหาวิทยาลัยราชภัฏรำไพพรรณี",
+  "curriculumName": "หลักสูตรครุศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ทั่วไป (4 ปี) พ.ศ. 2567",
+  "clos": [
+    {
+      "id": "CLO 1",
+      "desc": "อธิบายหลักการเรียกชื่อสารเคมี/อุปกรณ์ ระบบ GHS, MSDS และมาตรฐานห้องปฏิบัติการสากล"
+    },
+    {
+      "id": "CLO 2",
+      "desc": "ปฏิบัติตามขั้นตอนความปลอดภัย การคัดแยก จัดเก็บ บำรุงรักษา และกำจัดสารเคมี/ของเสีย"
+    },
+    {
+      "id": "CLO 3",
+      "desc": "จัดเตรียมห้องปฏิบัติการและออกแบบกิจกรรมการเรียนรู้วิทยาศาสตร์สำหรับนักเรียนประถมและมัธยม"
+    },
+    {
+      "id": "CLO 4",
+      "desc": "ประเมินความเสี่ยง (Risk Assessment) และวางแผนเผชิญเหตุฉุกเฉินด้วยจรรยาบรรณวิชาชีพ"
+    },
+    {
+      "id": "CLO 5",
+      "desc": "บูรณาการสมรรถนะการจัดการห้องแล็บเพื่อการจัดการเรียนรู้สะเต็มศึกษาในศตวรรษที่ 21"
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "title": "สัปดาห์ที่ 1",
+      "subtitle": "ปฐมนิเทศรายวิชา / บทนำสู่การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล",
+      "clos": [
+        "CLO 1"
+      ],
+      "dataFile": "data/weeks/week-01.json"
+    },
+    {
+      "week": 2,
+      "title": "สัปดาห์ที่ 2",
+      "subtitle": "กฎความปลอดภัยพื้นฐาน และมาตรฐาน ESPreL / การอ่านและการใช้เอกสาร MSDS",
+      "clos": [
+        "CLO 2"
+      ],
+      "dataFile": "data/weeks/week-02.json"
+    },
+    {
+      "week": 3,
+      "title": "สัปดาห์ที่ 3",
+      "subtitle": "สัญลักษณ์และระดับอันตรายของสารเคมี (GHS: Globally Harmonized System)",
+      "clos": [
+        "CLO 3"
+      ],
+      "dataFile": "data/weeks/week-03.json"
+    },
+    {
+      "week": 4,
+      "title": "สัปดาห์ที่ 4",
+      "subtitle": "การแยกประเภทหมวดหมู่และการจัดเก็บสารเคมี (Chemical Categorization and Storage)",
+      "clos": [
+        "CLO 4"
+      ],
+      "dataFile": "data/weeks/week-04.json"
+    },
+    {
+      "week": 5,
+      "title": "สัปดาห์ที่ 5",
+      "subtitle": "การจัดการของเสียในห้องปฏิบัติการและการกำจัดอย่างถูกวิธี (Laboratory Waste Management and Disposal)",
+      "clos": [
+        "CLO 5"
+      ],
+      "dataFile": "data/weeks/week-05.json"
+    },
+    {
+      "week": 6,
+      "title": "สัปดาห์ที่ 6",
+      "subtitle": "การแยกประเภทและการจัดเก็บอุปกรณ์วิทยาศาสตร์ (Scientific Equipment Classification and Storage)",
+      "clos": [
+        "CLO 1"
+      ],
+      "dataFile": "data/weeks/week-06.json"
+    },
+    {
+      "week": 7,
+      "title": "สัปดาห์ที่ 7",
+      "subtitle": "อุปกรณ์ความปลอดภัยและการตอบสนองต่อเหตุฉุกเฉิน (Safety Equipment and Emergency Response)",
+      "clos": [
+        "CLO 2"
+      ],
+      "dataFile": "data/weeks/week-07.json"
+    },
+    {
+      "week": 8,
+      "title": "สัปดาห์ที่ 8",
+      "subtitle": "การสอบกลางภาค (Midterm Examination)",
+      "clos": [
+        "CLO 3"
+      ],
+      "dataFile": "data/weeks/week-08.json"
+    },
+    {
+      "week": 9,
+      "title": "สัปดาห์ที่ 9",
+      "subtitle": "การจัดเตรียมห้องปฏิบัติการสำหรับการสอนระดับประถมศึกษา (Preparing the Laboratory for Primary Science Teaching)",
+      "clos": [
+        "CLO 4"
+      ],
+      "dataFile": "data/weeks/week-09.json"
+    },
+    {
+      "week": 10,
+      "title": "สัปดาห์ที่ 10",
+      "subtitle": "การจัดเตรียมห้องปฏิบัติการสำหรับการสอนระดับมัธยมศึกษาตอนต้น (Preparing the Laboratory for Lower Secondary Science Teaching)",
+      "clos": [
+        "CLO 5"
+      ],
+      "dataFile": "data/weeks/week-10.json"
+    },
+    {
+      "week": 11,
+      "title": "สัปดาห์ที่ 11",
+      "subtitle": "การออกแบบกิจกรรมปฏิบัติการวิทยาศาสตร์ผ่านกระบวนการทางวิทยาศาสตร์ (Designing Science Laboratory Activities through the Scientific Process)",
+      "clos": [
+        "CLO 1"
+      ],
+      "dataFile": "data/weeks/week-11.json"
+    },
+    {
+      "week": 12,
+      "title": "สัปดาห์ที่ 12",
+      "subtitle": "การประเมินความเสี่ยง (Risk Assessment) ในห้องปฏิบัติการโรงเรียน",
+      "clos": [
+        "CLO 2"
+      ],
+      "dataFile": "data/weeks/week-12.json"
+    },
+    {
+      "week": 13,
+      "title": "สัปดาห์ที่ 13",
+      "subtitle": "โครงงาน: การวางแผนจัดการห้องปฏิบัติการวิทยาศาสตร์ในโรงเรียน (Project: School Science Laboratory Management Plan)",
+      "clos": [
+        "CLO 3"
+      ],
+      "dataFile": "data/weeks/week-13.json"
+    },
+    {
+      "week": 14,
+      "title": "สัปดาห์ที่ 14",
+      "subtitle": "การนำเสนอโครงงานการจัดการห้องปฏิบัติการวิทยาศาสตร์ในโรงเรียน (Project Presentation: School Science Laboratory Management Plan)",
+      "clos": [
+        "CLO 4"
+      ],
+      "dataFile": "data/weeks/week-14.json"
+    },
+    {
+      "week": 15,
+      "title": "สัปดาห์ที่ 15",
+      "subtitle": "แนวโน้มการจัดการห้องปฏิบัติการวิทยาศาสตร์ในอนาคต / สรุปบทเรียนและทบทวนเพื่อการสอบปลายภาค (Future Trends in Lab Management, Course Wrap-up & Exam Review)",
+      "clos": [
+        "CLO 5"
+      ],
+      "dataFile": "data/weeks/week-15.json"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+/**
+ * assets/css/interactive.css
+ * Styling for Interactive Quizzes, Real-time Blank Data Tables, Simulators & Sound
+ */
+
+/* ==========================================================================
+   Interactive Quiz Engine Widget
+   ========================================================================== */
+.quiz-widget {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  margin: 2rem 0;
+  border: 2px solid rgba(30, 142, 109, 0.2);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-widget::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(15, 76, 58, 0.1);
+  color: var(--primary);
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+}
+
+.quiz-score-pill {
+  font-family: var(--font-family-en);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.quiz-question-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  background: #f8fafc;
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: var(--font-family-th);
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  background: #f0fdf4;
+  border-color: var(--secondary);
+  transform: translateX(4px);
+}
+
+.quiz-option-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.quiz-option-btn.correct {
+  background: #dcfce7 !important;
+  border-color: var(--color-success) !important;
+  color: #14532d !important;
+}
+
+.quiz-option-btn.correct .quiz-option-letter {
+  background: var(--color-success);
+  color: #fff;
+}
+
+.quiz-option-btn.incorrect {
+  background: #fee2e2 !important;
+  border-color: var(--color-danger) !important;
+  color: #7f1d1d !important;
+  animation: shake 0.35s ease;
+}
+
+.quiz-option-btn.incorrect .quiz-option-letter {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.quiz-explanation-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.quiz-explanation-box.show {
+  display: block;
+}
+
+.quiz-explanation-title {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ==========================================================================
+   Real-Time Smart Blank Data Table & Lab Calculator
+   ========================================================================== */
+.lab-calc-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  margin: 2rem 0;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.lab-calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid rgba(15, 76, 58, 0.08);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.lab-calc-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.data-input {
+  width: 90px;
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-en);
+  font-size: 0.92rem;
+  text-align: center;
+  outline: none;
+  background: #fff;
+  transition: var(--transition-fast);
+}
+
+.data-input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(30, 142, 109, 0.18);
+  background: #f0fdf4;
+}
+
+.calculated-cell {
+  background: #f0fdf4 !important;
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border-medium);
+}
+
+.stat-item-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.stat-item-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.stat-item-value {
+  font-family: var(--font-family-en);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Sound Toggle Status Pill
+   ========================================================================== */
+.sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: var(--transition-fast);
+}
+
+.sound-toggle-btn.muted {
+  color: var(--text-light);
+  border-color: var(--border-light);
+  background: #f1f5f9;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}

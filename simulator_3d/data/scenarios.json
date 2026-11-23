@@ -1,0 +1,87 @@
+{
+  "wasteBins": [
+    { "id": "acid_base", "nameTh": "ถังที่ 1 ของเสียกรด-เบส (Acid/Base)", "color": "#2563eb" },
+    { "id": "non_halogen", "nameTh": "ถังที่ 2 ตัวทำละลายอินทรีย์ (Non-Halogenated)", "color": "#eab308" },
+    { "id": "heavy_metal", "nameTh": "ถังที่ 3 โลหะหนักและเกลือพิษ (Heavy Metals)", "color": "#9333ea" },
+    { "id": "broken_glass", "nameTh": "กล่องที่ 4 เศษแก้วแตก (Broken Glass)", "color": "#0891b2" },
+    { "id": "biohazard", "nameTh": "ถังแดงที่ 5 ขยะติดเชื้อชีวภาพ (Biohazard)", "color": "#dc2626" }
+  ],
+  "wasteItems": [
+    { "id": "w1", "name": "สารละลายกรด HCl เหลือจากการไทเทรต", "correctBin": "acid_base", "explain": "กรด-เบสอนินทรีย์ต้องแยกเก็บในแกลลอนกรด-เบสเพื่อสะเทินหรือส่งกำจัด ห้ามเทผสมตัวทำละลายอินทรีย์" },
+    { "id": "w2", "name": "เอทานอลและอะซิโตนเหลือจากการล้างเครื่องแก้ว", "correctBin": "non_halogen", "explain": "ตัวทำละลายอินทรีย์ไร้ฮาโลเจนต้องเก็บในแกลลอน Non-Halogenated Organic Solvent และปิดฝาสนิท" },
+    { "id": "w3", "name": "สารละลาย Copper(II) Sulfate (CuSO4) และตะกั่ว", "correctBin": "heavy_metal", "explain": "สารละลายโลหะหนักเป็นพิษสะสมต่อระบบนิเวศ ห้ามเทลงท่อน้ำ ต้องเก็บแยกในถังโลหะหนัก" },
+    { "id": "w4", "name": "บีกเกอร์และหลอดทดลองแก้วที่แตกร้าว", "correctBin": "broken_glass", "explain": "เศษแก้วแตกต้องทิ้งในกล่องแข็งเฉพาะสำหรับเศษแก้วเพื่อป้องกันอันตรายจากการบาด" },
+    { "id": "w5", "name": "จานเพาะเชื้อแบคทีเรียและไม้พันสำลีปนเปื้อน", "correctBin": "biohazard", "explain": "ของเสียชีวภาพต้องทิ้งในถุงแดงติดสัญลักษณ์ Biohazard และผ่านการนึ่งฆ่าเชื้อ (Autoclave) ก่อนกำจัด" },
+    { "id": "w6", "name": "สารละลาย NaOH เข้มข้นเหลือจากบทปฏิบัติการ", "correctBin": "acid_base", "explain": "เบสแก่ต้องแยกเก็บในกลุ่มของเสียกรด-เบสและไม่เทลงอ่างล้างมือโดยไม่ปรับค่า pH ตามเกณฑ์" }
+  ],
+  "equipmentMissions": [
+    {
+      "id": "primary_mixtures",
+      "level": "ระดับประถมศึกษา (ป.6)",
+      "title": "กิจกรรมการแยกสารเนื้อผสม (การกรองและการใช้แม่เหล็ก)",
+      "objective": "เลือกจัดวางอุปกรณ์ 4 ชิ้นที่เหมาะสมและปลอดภัยสำหรับนักเรียนชั้น ป.6 (หลีกเลี่ยงอุปกรณ์อันตรายเกินวัย)",
+      "requiredIds": ["beaker_plastic", "funnel_filter", "magnet_bar", "goggles_kid"],
+      "allOptions": [
+        { "id": "beaker_plastic", "name": "บีกเกอร์พลาสติกทนทาน", "safeForLevel": true, "note": "ลดความเสี่ยงแก้วแตกบาดมือในระดับประถม" },
+        { "id": "funnel_filter", "name": "กรวยกรอง + กระดาษกรอง", "safeForLevel": true, "note": "อุปกรณ์หลักสำหรับการกรองของแข็งออกจากของเหลว" },
+        { "id": "magnet_bar", "name": "แท่งแม่เหล็กหุ้มพลาสติก", "safeForLevel": true, "note": "ใช้แยกผงเหล็กออกจากทรายได้อย่างปลอดภัย" },
+        { "id": "goggles_kid", "name": "แว่นตานิรภัยสำหรับนักเรียน", "safeForLevel": true, "note": "ปลูกฝัง Safety Mindset ตั้งแต่ระดับประถมศึกษา" },
+        { "id": "bunsen_burner", "name": "ตะเกียงบุนเสนแก๊สแรงดันสูง", "safeForLevel": false, "note": "ไม่จำเป็นสำหรับกิจกรรมนี้และมีความเสี่ยงไฟไหม้สูงเกินไปสำหรับ ป.6" },
+        { "id": "conc_acid_dropper", "name": "ขวดกรดซัลฟิวริกเข้มข้น 98%", "safeForLevel": false, "note": "ห้ามใช้สารกัดกร่อนรุนแรงในห้องเรียนระดับประถมศึกษา" }
+      ]
+    },
+    {
+      "id": "secondary_titration",
+      "level": "ระดับมัธยมศึกษาตอนต้น (ม.2-ม.3)",
+      "title": "ปฏิบัติการกรด-เบส และการทดสอบค่า pH",
+      "objective": "เลือกจัดวางอุปกรณ์มาตรฐาน 4 ชิ้นสำหรับการทดลองกรด-เบสระดับ ม.ต้น อย่างถูกต้องตามหลักสากล",
+      "requiredIds": ["erlenmeyer", "burette_stand", "ph_meter", "ppe_kit"],
+      "allOptions": [
+        { "id": "erlenmeyer", "name": "ขวดรูปชมพู่ (Erlenmeyer Flask)", "safeForLevel": true, "note": "รูปทรงปากแคบช่วยป้องกันสารละลายกระเด็นขณะเขย่าไทเทรต" },
+        { "id": "burette_stand", "name": "บิวเรตต์พร้อมขาตั้งและแคลมป์", "safeForLevel": true, "note": "วัดปริมาตรสารละลายมาตรฐานได้อย่างแม่นยำ" },
+        { "id": "ph_meter", "name": "เครื่องวัด pH ดิจิทัล / กระดาษยูนิเวอร์แซล", "safeForLevel": true, "note": "ตรวจสอบจุดยุติและค่าความเป็นกรด-เบส" },
+        { "id": "ppe_kit", "name": "แว่นตานิรภัย + ถุงมือไนไตรล์", "safeForLevel": true, "note": "อุปกรณ์ป้องกันส่วนบุคคลบังคับเมื่อปฏิบัติการกับกรด-เบส" },
+        { "id": "mouth_pipette", "name": "ปิเปตต์ดูดสารด้วยปาก (Mouth Pipetting)", "safeForLevel": false, "note": "ผิดมาตรฐานความปลอดภัยสากลอย่างร้ายแรง ต้องใช้ลูกยางดูดสาร (Pipette Bulb) เสมอ" },
+        { "id": "chipped_beaker", "name": "บีกเกอร์แก้วปากบิ่นมีรอยร้าว", "safeForLevel": false, "note": "เครื่องแก้วชำรุดห้ามนำมาใช้งาน ต้องคัดแยกออกจากห้องแล็บทันที" }
+      ]
+    }
+  ],
+  "emergencyDrills": [
+    {
+      "id": "drill_fire",
+      "title": "เหตุฉุกเฉิน 1: เพลิงไหม้ตัวทำละลายเอทานอล (Class B Fire)",
+      "timeLimit": 35,
+      "alertText": "ไฟลุกไหม้เอทานอลบนโต๊ะกลาง! ห้ามใช้น้ำดับไฟเคมีไวไฟเด็ดขาด",
+      "steps": [
+        { "action": "click_alarm", "label": "1. กดสัญญาณเตือนภัย / แจ้งผู้ดูแลห้องปฏิบัติการ", "targetObject": "emergency_alarm" },
+        { "action": "select_co2", "label": "2. เลือกถังดับเพลิงชนิดก๊าซ CO2 (ไม่ทิ้งคราบและเหมาะกับไฟ Class B/C)", "targetObject": "extinguisher_co2" },
+        { "action": "use_pass", "label": "3. ฉีดพ่นที่ฐานเพลิงตามหลัก PASS (ดึง-ปลด-กด-ส่าย)", "targetObject": "fire_hazard_zone" }
+      ],
+      "wrongFeedback": {
+        "extinguisher_water": "อันตราย! ห้ามใช้น้ำดับไฟจากสารเคมีไวไฟ (Class B) เพราะจะทำให้ไฟลุกลามกระจายตัว"
+      }
+    },
+    {
+      "id": "drill_splash",
+      "title": "เหตุฉุกเฉิน 2: กรดกระเด็นเข้าดวงตาและใบหน้า",
+      "timeLimit": 30,
+      "alertText": "สารละลายกรด HCl กระเด็นเข้าตานักเรียน! ต้องปฐมพยาบาลภายใน 10 วินาที",
+      "steps": [
+        { "action": "go_eyewash", "label": "1. รีบนำผู้ประสบเหตุไปที่สถานีอ่างล้างตาฉุกเฉิน (Eyewash Station)", "targetObject": "eyewash_station" },
+        { "action": "flush_water", "label": "2. เปิดน้ำล้างตาต่อเนื่องอย่างน้อย 15 นาที โดยลืมตาและกลอกตาไปมา", "targetObject": "eyewash_station" },
+        { "action": "check_sds", "label": "3. นำเอกสาร SDS ส่งให้แพทย์พร้อมแจ้งชื่อสารเคมีที่สัมผัส", "targetObject": "sds_board" }
+      ]
+    },
+    {
+      "id": "drill_spill",
+      "title": "เหตุฉุกเฉิน 3: กรดซัลฟิวริกหกรั่วไหลบนพื้นห้องแล็บ",
+      "timeLimit": 35,
+      "alertText": "ขวดกรดซัลฟิวริกแตกหกบนพื้น! ต้องควบคุมพื้นที่และเก็บกู้ตามมาตรฐาน",
+      "steps": [
+        { "action": "wear_ppe_spill", "label": "1. แจ้งเตือนคนรอบข้าง กั้นเขตอันตราย และสวม PPE", "targetObject": "emergency_alarm" },
+        { "action": "use_spillkit", "label": "2. หยิบชุดดูดซับและสะเทินกรด (Chemical Spill Kit)", "targetObject": "spill_kit" },
+        { "action": "neutralize_spill", "label": "3. โรยสารดูดซับ/โซเดียมไบคาร์บอเนตล้อมกรอบจากขอบนอกเข้าด้านใน", "targetObject": "spill_hazard_zone" }
+      ]
+    }
+  ]
+}
