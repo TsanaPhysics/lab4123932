@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Science Lab Kit &amp; Microscale Builder (ป.4–ม.3) — InterLab 2027 Hybrid 2D+3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <link rel="stylesheet" href="../core/css/hybrid-studio.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: radial-gradient(ellipse 80% 55% at 15% 10%, rgba(16, 185, 129, 0.12), transparent 60%),
+                  radial-gradient(ellipse 70% 50% at 85% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
+                  var(--bg-void);
+      min-height: 100vh;
+    }
+    .kit-hud-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem; margin-bottom: 0.8rem;
+    }
+    @media (max-width: 640px) { .kit-hud-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kit-stat {
+      background: var(--bg-control); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 0.5rem 0.65rem; text-align: center;
+    }
+    .kit-stat-lbl { font-size: 0.72rem; color: var(--text-muted); }
+    .kit-stat-val { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+    .grade-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.8rem; }
+    .grade-btn {
+      padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-subtle);
+      background: var(--bg-control); color: var(--text-secondary); cursor: pointer;
+      font-family: var(--font-heading); font-size: 0.88rem; transition: all 0.18s;
+    }
+    .grade-btn.active {
+      border-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.18);
+      color: var(--text-primary);
+    }
+    .meters-dual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.85rem;
+    }
+    .meter-box {
+      padding: 0.55rem 0.75rem; border-radius: 10px;
+      background: var(--bg-control); border: 1px solid var(--border-subtle); font-size: 0.78rem;
+    }
+    .meter-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 5px; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.25s ease; }
+    .catalog-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem; margin-bottom: 0.85rem;
+    }
+    @media (max-width: 520px) { .catalog-grid { grid-template-columns: 1fr; } }
+    .kit-item-card {
+      padding: 0.65rem 0.75rem; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-control);
+      color: var(--text-primary); text-align: left; cursor: pointer;
+      transition: all 0.16s; display: flex; flex-direction: column; gap: 3px;
+    }
+    .kit-item-card:hover { border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .kit-item-card.packed { border-color: #10b981; background: rgba(16, 185, 129, 0.16); }
+    .kit-item-card.unsafe.packed { border-color: #f43f5e; background: rgba(244, 63, 94, 0.18); }
+    .kit-item-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+    /* 5x5 Risk Matrix */
+    .risk-matrix {
+      display: grid; grid-template-columns: 26px repeat(5, 1fr);
+      gap: 3px; margin: 0.5rem 0 0.8rem; font-family: var(--font-mono); font-size: 0.72rem;
+    }
+    .rm-head { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 700; }
+    .rm-cell {
+      padding: 7px 2px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer; text-align: center; font-weight: 700; color: #0f172a; transition: transform 0.12s;
+    }
+    .rm-cell:hover { transform: scale(1.06); }
+    .rm-cell.selected { outline: 2.5px solid #ffffff; box-shadow: 0 0 12px rgba(56,189,248,0.85); }
+    .rm-low { background: #34d399; }
+    .rm-med { background: #fbbf24; }
+    .rm-high { background: #fb923c; }
+    .rm-crit { background: #f43f5e; color: #fff; }
+    .debrief-slot {
+      padding: 0.8rem 0.9rem; border-radius: 11px;
+      border: 1px solid var(--border-subtle); background: var(--bg-control);
+      font-size: 0.84rem; margin-bottom: 0.85rem;
+    }
+    .sop-summary {
+      padding: 0.7rem 0.85rem; border-radius: 10px;
+      background: var(--bg-control); border: 1px solid var(--border-subtle);
+      font-size: 0.8rem; margin-bottom: 0.8rem;
+    }
+    .chaiya-box {
+      padding: 0.75rem 0.9rem; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.8rem; color: var(--text-secondary);
+    }
+    .stage-overlay-hud {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; gap: 0.5rem; flex-wrap: wrap; z-index: 5;
+    }
+    .hud-chip {
+      pointer-events: auto;
+      background: rgba(6, 12, 28, 0.62); backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.78rem; color: #e2e8f0;
+      font-family: var(--font-heading); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .webgl-fallback {
+      display: none; position: absolute; inset: 0; z-index: 20;
+      background: rgba(7, 11, 20, 0.94); padding: 2rem;
+      align-items: center; justify-content: center; text-align: center; flex-direction: column; gap: 0.8rem;
+    }
+    .webgl-fallback.visible { display: flex; }
+    @media print {
+      header, .hybrid-stage-3d, .no-print { display: none !important; }
+      .hybrid-workspace { display: block !important; }
+      .hybrid-panel-2d { width: 100% !important; max-width: 100% !important; color: #000 !important; background: #fff !important; }
+    }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">🏠 InterLab 2027</a>
+      <span class="separator">/</span>
+      <a href="index.html">⚡ Hybrid 2D+3D</a>
+      <span class="separator">/</span>
+      <span class="current">🧰 School Science Lab Kit Builder</span>
+    </nav>
+    <div class="header-tools hybrid-topbar-actions">
+      <a href="index.html" class="btn-tool">← ศูนย์ Hybrid</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 LMS</a>
+      <button id="btnSound" class="btn-tool" type="button">🔊 เสียง</button>
+      <button class="btn-tool" type="button" onclick="window.InterLabShell?.toggleTheme()">🌓 ธีม</button>
+      <button id="btnSyncLMS" class="btn-tool primary" type="button">📤 ส่งคะแนน LMS</button>
+    </div>
+  </header>
+
+  <main id="hybridRoot" class="hybrid-workspace" data-layout="split">
+    <!-- LEFT 60%: 3D PBR POLYPROPYLENE LAB KIT BOX -->
+    <section class="hybrid-stage-3d" id="stage3dWrap" style="position:relative;min-height:460px;">
+      <div class="stage-overlay-hud">
+        <span class="hud-chip" id="box3dBadge">🧰 3D LAB KIT BOX · 0 ชิ้น</span>
+        <span class="hud-chip" id="box3dSafety" style="border-color:rgba(16,185,129,0.55);color:#a7f3d0;">✅ สถานะกล่อง ปลอดภัย</span>
+      </div>
+      <div id="threeMount" style="width:100%;height:100%;min-height:460px;"></div>
+      <div id="webglFallback" class="webgl-fallback">
+        <div style="font-size:2.4rem;">🧰</div>
+        <h3 style="font-family:var(--font-heading);color:var(--accent-emerald);">โหมดสำรอง 2D Lab Kit Builder (WebGL ไม่พร้อมใช้งาน)</h3>
+        <p style="font-size:0.88rem;color:var(--text-secondary);max-width:420px;">
+          อุปกรณ์นี้ไม่สามารถเปิดฉาก 3D ได้ชั่วคราว คุณสามารถออกแบบชุดกล่องปฏิบัติการ ประเมิน Risk Matrix 5×5 และส่งออก JSON/LMS ได้ครบ 100%
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT 40%: 2D MICROSCALE BUILDER & RISK MATRIX -->
+    <aside class="hybrid-panel-2d" style="padding:1rem 1.15rem;overflow-y:auto;">
+      <div style="margin-bottom:0.65rem;">
+        <span style="font-size:0.74rem;font-family:var(--font-mono);color:var(--accent-emerald);font-weight:700;">สัปดาห์ 5–7, 14 · CLO 3, CLO 4 · HYBRID 2D+3D</span>
+        <h1 style="font-family:var(--font-heading);font-size:1.15rem;color:var(--text-primary);">🧰 School Science Lab Kit &amp; Microscale Builder</h1>
+      </div>
+
+      <div class="kit-hud-strip">
+        <div class="kit-stat">
+          <div class="kit-stat-lbl">🛡️ Safety Shield</div>
+          <div class="kit-stat-val" id="hudShield" style="color:var(--accent-emerald);">100%</div>
+        </div>
+        <div class="kit-stat">
+          <div class="kit-stat-lbl">🔥 Combo</div>
+          <div class="kit-stat-val" id="hudCombo" style="color:var(--accent-amber);">x1</div>
+        </div>
+        <div class="kit-stat">
+          <div class="kit-stat-lbl">⚡ XP</div>
+          <div class="kit-stat-val" id="hudXp" style="color:var(--accent-purple);">0</div>
+        </div>
+        <div class="kit-stat">
+          <div class="kit-stat-lbl">📊 คะแนน LMS</div>
+          <div class="kit-stat-val" id="hudScore" style="color:var(--accent-cyan);">0/100</div>
+        </div>
+      </div>
+
+      <div class="grade-tabs">
+        <button class="grade-btn active" data-grade="p46" type="button">🎒 ระดับ ป.4–ป.6 (Zero-Glass)</button>
+        <button class="grade-btn" data-grade="m13" type="button">🔬 ระดับ ม.1–ม.3 (Microscale)</button>
+      </div>
+
+      <div class="meters-dual">
+        <div class="meter-box">
+          <div style="display:flex;justify-content:space-between;"><span>💰 งบประมาณ</span><strong id="budgetVal" style="font-family:var(--font-mono);">0 / 1,500 ฿</strong></div>
+          <div class="meter-bar"><div id="budgetFill" class="meter-fill" style="width:0%"></div></div>
+        </div>
+        <div class="meter-box">
+          <div style="display:flex;justify-content:space-between;"><span>⚖️ น้ำหนักกล่อง</span><strong id="weightVal" style="font-family:var(--font-mono);">0.00 / 2.50 kg</strong></div>
+          <div class="meter-bar"><div id="weightFill" class="meter-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div style="font-family:var(--font-heading);font-size:0.88rem;color:var(--accent-cyan);margin-bottom:0.45rem;">
+        🧪 1. คลิกจัดอุปกรณ์ลงกล่อง 3D (เลือก Microscale ที่ปลอดภัย + ห้ามใส่อุปกรณ์ต้องห้าม)
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+
+      <div id="debriefSlot" class="debrief-slot">
+        คลิกเลือกอุปกรณ์อย่างน้อย 5 รายการที่ปลอดภัยและเหมาะกับระดับชั้น เพื่อให้กล่อง 3D เรืองแสงสีเขียว
+      </div>
+
+      <div style="font-family:var(--font-heading);font-size:0.88rem;color:var(--accent-amber);margin-bottom:0.25rem;">
+        📐 2. ประเมินความเสี่ยงคงเหลือ 5×5 Risk Matrix (Likelihood × Severity)
+      </div>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin-bottom:0.3rem;">
+        หลังแทนที่ด้วย Microscale + PPE ครบชุดแล้ว คลิกเลือกช่องความเสี่ยงคงเหลือที่เหมาะสม (L=1–2, S=1–2 → คะแนน 1–4 ระดับต่ำ)
+      </p>
+      <div class="risk-matrix" id="riskMatrix"></div>
+
+      <div class="sop-summary" id="sopSummary">
+        <strong>📄 Pocket SOP &amp; Mini-GHS Summary:</strong> ยังไม่ได้เลือกอุปกรณ์
+      </div>
+
+      <div class="no-print" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+        <button id="btnAuditKit" class="btn-tool primary" type="button">✅ ตรวจประเมินกล่อง Lab Kit</button>
+        <button id="btnExportJson" class="btn-tool" type="button">💾 ส่งออก JSON</button>
+        <button id="btnPrintKit" class="btn-tool" type="button" onclick="window.print()">🖨️ พิมพ์ใบรายการ</button>
+        <button id="btnClearKit" class="btn-tool" type="button">🔄 ล้างกล่อง</button>
+      </div>
+
+      <div class="chaiya-box">
+        <strong style="color:var(--accent-emerald);">🌸 ชัยพฤกษ์โมเดล (PC Model 5P 1C + 5B Model)</strong><br />
+        <strong>Prepare → Propose → Plan → Practice → Presentation</strong> ออกแบบชุดกล่องปฏิบัติการพกพา Microscale แทนสารอันตรายและแก้วเปราะ เพื่อนำไปใช้สอนจริงในโรงเรียนเครือข่าย จ.จันทบุรี (เกณฑ์ผ่าน ≥ 80%)
+      </div>
+    </aside>
+  </main>
+
+  <script src="../core/js/interlab-shell.js"></script>
+  <script src="../labs_2d/labs_2d_common.js"></script>
+  <script src="../core/js/lab-state-bridge.js"></script>
+  <script src="../core/js/hybrid-studio-shell.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const CATALOG = [
+      { id: 'pp_beaker', name: 'บีกเกอร์พลาสติก PP 100 mL (ทนแตก)', icon: '🥤', cost: 120, weight: 0.15, safe: true, minGrade: 'p46', ghs: 'ไม่มีสัญลักษณ์อันตราย', shape: 'cylinder', color: 0x38bdf8, why: 'พลาสติกโพลีโพรพิลีน (PP) ตกไม่แตก ลดความเสี่ยงแก้วบาดในห้องเรียน ป.4–ม.3 (Zero-Glass Substitution)' },
+      { id: 'micro_dropper', name: 'ชุดขวดหยด Microscale (กรดซิตริก/เบกกิ้งโซดา)', icon: '💧', cost: 180, weight: 0.25, safe: true, minGrade: 'p46', ghs: 'GHS07 ระคายเคืองเล็กน้อย', shape: 'bottle', color: 0x10b981, why: 'หลักเคมีระดับจุลภาค (Microscale Chemistry) ลดปริมาณสารเคมี >90% ลดของเสียและปลอดภัยต่อนักเรียน' },
+      { id: 'goggles_jr', name: 'แว่นตานิรภัยเด็ก + ถุงมือไนไตรล์', icon: '🥽', cost: 240, weight: 0.22, safe: true, minGrade: 'p46', ghs: 'PPE ป้องกันดวงตา/ผิวหนัง', shape: 'box', color: 0x22d3ee, why: 'ปลูกฝังวัฒนธรรมความปลอดภัย ESPreL ตั้งแต่ระดับประถมด้วย PPE ที่กระชับใบหน้านักเรียน' },
+      { id: 'ph_strip', name: 'กระดาษยูนิเวอร์แซลอินดิเคเตอร์ & ถาดหลุม', icon: '🎨', cost: 150, weight: 0.12, safe: true, minGrade: 'p46', ghs: 'ไม่มีสัญลักษณ์อันตราย', shape: 'plate', color: 0xfacc15, why: 'ถาดหลุมไมโครเพลต (Spot Plate) ใช้สารเพียง 2–3 หยด ประหยัดงบและลดความเสี่ยงสารหกรั่วไหล' },
+      { id: 'digital_therm', name: 'เทอร์โมมิเตอร์ดิจิทัลโพรบสเตนเลส (ไร้ปรอท)', icon: '🌡️', cost: 220, weight: 0.18, safe: true, minGrade: 'p46', ghs: 'ปลอดภัยไร้สารปรอท', shape: 'rod', color: 0xa855f7, why: 'แทนที่เทอร์โมมิเตอร์ปรอทตามหลัก Substitution (Hierarchy of Controls) ตัดความเสี่ยงไอพิษปรอท 100%' },
+      { id: 'pocket_sop', name: 'การ์ด Pocket SOP เคลือบกันน้ำ + ฉลาก mini-GHS', icon: '📋', cost: 90, weight: 0.10, safe: true, minGrade: 'p46', ghs: 'เอกสารความปลอดภัย ESPreL', shape: 'card', color: 0x34d399, why: 'มีคู่มือพกพาและวิธีปฐมพยาบาลเบื้องต้นติดกล่องทุกใบตามมาตรฐาน CLO 3' },
+      { id: 'conc_hcl', name: 'ขวดกรด HCl เข้มข้น 37% (500 mL)', icon: '☠️', cost: 320, weight: 0.85, safe: false, minGrade: 'none', ghs: 'GHS05 กัดกร่อนรุนแรง (ต้องห้าม!)', shape: 'bottle', color: 0xf43f5e, why: 'ห้ามบรรจุกรดเข้มข้น 37% ในชุดกล่องโรงเรียน ป.4–ม.3 เพราะไอระเหยกัดกร่อนทางเดินหายใจและทำให้ตาบอดได้ ให้ใช้กรดซิตริกหรือน้ำส้มสายชูแทน' },
+      { id: 'hg_therm', name: 'เทอร์โมมิเตอร์ปรอทแก้ว (Hg⁰)', icon: '💥', cost: 110, weight: 0.14, safe: false, minGrade: 'none', ghs: 'GHS06/08 พิษโลหะหนัก (ต้องห้าม!)', shape: 'rod', color: 0xef4444, why: 'ปรอทเป็นโลหะหนักพิษสะสมและแก้วแตกง่ายในมือเด็กนักเรียน ควรเปลี่ยนเป็นเทอร์โมมิเตอร์ดิจิทัลหรือแอลกอฮอล์' },
+      { id: 'thin_glass', name: 'บีกเกอร์แก้วบาง 500 mL (ไม่ทนแรงกระแทก)', icon: '🥂', cost: 140, weight: 0.45, safe: false, minGrade: 'm13', ghs: 'เสี่ยงแก้วแตกบาด (ไม่เหมาะ ป.4–ป.6)', shape: 'cylinder', color: 0xf97316, why: 'สำหรับระดับ ป.4–ป.6 ควรใช้บีกเกอร์พลาสติก PP แทนแก้วบางเพื่อลดอุบัติเหตุของมีคมบาด (ระดับ ม.1–ม.3 ใช้แก้ว Borosilicate ได้ภายใต้การดูแล)' }
+    ];
+
+    const initialState = {
+      grade: 'p46',
+      packedIds: [],
+      riskL: null,
+      riskS: null,
+      shieldHp: 100,
+      combo: 1,
+      maxCombo: 1,
+      xp: 0,
+      audited: false
+    };
+
+    const bridge = window.InterLabBridge
+      ? window.InterLabBridge.create(initialState, { moduleId: 'lab_labkit_builder' })
+      : (() => {
+          let st = { ...initialState };
+          const subs = [];
+          return {
+            getState: () => st,
+            dispatch: (type, payload) => {
+              st = { ...st, ...(payload || {}) };
+              subs.forEach((fn) => fn(st, type, payload));
+            },
+            subscribe: (fn) => subs.push(fn),
+            triggerHazard: (msg, hpDelta = -12) => {
+              st.shieldHp = Math.max(0, Math.min(100, (st.shieldHp ?? 100) + hpDelta));
+              st.combo = 1;
+              subs.forEach((fn) => fn(st, 'hazard:trigger', { msg, hpDelta }));
+            },
+            focusCamera: () => {},
+            setViewportVisible: () => {},
+            submitToLMS: (args) => window.LabLMS?.submitScore({
+              module_id: args.moduleId,
+              module_type: args.moduleType || 'hybrid_2d_3d',
+              title: args.title,
+              score: args.score,
+              max_score: 100,
+              clo: args.clo,
+              payload: args.payload
+            })
+          };
+        })();
+
+    function isItemSafeForGrade(item, grade) {
+      if (!item.safe) {
+        return item.minGrade === 'm13' && grade === 'm13';
+      }
+      return true;
+    }
+
+    function computeKitStats(st) {
+      const items = st.packedIds.map((id) => CATALOG.find((c) => c.id === id)).filter(Boolean);
+      const cost = items.reduce((s, i) => s + i.cost, 0);
+      const weight = items.reduce((s, i) => s + i.weight, 0);
+      const unsafeItems = items.filter((i) => !isItemSafeForGrade(i, st.grade));
+      const safeCount = items.length - unsafeItems.length;
+
+      let score = 0;
+      score += Math.min(50, safeCount * 10); // up to 50 pts for >= 5 safe microscale items
+      if (unsafeItems.length === 0 && items.length >= 4) score += 20; // 20 pts zero-hazard bonus
+      if (cost <= 1500 && weight <= 2.5 && items.length >= 4) score += 10; // 10 pts within budget/weight
+      if (st.riskL && st.riskS) {
+        const rv = st.riskL * st.riskS;
+        score += (rv <= 4 && unsafeItems.length === 0) ? 20 : 10;
+      }
+      return { items, cost, weight, unsafeItems, safeCount, score: Math.min(100, Math.round(score)) };
+    }
+
+    // =========================================================================
+    // 3D PBR TRANSPARENT POLYPROPYLENE LAB KIT BOX
+    // =========================================================================
+    const mount = document.getElementById('threeMount');
+    let renderer = null, scene = null, camera = null, controls = null;
+    let is3DVisible = true, rafId = null;
+    const _clock = new THREE.Clock();
+    const camLerp = { active: false, pos: new THREE.Vector3(), target: new THREE.Vector3() };
+
+    const CAMERA_PRESETS = {
+      overview: { pos: [1.85, 1.85, 2.55], target: [0, 0.35, 0] },
+      inside:   { pos: [0.0, 2.35, 0.95],  target: [0, 0.25, 0] },
+      labels:   { pos: [0.0, 0.95, 2.15],  target: [0, 0.35, 0.45] }
+    };
+
+    let itemsGroup = null;
+    let hazardRimMat = null;
+    let lidPivot = null;
+
+    function applyCameraPreset(key = 'overview') {
+      const p = CAMERA_PRESETS[key] || CAMERA_PRESETS.overview;
+      camLerp.pos.set(...p.pos);
+      camLerp.target.set(...p.target);
+      camLerp.active = true;
+    }
+
+    function init3D() {
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (_) {
+        document.getElementById('webglFallback').classList.add('visible');
+        return;
+      }
+      const w = mount.clientWidth || 640;
+      const h = mount.clientHeight || 480;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      mount.appendChild(renderer.domElement);
+
+      renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); is3DVisible = false; });
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x070b14);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 30);
+      camera.position.set(...CAMERA_PRESETS.overview.pos);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.target.set(...CAMERA_PRESETS.overview.target);
+      controls.minDistance = 1.2;
+      controls.maxDistance = 6.5;
+
+      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(2.8, 4.8, 3.2);
+      key.castShadow = true;
+      scene.add(key);
+
+      // Workbench Surface
+      const table = new THREE.Mesh(
+        new THREE.BoxGeometry(5.5, 0.12, 3.8),
+        new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55, metalness: 0.15 })
+      );
+      table.position.set(0, -0.06, 0);
+      table.receiveShadow = true;
+      scene.add(table);
+
+      const grid = new THREE.GridHelper(6, 16, 0x10b981, 0x1e293b);
+      grid.position.y = 0.004;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.25;
+      scene.add(grid);
+
+      // Transparent Polypropylene Lab Kit Box (1.6 x 0.55 x 1.05)
+      const ppMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        transmission: 0.65,
+        opacity: 0.42,
+        transparent: true,
+        roughness: 0.16,
+        metalness: 0.05
+      });
+      const baseFloor = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.04, 1.06), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+      baseFloor.position.set(0, 0.02, 0);
+      scene.add(baseFloor);
+
+      const wallFB = new THREE.BoxGeometry(1.62, 0.48, 0.03);
+      const wallLR = new THREE.BoxGeometry(0.03, 0.48, 1.06);
+      const frontW = new THREE.Mesh(wallFB, ppMat); frontW.position.set(0, 0.26, 0.52); scene.add(frontW);
+      const backW = new THREE.Mesh(wallFB, ppMat); backW.position.set(0, 0.26, -0.52); scene.add(backW);
+      const leftW = new THREE.Mesh(wallLR, ppMat); leftW.position.set(-0.8, 0.26, 0); scene.add(leftW);
+      const rightW = new THREE.Mesh(wallLR, ppMat); rightW.position.set(0.8, 0.26, 0); scene.add(rightW);
+
+      // Foam compartment dividers
+      const divMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+      [-0.27, 0.27].forEach((dx) => {
+        const div = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.22, 1.0), divMat);
+        div.position.set(dx, 0.13, 0);
+        scene.add(div);
+      });
+
+      // Hinged semi-open translucent lid
+      lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 0.5, -0.52);
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.035, 1.08), ppMat);
+      lid.position.set(0, 0, 0.54);
+      lidPivot.add(lid);
+      lidPivot.rotation.x = -0.78;
+      scene.add(lidPivot);
+
+      // Safety / Hazard Glowing Rim Frame
+      hazardRimMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.85 });
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.035, 1.1), hazardRimMat);
+      rim.position.set(0, 0.51, 0);
+      scene.add(rim);
+
+      itemsGroup = new THREE.Group();
+      scene.add(itemsGroup);
+
+      startLoop();
+    }
+
+    function sync3DBox(st) {
+      if (!itemsGroup || !hazardRimMat) return;
+      while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children[0]);
+
+      const stats = computeKitStats(st);
+      const slots = [
+        [-0.54, -0.24], [0.0, -0.24], [0.54, -0.24],
+        [-0.54, 0.24],  [0.0, 0.24],  [0.54, 0.24],
+        [-0.27, 0.0],   [0.27, 0.0],  [0.0, 0.0]
+      ];
+
+      stats.items.forEach((item, idx) => {
+        const [sx, sz] = slots[idx % slots.length];
+        const safe = isItemSafeForGrade(item, st.grade);
+        const col = safe ? item.color : 0xf43f5e;
+        const mat = new THREE.MeshStandardMaterial({
+          color: col,
+          emissive: safe ? 0x000000 : 0xf43f5e,
+          emissiveIntensity: safe ? 0 : 0.65,
+          roughness: 0.28,
+          metalness: 0.15
+        });
+
+        let mesh;
+        if (item.shape === 'cylinder') {
+          mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.28, 18), mat);
+          mesh.position.set(sx, 0.18, sz);
+        } else if (item.shape === 'bottle') {
+          const g = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.24, 16), mat);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.08, 12), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+          cap.position.y = 0.16;
+          g.add(body, cap);
+          g.position.set(sx, 0.16, sz);
+          mesh = g;
+        } else if (item.shape === 'rod') {
+          mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.36, 12), mat);
+          mesh.rotation.z = Math.PI / 2.6;
+          mesh.position.set(sx, 0.18, sz);
+        } else if (item.shape === 'plate' || item.shape === 'card') {
+          mesh = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.22), mat);
+          mesh.position.set(sx, 0.08, sz);
+        } else {
+          mesh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.2), mat);
+          mesh.position.set(sx, 0.14, sz);
+        }
+        itemsGroup.add(mesh);
+      });
+
+      const hasDanger = stats.unsafeItems.length > 0;
+      hazardRimMat.color.setHex(hasDanger ? 0xf43f5e : 0x10b981);
+      hazardRimMat.emissive.setHex(hasDanger ? 0xf43f5e : 0x10b981);
+    }
+
+    function animate() {
+      if (!is3DVisible || !renderer) { rafId = null; return; }
+      rafId = requestAnimationFrame(animate);
+      const t = _clock.getElapsedTime();
+      if (camLerp.active && camera && controls) {
+        camera.position.lerp(camLerp.pos, 0.08);
+        controls.target.lerp(camLerp.target, 0.08);
+        if (camera.position.distanceTo(camLerp.pos) < 0.03) camLerp.active = false;
+      }
+      if (hazardRimMat) {
+        hazardRimMat.emissiveIntensity = 0.65 + 0.45 * Math.abs(Math.sin(t * 3.2));
+      }
+      controls?.update();
+      renderer.render(scene, camera);
+    }
+
+    function startLoop() { if (!rafId && is3DVisible && renderer) animate(); }
+
+    function resize3D() {
+      if (!renderer || !camera || !mount) return;
+      const w = mount.clientWidth || 640;
+      const h = mount.clientHeight || 480;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    // =========================================================================
+    // 2D BUILDER UI & RISK MATRIX
+    // =========================================================================
+    function renderAll(st) {
+      const stats = computeKitStats(st);
+      const hp = st.shieldHp ?? 100;
+      document.getElementById('hudShield').textContent = `${hp}%`;
+      document.getElementById('hudShield').style.color = hp > 50 ? 'var(--accent-emerald)' : hp > 25 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+      document.getElementById('hudCombo').textContent = `x${st.combo}`;
+      document.getElementById('hudXp').textContent = st.xp;
+      document.getElementById('hudScore').textContent = `${stats.score}/100`;
+
+      document.getElementById('box3dBadge').textContent = `🧰 3D LAB KIT BOX · ${stats.items.length} ชิ้น`;
+      const sBadge = document.getElementById('box3dSafety');
+      if (stats.unsafeItems.length > 0) {
+        sBadge.textContent = `🚨 พบอุปกรณ์เสี่ยง ${stats.unsafeItems.length} รายการ!`;
+        sBadge.style.borderColor = 'rgba(244,63,94,0.6)';
+        sBadge.style.color = '#fecdd3';
+      } else {
+        sBadge.textContent = '✅ สถานะกล่อง ปลอดภัย';
+        sBadge.style.borderColor = 'rgba(16,185,129,0.55)';
+        sBadge.style.color = '#a7f3d0';
+      }
+
+      document.getElementById('budgetVal').textContent = `${stats.cost} / 1,500 ฿`;
+      const bPct = Math.min(100, (stats.cost / 1500) * 100);
+      const bFill = document.getElementById('budgetFill');
+      bFill.style.width = `${bPct}%`;
+      bFill.style.background = stats.cost > 1500 ? '#f43f5e' : 'linear-gradient(90deg, #10b981, #38bdf8)';
+
+      document.getElementById('weightVal').textContent = `${stats.weight.toFixed(2)} / 2.50 kg`;
+      const wPct = Math.min(100, (stats.weight / 2.5) * 100);
+      const wFill = document.getElementById('weightFill');
+      wFill.style.width = `${wPct}%`;
+      wFill.style.background = stats.weight > 2.5 ? '#f43f5e' : 'linear-gradient(90deg, #38bdf8, #a855f7)';
+
+      // Catalog Grid
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = CATALOG.map((item) => {
+        const packed = st.packedIds.includes(item.id);
+        const safe = isItemSafeForGrade(item, st.grade);
+        return `
+          <button class="kit-item-card ${packed ? 'packed' : ''} ${!safe ? 'unsafe' : ''}" data-id="${item.id}" type="button">
+            <div style="font-weight:600;font-size:0.83rem;">${item.icon} ${item.name}</div>
+            <div class="kit-item-meta">
+              <span>${item.cost} ฿ · ${item.weight} kg</span>
+              <span style="color:${packed ? (safe ? 'var(--accent-emerald)' : 'var(--accent-rose)') : 'var(--text-muted)'};">${packed ? (safe ? '✓ ในกล่อง' : '⚠️ เสี่ยง!') : '+ หยิบใส่'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.kit-item-card').forEach((btn) => {
+        btn.addEventListener('click', () => toggleItem(btn.dataset.id));
+      });
+
+      // 5x5 Risk Matrix
+      const rm = document.getElementById('riskMatrix');
+      let html = `<div class="rm-head">L\\S</div>` + [1, 2, 3, 4, 5].map((s) => `<div class="rm-head">S${s}</div>`).join('');
+      for (let l = 5; l >= 1; l--) {
+        html += `<div class="rm-head">L${l}</div>`;
+        for (let s = 1; s <= 5; s++) {
+          const v = l * s;
+          const cls = v <= 4 ? 'rm-low' : v <= 10 ? 'rm-med' : v <= 16 ? 'rm-high' : 'rm-crit';
+          const sel = (st.riskL === l && st.riskS === s) ? 'selected' : '';
+          html += `<button class="rm-cell ${cls} ${sel}" data-l="${l}" data-s="${s}" type="button">${v}</button>`;
+        }
+      }
+      rm.innerHTML = html;
+      rm.querySelectorAll('.rm-cell').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          const l = Number(cell.dataset.l), s = Number(cell.dataset.s);
+          const v = l * s;
+          window.LabAudio?.click();
+          const ok = v <= 4 && stats.unsafeItems.length === 0;
+          const nextCombo = ok ? Math.min(4, st.combo + 1) : 1;
+          bridge.dispatch('risk:select', {
+            riskL: l, riskS: s,
+            combo: nextCombo,
+            maxCombo: Math.max(st.maxCombo, nextCombo),
+            xp: st.xp + (ok ? 90 * st.combo : 0)
+          });
+          window.LabDebrief?.render(document.getElementById('debriefSlot'), {
+            ok,
+            title: ok ? `✅ ประเมิน Risk Matrix (L${l}×S${s} = ${v} ระดับต่ำ) ถูกต้อง!` : `⚠️ ความเสี่ยง (L${l}×S${s} = ${v})`,
+            summary: ok ? 'ชุด Microscale + PPE ช่วยลดความเสี่ยงคงเหลือให้อยู่ในระดับต่ำที่ยอมรับได้' : 'หากเลือกอุปกรณ์ Microscale ปลอดภัยครบชุด ความเสี่ยงคงเหลือควรอยู่โซนสีเขียว (1–4)',
+            whyMatters: 'การประเมินความเสี่ยงแบบ 5×5 Risk Matrix ตามหลัก ESPreL ช่วยให้ครูวิทยาศาสตร์ยืนยันความปลอดภัยก่อนนำกล่องไปสอนเด็ก ป.4–ม.3',
+            standardRef: 'ESPreL · 5×5 Risk Matrix',
+            pts: ok ? 90 * st.combo : 0,
+            streak: nextCombo
+          });
+        });
+      });
+
+      // Pocket SOP & mini-GHS summary
+      const sop = document.getElementById('sopSummary');
+      if (!stats.items.length) {
+        sop.innerHTML = '<strong>📄 Pocket SOP &amp; Mini-GHS Summary:</strong> ยังไม่ได้เลือกอุปกรณ์ลงกล่อง';
+      } else {
+        const gradeLbl = st.grade === 'p46' ? 'ป.4–ป.6 (Zero-Glass)' : 'ม.1–ม.3 (Microscale)';
+        sop.innerHTML = `
+          <strong>📄 Pocket SOP &amp; Mini-GHS (${gradeLbl}):</strong><br />
+          ${stats.items.map((i) => `• ${i.icon} ${i.name} — <em>${i.ghs}</em>`).join('<br />')}
+        `;
+      }
+
+      sync3DBox(st);
+    }
+
+    function toggleItem(id) {
+      const st = bridge.getState();
+      const item = CATALOG.find((c) => c.id === id);
+      if (!item) return;
+      const exists = st.packedIds.includes(id);
+      const nextPacked = exists ? st.packedIds.filter((x) => x !== id) : [...st.packedIds, id];
+      const safe = isItemSafeForGrade(item, st.grade);
+      const deb = document.getElementById('debriefSlot');
+
+      if (!exists && !safe) {
+        window.LabAudio?.shieldBreak();
+        bridge.triggerHazard(item.name, -14);
+        bridge.dispatch('kit:toggle', { packedIds: nextPacked });
+        window.LabDebrief?.render(deb, {
+          ok: false,
+          title: `🚨 เตือนความปลอดภัย! ห้ามบรรจุ ${item.name} (-14% Shield)`,
+          summary: 'กล่อง 3D เรืองแสงสีแดง — กรุณาคลิกนำออกและแทนที่ด้วยอุปกรณ์ Microscale',
+          whyMatters: item.why,
+          standardRef: 'Hierarchy of Controls · Substitution'
+        });
+      } else if (!exists && safe) {
+        const nextCombo = Math.min(4, st.combo + 1);
+        const gained = 75 * st.combo;
+        window.LabAudio?.combo(nextCombo);
+        bridge.dispatch('kit:toggle', {
+          packedIds: nextPacked,
+          combo: nextCombo,
+          maxCombo: Math.max(st.maxCombo, nextCombo),
+          xp: st.xp + gained
+        });
+        window.LabDebrief?.render(deb, {
+          ok: true,
+          title: `✅ บรรจุ ${item.name} ลงกล่อง 3D แล้ว!`,
+          summary: `${item.cost} ฿ · ${item.weight} kg · ${item.ghs}`,
+          whyMatters: item.why,
+          standardRef: 'CLO 3 · Microscale Kit',
+          pts: gained,
+          streak: nextCombo
+        });
+      } else {
+        window.LabAudio?.click();
+        bridge.dispatch('kit:toggle', { packedIds: nextPacked });
+      }
+    }
+
+    document.querySelectorAll('.grade-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.LabAudio?.click();
+        document.querySelectorAll('.grade-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        bridge.dispatch('grade:change', { grade: btn.dataset.grade });
+      });
+    });
+
+    document.getElementById('btnAuditKit').addEventListener('click', () => {
+      const st = bridge.getState();
+      const stats = computeKitStats(st);
+      const ok = stats.score >= 80 && stats.unsafeItems.length === 0;
+      if (ok) window.LabAudio?.success(); else window.LabAudio?.wrong();
+      window.LabDebrief?.render(document.getElementById('debriefSlot'), {
+        ok,
+        title: ok ? `🏆 ผ่านการตรวจประเมิน Lab Kit (${stats.score}/100)!` : `⚠️ ยังไม่ผ่านเกณฑ์ 80% (ปัจจุบัน ${stats.score}/100)`,
+        summary: ok
+          ? `บรรจุอุปกรณ์ปลอดภัย ${stats.safeCount} ชิ้น ไร้อันตราย อยู่ในงบ ${stats.cost} ฿ และน้ำหนัก ${stats.weight.toFixed(2)} kg`
+          : 'ต้องเลือกอุปกรณ์ปลอดภัยอย่างน้อย 5 ชิ้น นำอุปกรณ์เสี่ยงออกทั้งหมด คุมงบ ≤ 1,500 ฿ และคลิกประเมิน Risk Matrix 5×5',
+        whyMatters: 'ชุดกล่อง Science Lab Kit ที่ดีตาม มคอ.3 ต้องปลอดภัย ไร้สารกัดกร่อนเข้มข้น พกพาสะดวก และมี Pocket SOP ครบถ้วน',
+        standardRef: 'TQF3 CLO 3 · เกณฑ์ ≥ 80%'
+      });
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const st = bridge.getState();
+      const stats = computeKitStats(st);
+      const data = {
+        course: '4123932',
+        module_id: 'lab_labkit_builder',
+        grade: st.grade,
+        score: stats.score,
+        budget_thb: stats.cost,
+        weight_kg: Number(stats.weight.toFixed(2)),
+        risk_matrix: { L: st.riskL, S: st.riskS, score: (st.riskL && st.riskS) ? st.riskL * st.riskS : null },
+        items: stats.items.map((i) => ({ id: i.id, name: i.name, ghs: i.ghs, cost: i.cost, weight: i.weight }))
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `InterLab2027_LabKit_${st.grade}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      window.LabAudio?.click();
+    });
+
+    document.getElementById('btnClearKit').addEventListener('click', () => {
+      window.LabAudio?.click();
+      bridge.dispatch('kit:clear', { ...initialState, grade: bridge.getState().grade, packedIds: [] });
+    });
+
+    function submitLabScore() {
+      const st = bridge.getState();
+      const stats = computeKitStats(st);
+      bridge.submitToLMS({
+        moduleId: 'lab_labkit_builder',
+        moduleType: 'hybrid_2d_3d',
+        title: 'School Science Lab Kit & Microscale Builder (ป.4–ม.3)',
+        score: stats.score,
+        clo: 'CLO3,CLO4',
+        payload: {
+          mode: 'hybrid_2d_3d',
+          grade: st.grade,
+          shield_hp: st.shieldHp ?? 100,
+          max_combo: st.maxCombo,
+          xp: st.xp,
+          steps: st.packedIds,
+          risk_matrix: { L: st.riskL, S: st.riskS }
+        }
+      });
+    }
+
+    document.getElementById('btnSyncLMS').addEventListener('click', submitLabScore);
+
+    const btnSound = document.getElementById('btnSound');
+    const syncSound = () => { btnSound.textContent = window.LabAudio?.isMuted() ? '🔇 ปิดเสียง' : '🔊 เสียง'; };
+    btnSound.addEventListener('click', () => { window.LabAudio?.toggleMute(); syncSound(); });
+
+    bridge.subscribe((st) => renderAll(st));
+
+    window.InterLabShell?.init();
+    syncSound();
+    init3D();
+
+    if (window.HybridStudioShell) {
+      window.HybridStudioShell.init({
+        rootEl: document.getElementById('hybridRoot'),
+        onVisibilityChange: (visible) => {
+          is3DVisible = visible;
+          bridge.setViewportVisible(visible);
+          if (visible) { resize3D(); startLoop(); }
+        },
+        onResize: () => resize3D(),
+        cameraPresets: [
+          { id: 'overview', label: 'ภาพรวมกล่อง' },
+          { id: 'inside', label: 'ภายในกล่อง' },
+          { id: 'labels', label: 'ฉลาก GHS' }
+        ],
+        onCameraPreset: (preset) => applyCameraPreset(preset)
+      });
+    } else {
+      window.addEventListener('resize', resize3D);
+    }
+
+    renderAll(bridge.getState());
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

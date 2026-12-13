@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code-Red Spill, First-Aid &amp; UN Transport Triage — InterLab 2027 Hybrid 2D+3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <link rel="stylesheet" href="../core/css/hybrid-studio.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: radial-gradient(ellipse 80% 55% at 15% 10%, rgba(244, 63, 94, 0.12), transparent 60%),
+                  radial-gradient(ellipse 70% 50% at 85% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
+                  var(--bg-void);
+      min-height: 100vh;
+    }
+    .raid-hud-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+    @media (max-width: 640px) { .raid-hud-strip { grid-template-columns: repeat(2, 1fr); } }
+    .raid-stat {
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      text-align: center;
+    }
+    .raid-stat-lbl { font-size: 0.72rem; color: var(--text-muted); }
+    .raid-stat-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 700; margin-top: 2px; }
+    .timer-track {
+      height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1);
+      overflow: hidden; margin-bottom: 0.85rem;
+    }
+    .timer-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981);
+      transition: width 0.2s linear;
+    }
+    .case-banner {
+      padding: 0.9rem 1rem; border-radius: 12px;
+      background: rgba(244, 63, 94, 0.11);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      border-left: 4px solid #f43f5e;
+      margin-bottom: 0.85rem;
+    }
+    .case-banner h2 {
+      font-family: var(--font-heading); font-size: 1.05rem; color: var(--text-primary); margin-bottom: 4px;
+    }
+    .case-banner p { font-size: 0.86rem; color: var(--text-secondary); }
+    .triage-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.55rem; margin-bottom: 0.85rem;
+    }
+    .triage-btn {
+      width: 100%; text-align: left; padding: 0.8rem 0.95rem;
+      border-radius: 11px; border: 1px solid var(--border-subtle);
+      background: var(--bg-control); color: var(--text-primary);
+      font-family: var(--font-ui); font-size: 0.88rem; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 0.65rem;
+      transition: all 0.18s;
+    }
+    .triage-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-1px);
+    }
+    .triage-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
+    .triage-btn.wrong { background: rgba(244, 63, 94, 0.2); border-color: #f43f5e; }
+    .triage-icon { font-size: 1.25rem; line-height: 1.2; flex-shrink: 0; }
+    .debrief-slot {
+      padding: 0.85rem 0.95rem; border-radius: 11px;
+      border: 1px solid var(--border-subtle); background: var(--bg-control);
+      font-size: 0.85rem; margin-bottom: 0.85rem; min-height: 58px;
+    }
+    .sop-list { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.85rem; }
+    .sop-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.5rem 0.75rem; border-radius: 9px;
+      background: var(--bg-control); border: 1px solid var(--border-subtle);
+      font-size: 0.8rem; cursor: pointer; transition: all 0.15s;
+    }
+    .sop-item.active { border-color: var(--accent-cyan); background: rgba(56,189,248,0.12); }
+    .sop-item.done { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); }
+    .chaiya-box {
+      padding: 0.75rem 0.9rem; border-radius: 10px;
+      background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.35);
+      font-size: 0.8rem; color: var(--text-secondary);
+    }
+    .stage-overlay-hud {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; gap: 0.5rem; flex-wrap: wrap; z-index: 5;
+    }
+    .hud-chip {
+      pointer-events: auto;
+      background: rgba(6, 12, 28, 0.62); backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.78rem; color: #e2e8f0;
+      font-family: var(--font-heading); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .webgl-fallback {
+      display: none; position: absolute; inset: 0; z-index: 20;
+      background: rgba(7, 11, 20, 0.94); padding: 2rem;
+      align-items: center; justify-content: center; text-align: center; flex-direction: column; gap: 0.8rem;
+    }
+    .webgl-fallback.visible { display: flex; }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">🏠 InterLab 2027</a>
+      <span class="separator">/</span>
+      <a href="index.html">⚡ Hybrid 2D+3D</a>
+      <span class="separator">/</span>
+      <span class="current">🚨 Code-Red Spill &amp; First-Aid</span>
+    </nav>
+    <div class="header-tools hybrid-topbar-actions">
+      <a href="index.html" class="btn-tool">← ศูนย์ Hybrid</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 LMS</a>
+      <button id="btnSound" class="btn-tool" type="button">🔊 เสียง</button>
+      <button class="btn-tool" type="button" onclick="window.InterLabShell?.toggleTheme()">🌓 ธีม</button>
+      <button id="btnSyncLMS" class="btn-tool primary" type="button">📤 ส่งคะแนน LMS</button>
+    </div>
+  </header>
+
+  <main id="hybridRoot" class="hybrid-workspace" data-layout="split">
+    <!-- LEFT 60%: 3D PBR EMERGENCY LAB STAGE -->
+    <section class="hybrid-stage-3d" id="stage3dWrap" style="position:relative;min-height:460px;">
+      <div class="stage-overlay-hud">
+        <span class="hud-chip" id="stage3dBadge">🚨 CODE-RED 3D SCENE · สถานการณ์ที่ 1/5</span>
+        <span class="hud-chip" id="stage3dStatus" style="border-color:rgba(244,63,94,0.55);color:#fecdd3;">⚡ รอการระงับเหตุฉุกเฉิน</span>
+      </div>
+      <div id="threeMount" style="width:100%;height:100%;min-height:460px;"></div>
+      <div id="webglFallback" class="webgl-fallback">
+        <div style="font-size:2.4rem;">🚨</div>
+        <h3 style="font-family:var(--font-heading);color:var(--accent-cyan);">โหมดสำรอง 2D Triage (WebGL ไม่พร้อมใช้งาน)</h3>
+        <p style="font-size:0.88rem;color:var(--text-secondary);max-width:420px;">
+          อุปกรณ์นี้ไม่สามารถเปิดฉาก 3D PBR ได้ชั่วคราว คุณสามารถฝึกปฏิบัติการระงับเหตุฉุกเฉินและส่งคะแนน LMS ในแผง 2D ด้านขวาได้ครบ 100%
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT 40%: 2D GEN Z BOSS RAID & TRIAGE PANEL -->
+    <aside class="hybrid-panel-2d" style="padding:1rem 1.15rem;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.7rem;">
+        <div>
+          <span style="font-size:0.74rem;font-family:var(--font-mono);color:var(--accent-rose);font-weight:700;">สัปดาห์ 11–12 · CLO 2, CLO 4 · HYBRID 2D+3D</span>
+          <h1 style="font-family:var(--font-heading);font-size:1.18rem;color:var(--text-primary);">🚨 Code-Red Spill, First-Aid &amp; UN Triage</h1>
+        </div>
+        <span id="timerChip" style="font-family:var(--font-mono);font-size:0.86rem;padding:4px 10px;border-radius:8px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);color:var(--accent-amber);font-weight:700;">⏱️ 25s</span>
+      </div>
+
+      <div class="raid-hud-strip">
+        <div class="raid-stat">
+          <div class="raid-stat-lbl">🛡️ Safety Shield</div>
+          <div class="raid-stat-val" id="hudShield" style="color:var(--accent-emerald);">100%</div>
+        </div>
+        <div class="raid-stat">
+          <div class="raid-stat-lbl">🔥 Combo</div>
+          <div class="raid-stat-val" id="hudCombo" style="color:var(--accent-amber);">x1</div>
+        </div>
+        <div class="raid-stat">
+          <div class="raid-stat-lbl">⚡ XP</div>
+          <div class="raid-stat-val" id="hudXp" style="color:var(--accent-purple);">0</div>
+        </div>
+        <div class="raid-stat">
+          <div class="raid-stat-lbl">📊 คะแนน LMS</div>
+          <div class="raid-stat-val" id="hudScore" style="color:var(--accent-cyan);">0/100</div>
+        </div>
+      </div>
+
+      <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+
+      <div class="case-banner" id="caseBanner">
+        <h2 id="caseTitle">กำลังโหลดสถานการณ์...</h2>
+        <p id="caseDesc"></p>
+      </div>
+
+      <div class="triage-grid" id="triageOptions"></div>
+
+      <div id="debriefSlot" class="debrief-slot">
+        เลือกมาตรการระงับเหตุฉุกเฉินที่ถูกต้องก่อนหมดเวลา 25 วินาที เพื่อสั่งการอุปกรณ์ในห้องปฏิบัติการ 3D แบบเรียลไทม์
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.9rem;flex-wrap:wrap;">
+        <button id="btnRestartRaid" class="btn-tool" type="button">🔄 เริ่มด่านใหม่</button>
+        <button id="btnNextCase" class="btn-tool primary" type="button" style="display:none;">ไปสถานการณ์ถัดไป →</button>
+      </div>
+
+      <div style="font-family:var(--font-heading);font-size:0.9rem;color:var(--accent-cyan);margin-bottom:0.45rem;">
+        📋 รายการภารกิจ Code-Red 5 กรณีศึกษา (คลิกเพื่อซูม 3D)
+      </div>
+      <div class="sop-list" id="sopList"></div>
+
+      <div class="chaiya-box">
+        <strong style="color:var(--accent-purple);">🌸 ชัยพฤกษ์โมเดล (PPP+P + KDA Model)</strong><br />
+        <strong>Know</strong> ศึกษา SDS หัวข้อ 4, 6, 14 → <strong>Drills</strong> ฝึกตัดสินใจจับเวลา 25 วินาทีพร้อมภาพ 3D PBR → <strong>Action</strong> สื่อสารสองทางและรับผลประเมินทันที (เกณฑ์ผ่าน ≥ 80%)
+      </div>
+    </aside>
+  </main>
+
+  <script src="../core/js/interlab-shell.js"></script>
+  <script src="../labs_2d/labs_2d_common.js"></script>
+  <script src="../core/js/lab-state-bridge.js"></script>
+  <script src="../core/js/hybrid-studio-shell.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const CASES = [
+      {
+        id: 'h2so4_spill',
+        shortTitle: '1. กรดซัลฟิวริก 98% หกบนโต๊ะ',
+        sceneType: 'acid',
+        title: 'สถานการณ์ 1/5 กรดซัลฟิวริกเข้มข้น 98% (H₂SO₄) หกกระจายบนโต๊ะแล็บ!',
+        desc: 'ขวดรีเอเจนต์ 500 mL ล้มแตกเกิดควันกรดและของเหลวหนืดแผ่วงกว้าง เลือกขั้นตอนจัดการ Spill Kit ที่ถูกต้องทันที',
+        standardRef: 'ESPreL · SDS Sec 6',
+        options: [
+          { icon: '🚧', text: 'กันพื้นที่ + สวม PPE ครบ + วางแนวกั้น Spill Boom จากนอกเข้าใน → ซับด้วย Vermiculite & สะเทินด้วย NaHCO₃ → ทิ้งถังกรด-ด่าง', ok: true },
+          { icon: '💧', text: 'รีบตักน้ำเปล่าสาดใส่กองกรดเข้มข้นให้เจือจางแล้วกวาดลงท่อระบายน้ำทันที', ok: false },
+          { icon: '🧻', text: 'ใช้กระดาษทิชชูแห้งซับด้วยมือเปล่าแล้วทิ้งลงถังขยะทั่วไป', ok: false },
+          { icon: '🚪', text: 'ปิดพัดลมระบายอากาศทั้งหมดแล้วปล่อยทิ้งไว้ให้ระเหยเอง', ok: false }
+        ],
+        why: 'ห้ามใช้น้ำสาดลงในกรดเข้มข้นเพราะปฏิกิริยาคายความร้อนรุนแรงจะทำให้กรดเดือดกระเด็น ต้องกั้นขอบเขตจากด้านนอกเข้าด้านในด้วย Spill Kit แล้วสะเทินด้วยโซเดียมไบคาร์บอเนตก่อนเก็บเป็นของเสียอันตราย'
+      },
+      {
+        id: 'naoh_eye',
+        shortTitle: '2. ด่างเข้มข้น NaOH กระเด็นเข้าตา',
+        sceneType: 'eyewash',
+        title: 'สถานการณ์ 2/5 สารละลายโซเดียมไฮดรอกไซด์ (NaOH 4M) กระเด็นเข้าตาเพื่อนร่วมแล็บ!',
+        desc: 'ผู้ประสบเหตุปวดแสบตาอย่างรุนแรง ต้องปฐมพยาบาลฉุกเฉินตามมาตรฐาน ANSI Z358.1 ภายใน 10 วินาที',
+        standardRef: 'ANSI Z358.1 · SDS Sec 4',
+        options: [
+          { icon: '🚿', text: 'พาไปอ่างล้างตาฉุกเฉิน (Eyewash) ทันที เปิดน้ำสะอาดไหลผ่านต่อเนื่อง ≥ 15–20 นาที ประคองให้ลืมตาและกลอกตา แล้วนำส่งแพทย์', ok: true },
+          { icon: '🧪', text: 'รีบหยอดกรดอ่อน (น้ำส้มสายชูเจือจาง) ลงในตาเพื่อสะเทินฤทธิ์ด่างให้เป็นกลาง', ok: false },
+          { icon: '👁️', text: 'ให้ผู้ป่วยหลับตาแน่นๆ นั่งพัก 10 นาทีแล้วใช้ผ้าแห้งเช็ดรอบดวงตา', ok: false },
+          { icon: '🧴', text: 'ล้างด้วยแอลกอฮอล์ 70% เพื่อฆ่าเชื้อก่อนแล้วค่อยล้างน้ำเปล่า', ok: false }
+        ],
+        why: 'ห้ามนำกรดหรือสารเคมีอื่นมาหยอดตาเพื่อสะเทินเด็ดขาดเพราะความร้อนจากปฏิกิริยาสะเทินจะทำลายกระจกตาถาวร ด่างซึมลึกเข้าเนื้อเยื่อเร็วมาก (Liquefactive Necrosis) ต้องล้างด้วยน้ำสะอาด ≥ 15–20 นาทีทันที'
+      },
+      {
+        id: 'mercury_spill',
+        shortTitle: '3. เทอร์โมมิเตอร์ปรอทแตก (Hg⁰)',
+        sceneType: 'mercury',
+        title: 'สถานการณ์ 3/5 เทอร์โมมิเตอร์ปรอทแตก เม็ดปรอทสีเงินกลิ้งกระจายบนพื้น!',
+        desc: 'ปรอทโลหะระเหยเป็นไอพิษต่อระบบประสาทที่อุณหภูมิห้อง เลือกวิธีเก็บกู้ที่ปลอดภัยที่สุด',
+        standardRef: 'ESPreL · Heavy Metals',
+        options: [
+          { icon: '🟡', text: 'เปิดระบายอากาศ ถอดเครื่องประดับโลหะ โรยผงกำมะถัน (Sulfur) หรือผงสังกะสีจับตัวปรอท แล้วตักเก็บใส่ขวดปิดสนิททิ้งถังโลหะหนัก', ok: true },
+          { icon: '🧹', text: 'ใช้เครื่องดูดฝุ่นไฟฟ้าดูดเม็ดปรอททั้งหมดขึ้นมาให้เร็วที่สุด', ok: false },
+          { icon: '🧽', text: 'ใช้ไม้กวาดขนแข็งกวาดลงถังขยะทั่วไปแล้วถูพื้นด้วยน้ำสบู่', ok: false },
+          { icon: '🚰', text: 'รวบเม็ดปรอทลงอ่างล้างมือแล้วเปิดน้ำไล่ลงท่อระบายน้ำ', ok: false }
+        ],
+        why: 'ห้ามใช้เครื่องดูดฝุ่นเด็ดขาดเพราะความร้อนจากมอเตอร์จะทำให้ปรอทระเหยเป็นไอพิษฟุ้งกระจายทั่วห้อง! การโรยผงกำมะถัน (เกิด HgS) หรือผงสังกะสี (เกิด Amalgam) ช่วยตรึงปรอทไม่ให้ระเหยก่อนแยกทิ้งถังโลหะหนัก'
+      },
+      {
+        id: 'ethanol_fire',
+        shortTitle: '4. เพลิงไหม้ Ethanol 95% (Class B)',
+        sceneType: 'fire',
+        title: 'สถานการณ์ 4/5 บีกเกอร์ Ethanol 95% ลุกติดไฟบนโต๊ะปฏิบัติการ!',
+        desc: 'เปลวไฟของเหลวไวไฟกำลังลุกลามใกล้ขวดสารเคมีอื่น ต้องใช้เครื่องดับเพลิงให้ถูกประเภท',
+        standardRef: 'NFPA 10 · PASS Protocol',
+        options: [
+          { icon: '🧯', text: 'ปิดแหล่งความร้อน/วาล์วแก๊ส แล้วใช้ถังดับเพลิงชนิด CO₂ หรือผงเคมีแห้ง (Class B) ฉีดที่ฐานไฟตามหลัก PASS (ดึง-ปลด-กด-ส่าย)', ok: true },
+          { icon: '💦', text: 'ตักน้ำจากอ่างล้างมือสาดลงในบีกเกอร์ที่กำลังลุกไหม้ทันที', ok: false },
+          { icon: '💨', text: 'เปิดพัดลมเพดานแรงสุดและเป่าลมใส่เปลวไฟให้ดับ', ok: false },
+          { icon: '🏃', text: 'หยิบบีกเกอร์ที่ไฟลุกวิ่งออกไปเทนอกระเบียงอาคาร', ok: false }
+        ],
+        why: 'ไฟจากของเหลวไวไฟ (Class B) ห้ามใช้น้ำสาดเพราะจะทำให้เปลวไฟกระจายวงกว้าง ถังดับเพลิง CO₂ แทนที่ออกซิเจนและลดอุณหภูมิโดยไม่ทิ้งคราบเสียหายต่อเครื่องมือวิทยาศาสตร์'
+      },
+      {
+        id: 'un_transport',
+        shortTitle: '5. คัดแยกป้ายขนส่ง UN Hazard Class',
+        sceneType: 'un',
+        title: 'สถานการณ์ 5/5 ตรวจสอบป้ายขนส่งสารเคมีอันตราย (SDS หัวข้อ 14 · UN RTDG)',
+        desc: 'ต้องเคลื่อนย้ายขวด H₂SO₄ (UN 1830), Acetone (UN 1090) และ Chloroform (UN 1888) ข้ามอาคาร ข้อใดจับคู่ประเภทการขนส่ง (UN Class) ได้ถูกต้องครบถ้วน?',
+        standardRef: 'UN RTDG · SDS Sec 14',
+        options: [
+          { icon: '📦', text: 'H₂SO₄ = Class 8 (สารกัดกร่อน) · Acetone = Class 3 (ของเหลวไวไฟ) · Chloroform = Class 6.1 (สารพิษ) โดยใช้ถาดรองกันหก (Secondary Containment)', ok: true },
+          { icon: '📦', text: 'H₂SO₄ = Class 1 (วัตถุระเบิด) · Acetone = Class 7 (กัมมันตรังสี) · Chloroform = Class 2 (ก๊าซ)', ok: false },
+          { icon: '📦', text: 'สารเคมีทั้ง 3 ชนิดใส่รวมในถุงพลาสติกใบเดียวกันถือเดินขึ้นลิฟต์โดยสารทั่วไปได้', ok: false },
+          { icon: '📦', text: 'H₂SO₄ = Class 3 (ไวไฟ) · Acetone = Class 8 (กัดกร่อน) · Chloroform = Class 9 (เบ็ดเตล็ด)', ok: false }
+        ],
+        why: 'SDS หัวข้อ 14 ระบุรหัส UN Number และ Hazard Class สำหรับขนส่งอย่างปลอดภัย การขนย้ายสารเคมีต้องใส่ภาชนะรองรับชั้นที่ 2 (Secondary Containment) แยกกลุ่มสารที่เข้ากันไม่ได้ และใช้ลิฟต์ขนของ'
+      }
+    ];
+
+    // Bridge State (Single Source of Truth)
+    const initialState = {
+      caseIdx: 0,
+      clearedIds: [],
+      shieldHp: 100,
+      combo: 1,
+      maxCombo: 1,
+      xp: 0,
+      score: 0,
+      answered: false,
+      actionEffect: 'idle', // 'idle' | 'spillkit' | 'eyewash' | 'sulfur' | 'co2' | 'un_ok' | 'hazard'
+      timeLeft: 25
+    };
+
+    const bridge = window.InterLabBridge
+      ? window.InterLabBridge.create(initialState, { moduleId: 'lab_spill_firstaid' })
+      : (() => {
+          let st = { ...initialState };
+          const subs = [];
+          return {
+            getState: () => st,
+            dispatch: (type, payload) => {
+              st = { ...st, ...(payload || {}) };
+              subs.forEach((fn) => fn(st, type, payload));
+            },
+            subscribe: (fn) => subs.push(fn),
+            triggerHazard: (msg, hpDelta = -15) => {
+              st.shieldHp = Math.max(0, Math.min(100, (st.shieldHp ?? 100) + hpDelta));
+              st.combo = 1;
+              subs.forEach((fn) => fn(st, 'hazard:trigger', { msg, hpDelta }));
+            },
+            focusCamera: () => {},
+            setViewportVisible: () => {},
+            submitToLMS: (args) => window.LabLMS?.submitScore({
+              module_id: args.moduleId,
+              module_type: args.moduleType || 'hybrid_2d_3d',
+              title: args.title,
+              score: args.score,
+              max_score: 100,
+              clo: args.clo,
+              payload: args.payload
+            })
+          };
+        })();
+
+    // =========================================================================
+    // 3D PBR EMERGENCY LAB SCENE (Three.js 0.160.0 + Auto-Pause when hidden)
+    // =========================================================================
+    const mount = document.getElementById('threeMount');
+    let renderer = null, scene = null, camera = null, controls = null;
+    let is3DVisible = true;
+    let rafId = null;
+    const _clock = new THREE.Clock();
+    const camLerp = { active: false, pos: new THREE.Vector3(), target: new THREE.Vector3() };
+
+    const CAMERA_PRESETS = {
+      overview:  { pos: [0.3, 2.35, 4.35], target: [0, 0.55, 0] },
+      incident:  { pos: [0.0, 1.45, 2.05], target: [0, 0.72, 0.1] },
+      equipment: { pos: [-1.7, 1.55, 2.45], target: [-1.35, 0.75, -0.45] }
+    };
+
+    const sceneObjs = {
+      puddle: null,
+      flameGroup: null,
+      mercuryGroup: null,
+      unDrum: null,
+      sprayGroup: null,
+      boomRing: null,
+      beaconMat: null,
+      eyewashHalo: null,
+      co2Halo: null
+    };
+
+    function applyCameraPreset(key = 'overview') {
+      const p = CAMERA_PRESETS[key] || CAMERA_PRESETS.overview;
+      camLerp.pos.set(...p.pos);
+      camLerp.target.set(...p.target);
+      camLerp.active = true;
+    }
+
+    function init3D() {
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (err) {
+        document.getElementById('webglFallback').classList.add('visible');
+        return;
+      }
+      const w = mount.clientWidth || 640;
+      const h = mount.clientHeight || 480;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      mount.appendChild(renderer.domElement);
+
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        is3DVisible = false;
+      });
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x070b14);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 40);
+      camera.position.set(...CAMERA_PRESETS.overview.pos);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.target.set(...CAMERA_PRESETS.overview.target);
+      controls.minDistance = 1.4;
+      controls.maxDistance = 8.0;
+      controls.maxPolarAngle = Math.PI * 0.49;
+
+      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.8));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(3.5, 5.5, 4.0);
+      key.castShadow = true;
+      scene.add(key);
+
+      // Floor + Grid
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 10),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.72, metalness: 0.1 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+      const grid = new THREE.GridHelper(12, 24, 0x38bdf8, 0x1e293b);
+      grid.position.y = 0.005;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.25;
+      scene.add(grid);
+
+      // Central Chemical Lab Bench
+      const benchTop = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.1, 1.25),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.2 })
+      );
+      benchTop.position.set(0, 0.82, 0.1);
+      benchTop.castShadow = true;
+      benchTop.receiveShadow = true;
+      scene.add(benchTop);
+
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.4 });
+      [[-1.15, -0.45], [1.15, -0.45], [-1.15, 0.65], [1.15, 0.65]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.82, 0.08), legMat);
+        leg.position.set(lx, 0.41, lz);
+        scene.add(leg);
+      });
+
+      // Spill Puddle (dynamic color/scale)
+      sceneObjs.puddle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.48, 0.015, 32),
+        new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.12, transmission: 0.25 })
+      );
+      sceneObjs.puddle.position.set(0, 0.88, 0.1);
+      scene.add(sceneObjs.puddle);
+
+      // Containment Boom Ring (hidden until Spill Kit deployed)
+      sceneObjs.boomRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.56, 0.045, 14, 36),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.6 })
+      );
+      sceneObjs.boomRing.rotation.x = Math.PI / 2;
+      sceneObjs.boomRing.position.set(0, 0.9, 0.1);
+      sceneObjs.boomRing.visible = false;
+      scene.add(sceneObjs.boomRing);
+
+      // Mercury Beads Group
+      sceneObjs.mercuryGroup = new THREE.Group();
+      const hgMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.98, roughness: 0.05 });
+      for (let i = 0; i < 14; i++) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.02 + (i % 3) * 0.01, 14, 14), hgMat);
+        b.position.set(Math.cos(i * 1.9) * 0.36, 0.89, 0.1 + Math.sin(i * 2.3) * 0.26);
+        sceneObjs.mercuryGroup.add(b);
+      }
+      sceneObjs.mercuryGroup.visible = false;
+      scene.add(sceneObjs.mercuryGroup);
+
+      // Ethanol Flame Group
+      sceneObjs.flameGroup = new THREE.Group();
+      for (let i = 0; i < 6; i++) {
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.07 + (i % 2) * 0.03, 0.28 + (i % 3) * 0.08, 12),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xf97316 : 0x38bdf8, transparent: true, opacity: 0.8 })
+        );
+        cone.position.set((i - 2.5) * 0.07, 1.02, 0.1 + Math.sin(i) * 0.06);
+        sceneObjs.flameGroup.add(cone);
+      }
+      sceneObjs.flameGroup.visible = false;
+      scene.add(sceneObjs.flameGroup);
+
+      // UN Transport Drum + Secondary Containment Tray
+      sceneObjs.unDrum = new THREE.Group();
+      const tray = new THREE.Mesh(
+        new THREE.BoxGeometry(0.85, 0.12, 0.65),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.5 })
+      );
+      tray.position.set(0, 0.93, 0.1);
+      sceneObjs.unDrum.add(tray);
+      const drumColors = [0xef4444, 0xf59e0b, 0xa855f7];
+      drumColors.forEach((col, i) => {
+        const cyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.09, 0.09, 0.28, 20),
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.3, metalness: 0.2 })
+        );
+        cyl.position.set((i - 1) * 0.24, 1.11, 0.1);
+        sceneObjs.unDrum.add(cyl);
+      });
+      sceneObjs.unDrum.visible = false;
+      scene.add(sceneObjs.unDrum);
+
+      // Left Station: Eyewash & Safety Shower (Green ANSI Z358.1)
+      const ewGroup = new THREE.Group();
+      const ewPole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 1.85, 16),
+        new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.4, roughness: 0.35 })
+      );
+      ewPole.position.set(-1.75, 0.92, -0.55);
+      ewGroup.add(ewPole);
+      const ewBowl = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.12, 0.12, 20),
+        new THREE.MeshStandardMaterial({ color: 0x34d399, metalness: 0.3, roughness: 0.25 })
+      );
+      ewBowl.position.set(-1.75, 1.05, -0.32);
+      ewGroup.add(ewBowl);
+      sceneObjs.eyewashHalo = new THREE.Mesh(
+        new THREE.RingGeometry(0.26, 0.34, 28),
+        new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+      );
+      sceneObjs.eyewashHalo.rotation.x = -Math.PI / 2;
+      sceneObjs.eyewashHalo.position.set(-1.75, 0.02, -0.45);
+      ewGroup.add(sceneObjs.eyewashHalo);
+      scene.add(ewGroup);
+
+      // CO2 Extinguisher (Red)
+      const extBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.11, 0.11, 0.56, 20),
+        new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.35, roughness: 0.3 })
+      );
+      extBody.position.set(-1.15, 0.28, -0.7);
+      scene.add(extBody);
+      sceneObjs.co2Halo = new THREE.Mesh(
+        new THREE.RingGeometry(0.16, 0.23, 24),
+        new THREE.MeshBasicMaterial({ color: 0xf43f5e, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+      );
+      sceneObjs.co2Halo.rotation.x = -Math.PI / 2;
+      sceneObjs.co2Halo.position.set(-1.15, 0.02, -0.7);
+      scene.add(sceneObjs.co2Halo);
+
+      // Right Station: Yellow Spill Kit Bin + 5-Bin Waste Beacon
+      const spillBin = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.19, 0.62, 20),
+        new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.4 })
+      );
+      spillBin.position.set(1.65, 0.31, -0.55);
+      scene.add(spillBin);
+
+      // Spray/Suppression Particles
+      sceneObjs.sprayGroup = new THREE.Group();
+      const spMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.75 });
+      for (let i = 0; i < 18; i++) {
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), spMat);
+        p.position.set((Math.random() - 0.5) * 0.5, 0.95 + Math.random() * 0.35, 0.1 + (Math.random() - 0.5) * 0.35);
+        sceneObjs.sprayGroup.add(p);
+      }
+      sceneObjs.sprayGroup.visible = false;
+      scene.add(sceneObjs.sprayGroup);
+
+      // Overhead Emergency Beacon
+      sceneObjs.beaconMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.5 });
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), sceneObjs.beaconMat);
+      beacon.position.set(0, 2.25, -0.8);
+      scene.add(beacon);
+
+      startLoop();
+    }
+
+    function sync3DToState(st) {
+      if (!sceneObjs.puddle) return;
+      const c = CASES[st.caseIdx] || CASES[0];
+      const sc = c.sceneType;
+      sceneObjs.puddle.visible = (sc === 'acid' || sc === 'eyewash' || sc === 'fire');
+      sceneObjs.mercuryGroup.visible = (sc === 'mercury');
+      sceneObjs.flameGroup.visible = (sc === 'fire' && st.actionEffect !== 'co2');
+      sceneObjs.unDrum.visible = (sc === 'un');
+      sceneObjs.boomRing.visible = (st.actionEffect === 'spillkit');
+      sceneObjs.sprayGroup.visible = (st.actionEffect === 'eyewash' || st.actionEffect === 'co2');
+
+      if (sc === 'acid') {
+        sceneObjs.puddle.material.color.setHex(0xf59e0b);
+        sceneObjs.puddle.material.emissive.setHex(0xd97706);
+      } else if (sc === 'eyewash') {
+        sceneObjs.puddle.material.color.setHex(0x38bdf8);
+        sceneObjs.puddle.material.emissive.setHex(0x0284c7);
+      } else if (sc === 'fire') {
+        sceneObjs.puddle.material.color.setHex(0xef4444);
+        sceneObjs.puddle.material.emissive.setHex(0xb91c1c);
+      }
+      if (sceneObjs.beaconMat) {
+        const safe = st.actionEffect !== 'idle' && st.actionEffect !== 'hazard';
+        sceneObjs.beaconMat.color.setHex(safe ? 0x10b981 : 0xf43f5e);
+        sceneObjs.beaconMat.emissive.setHex(safe ? 0x10b981 : 0xf43f5e);
+      }
+    }
+
+    function animate() {
+      if (!is3DVisible || !renderer) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
+      const t = _clock.getElapsedTime();
+
+      if (camLerp.active && camera && controls) {
+        camera.position.lerp(camLerp.pos, 0.08);
+        controls.target.lerp(camLerp.target, 0.08);
+        if (camera.position.distanceTo(camLerp.pos) < 0.03) camLerp.active = false;
+      }
+      if (sceneObjs.flameGroup && sceneObjs.flameGroup.visible) {
+        sceneObjs.flameGroup.children.forEach((cone, idx) => {
+          cone.scale.y = 0.8 + 0.35 * Math.sin(t * 12 + idx * 1.7);
+        });
+      }
+      if (sceneObjs.sprayGroup && sceneObjs.sprayGroup.visible) {
+        sceneObjs.sprayGroup.rotation.y = t * 2.2;
+      }
+      if (sceneObjs.eyewashHalo) {
+        const s = 1 + 0.12 * Math.sin(t * 4);
+        sceneObjs.eyewashHalo.scale.set(s, s, 1);
+      }
+      if (sceneObjs.co2Halo) {
+        const s = 1 + 0.12 * Math.cos(t * 4);
+        sceneObjs.co2Halo.scale.set(s, s, 1);
+      }
+      controls?.update();
+      renderer.render(scene, camera);
+    }
+
+    function startLoop() {
+      if (!rafId && is3DVisible && renderer) animate();
+    }
+
+    function resize3D() {
+      if (!renderer || !camera || !mount) return;
+      const w = mount.clientWidth || 640;
+      const h = mount.clientHeight || 480;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    // =========================================================================
+    // 2D BOSS RAID CONTROLLER
+    // =========================================================================
+    let timerHandle = null;
+
+    function stopTimer() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    }
+
+    function startTimer() {
+      stopTimer();
+      let left = 25.0;
+      updateTimerUI(left);
+      timerHandle = setInterval(() => {
+        left = Math.max(0, left - 0.2);
+        updateTimerUI(left);
+        if (left <= 0) {
+          stopTimer();
+          handleAnswer(-1);
+        }
+      }, 200);
+    }
+
+    function updateTimerUI(sec) {
+      const chip = document.getElementById('timerChip');
+      const fill = document.getElementById('timerFill');
+      if (chip) chip.textContent = `⏱️ ${Math.ceil(sec)}s`;
+      if (fill) fill.style.width = `${(sec / 25) * 100}%`;
+    }
+
+    function computeScore(st) {
+      const clearPts = (st.clearedIds.length / CASES.length) * 85;
+      const hp = st.shieldHp ?? 100;
+      const shieldPts = (hp / 100) * 15;
+      return Math.min(100, Math.round(clearPts + shieldPts));
+    }
+
+    function renderHUD(st) {
+      const score = computeScore(st);
+      const hp = st.shieldHp ?? 100;
+      document.getElementById('hudShield').textContent = `${hp}%`;
+      document.getElementById('hudShield').style.color = hp > 50 ? 'var(--accent-emerald)' : hp > 25 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+      document.getElementById('hudCombo').textContent = `x${st.combo}`;
+      document.getElementById('hudXp').textContent = st.xp;
+      document.getElementById('hudScore').textContent = `${score}/100`;
+      document.getElementById('stage3dBadge').textContent = `🚨 CODE-RED 3D SCENE · สถานการณ์ที่ ${st.caseIdx + 1}/${CASES.length}`;
+      const statusEl = document.getElementById('stage3dStatus');
+      if (st.actionEffect !== 'idle' && st.actionEffect !== 'hazard') {
+        statusEl.textContent = '✅ ระงับเหตุฉุกเฉินปลอดภัย';
+        statusEl.style.borderColor = 'rgba(16,185,129,0.55)';
+        statusEl.style.color = '#a7f3d0';
+      } else {
+        statusEl.textContent = '⚡ รอการระงับเหตุฉุกเฉิน';
+        statusEl.style.borderColor = 'rgba(244,63,94,0.55)';
+        statusEl.style.color = '#fecdd3';
+      }
+      renderSopList(st);
+      sync3DToState(st);
+    }
+
+    function renderSopList(st) {
+      const list = document.getElementById('sopList');
+      list.innerHTML = CASES.map((c, idx) => {
+        const done = st.clearedIds.includes(c.id);
+        return `
+          <div class="sop-item ${idx === st.caseIdx ? 'active' : ''} ${done ? 'done' : ''}" data-idx="${idx}">
+            <span>${done ? '✅' : '⬜'} ${c.shortTitle}</span>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">${c.standardRef.split('·')[0].trim()}</span>
+          </div>
+        `;
+      }).join('');
+      list.querySelectorAll('.sop-item').forEach((el) => {
+        el.addEventListener('click', () => {
+          const i = Number(el.dataset.idx);
+          window.LabAudio?.click();
+          loadCase(i);
+          applyCameraPreset('incident');
+        });
+      });
+    }
+
+    function loadCase(idx) {
+      const c = CASES[idx];
+      bridge.dispatch('case:load', { caseIdx: idx, answered: false, actionEffect: 'idle' });
+      document.getElementById('caseTitle').textContent = c.title;
+      document.getElementById('caseDesc').textContent = c.desc;
+      document.getElementById('btnNextCase').style.display = 'none';
+      const optBox = document.getElementById('triageOptions');
+      optBox.innerHTML = c.options.map((o, i) => `
+        <button class="triage-btn" data-opt="${i}" type="button">
+          <span class="triage-icon">${o.icon}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+      optBox.querySelectorAll('.triage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.opt)));
+      });
+      const deb = document.getElementById('debriefSlot');
+      deb.style.background = '';
+      deb.style.borderColor = '';
+      deb.style.color = '';
+      deb.innerHTML = 'เลือกมาตรการระงับเหตุฉุกเฉินที่ถูกต้องก่อนหมดเวลา 25 วินาทีเพื่อควบคุมฉาก 3D';
+      startTimer();
+    }
+
+    function handleAnswer(optIdx) {
+      const st = bridge.getState();
+      if (st.answered) return;
+      stopTimer();
+
+      const c = CASES[st.caseIdx];
+      const btns = document.querySelectorAll('#triageOptions .triage-btn');
+      btns.forEach((b) => { b.disabled = true; });
+      const correctIdx = c.options.findIndex((o) => o.ok);
+      const isOk = optIdx === correctIdx;
+
+      if (optIdx >= 0 && btns[optIdx]) btns[optIdx].classList.add(isOk ? 'correct' : 'wrong');
+      if (btns[correctIdx]) btns[correctIdx].classList.add('correct');
+
+      const deb = document.getElementById('debriefSlot');
+      if (isOk) {
+        const nextCleared = st.clearedIds.includes(c.id) ? st.clearedIds : [...st.clearedIds, c.id];
+        const nextCombo = Math.min(4, st.combo + 1);
+        const gainedXp = 150 * st.combo;
+        const effectMap = { acid: 'spillkit', eyewash: 'eyewash', mercury: 'spillkit', fire: 'co2', un: 'un_ok' };
+        window.LabAudio?.combo(nextCombo);
+        bridge.dispatch('case:pass', {
+          answered: true,
+          clearedIds: nextCleared,
+          combo: nextCombo,
+          maxCombo: Math.max(st.maxCombo, nextCombo),
+          xp: st.xp + gainedXp,
+          actionEffect: effectMap[c.sceneType] || 'spillkit'
+        });
+        window.LabDebrief?.render(deb, {
+          ok: true,
+          title: '✅ ระงับเหตุฉุกเฉินสำเร็จ!',
+          summary: c.shortTitle,
+          whyMatters: c.why,
+          standardRef: c.standardRef,
+          pts: gainedXp,
+          streak: nextCombo
+        });
+        applyCameraPreset('equipment');
+      } else {
+        window.LabAudio?.shieldBreak();
+        bridge.triggerHazard(c.shortTitle, -18);
+        bridge.dispatch('case:fail', { answered: true, actionEffect: 'hazard' });
+        window.LabDebrief?.render(deb, {
+          ok: false,
+          title: optIdx === -1 ? '⏱️ หมดเวลา! (-18% Shield)' : '🚨 การตัดสินใจเสี่ยงอันตราย! (-18% Shield)',
+          summary: `แนวทางมาตรฐาน: ${c.options[correctIdx].text}`,
+          whyMatters: c.why,
+          standardRef: c.standardRef
+        });
+        if ((bridge.getState().shieldHp ?? 100) <= 0) {
+          deb.innerHTML += `<div style="margin-top:8px;"><button id="btnRevive" class="btn-tool primary" type="button">❤️ ฟื้นฟู Safety Shield (+60%)</button></div>`;
+          document.getElementById('btnRevive')?.addEventListener('click', () => {
+            bridge.dispatch('shield:revive', { shieldHp: 60, combo: 1 });
+            loadCase(bridge.getState().caseIdx);
+          });
+        }
+      }
+
+      const nextBtn = document.getElementById('btnNextCase');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = st.caseIdx < CASES.length - 1 ? 'ไปสถานการณ์ถัดไป →' : '🏆 สรุปผลและส่งคะแนน LMS';
+    }
+
+    function submitLabScore() {
+      const st = bridge.getState();
+      const pct = computeScore(st);
+      bridge.submitToLMS({
+        moduleId: 'lab_spill_firstaid',
+        moduleType: 'hybrid_2d_3d',
+        title: 'Code-Red Spill, First-Aid & UN Transport Triage',
+        score: pct,
+        clo: 'CLO2,CLO4',
+        payload: {
+          mode: 'hybrid_2d_3d',
+          shield_hp: st.shieldHp ?? 100,
+          max_combo: st.maxCombo,
+          xp: st.xp,
+          steps: st.clearedIds
+        }
+      });
+    }
+
+    document.getElementById('btnNextCase').addEventListener('click', () => {
+      const st = bridge.getState();
+      window.LabAudio?.click();
+      if (st.caseIdx < CASES.length - 1) {
+        loadCase(st.caseIdx + 1);
+        applyCameraPreset('overview');
+      } else {
+        window.LabAudio?.success();
+        submitLabScore();
+      }
+    });
+
+    document.getElementById('btnRestartRaid').addEventListener('click', () => {
+      window.LabAudio?.click();
+      bridge.dispatch('raid:reset', { ...initialState, clearedIds: [] });
+      loadCase(0);
+      applyCameraPreset('overview');
+    });
+
+    document.getElementById('btnSyncLMS').addEventListener('click', submitLabScore);
+
+    const btnSound = document.getElementById('btnSound');
+    const syncSound = () => { btnSound.textContent = window.LabAudio?.isMuted() ? '🔇 ปิดเสียง' : '🔊 เสียง'; };
+    btnSound.addEventListener('click', () => { window.LabAudio?.toggleMute(); syncSound(); });
+
+    bridge.subscribe((st) => renderHUD(st));
+
+    window.InterLabShell?.init();
+    syncSound();
+    init3D();
+
+    if (window.HybridStudioShell) {
+      window.HybridStudioShell.init({
+        rootEl: document.getElementById('hybridRoot'),
+        onVisibilityChange: (visible) => {
+          is3DVisible = visible;
+          bridge.setViewportVisible(visible);
+          if (visible) { resize3D(); startLoop(); }
+        },
+        onResize: () => resize3D(),
+        cameraPresets: [
+          { id: 'overview', label: 'ภาพรวม' },
+          { id: 'incident', label: 'จุดเกิดเหตุ' },
+          { id: 'equipment', label: 'อุปกรณ์ฉุกเฉิน' }
+        ],
+        onCameraPreset: (preset) => applyCameraPreset(preset)
+      });
+    } else {
+      window.addEventListener('resize', resize3D);
+    }
+
+    loadCase(0);
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

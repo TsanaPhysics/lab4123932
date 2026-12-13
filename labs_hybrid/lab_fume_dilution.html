@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hybrid Fume Hood Airflow (ACH) &amp; Acid Dilution Studio — 4123932 RBRU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../core/css/hybrid-studio.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="hybrid-topbar">
+    <div class="hybrid-brand">
+      <div class="hybrid-brand-icon">🌬️</div>
+      <div style="min-width:0;">
+        <div class="hybrid-brand-title">Hybrid Fume Hood (ACH) &amp; Acid Dilution Studio</div>
+        <div class="hybrid-brand-sub">4123932 สัปดาห์ 8–10 · CLO2, CLO4 · ผศ.ดร.ชีวะ ทัศนา</div>
+      </div>
+    </div>
+    <div class="hybrid-topbar-actions">
+      <div class="hybrid-mode-switcher"></div>
+      <a class="hybrid-nav-link" href="index.html">⚡ Hybrid Hub</a>
+      <a class="hybrid-nav-link" href="../lms/index.html">🎓 LMS</a>
+    </div>
+  </header>
+
+  <main id="hybrid-root" class="hybrid-workspace" data-layout="split" data-mobile-tab="3d">
+    <!-- Left 60% 3D PBR Viewport -->
+    <section class="hybrid-stage-3d" aria-label="3D PBR Fume Hood and Dilution Bench">
+      <div id="stage-canvas-host" class="hybrid-canvas-host"></div>
+
+      <div class="hybrid-stage-hud-top">
+        <div class="hybrid-stage-pill">
+          <span class="hybrid-dot-live"></span>
+          <span id="stage-status">3D PBR Studio พร้อมใช้งาน · ปรับบาน Sash หรือเทกรดแบบ AAA ในแผงขวา</span>
+        </div>
+        <div class="hybrid-stage-pill" id="stage-telemetry-pill">
+          <span>Face Velocity <strong id="pill-fpm" style="color:#34d399;">102 fpm</strong> · <strong id="pill-ach" style="color:#38bdf8;">9.0 ACH</strong></span>
+        </div>
+      </div>
+
+      <div id="webgl-fallback" class="hybrid-webgl-fallback" role="alert">
+        <div class="hybrid-webgl-card">
+          <h3 style="font-family:'Chakra Petch',sans-serif;color:#38bdf8;">⚠️ อุปกรณ์ไม่รองรับ WebGL 3D</h3>
+          <p style="font-size:0.84rem;color:#cbd5e1;">สามารถใช้งานแผงคำนวณ 2D (Focus 2D) ด้านขวาเพื่อทำภารกิจและส่งคะแนนเข้า LMS ได้ครบ 100%</p>
+          <a href="../labs_2d/chem_msds_2d.html" class="hs-btn primary" style="text-decoration:none;text-align:center;">🧪 เปิดแล็บเคมี 2D</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right 40% 2D Analytical & Mission Panel -->
+    <aside class="hybrid-panel-2d" aria-label="2D Analytical Controls and Missions">
+      <div class="hybrid-hud-stats">
+        <div class="stat-chip shield">
+          <span class="stat-chip-label">🛡️ Safety Shield</span>
+          <span id="val-shield" class="stat-chip-val">100%</span>
+        </div>
+        <div class="stat-chip combo">
+          <span class="stat-chip-label">🔥 Combo</span>
+          <span id="val-combo" class="stat-chip-val">x1</span>
+        </div>
+        <div class="stat-chip xp">
+          <span class="stat-chip-label">⚡ XP</span>
+          <span id="val-xp" class="stat-chip-val">0</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">🎯 คะแนน</span>
+          <span id="val-score" class="stat-chip-val">0 / 100</span>
+        </div>
+      </div>
+
+      <div class="chaiyapruek-box">
+        <div class="chaiyapruek-box-title">🌸 ชัยพฤกษ์โมเดล (KDA Model — Know · Drills · Action)</div>
+        <div><strong>Know</strong> เข้าใจช่วงลมตู้ดูดควัน 80–120 fpm, การถ่ายเทอากาศ 6–12 ACH และกฎ AAA</div>
+        <div><strong>Drills</strong> ปรับบาน Sash คำนวณ C₁V₁ = C₂V₂ และทดสอบลำดับการเทกรดบนฉาก 3D</div>
+        <div><strong>Action</strong> ผ่านครบ 4 ภารกิจ (≥80%) แล้วส่งคะแนนสะสมเข้า LMS</div>
+      </div>
+
+      <!-- Mission 1 & 2: Fume Hood Face Velocity & Room ACH -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>🌬️ 1. ควบคุม Fume Hood &amp; Room ACH</span>
+          <span id="badge-airflow" class="hs-badge ok">ปลอดภัย 80–120 fpm</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#cbd5e1;">
+          <span>ความสูงบานกระจก Sash</span>
+          <strong id="lbl-sash" style="color:#38bdf8;">42% (38 ซม.)</strong>
+        </div>
+        <input id="slider-sash" class="hs-range" type="range" min="15" max="95" value="78">
+
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#cbd5e1;">
+          <span>อัตราดูดอากาศ Q (m³/s) ห้อง 9210 (V = 240 m³)</span>
+          <strong id="lbl-q" style="color:#6ee7b7;">0.60 m³/s</strong>
+        </div>
+        <input id="slider-q" class="hs-range" type="range" min="20" max="110" value="30">
+
+        <div class="hs-canvas-wrap">
+          <canvas id="airflow-gauge-canvas" width="420" height="120"></canvas>
+        </div>
+        <button id="btn-verify-airflow" class="hs-btn emerald" type="button">✓ ยืนยันค่าความเร็วลมและ ACH มาตรฐาน</button>
+      </div>
+
+      <!-- Mission 3: C1V1 = C2V2 Dilution Solver -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>📐 2. คำนวณเตรียมสารละลายกรด (C₁V₁ = C₂V₂)</span>
+          <span id="badge-c1v1" class="hs-badge">รอคำนวณ</span>
+        </div>
+        <p style="font-size:0.8rem;color:#cbd5e1;line-height:1.45;">
+          ต้องการเตรียม <strong>H₂SO₄ 2.0 M ปริมาตร 500 mL</strong> จากสต็อก <strong>H₂SO₄ เข้มข้น 18.0 M</strong>
+          ต้องปิเปตต์กรดเข้มข้น V₁ กี่ mL (ทศนิยม 1 ตำแหน่ง)
+        </p>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="input-v1" class="hs-input" type="number" step="0.1" placeholder="กรอกปริมาตร V₁ (mL)">
+          <button id="btn-check-v1" class="hs-btn primary" type="button" style="flex:0 0 auto;">ตรวจคำตอบ</button>
+        </div>
+      </div>
+
+      <!-- Mission 4: AAA Rule Interactive Pouring -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>⚗️ 3. ปฏิบัติการเจือจางกรด (กฎ AAA ในฉาก 3D)</span>
+          <span id="badge-aaa" class="hs-badge">เลือกวิธีเท</span>
+        </div>
+        <p style="font-size:0.8rem;color:#cbd5e1;">เลือกขั้นตอนการผสม H₂SO₄ เข้มข้นกับน้ำกลั่นเย็นในตู้ดูดควัน</p>
+        <div class="hs-btn-row">
+          <button id="btn-pour-aaa" class="hs-btn emerald" type="button">✅ ค่อยๆ เทกรดลงในน้ำ (Acid → Water)</button>
+          <button id="btn-pour-wrong" class="hs-btn danger" type="button">⚠️ เทน้ำลงในกรดเข้มข้น (Water → Acid)</button>
+        </div>
+      </div>
+
+      <!-- Instant Scientific Debrief -->
+      <div id="debrief-box" class="hs-debrief">
+        <strong>💡 Why this matters</strong> ความเร็วลมหน้าตู้ 80–120 fpm ป้องกันไอพิษไหลย้อนกลับโดยไม่เกิดกระแสลมวน (Turbulence) และอัตรา ACH = 3600Q/V สำหรับห้องแล็บเคมีควรอยู่ระหว่าง 6–12 ACH
+      </div>
+
+      <!-- Mission Progress & LMS Submit -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>🎯 ความก้าวหน้าภารกิจ (CLO2, CLO4)</span>
+          <span id="badge-pass" class="hs-badge warn">เป้าหมาย ≥80%</span>
+        </div>
+        <div class="hs-progress-track"><div id="mission-bar" class="hs-progress-fill"></div></div>
+        <div id="mission-list" style="font-size:0.78rem;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;"></div>
+        <button id="btn-submit-lms" class="hs-btn primary" type="button">📤 ส่งคะแนน Hybrid Fume Hood &amp; Dilution เข้า LMS</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../core/js/lab-state-bridge.js"></script>
+  <script src="../core/js/hybrid-studio-shell.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // Procedural Web Audio SFX (zero external files)
+    let audioCtx = null;
+    function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.12) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch (_) {}
+    }
+
+    const ROOM_VOL = 240; // m^3 (Room 9210)
+    const tasks = {
+      sashSafe: { pts: 25, done: false, label: 'ปรับกระจก Fume Hood ในช่วง 80–120 fpm' },
+      achSafe:  { pts: 25, done: false, label: 'ตั้งอัตราถ่ายเทอากาศห้องแล็บ 6–12 ACH' },
+      c1v1Calc: { pts: 25, done: false, label: 'คำนวณปริมาตร H₂SO₄ ด้วย C₁V₁ = C₂V₂ (55.6 mL)' },
+      aaaPour:  { pts: 25, done: false, label: 'เจือจางกรดถูกหลัก AAA (เทกรดลงน้ำอย่างช้าๆ)' }
+    };
+
+    const bridge = window.InterLabBridge.create({
+      sashPercent: 78,
+      qFlow: 0.30,
+      faceVelocityFpm: 55,
+      ach: 4.5,
+      pourState: 'idle', // 'idle' | 'safe' | 'hazard'
+      plumeTimer: 0
+    });
+
+    function computeFpm(sashPct) {
+      return Math.round(Math.max(40, Math.min(185, 4280 / (sashPct + 0.5))));
+    }
+    function computeAch(qM3s) {
+      return Number(((3600 * qM3s) / ROOM_VOL).toFixed(1));
+    }
+
+    function calcTotalScore() {
+      return Object.values(tasks).reduce((acc, t) => acc + (t.done ? t.pts : 0), 0);
+    }
+
+    function markTaskDone(key, debriefMsg) {
+      if (!tasks[key] || tasks[key].done) return;
+      tasks[key].done = true;
+      const st = bridge.getState();
+      const nextCombo = Math.min(4, (st.combo || 1) + 1);
+      const nextScore = calcTotalScore();
+      bridge.dispatch('PATCH', {
+        combo: nextCombo,
+        maxCombo: Math.max(st.maxCombo || 1, nextCombo),
+        xp: (st.xp || 0) + 25 * nextCombo,
+        score: nextScore
+      });
+      playTone(580 + nextCombo * 90, 0.14, 'sine', 0.14);
+      setDebrief(debriefMsg, 'ok');
+      render2DUI();
+    }
+
+    function setDebrief(html, mode = 'info') {
+      const box = document.getElementById('debrief-box');
+      if (!box) return;
+      box.className = `hs-debrief ${mode}`;
+      box.innerHTML = html;
+    }
+
+    // 2D Airflow & ACH Gauge Canvas (dirty-flag redraw)
+    const gaugeCanvas = document.getElementById('airflow-gauge-canvas');
+    const gCtx = gaugeCanvas ? gaugeCanvas.getContext('2d') : null;
+    function drawGauge() {
+      if (!gCtx) return;
+      const st = bridge.getState();
+      const w = gaugeCanvas.width;
+      const h = gaugeCanvas.height;
+      gCtx.fillStyle = '#030712';
+      gCtx.fillRect(0, 0, w, h);
+
+      // Bar 1: Face Velocity (40..180 fpm, safe 80..120)
+      const pad = 16;
+      const barW = w - pad * 2;
+      gCtx.fillStyle = '#94a3b8';
+      gCtx.font = '600 11px Sarabun, sans-serif';
+      gCtx.fillText(`ความเร็วลมหน้าตู้ (Face Velocity)  ${st.faceVelocityFpm} fpm   [เกณฑ์ 80–120 fpm]`, pad, 20);
+
+      gCtx.fillStyle = '#1e293b';
+      gCtx.fillRect(pad, 28, barW, 18);
+      const safeX1 = pad + ((80 - 40) / 140) * barW;
+      const safeX2 = pad + ((120 - 40) / 140) * barW;
+      gCtx.fillStyle = 'rgba(16, 185, 129, 0.35)';
+      gCtx.fillRect(safeX1, 28, safeX2 - safeX1, 18);
+
+      const fpmOk = st.faceVelocityFpm >= 80 && st.faceVelocityFpm <= 120;
+      const fpmX = pad + Math.max(0, Math.min(1, (st.faceVelocityFpm - 40) / 140)) * barW;
+      gCtx.fillStyle = fpmOk ? '#10b981' : '#f43f5e';
+      gCtx.fillRect(fpmX - 3, 24, 6, 26);
+
+      // Bar 2: Room ACH = 3600Q/V (0..16 ACH, safe 6..12)
+      gCtx.fillStyle = '#94a3b8';
+      gCtx.fillText(`อัตราถ่ายเทอากาศ ACH = 3600Q/V  ${st.ach.toFixed(1)} ACH   [เกณฑ์ 6–12 ACH]`, pad, 76);
+
+      gCtx.fillStyle = '#1e293b';
+      gCtx.fillRect(pad, 84, barW, 18);
+      const achX1 = pad + (6 / 16) * barW;
+      const achX2 = pad + (12 / 16) * barW;
+      gCtx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+      gCtx.fillRect(achX1, 84, achX2 - achX1, 18);
+
+      const achOk = st.ach >= 6 && st.ach <= 12;
+      const achX = pad + Math.max(0, Math.min(1, st.ach / 16)) * barW;
+      gCtx.fillStyle = achOk ? '#38bdf8' : '#f59e0b';
+      gCtx.fillRect(achX - 3, 80, 6, 26);
+    }
+
+    function render2DUI() {
+      const st = bridge.getState();
+      const score = calcTotalScore();
+      const fpmOk = st.faceVelocityFpm >= 80 && st.faceVelocityFpm <= 120;
+      const achOk = st.ach >= 6 && st.ach <= 12;
+
+      document.getElementById('val-shield').textContent = `${st.shieldHp}%`;
+      document.getElementById('val-combo').textContent = `x${st.combo}`;
+      document.getElementById('val-xp').textContent = `${st.xp}`;
+      document.getElementById('val-score').textContent = `${score} / 100`;
+
+      const cm = Math.round(15 + (st.sashPercent / 100) * 55);
+      document.getElementById('lbl-sash').textContent = `${st.sashPercent}% (${cm} ซม.)`;
+      document.getElementById('lbl-q').textContent = `${st.qFlow.toFixed(2)} m³/s`;
+
+      const pillFpm = document.getElementById('pill-fpm');
+      pillFpm.textContent = `${st.faceVelocityFpm} fpm`;
+      pillFpm.style.color = fpmOk ? '#34d399' : '#f43f5e';
+      const pillAch = document.getElementById('pill-ach');
+      pillAch.textContent = `${st.ach.toFixed(1)} ACH`;
+      pillAch.style.color = achOk ? '#38bdf8' : '#f59e0b';
+
+      const airBadge = document.getElementById('badge-airflow');
+      airBadge.textContent = fpmOk && achOk ? 'ผ่านเกณฑ์สากล ✓' : (!fpmOk ? 'ลมหน้าตู้นอกเกณฑ์' : 'ACH นอกเกณฑ์ 6–12');
+      airBadge.className = `hs-badge ${fpmOk && achOk ? 'ok' : 'danger'}`;
+
+      document.getElementById('mission-bar').style.width = `${score}%`;
+      const passBadge = document.getElementById('badge-pass');
+      passBadge.textContent = score >= 80 ? 'ผ่านเกณฑ์ มคอ.3 (≥80%)' : 'เป้าหมาย ≥80%';
+      passBadge.className = `hs-badge ${score >= 80 ? 'ok' : 'warn'}`;
+
+      document.getElementById('mission-list').innerHTML = Object.values(tasks)
+        .map((t) => `<div style="display:flex;justify-content:space-between;color:${t.done ? '#6ee7b7' : '#cbd5e1'};"><span>${t.done ? '✅' : '⬜'} ${t.label}</span><strong>+${t.pts}</strong></div>`)
+        .join('');
+
+      drawGauge();
+    }
+
+    // 2D Controls
+    document.getElementById('slider-sash').addEventListener('input', (e) => {
+      const sashPercent = Number(e.target.value);
+      bridge.dispatch('PATCH', { sashPercent, faceVelocityFpm: computeFpm(sashPercent) });
+      render2DUI();
+    });
+
+    document.getElementById('slider-q').addEventListener('input', (e) => {
+      const qFlow = Number(e.target.value) / 100;
+      bridge.dispatch('PATCH', { qFlow, ach: computeAch(qFlow) });
+      render2DUI();
+    });
+
+    document.getElementById('btn-verify-airflow').addEventListener('click', () => {
+      const st = bridge.getState();
+      const fpmOk = st.faceVelocityFpm >= 80 && st.faceVelocityFpm <= 120;
+      const achOk = st.ach >= 6 && st.ach <= 12;
+      if (fpmOk) {
+        markTaskDone('sashSafe', '<strong>✅ ผ่านเกณฑ์ Face Velocity</strong> บานกระจก Sash อยู่ในระดับมาตรฐาน 80–120 fpm ดูดไอระเหยได้สมบูรณ์');
+      } else {
+        playTone(180, 0.2, 'sawtooth', 0.14);
+        bridge.triggerHazard(`⚠️ ความเร็วลม ${st.faceVelocityFpm} fpm อยู่นอกเกณฑ์ 80–120 fpm — ปรับบาน Sash ลงมาช่วง 36–53%`, -10);
+        setDebrief('<strong>⚠️ Why this matters</strong> หากเปิด Sash สูงเกินไปความเร็วลมจะตกต่ำกว่า 80 fpm ทำให้ไอพิษไหลย้อนกลับเข้าใบหน้าผู้ทดลอง', 'danger');
+      }
+      if (achOk) {
+        markTaskDone('achSafe', `<strong>✅ ผ่านเกณฑ์ Room ACH</strong> อัตราถ่ายเทอากาศ ${st.ach} ACH อยู่ในมาตรฐานห้องปฏิบัติการเคมี 6–12 ACH`);
+      } else {
+        playTone(180, 0.2, 'sawtooth', 0.14);
+        bridge.triggerHazard(`⚠️ อัตราถ่ายเทอากาศ ${st.ach} ACH อยู่นอกเกณฑ์ 6–12 ACH — ปรับ Q ช่วง 0.40–0.80 m³/s`, -10);
+      }
+      render2DUI();
+    });
+
+    document.getElementById('btn-check-v1').addEventListener('click', () => {
+      const val = parseFloat(document.getElementById('input-v1').value);
+      const badge = document.getElementById('badge-c1v1');
+      if (Number.isFinite(val) && Math.abs(val - 55.56) <= 0.6) {
+        badge.textContent = 'ถูกต้อง 55.6 mL ✓';
+        badge.className = 'hs-badge ok';
+        markTaskDone('c1v1Calc', '<strong>✅ คำนวณถูกต้อง</strong> จาก C₁V₁ = C₂V₂ → V₁ = (2.0 × 500) / 18.0 = 55.56 mL (≈ 55.6 mL)');
+      } else {
+        badge.textContent = 'ลองคำนวณใหม่';
+        badge.className = 'hs-badge danger';
+        playTone(170, 0.22, 'sawtooth', 0.14);
+        bridge.triggerHazard('⚠️ คำนวณ V₁ ไม่ถูกต้อง ใช้สูตร V₁ = (C₂ × V₂) / C₁ = (2.0 × 500) / 18.0', -10);
+        setDebrief('<strong>💡 แนวคิด C₁V₁ = C₂V₂</strong> แทนค่า C₁ = 18.0 M, C₂ = 2.0 M, V₂ = 500 mL จะได้ V₁ = 1000 / 18 = 55.56 mL', 'danger');
+        render2DUI();
+      }
+    });
+
+    document.getElementById('btn-pour-aaa').addEventListener('click', () => {
+      const badge = document.getElementById('badge-aaa');
+      badge.textContent = 'ปลอดภัย AAA ✓';
+      badge.className = 'hs-badge ok';
+      bridge.dispatch('PATCH', { pourState: 'safe', plumeTimer: 2.5 });
+      bridge.focusCamera('equipment');
+      markTaskDone('aaaPour', '<strong>✅ ยอดเยี่ยม (AAA Rule)</strong> การค่อยๆ เทกรดลงในน้ำปริมาณมากช่วยกระจายความร้อนจากปฏิกิริยาคายความร้อน (Exothermic Hydration) ไม่ให้เดือดกระเด็น');
+    });
+
+    document.getElementById('btn-pour-wrong').addEventListener('click', () => {
+      const badge = document.getElementById('badge-aaa');
+      badge.textContent = 'อันตราย Exothermic!';
+      badge.className = 'hs-badge danger';
+      playTone(140, 0.35, 'sawtooth', 0.18);
+      bridge.dispatch('PATCH', { pourState: 'hazard', plumeTimer: 3.5 });
+      bridge.focusCamera('hazard');
+      bridge.triggerHazard('🚨 อันตราย! เทน้ำลงในกรดเข้มข้นเกิดความร้อนฉับพลันและกรดกระเด็น (-20 Shield HP)', -20);
+      setDebrief('<strong>🚨 Why this matters (AAA Rule)</strong> น้ำมีความหนาแน่นน้อยกว่ากรดซัลฟิวริกเข้มข้น เมื่อเทน้ำลงกรด น้ำจะลอยด้านบนและเดือดพล่านทันที ทำให้กรดกระเด็นใส่หน้าและดวงตา ต้องจำกฎ <strong>Always Add Acid to Water</strong> เสมอ!', 'danger');
+      render2DUI();
+    });
+
+    document.getElementById('btn-submit-lms').addEventListener('click', () => {
+      bridge.submitToLMS({
+        moduleId: 'lab_fume_dilution',
+        moduleType: 'hybrid_2d_3d',
+        title: 'Hybrid Fume Hood Airflow (ACH) & Acid Dilution Studio',
+        score: calcTotalScore(),
+        clo: 'CLO2,CLO4',
+        payload: {
+          steps: Object.fromEntries(Object.entries(tasks).map(([k, v]) => [k, v.done])),
+          final_fpm: bridge.getState().faceVelocityFpm,
+          final_ach: bridge.getState().ach
+        }
+      });
+    });
+
+    // =========================================================================
+    // THREE.JS 0.160 PBR SCENE (60% Left Stage with Auto-Pause & WebGL Fallback)
+    // =========================================================================
+    const host = document.getElementById('stage-canvas-host');
+    let renderer = null;
+    let is3DActive = true;
+    let rafId = null;
+
+    const CAM_PRESETS = {
+      overview:  { pos: [0.3, 1.55, 3.6],  target: [0, 0.58, 0] },
+      equipment: { pos: [0.75, 0.92, 1.55], target: [0.72, 0.32, 0.18] },
+      hazard:    { pos: [-0.55, 1.25, 1.95], target: [-0.55, 0.72, 0.0] }
+    };
+    const camLerp = { active: false, pos: new THREE.Vector3(), target: new THREE.Vector3() };
+
+    function goCamera(id) {
+      const p = CAM_PRESETS[id] || CAM_PRESETS.overview;
+      camLerp.pos.set(...p.pos);
+      camLerp.target.set(...p.target);
+      camLerp.active = true;
+      playTone(620, 0.05, 'triangle', 0.08);
+    }
+
+    let camera = null;
+    let controls = null;
+    let scene = null;
+
+    const shell = window.HybridStudioShell.init({
+      rootEl: document.getElementById('hybrid-root'),
+      cameraPresets: [
+        { id: 'overview', label: '🔭 ภาพรวม' },
+        { id: 'equipment', label: '⚗️ ชุดเจือจางกรด' },
+        { id: 'hazard', label: '🌬️ ตู้ดูดควัน Sash' }
+      ],
+      onCameraPreset: (id) => goCamera(id),
+      onVisibilityChange: (visible) => {
+        is3DActive = visible;
+        bridge.setViewportVisible(visible);
+        if (visible && renderer && !rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        } else if (!visible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      },
+      onResize: (w, h) => {
+        if (!renderer || !camera || w <= 0 || h <= 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    });
+
+    bridge.subscribe((st, action) => {
+      if (action && action.type === 'camera:focus') {
+        shell.setActiveCamera(action.payload.preset);
+        goCamera(action.payload.preset);
+      }
+    });
+
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (err) {
+      document.getElementById('webgl-fallback').classList.add('visible');
+    }
+
+    const clock = new THREE.Clock();
+    let sashGroup = null;
+    let ledMat = null;
+    let smokeGeo = null;
+    let smokeMat = null;
+    let plumeMesh = null;
+    let flaskLiqMat = null;
+    const smokeCount = 90;
+
+    if (renderer) {
+      const dprCap = window.innerWidth < 768 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+      renderer.setSize(host.clientWidth || 640, host.clientHeight || 480);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      host.appendChild(renderer.domElement);
+
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        bridge.showToast('⚠️ สัญญาณ WebGL ถูกพักชั่วคราว', 'warn');
+      });
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060c1a);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      camera = new THREE.PerspectiveCamera(45, (host.clientWidth || 640) / (host.clientHeight || 480), 0.1, 40);
+      camera.position.set(0.3, 1.55, 3.6);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.target.set(0, 0.58, 0);
+      controls.minDistance = 1.3;
+      controls.maxDistance = 7.5;
+      controls.maxPolarAngle = Math.PI * 0.54;
+
+      // Lights
+      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.8));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(3, 5, 4);
+      key.castShadow = true;
+      scene.add(key);
+
+      const grid = new THREE.GridHelper(10, 20, 0x38bdf8, 0x1e293b);
+      grid.position.y = -0.02;
+      scene.add(grid);
+
+      // Materials
+      const enamel = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: 0.25, clearcoat: 0.5 });
+      const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.78 });
+      const glass = new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, roughness: 0.06, transmission: 0.85, ior: 1.47, transparent: true, opacity: 0.9 });
+      const sashGlassMat = new THREE.MeshPhysicalMaterial({ color: 0xbae6fd, roughness: 0.08, transmission: 0.72, transparent: true, opacity: 0.4 });
+
+      // Bench
+      const bench = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 1.5), darkMetal);
+      bench.position.set(0, -0.05, 0);
+      bench.receiveShadow = true;
+      scene.add(bench);
+
+      // 3D Fume Hood (Left)
+      const hood = new THREE.Group();
+      hood.position.set(-0.55, 0, -0.05);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.4, 0.08), enamel);
+      back.position.set(0, 0.7, -0.38);
+      hood.add(back);
+      const topBox = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.22, 0.84), enamel);
+      topBox.position.set(0, 1.46, 0);
+      hood.add(topBox);
+      [-0.77, 0.77].forEach((sx) => {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.38, 0.8), enamel);
+        w.position.set(sx, 0.69, 0);
+        hood.add(w);
+      });
+      const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.42, 18), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 }));
+      duct.position.set(0, 1.72, -0.08);
+      hood.add(duct);
+
+      ledMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 1.6 });
+      const ledBar = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.03), ledMat);
+      ledBar.position.set(0, 1.46, 0.42);
+      hood.add(ledBar);
+
+      sashGroup = new THREE.Group();
+      sashGroup.position.set(0, 0.9, 0.39);
+      sashGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.9, 0.022), sashGlassMat));
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.045, 0.045), darkMetal);
+      handle.position.y = -0.45;
+      sashGroup.add(handle);
+      hood.add(sashGroup);
+
+      // Smoke Streamlines (Zero-GC Points)
+      const smokePos = new Float32Array(smokeCount * 3);
+      for (let i = 0; i < smokeCount; i++) {
+        smokePos[i * 3] = (Math.random() - 0.5) * 1.2;
+        smokePos[i * 3 + 1] = 0.08 + Math.random() * 1.15;
+        smokePos[i * 3 + 2] = (Math.random() - 0.5) * 0.48;
+      }
+      smokeGeo = new THREE.BufferGeometry();
+      smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3));
+      smokeMat = new THREE.PointsMaterial({ color: 0x34d399, size: 0.03, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false });
+      hood.add(new THREE.Points(smokeGeo, smokeMat));
+      scene.add(hood);
+
+      // 3D Acid Dilution Beaker & H2SO4 Bottle (Right)
+      const dilGroup = new THREE.Group();
+      dilGroup.position.set(0.75, 0, 0.18);
+
+      const beaker = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.34, 24, 1, true), glass);
+      beaker.position.set(0, 0.17, 0);
+      dilGroup.add(beaker);
+
+      flaskLiqMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.12, transparent: true, opacity: 0.78 });
+      const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.18, 22), flaskLiqMat);
+      liq.position.set(0, 0.1, 0);
+      dilGroup.add(liq);
+
+      // Amber H2SO4 stock bottle
+      const acidBottle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.085, 0.085, 0.28, 18),
+        new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.25, metalness: 0.1 })
+      );
+      acidBottle.position.set(0.36, 0.14, 0.05);
+      dilGroup.add(acidBottle);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.06, 14), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+      cap.position.set(0.36, 0.31, 0.05);
+      dilGroup.add(cap);
+
+      // Thermal / Exothermic Splash Plume (visible on AAA violation)
+      plumeMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.65, wireframe: false })
+      );
+      plumeMesh.position.set(0, 0.42, 0);
+      plumeMesh.visible = false;
+      dilGroup.add(plumeMesh);
+      scene.add(dilGroup);
+
+      function animate() {
+        if (!is3DActive) {
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(0.05, clock.getDelta());
+        const elapsed = clock.elapsedTime;
+        const st = bridge.getState();
+
+        // Smooth Sash height
+        const targetY = 0.48 + (st.sashPercent / 100) * 0.56;
+        sashGroup.position.y += (targetY - sashGroup.position.y) * Math.min(1, dt * 8);
+
+        const safe = st.faceVelocityFpm >= 80 && st.faceVelocityFpm <= 120;
+        const hex = safe ? 0x10b981 : st.faceVelocityFpm < 80 ? 0xef4444 : 0xf59e0b;
+        ledMat.color.setHex(hex);
+        ledMat.emissive.setHex(hex);
+        smokeMat.color.setHex(hex);
+
+        // Animate exhaust smoke streamlines
+        const arr = smokeGeo.attributes.position.array;
+        const spd = 0.25 + (st.faceVelocityFpm / 120) * 0.5;
+        for (let i = 0; i < smokeCount; i++) {
+          arr[i * 3 + 1] += dt * spd;
+          if (!safe && st.faceVelocityFpm < 80) {
+            arr[i * 3 + 2] += dt * 0.16; // spill outward when face velocity too low
+          }
+          if (arr[i * 3 + 1] > 1.25 || arr[i * 3 + 2] > 0.55) {
+            arr[i * 3 + 1] = 0.08;
+            arr[i * 3 + 2] = (Math.random() - 0.5) * 0.45;
+          }
+        }
+        smokeGeo.attributes.position.needsUpdate = true;
+
+        // AAA Pour / Hazard Plume animation
+        if (st.plumeTimer > 0) {
+          st.plumeTimer = Math.max(0, st.plumeTimer - dt);
+          if (st.pourState === 'hazard') {
+            plumeMesh.visible = true;
+            const s = 0.9 + Math.sin(elapsed * 20) * 0.3;
+            plumeMesh.scale.set(s, s * 1.35, s);
+            flaskLiqMat.color.setHex(0xf97316);
+          } else {
+            plumeMesh.visible = false;
+            flaskLiqMat.color.setHex(0x34d399);
+          }
+        } else {
+          plumeMesh.visible = false;
+          flaskLiqMat.color.setHex(st.pourState === 'safe' ? 0x34d399 : 0x38bdf8);
+        }
+
+        if (camLerp.active) {
+          camera.position.lerp(camLerp.pos, Math.min(1, dt * 5.5));
+          controls.target.lerp(camLerp.target, Math.min(1, dt * 5.5));
+          if (camera.position.distanceTo(camLerp.pos) < 0.04) camLerp.active = false;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      rafId = requestAnimationFrame(animate);
+    }
+
+    render2DUI();
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

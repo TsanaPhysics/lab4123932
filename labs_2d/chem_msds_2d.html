@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chem & MSDS Lab 2D: SDS 16 หัวข้อ, ไทเทรต & ของเสีย 5 ถัง — InterLab 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse 75% 50% at 15% 15%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(244, 63, 94, 0.10), transparent 60%),
+        var(--bg-void);
+    }
+
+    .page-wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+
+    .top-banner {
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .top-banner h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.22rem, 2.4vw, 1.68rem);
+      color: var(--accent-cyan);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      font-family: var(--font-mono);
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.16));
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* SDS Inspector */
+    .sds-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .sds-layout { grid-template-columns: 1fr; }
+    }
+
+    .chem-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .chem-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .chem-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .sds-grid-16 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .sds-sec-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+    }
+
+    .sds-sec-btn:hover, .sds-sec-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--text-primary);
+    }
+
+    .sds-detail-box {
+      padding: 1.15rem;
+      border-radius: 12px;
+      background: rgba(14, 20, 34, 0.72);
+      border: 1px solid var(--border-glow);
+      margin-bottom: 1.15rem;
+    }
+
+    .ghs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fecdd3;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Titration Layout */
+    .titration-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .titration-grid { grid-template-columns: 1fr; }
+    }
+
+    .sim-canvas {
+      width: 100%;
+      border-radius: 12px;
+      background: #060b16;
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .aaa-banner {
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .status-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-top: 0.75rem;
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .status-banner.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .status-banner.danger { background: rgba(244, 63, 94, 0.18); border-color: rgba(244, 63, 94, 0.55); color: #fecdd3; }
+    .status-banner.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    [data-theme="light"] .status-banner.ok { color: #065f46; }
+    [data-theme="light"] .status-banner.danger { color: #9f1239; }
+    [data-theme="light"] .status-banner.warn { color: #92400e; }
+
+    /* 5-Bin Waste Sorter */
+    .waste-bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .waste-bin {
+      padding: 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .waste-bin:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      margin-top: 0.45rem;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <nav class="lab-breadcrumb">
+      <a href="../index.html">🏠 InterLab 2027</a>
+      <span class="separator">/</span>
+      <a href="index.html">🧪 2D Labs</a>
+      <span class="separator">/</span>
+      <span class="current">⚗️ Chem & MSDS Lab 2D (สัปดาห์ 8–12)</span>
+    </nav>
+    <div class="header-tools">
+      <a href="index.html" class="btn-tool">← ศูนย์แล็บ 2D</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 LMS</a>
+      <button id="btnSound" class="btn-tool" type="button">🔊 เสียง</button>
+      <button class="btn-tool" type="button" onclick="window.InterLabShell?.toggleTheme()">🌓 ธีม</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="glass-panel top-banner">
+      <div>
+        <h1>⚗️ ปฏิบัติการเคมี & MSDS 2D: SDS 16 หัวข้อ, ไทเทรต & ของเสีย 5 ถัง</h1>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">
+          ระยะที่ 2 (สัปดาห์ 8–12) · ผู้สอน: <strong>ผศ.ดร.ชีวะ ทัศนา</strong> · รหัสวิชา 4123932 · CLO 1, 2, 4
+        </p>
+      </div>
+      <div class="score-hud">
+        <div class="score-box" title="เกราะความปลอดภัยห้องปฏิบัติการ">🛡️ <strong id="hudShield" style="color:var(--accent-emerald);">100%</strong></div>
+        <div class="score-box" title="คอมโบและ XP">🔥 <strong id="hudCombo" style="color:var(--accent-amber);">x1</strong> · <strong id="hudXp" style="color:var(--accent-purple);">0</strong> XP</div>
+        <div class="score-box">📄 SDS: <strong id="hudSds" style="color:var(--accent-cyan);">0</strong>/25</div>
+        <div class="score-box">🧪 ไทเทรต+AAA: <strong id="hudTit" style="color:var(--accent-purple);">0</strong>/40</div>
+        <div class="score-box">🗑️ 5-Bin: <strong id="hudWaste" style="color:var(--accent-emerald);">0</strong>/35</div>
+        <div class="score-box" style="border-color:var(--border-glow);">รวม: <strong id="hudTotal" style="color:var(--accent-amber);">0</strong>/100</div>
+        <button id="btnSyncLMS" class="btn-tool primary" type="button">📤 ส่งคะแนนเข้าสู่ระบบ LMS</button>
+      </div>
+    </section>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="sdsTab" type="button">📄 1. MSDS/SDS 16-Section Inspector (25 คะแนน)</button>
+      <button class="tab-btn" data-tab="titrationTab" type="button">🧪 2. เจือจางกรด (AAA) & ไทเทรต 2D (40 คะแนน)</button>
+      <button class="tab-btn" data-tab="wasteTab" type="button">🗑️ 3. เกมคัดแยกของเสียอันตราย 5 ถัง (35 คะแนน)</button>
+    </div>
+
+    <!-- TAB 1: MSDS / SDS 16-SECTION INSPECTOR -->
+    <section id="sdsTab" class="tab-section active">
+      <div class="sds-layout">
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">🧪 เลือกสารเคมีเพื่อตรวจสอบ SDS</div>
+          <div class="chem-btn-list" id="chemBtnList">
+            <button class="chem-btn active" data-chem="h2so4" type="button"><span><strong>H₂SO₄</strong> (กรดซัลฟิวริก 98%)</span><span style="color:var(--accent-rose);">กัดกร่อนสูง</span></button>
+            <button class="chem-btn" data-chem="naoh" type="button"><span><strong>NaOH</strong> (โซเดียมไฮดรอกไซด์)</span><span style="color:var(--accent-amber);">ด่างเข้มข้น</span></button>
+            <button class="chem-btn" data-chem="acetone" type="button"><span><strong>C₃H₆O</strong> (อะซิโตน)</span><span style="color:var(--accent-rose);">ไวไฟสูง</span></button>
+            <button class="chem-btn" data-chem="hcl" type="button"><span><strong>HCl</strong> (กรดไฮโดรคลอริก 37%)</span><span style="color:var(--accent-purple);">ไอกรดกัดกร่อน</span></button>
+          </div>
+
+          <!-- Dynamic NFPA 704 SVG Diamond -->
+          <div style="text-align:center;padding:0.8rem;border-radius:12px;background:var(--bg-control);border:1px solid var(--border-subtle);margin-bottom:0.9rem;">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem;">NFPA 704 Hazard Diamond</div>
+            <svg id="nfpaSvg" viewBox="0 0 160 160" width="136" height="136">
+              <!-- Red Top (Flammability) -->
+              <polygon points="80,10 115,45 80,80 45,45" fill="#ef4444" stroke="#0f172a" stroke-width="2" />
+              <!-- Blue Left (Health) -->
+              <polygon points="45,45 80,80 45,115 10,80" fill="#3b82f6" stroke="#0f172a" stroke-width="2" />
+              <!-- Yellow Right (Instability) -->
+              <polygon points="115,45 150,80 115,115 80,80" fill="#eab308" stroke="#0f172a" stroke-width="2" />
+              <!-- White Bottom (Special) -->
+              <polygon points="80,80 115,115 80,150 45,115" fill="#f8fafc" stroke="#0f172a" stroke-width="2" />
+              <text id="nfpaF" x="80" y="52" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" font-family="JetBrains Mono">0</text>
+              <text id="nfpaH" x="45" y="88" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" font-family="JetBrains Mono">3</text>
+              <text id="nfpaI" x="115" y="88" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="700" font-family="JetBrains Mono">2</text>
+              <text id="nfpaS" x="80" y="122" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-family="JetBrains Mono">W</text>
+              <line id="nfpaWStrike" x1="68" y1="116" x2="92" y2="116" stroke="#0f172a" stroke-width="2.4" />
+            </svg>
+            <div id="ghsBadges" style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:center;margin-top:0.5rem;"></div>
+          </div>
+
+          <div style="font-size:0.8rem;color:var(--text-muted);">
+            คลิกดูทั้ง 16 หัวข้อ SDS ด้านขวา แล้วตอบคำถามตรวจสอบ 5 ข้อ (25 คะแนน)
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">📋 เอกสารข้อมูลความปลอดภัย (SDS 16 หัวข้อมาตรฐาน GHS)</div>
+          <div class="sds-grid-16" id="sdsGrid"></div>
+          <div class="sds-detail-box" id="sdsDetail"></div>
+
+          <div style="border-top:1px solid var(--border-subtle);padding-top:1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <strong style="font-family:var(--font-heading);color:var(--accent-amber);">🎯 แบบทดสอบการอ่าน SDS (5 ข้อ · 25 คะแนน)</strong>
+              <span id="sdsQuizStat" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--accent-cyan);">ข้อที่ 1 / 5</span>
+            </div>
+            <div id="sdsQuizBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ACID-TO-WATER DILUTION & TITRATION 2D SIMULATOR -->
+    <section id="titrationTab" class="tab-section">
+      <!-- AAA Rule Box -->
+      <div class="glass-panel aaa-banner">
+        <div>
+          <h3 style="font-family:var(--font-heading);color:var(--accent-amber);font-size:1.08rem;">
+            ⚠️ ภารกิจที่ 2.1: กฎการเจือจางกรดเข้มข้น (H₂SO₄ 98% + น้ำกลั่น) — 15 คะแนน
+          </h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">
+            เลือกวิธีการเจือจางกรดที่ปลอดภัยตามหลักมาตรฐานห้องปฏิบัติการ (ลองทดสอบทั้งสองแบบเพื่อดูปฏิกิริยาคายความร้อน)
+          </p>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button id="btnWaterToAcid" class="btn-tool" type="button" style="border-color:rgba(244,63,94,0.5);">💧 เทน้ำลงในกรดเข้มข้น</button>
+          <button id="btnAcidToWater" class="btn-tool primary" type="button">🧪 ค่อยๆ รินกรดลงในน้ำ (AAA)</button>
+        </div>
+        <div id="aaaStatus" class="status-banner" style="width:100%;margin-top:0;">
+          อุณหภูมิสารละลาย: <strong>25.0 °C</strong> — รอเลือกวิธีการเจือจางกรด
+        </div>
+      </div>
+
+      <!-- Titration Simulator -->
+      <div class="titration-grid">
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">🧪 ภารกิจที่ 2.2: การไทเทรตกรดแก่–เบสแก่ (25 คะแนน)</div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+            ขวดรูปชมพู่บรรจุ <strong>25.0 mL ของ 0.10 M HCl</strong> + อินดิเคเตอร์ <strong>Phenolphthalein</strong><br />
+            ไทเทรตด้วย <strong>0.10 M NaOH</strong> จากบิวเรตต์ หยุดที่จุดยุติสีชมพูอ่อนจางๆ (25.00–25.15 mL, pH ≈ 8.2–10.3)
+          </p>
+
+          <canvas id="titrationCanvas" class="sim-canvas" width="480" height="360"></canvas>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.85rem;justify-content:center;">
+            <button id="btnStream" class="btn-tool" type="button">🌊 ไหลเร็ว (+1.0 mL)</button>
+            <button id="btnDrop" class="btn-tool primary" type="button">💧 หยด (+0.1 mL)</button>
+            <button id="btnHalfDrop" class="btn-tool" type="button" style="border-color:var(--accent-purple);color:var(--accent-purple);">✨ แตะครึ่งหยด (+0.02 mL)</button>
+            <button id="btnStopEndpoint" class="btn-tool" type="button" style="border-color:var(--accent-emerald);color:var(--accent-emerald);">✅ ยืนยันจุดยุติ</button>
+            <button id="btnResetTit" class="btn-tool" type="button">🔄 เริ่มใหม่</button>
+          </div>
+
+          <div id="titAlert" class="status-banner">
+            ปริมาตร NaOH ที่เติม: <strong>0.0 mL</strong> | pH = <strong>1.00</strong> | สีสารละลาย: <strong>ใสไม่มีสี</strong>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">📈 กราฟการไทเทรตแบบเรียลไทม์ (Live pH Curve)</div>
+          <canvas id="phCurveCanvas" class="sim-canvas" width="480" height="360"></canvas>
+          <div style="margin-top:0.85rem;font-size:0.84rem;color:var(--text-secondary);display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;text-align:center;">
+            <div style="padding:0.65rem;border-radius:8px;background:var(--bg-control);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">ปริมาตร NaOH</div>
+              <div id="readVol" style="font-family:var(--font-mono);font-size:1.1rem;color:var(--accent-cyan);font-weight:700;">0.0 mL</div>
+            </div>
+            <div style="padding:0.65rem;border-radius:8px;background:var(--bg-control);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">ค่า pH ปัจจุบัน</div>
+              <div id="readPh" style="font-family:var(--font-mono);font-size:1.1rem;color:var(--accent-purple);font-weight:700;">1.00</div>
+            </div>
+            <div style="padding:0.65rem;border-radius:8px;background:var(--bg-control);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">อุณหภูมิฟลาสก์</div>
+              <div id="readTemp" style="font-family:var(--font-mono);font-size:1.1rem;color:var(--accent-amber);font-weight:700;">25.0 °C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 5-BIN HAZARDOUS WASTE SORTER -->
+    <section id="wasteTab" class="tab-section">
+      <div class="glass-panel lab-panel" style="max-width:1040px;margin:0 auto;">
+        <div class="panel-title">🗑️ เกมคัดแยกของเสียเคมีอันตราย 5 ถังมาตรฐาน (7 รายการ · 35 คะแนน)</div>
+        <div style="text-align:center;padding:1.4rem;border-radius:14px;background:var(--bg-control);border:1px solid var(--border-glow);">
+          <div id="wasteCounter" style="font-family:var(--font-mono);font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem;">รายการที่ 1 / 7</div>
+          <div id="wasteEmoji" style="font-size:3rem;margin-bottom:0.35rem;">🧪</div>
+          <div id="wasteName" style="font-family:var(--font-heading);font-size:1.3rem;color:var(--text-primary);margin-bottom:0.3rem;">กำลังโหลด...</div>
+          <div id="wasteHint" style="font-size:0.9rem;color:var(--text-secondary);"></div>
+          <div id="wasteDoneBtn" style="display:none;margin-top:0.85rem;">
+            <button id="btnRestartWaste" class="btn-tool primary" type="button">🔄 เล่นคัดแยกของเสียใหม่</button>
+          </div>
+        </div>
+
+        <div class="waste-bins-grid">
+          <button class="waste-bin" data-bin="non_hal" type="button" style="border-top:4px solid #f59e0b;">
+            <div style="font-family:var(--font-heading);font-size:0.98rem;">🟠 ถัง 1: อินทรีย์ไร้ฮาโลเจน</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Non-Halogenated Organics (Acetone, Ethanol, Hexane)</div>
+          </button>
+          <button class="waste-bin" data-bin="hal" type="button" style="border-top:4px solid #a855f7;">
+            <div style="font-family:var(--font-heading);font-size:0.98rem;">🟣 ถัง 2: อินทรีย์มีฮาโลเจน</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Halogenated Organics (CHCl₃, CH₂Cl₂, CCl₄)</div>
+          </button>
+          <button class="waste-bin" data-bin="acid_base" type="button" style="border-top:4px solid #38bdf8;">
+            <div style="font-family:var(--font-heading);font-size:0.98rem;">🔵 ถัง 3: กรด-ด่างอนินทรีย์</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Inorganic Acids/Bases (HCl, H₂SO₄, NaOH เจือจาง)</div>
+          </button>
+          <button class="waste-bin" data-bin="heavy_metal" type="button" style="border-top:4px solid #ef4444;">
+            <div style="font-family:var(--font-heading);font-size:0.98rem;">🔴 ถัง 4: สารละลายโลหะหนัก</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Heavy Metals (Pb²⁺, Hg²⁺, Cr⁶⁺, Cd²⁺)</div>
+          </button>
+          <button class="waste-bin" data-bin="broken_glass" type="button" style="border-top:4px solid #10b981;">
+            <div style="font-family:var(--font-heading);font-size:0.98rem;">🟢 ถัง 5: แก้วแตกปนเปื้อนสาร</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Contaminated Broken Glassware (กล่องแข็งเฉพาะ)</div>
+          </button>
+        </div>
+
+        <div id="wasteFeedback" class="status-banner" style="margin-top:1rem;">
+          เลือกถังคัดแยกให้ถูกต้องตามมาตรฐานห้องปฏิบัติการเคมี (ห้ามเทรวมสารอินทรีย์มีฮาโลเจนกับไร้ฮาโลเจน เพราะค่ากำจัดและอันตรายต่างกันมาก!)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../core/js/interlab-shell.js"></script>
+  <script src="labs_2d_common.js"></script>
+  <script>
+    // =========================================================================
+    // SCORE TRACKER
+    // =========================================================================
+    const scores = { sds: 0, aaa: 0, tit: 0, waste: 0 };
+    const gamify = { shield: 100, combo: 1, xp: 0 };
+
+    function updateHUD() {
+      const titTotal = scores.aaa + scores.tit;
+      const total = Math.min(100, scores.sds + titTotal + scores.waste);
+      document.getElementById('hudSds').textContent = scores.sds;
+      document.getElementById('hudTit').textContent = titTotal;
+      document.getElementById('hudWaste').textContent = scores.waste;
+      document.getElementById('hudTotal').textContent = total;
+      const shEl = document.getElementById('hudShield');
+      if (shEl) {
+        shEl.textContent = `${gamify.shield}%`;
+        shEl.style.color = gamify.shield > 50 ? 'var(--accent-emerald)' : gamify.shield > 25 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+      }
+      const cbEl = document.getElementById('hudCombo');
+      if (cbEl) cbEl.textContent = `x${gamify.combo}`;
+      const xpEl = document.getElementById('hudXp');
+      if (xpEl) xpEl.textContent = gamify.xp;
+      LabLMS.saveLocalScore('lab2d_chem_msds', {
+        title: 'Chem & MSDS Lab 2D: SDS, Titration & 5-Bin Waste',
+        score: total,
+        max_score: 100,
+        clo: 'CLO1,CLO2,CLO4'
+      });
+    }
+
+    function addXp(base) {
+      const gained = base * gamify.combo;
+      gamify.xp += gained;
+      gamify.combo = Math.min(4, gamify.combo + 1);
+      LabAudio.combo(gamify.combo);
+      updateHUD();
+      return gained;
+    }
+
+    function damageShield(amt) {
+      gamify.shield = Math.max(0, gamify.shield - amt);
+      gamify.combo = 1;
+      LabAudio.shieldBreak();
+      updateHUD();
+    }
+
+    // =========================================================================
+    // PART 1: SDS 16-SECTION INSPECTOR
+    // =========================================================================
+    const sdsTitles = [
+      '1. ข้อมูลผลิตภัณฑ์และบริษัท', '2. การระบุความเป็นอันตราย', '3. องค์ประกอบ/ข้อมูลส่วนผสม', '4. มาตรการปฐมพยาบาล',
+      '5. มาตรการผจญเพลิง', '6. มาตรการจัดการเมื่อรั่วไหล', '7. การขนถ่าย เคลื่อนย้ายและจัดเก็บ', '8. การควบคุมการรับสัมผัสและ PPE',
+      '9. สมบัติทางกายภาพและเคมี', '10. ความเสถียรและการเกิดปฏิกิริยา', '11. ข้อมูลด้านพิษวิทยา', '12. ข้อมูลด้านนิเวศวิทยา',
+      '13. ข้อพิจารณาในการกำจัด', '14. ข้อมูลการขนส่ง (UN No.)', '15. ข้อมูลด้านกฎข้อบังคับ', '16. ข้อมูลอื่นๆ (วันที่แก้ไข)'
+    ];
+
+    const chemData = {
+      h2so4: {
+        name: 'Sulfuric Acid (H₂SO₄ 98%)',
+        nfpa: { H: 3, F: 0, I: 2, S: 'W' },
+        ghs: ['🧪 กัดกร่อนรุนแรง (GHS05)', '⚠️ คายความร้อนกับน้ำ'],
+        sections: {
+          1: 'กรดซัลฟิวริกเข้มข้น 98% (CAS 7664-93-9) ใช้เป็นรีเอเจนต์วิเคราะห์ในห้องปฏิบัติการ',
+          2: 'คำสัญญาณ: อันตราย (DANGER) — กัดกร่อนผิวหนังและดวงตารุนแรง (H314) ทำปฏิกิริยารุนแรงกับน้ำ',
+          3: 'H₂SO₄ 95–98% w/w, น้ำ 2–5%',
+          4: 'เข้าตา/ผิวหนัง: ล้างด้วยน้ำสะอาดปริมาณมากต่อเนื่องอย่างน้อย 15–20 นาทีที่อ่างล้างตา/ฝักบัวฉุกเฉิน แล้วรีบพบแพทย์',
+          5: 'ไม่ติดไฟ แต่เมื่อโดนน้ำจะคายความร้อนสูง ห้ามใช้น้ำฉีดโดยตรงลงในถังกรด ใช้ผงเคมีแห้งหรือ CO₂',
+          6: 'สวม PPE ครบชุด กั้นพื้นที่ ซับด้วยดินเบา/เวอร์มิคูไลต์ และสะเทินอย่างระมัดระวังด้วยโซเดียมไบคาร์บอเนต',
+          7: 'เก็บในตู้เก็บกรดทนการกัดกร่อน แยกจากด่าง (NaOH) และสารอินทรีย์ไวไฟ',
+          8: 'PPE: แว่นตานิรภัยชนิดครอบตา (Chemical Goggles), ถุงมือไนไตรล์หนา/นีโอพรีน, เสื้อกาวน์, ทำงานในตู้ดูดควัน (Fume Hood)',
+          9: 'ของเหลวใสหนืดคล้ายน้ำมัน จุดเดือด ~337°C ความหนาแน่น 1.84 g/cm³ pH < 1',
+          10: 'ทำปฏิกิริยาคายความร้อนรุนแรงมากเมื่อผสมน้ำ (ต้องรินกรดลงในน้ำเสมอ — กฎ AAA) กัดกร่อนโลหะเกิดก๊าซ H₂ ไวไฟ',
+          11: 'LD50 (หนู, ทางปาก) 2140 mg/kg; ไอระเหยกัดกร่อนทางเดินหายใจ',
+          12: 'เป็นพิษต่อสิ่งมีชีวิตในน้ำเนื่องจากทำให้ pH น้ำลดต่ำลงอย่างฉับพลัน',
+          13: 'แยกทิ้งลงถังของเสียกรด-ด่างอนินทรีย์ (Inorganic Acids/Bases) ห้ามเทลงท่อระบายน้ำโดยไม่สะเทิน',
+          14: 'UN 1830 · Class 8 (สารกัดกร่อน) · Packing Group II',
+          15: 'อยู่ภายใต้ พ.ร.บ. วัตถุอันตราย พ.ศ. 2535 และมาตรฐานระบบ GHS',
+          16: 'ทบทวนตามมาตรฐาน มคอ.3 4123932 ห้องปฏิบัติการวิทยาศาสตร์สากล มรภ.รำไพพรรณี'
+        }
+      },
+      naoh: {
+        name: 'Sodium Hydroxide (NaOH)',
+        nfpa: { H: 3, F: 0, I: 1, S: 'ALK' },
+        ghs: ['🧪 กัดกร่อนรุนแรง (GHS05)'],
+        sections: {
+          1: 'โซเดียมไฮดรอกไซด์ / โซดาไฟ (CAS 1310-73-2)',
+          2: 'คำสัญญาณ: อันตราย (DANGER) — ทำให้ผิวหนังไหม้และดวงตาเสียหายรุนแรง (H314)',
+          3: 'NaOH ≥ 98% (เม็ดแข็ง) หรือสารละลาย 0.1–1.0 M',
+          4: 'ล้างด้วยน้ำสะอาดอย่างน้อย 15 นาที (ด่างซึมลึกเข้าเนื้อเยื่อและลื่นมือ ต้องล้างจนหมดความลื่น)',
+          5: 'ไม่ติดไฟ แต่อาจทำปฏิกิริยากับโลหะ Al/Zn เกิดก๊าซไฮโดรเจนไวไฟ',
+          6: 'กวาดเก็บเม็ดแข็งในภาชนะแห้ง หรือซับสารละลายแล้วสะเทินด้วยกรดอ่อน',
+          7: 'ปิดฝาสนิทเพราะดูดความชื้นและ CO₂ จากอากาศ เก็บแยกจากกรดเข้มข้น',
+          8: 'แว่นตานิรภัย Goggles, ถุงมือไนไตรล์, เสื้อกาวน์ห้องปฏิบัติการ',
+          9: 'เม็ดสีขาวหรือสารละลายใสไม่มีสี pH ~ 13–14',
+          10: 'คายความร้อนเมื่อละลายน้ำ ทำปฏิกิริยารุนแรงกับกรดเข้มข้นและโลหะแอมโฟเทอริก (Al, Zn)',
+          11: 'กัดกร่อนเนื้อเยื่อโปรตีนและไขมันอย่างรุนแรง (Liquefactive necrosis)',
+          12: 'ทำลายระบบนิเวศน้ำจากความเป็นด่างสูง',
+          13: 'ทิ้งลงถังของเสียกรด-ด่างอนินทรีย์ (Inorganic Acids/Bases)',
+          14: 'UN 1823 (ของแข็ง) / UN 1824 (สารละลาย) · Class 8',
+          15: 'ควบคุมตาม พ.ร.บ. วัตถุอันตราย พ.ศ. 2535',
+          16: 'อัปเดตข้อมูลตามมาตรฐาน GHS ฉบับล่าสุด'
+        }
+      },
+      acetone: {
+        name: 'Acetone (C₃H₆O)',
+        nfpa: { H: 1, F: 3, I: 0, S: '' },
+        ghs: ['🔥 ของเหลวไวไฟสูง (GHS02)', '❗ ระคายเคืองตา (GHS07)'],
+        sections: {
+          1: 'อะซิโตน / โพรพาโนน (CAS 67-64-1) ตัวทำละลายอินทรีย์สำหรับล้างเครื่องแก้ว',
+          2: 'คำสัญญาณ: อันตราย (DANGER) — ของเหลวและไอระเหยไวไฟสูง (H225), ระคายเคืองตา (H319), อาจทำให้ง่วงซึม (H336)',
+          3: 'Acetone ≥ 99.5% (ปราศจากฮาโลเจน)',
+          4: 'สูดดม: ย้ายผู้ป่วยสู่ที่อากาศบริสุทธิ์; เข้าตา: ล้างน้ำสะอาด 15 นาที',
+          5: 'ใช้โฟมทนแอลกอฮอล์ ผงเคมีแห้ง หรือ CO₂ ห้ามใช้น้ำฉีดเป็นลำเพราะอาจกระจายเปลวไฟ',
+          6: 'ดับแหล่งประกายไฟทั้งหมด ระบายอากาศ ซับด้วยวัสดุดูดซับที่ไม่ก่อประกายไฟ',
+          7: 'เก็บในตู้เก็บสารไวไฟ (Flammable Cabinet) ห่างจากเปลวไฟ ความร้อน และสารออกซิไดซ์',
+          8: 'ทำงานในตู้ดูดควัน, แว่นตานิรภัย, ถุงมือ Butyl Rubber (ไนไตรล์บางอาจซึมได้หากแช่นาน)',
+          9: 'ของเหลวใสกลิ่นเฉพาะ จุดวาบไฟ (Flash Point) -20°C จุดเดือด 56°C ระเหยเร็วมาก',
+          10: 'ไวไฟสูง ไอระเหยหนักกว่าอากาศอาจลอยไปติดไฟไกลแหล่งกำเนิดได้',
+          11: 'ระคายเคืองตาและระบบทางเดินหายใจ กดระบบประสาทส่วนกลางหากสูดดมปริมาณมาก',
+          12: 'ย่อยสลายได้ทางชีวภาพแต่ไม่ควรปล่อยลงแหล่งน้ำโดยตรง',
+          13: 'ทิ้งลงถังของเสียอินทรีย์ปราศจากฮาโลเจน (Non-Halogenated Organic Waste)',
+          14: 'UN 1090 · Class 3 (ของเหลวไวไฟ) · Packing Group II',
+          15: 'กฎหมายควบคุมสารไวไฟและสารตั้งต้นตาม พ.ร.บ. วัตถุอันตราย',
+          16: 'ใช้คู่กับอุปกรณ์ไฟฟ้ากันระเบิดเมื่อจัดการปริมาณมาก'
+        }
+      },
+      hcl: {
+        name: 'Hydrochloric Acid (HCl 37%)',
+        nfpa: { H: 3, F: 0, I: 1, S: '' },
+        ghs: ['🧪 กัดกร่อน (GHS05)', '❗ ระคายเคืองทางเดินหายใจ (GHS07)'],
+        sections: {
+          1: 'กรดไฮโดรคลอริกเข้มข้น 37% (CAS 7647-01-0)',
+          2: 'คำสัญญาณ: อันตราย (DANGER) — กัดกร่อนผิวหนัง/ดวงตา และไอระเหยระคายเคืองทางเดินหายใจรุนแรง (H335)',
+          3: 'HCl 35–37% ในน้ำ',
+          4: 'สูดดมไอ: รีบพาออกสู่ที่อากาศบริสุทธิ์; สัมผัสผิว/ตา: ล้างน้ำ 15–20 นาที',
+          5: 'ไม่ติดไฟ แต่อาจเกิดก๊าซ HCl พิษเมื่อถูกความร้อน',
+          6: 'เปิดตู้ดูดควัน สวม PPE สะเทินด้วยโซเดียมไบคาร์บอเนตแล้วซับเก็บ',
+          7: 'เก็บในตู้เก็บกรดที่มีการระบายอากาศ แยกจากด่างและสารฟอกขาว (NaOCl จะเกิดก๊าซคลอรีนพิษ!)',
+          8: 'ต้องเปิดขวดในตู้ดูดควัน (Fume Hood) เสมอ สวม Goggles และถุงมือไนไตรล์',
+          9: 'ของเหลวใส-เหลืองอ่อน มีไอควันฉุน pH < 1',
+          10: 'ทำปฏิกิริยากับสารฟอกขาว/ด่างทับทิมเกิดก๊าซ Cl₂ พิษร้ายแรง',
+          11: 'ไอระเหยทำให้แสบจมูก ไอ และอาจเกิดปอดบวมน้ำหากสูดดมเข้มข้น',
+          12: 'เป็นอันตรายต่อสัตว์น้ำจากความเป็นกรดสูง',
+          13: 'ทิ้งลงถังของเสียกรด-ด่างอนินทรีย์ (Inorganic Acids/Bases)',
+          14: 'UN 1789 · Class 8 · Packing Group II',
+          15: 'ควบคุมตาม พ.ร.บ. วัตถุอันตราย พ.ศ. 2535',
+          16: 'มาตรฐานความปลอดภัยห้องปฏิบัติการ ESPReL'
+        }
+      }
+    };
+
+    let activeChem = 'h2so4';
+    let activeSec = 1;
+
+    function renderSds() {
+      const c = chemData[activeChem];
+      document.getElementById('nfpaH').textContent = c.nfpa.H;
+      document.getElementById('nfpaF').textContent = c.nfpa.F;
+      document.getElementById('nfpaI').textContent = c.nfpa.I;
+      document.getElementById('nfpaS').textContent = c.nfpa.S;
+      const strike = document.getElementById('nfpaWStrike');
+      if (strike) strike.style.display = c.nfpa.S === 'W' ? 'block' : 'none';
+      document.getElementById('ghsBadges').innerHTML = c.ghs.map((g) => `<span class="ghs-badge">${g}</span>`).join('');
+
+      const grid = document.getElementById('sdsGrid');
+      grid.innerHTML = sdsTitles.map((t, idx) => {
+        const n = idx + 1;
+        return `<button class="sds-sec-btn ${n === activeSec ? 'active' : ''}" data-sec="${n}" type="button">${t}</button>`;
+      }).join('');
+      grid.querySelectorAll('.sds-sec-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeSec = Number(b.dataset.sec);
+          LabAudio.click();
+          renderSds();
+        });
+      });
+
+      document.getElementById('sdsDetail').innerHTML = `
+        <div style="font-family:var(--font-heading);color:var(--accent-cyan);font-size:1rem;margin-bottom:0.35rem;">
+          ${c.name} — หัวข้อที่ ${sdsTitles[activeSec - 1]}
+        </div>
+        <div style="font-size:0.9rem;color:var(--text-primary);line-height:1.65;">
+          ${c.sections[activeSec]}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.chem-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeChem = btn.dataset.chem;
+        document.querySelectorAll('.chem-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        LabAudio.click();
+        renderSds();
+      });
+    });
+
+    // 5 SDS Verification Questions
+    const sdsQuiz = [
+      { q: '1. หากกรดซัลฟิวริกกระเด็นเข้าตา ต้องรีบเปิดดูข้อมูลในหัวข้อใดของเอกสาร SDS?', opts: ['หัวข้อที่ 4 มาตรการปฐมพยาบาล (First-Aid Measures)', 'หัวข้อที่ 9 สมบัติทางกายภาพและเคมี', 'หัวข้อที่ 14 ข้อมูลการขนส่ง'], ans: 0, why: 'SDS หัวข้อที่ 4 ระบุวิธีปฐมพยาบาลฉุกเฉิน เช่น ล้างตาที่ Eyewash ต่อเนื่อง ≥15–20 นาที ห้ามนำด่างมาหยอดสะเทิน' },
+      { q: '2. สัญลักษณ์ตัวอักษร "W" ขีดฆ่าในช่องสีขาวของ NFPA 704 สำหรับ H₂SO₄ หมายถึงอะไร?', opts: ['ล้างน้ำได้ง่าย', 'ทำปฏิกิริยารุนแรงกับน้ำ (Water Reactive)', 'เป็นสารกัมมันตรังสี'], ans: 1, why: 'สัญลักษณ์ W ขีดฆ่าใน NFPA 704 เตือนนักผจญเพลิงและผู้ปฏิบัติงานว่าสารทำปฏิกิริยาคายความร้อนรุนแรงหรือเกิดก๊าซอันตรายเมื่อสัมผัสน้ำ' },
+      { q: '3. หากต้องการทราบชนิดของถุงมือและแว่นตานิรภัย (PPE) ที่เหมาะสม ต้องดู SDS หัวข้อใด?', opts: ['หัวข้อที่ 2 การระบุความเป็นอันตราย', 'หัวข้อที่ 8 การควบคุมการรับสัมผัสและ PPE', 'หัวข้อที่ 12 ข้อมูลด้านนิเวศวิทยา'], ans: 1, why: 'SDS หัวข้อที่ 8 ระบุค่าขีดจำกัดการรับสัมผัส (TLV/PEL) ระบบระบายอากาศ และชนิดถุงมือ/แว่นตาที่ทนสารนั้นโดยเฉพาะ' },
+      { q: '4. จุดวาบไฟ (Flash Point) ของ Acetone อยู่ที่ -20°C จึงได้ระดับความไวไฟ (สีแดง NFPA) เท่าใด?', opts: ['ระดับ 0 (ไม่ติดไฟ)', 'ระดับ 1 (ติดไฟยาก)', 'ระดับ 3 (ไวไฟสูงมาก)'], ans: 2, why: 'สารที่มี Flash Point < 22.8°C และจุดเดือด ≥ 37.8°C (Acetone BP 56°C) จัดอยู่ในระดับความไวไฟ NFPA สีแดง = 3' },
+      { q: '5. ห้ามจัดเก็บกรดไฮโดรคลอริก (HCl) ใกล้กับสารฟอกขาว (NaOCl) เพราะจะเกิดอันตรายใด?', opts: ['เกิดก๊าซคลอรีน (Cl₂) พิษร้ายแรง', 'เกิดเกลือแกงที่ไม่เป็นอันตราย', 'เกิดการแข็งตัวของขวดแก้ว'], ans: 0, why: '2HCl + NaOCl → Cl₂(g) + NaCl + H₂O ก๊าซคลอรีนทำลายเนื้อเยื่อปอดและทำให้เกิดปอดบวมน้ำเฉียบพลันได้' }
+    ];
+    let sdsQIdx = 0;
+    let sdsQCorrect = 0;
+
+    function renderSdsQuiz() {
+      const box = document.getElementById('sdsQuizBox');
+      if (sdsQIdx >= sdsQuiz.length) {
+        document.getElementById('sdsQuizStat').textContent = `เสร็จสิ้น (${sdsQCorrect * 5}/25 คะแนน)`;
+        box.innerHTML = `
+          <div class="status-banner ok" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
+            <span>🏆 ทำแบบทดสอบ SDS ครบแล้ว ได้ <strong>${sdsQCorrect}/5 ข้อ (${sdsQCorrect * 5}/25 คะแนน)</strong></span>
+            <button id="btnRetrySds" class="btn-tool primary" type="button">🔄 ทำแบบทดสอบใหม่</button>
+          </div>
+          <div id="sdsDebriefBox" class="status-banner" style="margin-top:0.6rem;"></div>
+        `;
+        document.getElementById('btnRetrySds').addEventListener('click', () => {
+          LabAudio.click();
+          sdsQIdx = 0; sdsQCorrect = 0;
+          renderSdsQuiz();
+        });
+        return;
+      }
+      const item = sdsQuiz[sdsQIdx];
+      document.getElementById('sdsQuizStat').textContent = `ข้อที่ ${sdsQIdx + 1} / ${sdsQuiz.length}`;
+      box.innerHTML = `
+        <div style="font-size:0.9rem;font-weight:600;margin-bottom:0.4rem;">${item.q}</div>
+        ${item.opts.map((o, i) => `<button class="quiz-opt" data-idx="${i}" type="button">${o}</button>`).join('')}
+        <div id="sdsDebriefBox" class="status-banner" style="display:none;margin-top:0.6rem;"></div>
+      `;
+      box.querySelectorAll('.quiz-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.idx);
+          box.querySelectorAll('.quiz-opt').forEach((b) => { b.disabled = true; });
+          const deb = document.getElementById('sdsDebriefBox');
+          deb.style.display = 'block';
+          if (picked === item.ans) {
+            sdsQCorrect++;
+            scores.sds = Math.max(scores.sds, sdsQCorrect * 5);
+            const xp = addXp(70);
+            LabDebrief.render(deb, {
+              ok: true,
+              title: '✅ ถูกต้อง! (+5 คะแนน)',
+              summary: item.opts[item.ans],
+              whyMatters: item.why,
+              standardRef: 'GHS / SDS 16 Sections',
+              pts: xp,
+              streak: gamify.combo
+            });
+          } else {
+            damageShield(8);
+            LabDebrief.render(deb, {
+              ok: false,
+              title: '❌ ยังไม่ถูกต้อง (-8% Shield)',
+              summary: `คำตอบที่ถูกต้อง: ${item.opts[item.ans]}`,
+              whyMatters: item.why,
+              standardRef: 'GHS / SDS 16 Sections'
+            });
+          }
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn-tool primary';
+          nextBtn.style.marginTop = '0.65rem';
+          nextBtn.textContent = sdsQIdx < sdsQuiz.length - 1 ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน SDS →';
+          nextBtn.addEventListener('click', () => {
+            sdsQIdx++;
+            renderSdsQuiz();
+          });
+          deb.appendChild(nextBtn);
+          updateHUD();
+        });
+      });
+    }
+
+    // =========================================================================
+    // PART 2: ACID-TO-WATER (AAA) & 2D TITRATION SIMULATOR
+    // =========================================================================
+    const titState = {
+      volNaOH: 0.0,
+      ph: 1.00,
+      temp: 25.0,
+      drops: [],
+      splashes: [],
+      curve: [{ v: 0, ph: 1.00 }],
+      swirlPhase: 0
+    };
+
+    function calcPH(vNaOH) {
+      // Exact charge-balance for 25.0 mL of 0.10 M HCl + vNaOH mL of 0.10 M NaOH (Kw = 1e-14)
+      const Va = 25.0, Ca = 0.10, Cb = 0.10;
+      const totalV = Va + vNaOH;
+      const delta = (Va * Ca - vNaOH * Cb) / totalV; // [H+] - [OH-]
+      const Kw = 1e-14;
+      const h = (delta + Math.sqrt(delta * delta + 4 * Kw)) / 2;
+      return Math.max(0.5, Math.min(13.5, -Math.log10(Math.max(1e-14, h))));
+    }
+
+    function addBase(dv) {
+      if (titState.volNaOH >= 50) return;
+      titState.volNaOH = Math.min(50, Math.round((titState.volNaOH + dv) * 100) / 100);
+      titState.ph = calcPH(titState.volNaOH);
+      titState.temp = 25.0 + Math.min(25, titState.volNaOH) * 0.12;
+      titState.curve.push({ v: titState.volNaOH, ph: titState.ph });
+      titState.drops.push({ y: 155, vy: 2.2 });
+      LabAudio.drop();
+      updateTitReadouts();
+    }
+
+    function updateTitReadouts() {
+      document.getElementById('readVol').textContent = `${titState.volNaOH.toFixed(2)} mL`;
+      document.getElementById('readPh').textContent = titState.ph.toFixed(2);
+      document.getElementById('readTemp').textContent = `${titState.temp.toFixed(1)} °C`;
+      const isEndpoint = titState.volNaOH >= 25.00 && titState.volNaOH <= 25.15;
+      const colorText = titState.ph < 8.2 ? 'ใสไม่มีสี (Acidic)' : (isEndpoint || titState.ph <= 10.35) ? 'ชมพูอ่อนจางๆ (Endpoint!)' : 'ชมพูบานเย็นเข้ม (Over-titrated)';
+      const alertEl = document.getElementById('titAlert');
+      alertEl.className = 'status-banner ' + (isEndpoint ? 'ok' : titState.volNaOH > 25.15 ? 'warn' : '');
+      alertEl.innerHTML = `ปริมาตร NaOH: <strong>${titState.volNaOH.toFixed(2)} mL</strong> | pH = <strong>${titState.ph.toFixed(2)}</strong> | สี Phenolphthalein: <strong>${colorText}</strong>`;
+    }
+
+    document.getElementById('btnWaterToAcid').addEventListener('click', () => {
+      LabAudio.alarm();
+      LabAudio.spark();
+      damageShield(15);
+      titState.temp = 118.4;
+      for (let i = 0; i < 24; i++) {
+        titState.splashes.push({
+          x: 240, y: 245,
+          vx: (Math.random() - 0.5) * 6,
+          vy: -3 - Math.random() * 5,
+          life: 1.0
+        });
+      }
+      LabDebrief.render(document.getElementById('aaaStatus'), {
+        ok: false,
+        title: '🚨 อันตราย! ปฏิกิริยาคายความร้อนรุนแรง (118.4 °C) (-15% Shield)',
+        summary: 'ห้ามเทน้ำลงในกรดเข้มข้นเด็ดขาด!',
+        whyMatters: 'H₂SO₄ 98% มีความหนาแน่น 1.84 g/cm³ หนักกว่าน้ำ (1.00 g/cm³) น้ำที่เทลงไปจะลอยอยู่ด้านบนแล้วเดือดฉับพลันจากความร้อนของการแตกตัว ทำให้กรดเข้มข้นกระเด็นใส่ใบหน้า',
+        standardRef: 'ESPreL · Rule AAA'
+      });
+      document.getElementById('readTemp').textContent = '118.4 °C';
+    });
+
+    document.getElementById('btnAcidToWater').addEventListener('click', () => {
+      const first = scores.aaa === 0;
+      titState.temp = 38.2;
+      scores.aaa = 15;
+      const xp = first ? addXp(100) : 0;
+      updateHUD();
+      LabDebrief.render(document.getElementById('aaaStatus'), {
+        ok: true,
+        title: '✅ ถูกต้องตามกฎ AAA (Always Add Acid to Water)! (+15 คะแนน)',
+        summary: 'อุณหภูมิสารละลายเพิ่มขึ้นอย่างควบคุมได้ที่ 38.2 °C ปลอดภัย',
+        whyMatters: 'เมื่อรินกรดลงในน้ำปริมาณมาก กรดจะจมลงด้านล่างและน้ำที่มีความจุความร้อนจำเพาะสูง (4.18 J/g·°C) จะช่วยดูดซับและกระจายความร้อนได้ดี',
+        standardRef: 'ESPreL · C₁V₁ = C₂V₂',
+        pts: xp,
+        streak: gamify.combo
+      });
+      document.getElementById('readTemp').textContent = '38.2 °C';
+    });
+
+    document.getElementById('btnStream').addEventListener('click', () => addBase(1.0));
+    document.getElementById('btnDrop').addEventListener('click', () => addBase(0.1));
+    document.getElementById('btnHalfDrop').addEventListener('click', () => addBase(0.02));
+    document.getElementById('btnResetTit').addEventListener('click', () => {
+      LabAudio.click();
+      titState.volNaOH = 0; titState.ph = 1.0; titState.temp = 25.0;
+      titState.curve = [{ v: 0, ph: 1.0 }];
+      updateTitReadouts();
+    });
+
+    document.getElementById('btnStopEndpoint').addEventListener('click', () => {
+      const v = titState.volNaOH;
+      const box = document.getElementById('titAlert');
+      if (v >= 25.00 && v <= 25.15) {
+        const first = scores.tit === 0;
+        scores.tit = 25;
+        const xp = first ? addXp(140) : 0;
+        LabAudio.success();
+        LabDebrief.render(box, {
+          ok: true,
+          title: `🏆 ยอดเยี่ยม! หยุดที่จุดยุติสีชมพูอ่อนพอดี (${v.toFixed(2)} mL, pH ${titState.ph.toFixed(2)}) (+25 คะแนน)`,
+          summary: `ความคลาดเคลื่อนเพียง ${Math.abs((v - 25.0) / 25.0 * 100).toFixed(2)}% จากจุดสมมูล (25.00 mL)`,
+          whyMatters: 'การไทเทรตกรดแก่-เบสแก่ (HCl/NaOH) มีช่วงกระโดดของ pH สูงชันจาก 3.7 → 10.3 ภายในเพียง 1 หยด (0.05–0.1 mL) ดังนั้น Phenolphthalein (เปลี่ยนสีที่ pH 8.2–10.0) จึงแม่นยำมาก',
+          standardRef: 'Analytical Chem · Skoog',
+          pts: xp,
+          streak: gamify.combo
+        });
+      } else if (v < 25.00) {
+        damageShield(6);
+        LabDebrief.render(box, {
+          ok: false,
+          title: `⚠️ ยังไม่ถึงจุดยุติ (${v.toFixed(2)} mL, pH ${titState.ph.toFixed(2)})`,
+          summary: 'จุดสมมูลของ 25.0 mL × 0.10 M HCl อยู่ที่ 25.00 mL ของ 0.10 M NaOH',
+          whyMatters: 'ใช้ปุ่ม "+0.1 mL" จนใกล้ 25.0 mL แล้วใช้ปุ่ม "แตะครึ่งหยด (+0.02 mL)" เพื่อให้ได้สีชมพูอ่อนจางๆ พอดี',
+          standardRef: 'CₐVₐ = C_bV_b'
+        });
+      } else {
+        damageShield(8);
+        LabDebrief.render(box, {
+          ok: false,
+          title: `❌ ไทเทรตเกินจุดยุติ Over-titrated (${v.toFixed(2)} mL, pH ${titState.ph.toFixed(2)})`,
+          summary: 'สีชมพูบานเย็นเข้มจัด แสดงว่ามี OH⁻ เกินจุดสมมูลแล้ว',
+          whyMatters: 'การเติมเบสเกินแม้ 0.2–0.5 mL ทำให้คำนวณความเข้มข้นกรดผิดพลาด กด "เริ่มใหม่" แล้วค่อยๆ หยดช้าลงเมื่อใกล้ 24.8 mL',
+          standardRef: 'Endpoint Precision'
+        });
+      }
+      updateHUD();
+    });
+
+    // 60 FPS Titration & pH Curve Canvas Renderers (HiDPI)
+    const TIT_W = 480, TIT_H = 360;
+    const tCanvas = document.getElementById('titrationCanvas');
+    const tCtx = LabCanvas.setupHiDPI(tCanvas, TIT_W, TIT_H);
+    const pCanvas = document.getElementById('phCurveCanvas');
+    const pCtx = LabCanvas.setupHiDPI(pCanvas, TIT_W, TIT_H);
+
+    function getFlaskColor(ph) {
+      if (ph < 8.2) return 'rgba(186, 230, 253, 0.28)';
+      if (ph <= 10.35) return 'rgba(244, 114, 182, 0.38)'; // faint pink endpoint (within 1 drop of equivalence)
+      if (ph <= 11.0) return 'rgba(236, 72, 153, 0.65)';
+      return 'rgba(219, 39, 119, 0.88)'; // deep magenta over-titrated
+    }
+
+    function drawTitration() {
+      titState.swirlPhase += 0.06;
+      const w = TIT_W, h = TIT_H;
+      tCtx.clearRect(0, 0, w, h);
+
+      // Stand & Clamp
+      tCtx.fillStyle = '#334155';
+      tCtx.fillRect(110, 325, 260, 12);
+      tCtx.fillRect(145, 25, 10, 300);
+      tCtx.fillStyle = '#475569';
+      tCtx.fillRect(145, 78, 95, 8);
+
+      // Burette body
+      tCtx.strokeStyle = '#94a3b8';
+      tCtx.lineWidth = 2;
+      tCtx.strokeRect(228, 22, 24, 120);
+      // Liquid inside burette
+      const remRatio = Math.max(0, (50 - titState.volNaOH) / 50);
+      const liqH = remRatio * 106;
+      tCtx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      tCtx.fillRect(230, 140 - liqH, 20, liqH);
+      // Graduation ticks
+      tCtx.strokeStyle = 'rgba(248,250,252,0.45)';
+      tCtx.lineWidth = 1;
+      for (let i = 0; i <= 10; i++) {
+        const y = 34 + i * 10.6;
+        tCtx.beginPath();
+        tCtx.moveTo(228, y);
+        tCtx.lineTo(i % 2 === 0 ? 238 : 234, y);
+        tCtx.stroke();
+      }
+      // Stopcock & Tip
+      tCtx.fillStyle = '#38bdf8';
+      tCtx.fillRect(220, 144, 40, 8);
+      tCtx.fillStyle = '#94a3b8';
+      tCtx.fillRect(238, 152, 4, 16);
+
+      // Falling drops
+      titState.drops.forEach((d) => {
+        d.y += d.vy;
+        d.vy += 0.25;
+        tCtx.fillStyle = '#38bdf8';
+        tCtx.beginPath();
+        tCtx.arc(240, d.y, 3.5, 0, Math.PI * 2);
+        tCtx.fill();
+      });
+      titState.drops = titState.drops.filter((d) => d.y < 265);
+
+      // Erlenmeyer Flask
+      tCtx.save();
+      tCtx.beginPath();
+      tCtx.moveTo(224, 195);
+      tCtx.lineTo(256, 195);
+      tCtx.lineTo(256, 222);
+      tCtx.lineTo(298, 316);
+      tCtx.quadraticCurveTo(298, 324, 286, 324);
+      tCtx.lineTo(194, 324);
+      tCtx.quadraticCurveTo(182, 324, 182, 316);
+      tCtx.lineTo(224, 222);
+      tCtx.closePath();
+      tCtx.clip();
+
+      // Liquid inside flask
+      const fillY = 278 - (titState.volNaOH / 50) * 32;
+      tCtx.fillStyle = getFlaskColor(titState.ph);
+      tCtx.beginPath();
+      tCtx.moveTo(175, 330);
+      tCtx.lineTo(175, fillY);
+      for (let x = 175; x <= 305; x += 10) {
+        tCtx.lineTo(x, fillY + Math.sin(x * 0.08 + titState.swirlPhase) * 2.5);
+      }
+      tCtx.lineTo(305, 330);
+      tCtx.closePath();
+      tCtx.fill();
+      tCtx.restore();
+
+      // Flask outline
+      tCtx.strokeStyle = '#cbd5e1';
+      tCtx.lineWidth = 2.5;
+      tCtx.beginPath();
+      tCtx.moveTo(224, 195);
+      tCtx.lineTo(256, 195);
+      tCtx.lineTo(256, 222);
+      tCtx.lineTo(298, 316);
+      tCtx.quadraticCurveTo(298, 324, 286, 324);
+      tCtx.lineTo(194, 324);
+      tCtx.quadraticCurveTo(182, 324, 182, 316);
+      tCtx.lineTo(224, 222);
+      tCtx.closePath();
+      tCtx.stroke();
+
+      // AAA splash particles (if water-to-acid triggered)
+      titState.splashes.forEach((s) => {
+        s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.life -= 0.025;
+        tCtx.fillStyle = `rgba(244, 63, 94, ${Math.max(0, s.life)})`;
+        tCtx.beginPath();
+        tCtx.arc(s.x, s.y, 4.5, 0, Math.PI * 2);
+        tCtx.fill();
+      });
+      titState.splashes = titState.splashes.filter((s) => s.life > 0);
+
+      // Labels
+      tCtx.fillStyle = '#94a3b8';
+      tCtx.font = '12px JetBrains Mono';
+      tCtx.fillText('0.10 M NaOH', 262, 42);
+      tCtx.fillText('25 mL 0.10 M HCl', 306, 288);
+      tCtx.fillText('+ Phenolphthalein', 306, 306);
+    }
+
+    function drawPhCurve() {
+      const w = TIT_W, h = TIT_H;
+      const padL = 52, padR = 24, padT = 26, padB = 46;
+      const gw = w - padL - padR;
+      const gh = h - padT - padB;
+
+      pCtx.clearRect(0, 0, w, h);
+
+      // Grid
+      pCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      pCtx.lineWidth = 1;
+      for (let ph = 0; ph <= 14; ph += 2) {
+        const y = padT + gh - (ph / 14) * gh;
+        pCtx.beginPath(); pCtx.moveTo(padL, y); pCtx.lineTo(padL + gw, y); pCtx.stroke();
+        pCtx.fillStyle = '#94a3b8';
+        pCtx.font = '11px JetBrains Mono';
+        pCtx.fillText(String(ph), 24, y + 4);
+      }
+      for (let v = 0; v <= 50; v += 10) {
+        const x = padL + (v / 50) * gw;
+        pCtx.beginPath(); pCtx.moveTo(x, padT); pCtx.lineTo(x, padT + gh); pCtx.stroke();
+        pCtx.fillStyle = '#94a3b8';
+        pCtx.fillText(`${v}mL`, x - 12, padT + gh + 18);
+      }
+
+      // Phenolphthalein transition band (pH 8.2 - 10.0)
+      const y10 = padT + gh - (10 / 14) * gh;
+      const y82 = padT + gh - (8.2 / 14) * gh;
+      pCtx.fillStyle = 'rgba(236, 72, 153, 0.14)';
+      pCtx.fillRect(padL, y10, gw, y82 - y10);
+      pCtx.fillStyle = '#f472b6';
+      pCtx.font = '11px Sarabun';
+      pCtx.fillText('ช่วงเปลี่ยนสี Phenolphthalein (pH 8.2–10.0)', padL + 8, y10 + 14);
+
+      // Equivalence dashed line at 25 mL
+      const eqX = padL + (25 / 50) * gw;
+      pCtx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+      pCtx.setLineDash([4, 4]);
+      pCtx.beginPath(); pCtx.moveTo(eqX, padT); pCtx.lineTo(eqX, padT + gh); pCtx.stroke();
+      pCtx.setLineDash([]);
+      pCtx.fillStyle = '#34d399';
+      pCtx.font = 'bold 10px JetBrains Mono';
+      pCtx.textAlign = 'center';
+      pCtx.fillText('Veq = 25.0 mL', eqX, padT - 6);
+      pCtx.textAlign = 'left';
+
+      // Curve line
+      pCtx.strokeStyle = '#38bdf8';
+      pCtx.lineWidth = 3;
+      pCtx.beginPath();
+      titState.curve.forEach((pt, idx) => {
+        const x = padL + (pt.v / 50) * gw;
+        const y = padT + gh - (pt.ph / 14) * gh;
+        if (idx === 0) pCtx.moveTo(x, y);
+        else pCtx.lineTo(x, y);
+      });
+      pCtx.stroke();
+
+      // Current point dot
+      const last = titState.curve[titState.curve.length - 1];
+      const lx = padL + (last.v / 50) * gw;
+      const ly = padT + gh - (last.ph / 14) * gh;
+      pCtx.fillStyle = '#f43f5e';
+      pCtx.beginPath();
+      pCtx.arc(lx, ly, 5.5, 0, Math.PI * 2);
+      pCtx.fill();
+
+      // Axis labels
+      pCtx.fillStyle = '#cbd5e1';
+      pCtx.font = '12px Sarabun';
+      pCtx.textAlign = 'center';
+      pCtx.fillText('ปริมาตร 0.10 M NaOH ที่เติม (mL)', padL + gw / 2, h - 8);
+      pCtx.textAlign = 'left';
+      pCtx.fillText('pH', 14, padT + 6);
+    }
+
+    function animLoop() {
+      drawTitration();
+      drawPhCurve();
+      requestAnimationFrame(animLoop);
+    }
+
+    // =========================================================================
+    // PART 3: 5-BIN HAZARDOUS WASTE SORTER
+    // =========================================================================
+    const wasteItems = [
+      { emoji: '🔥', name: 'Acetone & Ethanol ที่ใช้ล้างเครื่องแก้ว', hint: 'ตัวทำละลายอินทรีย์ไวไฟ ไม่มีอะตอม Cl/Br/I ในโมเลกุล', bin: 'non_hal', exp: 'เป็นของเสียอินทรีย์ปราศจากฮาโลเจน (Non-Halogenated Organic Waste)' },
+      { emoji: '☣️', name: 'Chloroform (CHCl₃) เหลือจากการสกัด', hint: 'ตัวทำละลายอินทรีย์ที่มีอะตอมคลอรีน (Cl)', bin: 'hal', exp: 'CHCl₃ มีคลอรีนเป็นองค์ประกอบ ต้องแยกทิ้งถังอินทรีย์มีฮาโลเจน (Halogenated Organics) เพื่อเผาทำลายเฉพาะทาง' },
+      { emoji: '🧪', name: 'สารละลายกรด H₂SO₄ และ NaOH เจือจางหลังไทเทรต', hint: 'สารละลายกรด-ด่างอนินทรีย์ในน้ำ', bin: 'acid_base', exp: 'ทิ้งลงถังของเสียกรด-ด่างอนินทรีย์ (Inorganic Acids/Bases) เพื่อปรับ pH สะเทินก่อนบำบัด' },
+      { emoji: '⚗️', name: 'สารละลาย Lead(II) Nitrate — Pb(NO₃)₂', hint: 'มีไอออนตะกั่ว (Pb²⁺) ซึ่งเป็นพิษสะสมสูง', bin: 'heavy_metal', exp: 'ตะกั่วเป็นโลหะหนักอันตราย ต้องแยกทิ้งถังของเสียโลหะหนัก (Heavy Metals) ห้ามเทลงท่อเด็ดขาด' },
+      { emoji: '💥', name: 'บีกเกอร์แก้วแตกที่มีคราบสารเคมีรีเอเจนต์', hint: 'เศษแก้วคมที่ปนเปื้อนสารเคมีในห้องปฏิบัติการ', bin: 'broken_glass', exp: 'ต้องกวาดใส่กล่องแข็งสำหรับแก้วแตกปนเปื้อนสารเคมี (Contaminated Broken Glass) ห้ามทิ้งถังขยะทั่วไป' },
+      { emoji: '🧴', name: 'Dichloromethane (CH₂Cl₂) ที่ใช้แล้ว', hint: 'ตัวทำละลายอินทรีย์ชนิดคลอริเนเต็ด', bin: 'hal', exp: 'CH₂Cl₂ มีอะตอมคลอรีน (Halogen) จึงต้องทิ้งถังอินทรีย์มีฮาโลเจน' },
+      { emoji: '🟡', name: 'สารละลาย Potassium Dichromate (Cr⁶⁺)', hint: 'สารประกอบโครเมียมเฮกซะวาเลนต์ก่อมะเร็ง', bin: 'heavy_metal', exp: 'Cr⁶⁺ เป็นโลหะหนักพิษสูง ต้องแยกทิ้งลงถังของเสียโลหะหนัก (Heavy Metals)' }
+    ];
+
+    let wIdx = 0, wCorrect = 0, wDone = false;
+
+    function renderWaste() {
+      if (wIdx >= wasteItems.length) {
+        wDone = true;
+        document.getElementById('wasteCounter').textContent = `เสร็จสิ้น ${wCorrect}/${wasteItems.length} รายการ`;
+        document.getElementById('wasteEmoji').textContent = wCorrect >= 6 ? '🏆' : '♻️';
+        document.getElementById('wasteName').textContent = `คะแนนคัดแยกของเสีย: ${wCorrect * 5} / 35 คะแนน`;
+        document.getElementById('wasteHint').textContent = 'คุณสามารถกด "ส่งคะแนนเข้าสู่ระบบ LMS" ที่แถบด้านบนได้ทันที';
+        document.getElementById('wasteDoneBtn').style.display = 'block';
+        LabAudio.success();
+        return;
+      }
+      const it = wasteItems[wIdx];
+      document.getElementById('wasteCounter').textContent = `รายการที่ ${wIdx + 1} / ${wasteItems.length}`;
+      document.getElementById('wasteEmoji').textContent = it.emoji;
+      document.getElementById('wasteName').textContent = it.name;
+      document.getElementById('wasteHint').textContent = it.hint;
+      document.getElementById('wasteDoneBtn').style.display = 'none';
+    }
+
+    document.querySelectorAll('.waste-bin').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (wDone) return;
+        const item = wasteItems[wIdx];
+        const fb = document.getElementById('wasteFeedback');
+        if (btn.dataset.bin === item.bin) {
+          wCorrect++;
+          scores.waste = Math.max(scores.waste, wCorrect * 5);
+          const xp = addXp(65);
+          LabDebrief.render(fb, {
+            ok: true,
+            title: '✅ คัดแยกถูกต้อง! (+5 คะแนน)',
+            summary: item.name,
+            whyMatters: item.exp,
+            standardRef: 'ESPreL 5-Bin Waste',
+            pts: xp,
+            streak: gamify.combo
+          });
+        } else {
+          damageShield(10);
+          LabDebrief.render(fb, {
+            ok: false,
+            title: '❌ คัดแยกผิดถัง! (-10% Shield)',
+            summary: item.name,
+            whyMatters: item.exp,
+            standardRef: 'ESPreL 5-Bin Waste'
+          });
+        }
+        updateHUD();
+        wIdx++;
+        renderWaste();
+      });
+    });
+
+    document.getElementById('btnRestartWaste').addEventListener('click', () => {
+      LabAudio.click();
+      wIdx = 0; wCorrect = 0; wDone = false;
+      renderWaste();
+    });
+
+    // =========================================================================
+    // TABS, AUDIO, LMS SYNC
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        LabAudio.click();
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-section').forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const btnSound = document.getElementById('btnSound');
+    const syncSound = () => { btnSound.textContent = LabAudio.isMuted() ? '🔇 ปิดเสียง' : '🔊 เสียง'; };
+    btnSound.addEventListener('click', () => { LabAudio.toggleMute(); syncSound(); });
+
+    document.getElementById('btnSyncLMS').addEventListener('click', () => {
+      const total = Math.min(100, scores.sds + scores.aaa + scores.tit + scores.waste);
+      LabLMS.submitScore({
+        module_id: 'lab2d_chem_msds',
+        title: 'Chem & MSDS Lab 2D: SDS, Titration & 5-Bin Waste',
+        score: total,
+        max_score: 100,
+        clo: 'CLO1,CLO2,CLO4',
+        payload: scores
+      });
+    });
+
+    LabLMS.initShell();
+    syncSound();
+    renderSds();
+    renderSdsQuiz();
+    renderWaste();
+    animLoop();
+  </script>
+</body>
+</html>

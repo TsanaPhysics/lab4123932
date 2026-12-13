@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics & Electrical Lab 2D: LOTO, RCD & Laser Safety — InterLab 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse 75% 50% at 15% 15%, rgba(168, 85, 247, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg-void);
+    }
+
+    .page-wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+
+    .top-banner {
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+
+    .top-banner h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.22rem, 2.4vw, 1.68rem);
+      color: var(--accent-purple);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      font-family: var(--font-mono);
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(56, 189, 248, 0.18));
+      border-color: var(--accent-purple);
+      color: var(--text-primary);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* Electrical Simulator Layout */
+    .elec-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 360px;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .elec-grid { grid-template-columns: 1fr; }
+    }
+
+    #elecCanvas {
+      width: 100%;
+      border-radius: 12px;
+      background: #050a14;
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .meters-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .meters-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .meter-card {
+      padding: 0.7rem;
+      border-radius: 10px;
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .meter-label { font-size: 0.75rem; color: var(--text-muted); }
+    .meter-val { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; margin-top: 2px; }
+
+    .loto-step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      transition: all 0.18s;
+    }
+
+    .loto-step-btn:hover { border-color: var(--accent-cyan); background: var(--bg-control-hover); }
+    .loto-step-btn.done {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+    }
+
+    .status-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-top: 0.75rem;
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+    }
+    .status-banner.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .status-banner.danger { background: rgba(244, 63, 94, 0.18); border-color: rgba(244, 63, 94, 0.55); color: #fecdd3; }
+    .status-banner.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    [data-theme="light"] .status-banner.ok { color: #065f46; }
+    [data-theme="light"] .status-banner.danger { color: #9f1239; }
+    [data-theme="light"] .status-banner.warn { color: #92400e; }
+
+    /* Laser Reference & Quiz */
+    .laser-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .laser-card {
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .laser-card h4 {
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .laser-card p { font-size: 0.8rem; color: var(--text-secondary); }
+
+    .quiz-choice {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      margin-top: 0.55rem;
+      transition: all 0.15s;
+    }
+
+    .quiz-choice:hover { border-color: var(--accent-purple); background: rgba(168, 85, 247, 0.16); }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <nav class="lab-breadcrumb">
+      <a href="../index.html">🏠 InterLab 2027</a>
+      <span class="separator">/</span>
+      <a href="index.html">🧪 2D Labs</a>
+      <span class="separator">/</span>
+      <span class="current">⚡ Physics & Electrical Lab 2D (สัปดาห์ 13–15)</span>
+    </nav>
+    <div class="header-tools">
+      <a href="index.html" class="btn-tool">← ศูนย์แล็บ 2D</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 LMS</a>
+      <button id="btnSound" class="btn-tool" type="button">🔊 เสียง</button>
+      <button class="btn-tool" type="button" onclick="window.InterLabShell?.toggleTheme()">🌓 ธีม</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="glass-panel top-banner">
+      <div>
+        <h1>⚡ ปฏิบัติการไฟฟ้า & ฟิสิกส์ยุคใหม่ 2D: LOTO, RCD & เลเซอร์</h1>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">
+          ระยะที่ 3 (สัปดาห์ 13–15) · ผู้สอน: <strong>ผศ.ดร.ชีวะ ทัศนา</strong> · รหัสวิชา 4123932 · CLO 1, 3, 4
+        </p>
+      </div>
+      <div class="score-hud">
+        <div class="score-box" title="เกราะความปลอดภัยไฟฟ้า">🛡️ <strong id="hudShield" style="color:var(--accent-emerald);">100%</strong></div>
+        <div class="score-box" title="คอมโบและ XP">🔥 <strong id="hudCombo" style="color:var(--accent-amber);">x1</strong> · <strong id="hudXp" style="color:var(--accent-purple);">0</strong> XP</div>
+        <div class="score-box">⚡ RCD+LOTO: <strong id="hudElec" style="color:var(--accent-amber);">0</strong>/60</div>
+        <div class="score-box">🔴 Laser+Law: <strong id="hudQuiz" style="color:var(--accent-purple);">0</strong>/40</div>
+        <div class="score-box" style="border-color:var(--border-glow);">รวม: <strong id="hudTotal" style="color:var(--accent-emerald);">0</strong>/100</div>
+        <button id="btnSyncLMS" class="btn-tool primary" type="button">📤 ส่งคะแนนเข้าสู่ระบบ LMS</button>
+      </div>
+    </section>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="elecTab" type="button">⚡ ส่วนที่ 1: Circuit Breaker, RCD 30 mA & LOTO Simulator (60 คะแนน)</button>
+      <button class="tab-btn" data-tab="laserTab" type="button">🔴 ส่วนที่ 2: Laser Class 1–4 Safety & กฎหมายห้องปฏิบัติการ (40 คะแนน)</button>
+    </div>
+
+    <!-- TAB 1: ELECTRICAL SAFETY & LOTO -->
+    <section id="elecTab" class="tab-section active">
+      <div class="elec-grid">
+        <!-- Left Canvas & Live Electrical Controls -->
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">🔌 แผงวงจรไฟฟ้าห้องปฏิบัติการ 220V AC / 50Hz & ระบบตัดไฟรั่ว RCD</div>
+          <canvas id="elecCanvas" width="760" height="410"></canvas>
+
+          <div class="meters-row">
+            <div class="meter-card">
+              <div class="meter-label">แรงดันที่โหลด (Voltage)</div>
+              <div class="meter-val" id="mVolt" style="color:var(--accent-amber);">220.0 V</div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-label">กระแสโหลด (Load I)</div>
+              <div class="meter-val" id="mCurr" style="color:var(--accent-cyan);">6.0 A</div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-label">กระแสรั่วลงดิน (ΔI)</div>
+              <div class="meter-val" id="mLeak" style="color:var(--accent-emerald);">0 mA</div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-label">สถานะวงจร</div>
+              <div class="meter-val" id="mState" style="color:var(--accent-emerald);font-size:0.95rem;">จ่ายไฟปกติ</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem;">
+            <div class="control-group" style="margin-bottom:0;">
+              <div class="control-label">
+                <span>⚡ กระแสโหลดอุปกรณ์ (MCB ตัดที่ >16 A)</span>
+                <span class="control-value" id="loadSliderVal">6.0 A</span>
+              </div>
+              <input id="loadSlider" class="science-slider" type="range" min="0" max="20" step="0.5" value="6" />
+            </div>
+            <div class="control-group" style="margin-bottom:0;">
+              <div class="control-label">
+                <span>🌊 จำลองไฟรั่วลงดิน (RCD ตัดที่ ≥30 mA)</span>
+                <span class="control-value" id="leakSliderVal">0 mA</span>
+              </div>
+              <input id="leakSlider" class="science-slider" type="range" min="0" max="50" step="1" value="0" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;">
+            <button id="btnToggleMCB" class="btn-tool" type="button">🔌 สวิตช์ MCB 16A: <strong id="mcbText">ON</strong></button>
+            <button id="btnResetRCD" class="btn-tool" type="button">🔄 รีเซ็ต RCD (30 mA)</button>
+            <button id="btnTestRCD" class="btn-tool" type="button" style="border-color:var(--accent-amber);color:var(--accent-amber);">🧪 ปุ่มทดสอบ RCD (Test 30 mA)</button>
+            <button id="btnResetAll" class="btn-tool" type="button">↩️ รีเซ็ตวงจรทั้งหมด</button>
+          </div>
+
+          <div id="elecAlert" class="status-banner">
+            💡 <strong>ภารกิจ 1.1 (+20 คะแนน):</strong> ลองเลื่อนแถบ "จำลองไฟรั่วลงดิน" ให้ถึง ≥ 30 mA (หรือกดปุ่ม Test RCD) เพื่อสังเกตการตัดวงจรภายใน &lt;30 ms จากนั้นทำภารกิจ LOTO ด้านขวาให้ครบ 6 ขั้นตอน
+          </div>
+        </div>
+
+        <!-- Right LOTO 6-Step Mission -->
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">🔒 ภารกิจ 1.2: ขั้นตอน LOTO 6 ขั้น (40 คะแนน)</div>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.8rem;">
+            เครื่องจ่ายไฟห้องแล็บขัดข้อง! กรุณาดำเนินการ <strong>Lockout/Tagout (OSHA/IEEE)</strong> ตามลำดับที่ถูกต้องห้ามข้ามขั้น:
+          </p>
+
+          <button class="loto-step-btn" data-step="1" type="button">
+            <span>1. แจ้งผู้เกี่ยวข้อง & ปิดโหลดอุปกรณ์ (0 A)</span>
+            <span class="step-mark">⬜</span>
+          </button>
+          <button class="loto-step-btn" data-step="2" type="button">
+            <span>2. ปลดสวิตช์ Main Breaker (MCB → OFF)</span>
+            <span class="step-mark">⬜</span>
+          </button>
+          <button class="loto-step-btn" data-step="3" type="button">
+            <span>3. คล้องแม่กุญแจ Lockout Padlock</span>
+            <span class="step-mark">⬜</span>
+          </button>
+          <button class="loto-step-btn" data-step="4" type="button">
+            <span>4. แขวนป้ายเตือน Tagout ระบุชื่อ-วันที่</span>
+            <span class="step-mark">⬜</span>
+          </button>
+          <button class="loto-step-btn" data-step="5" type="button">
+            <span>5. วัดแรงดันด้วยมัลติมิเตอร์ยืนยัน 0.0 V</span>
+            <span class="step-mark">⬜</span>
+          </button>
+          <button class="loto-step-btn" data-step="6" type="button">
+            <span>6. เปิดฝาซ่อมบำรุงเครื่องอย่างปลอดภัย</span>
+            <span class="step-mark">⬜</span>
+          </button>
+
+          <div id="lotoStatus" class="status-banner" style="margin-top:0.65rem;">
+            ความคืบหน้า LOTO: <strong>0 / 6 ขั้นตอน</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LASER CLASS 1-4 & LAB LAW QUIZ -->
+    <section id="laserTab" class="tab-section">
+      <div class="laser-strip">
+        <div class="laser-card" style="border-top:4px solid #10b981;">
+          <h4 style="color:#10b981;">Class 1 / 1M</h4>
+          <p>Class 1 ปลอดภัยภายใต้การใช้งานปกติ (CD/DVD, เครื่องพิมพ์เลเซอร์) ส่วน Class 1M ปลอดภัยต่อตาเปล่า แต่อันตรายหากมองผ่านเลนส์ขยาย</p>
+        </div>
+        <div class="laser-card" style="border-top:4px solid #38bdf8;">
+          <h4 style="color:#38bdf8;">Class 2 (&lt; 1 mW)</h4>
+          <p>แสงที่ตามองเห็น (400–700 nm) ปฏิกิริยากะพริบตา (0.25 s) ช่วยป้องกันได้ เช่น Laser Pointer ห้ามจ้องตรง</p>
+        </div>
+        <div class="laser-card" style="border-top:4px solid #f59e0b;">
+          <h4 style="color:#f59e0b;">Class 3R (1–5 mW)</h4>
+          <p>อันตรายต่ำหากมองแวบเดียว แต่อันตรายต่อจอประสาทตาหากจ้องหรือมองผ่านเลนส์ขยาย เช่น He-Ne 632.8 nm</p>
+        </div>
+        <div class="laser-card" style="border-top:4px solid #f97316;">
+          <h4 style="color:#f97316;">Class 3B (5–500 mW)</h4>
+          <p>อันตรายต่อตาทั้งลำแสงตรงและการสะท้อนจากผิวเงา (Specular Reflection) ต้องสวมแว่น OD ที่ตรงความยาวคลื่น</p>
+        </div>
+        <div class="laser-card" style="border-top:4px solid #ef4444;">
+          <h4 style="color:#ef4444;">Class 4 (&gt; 500 mW)</h4>
+          <p>อันตรายสูงสุด! ทำลายดวงตาแม้สะท้อนแบบฟุ้งกระจาย เผาไหม้ผิวหนังและก่ออัคคีภัยได้ ต้องมี Interlock ประตูห้อง</p>
+        </div>
+      </div>
+
+      <div class="glass-panel lab-panel" style="max-width:880px;margin:0 auto;">
+        <div class="panel-title">📝 ควิซความปลอดภัยเลเซอร์ (Class 1–4) & กฎหมายห้องปฏิบัติการ (8 ข้อ · 40 คะแนน)</div>
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.84rem;color:var(--text-muted);margin-bottom:0.75rem;">
+          <span id="qCounter">ข้อที่ 1 / 8</span>
+          <span id="qScoreTxt">คะแนนสะสม: 0 / 40</span>
+        </div>
+        <div id="quizContainer"></div>
+        <div id="quizFeedback" class="status-banner" style="margin-top:0.9rem;">
+          เลือกคำตอบที่ถูกต้องที่สุด (ข้อละ 5 คะแนน)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../core/js/interlab-shell.js"></script>
+  <script src="labs_2d_common.js"></script>
+  <script>
+    // =========================================================================
+    // SCORE & STATE
+    // =========================================================================
+    const scores = { rcd: 0, loto: 0, quiz: 0 };
+    const gamify = { shield: 100, combo: 1, xp: 0 };
+
+    function updateHUD() {
+      const elecTotal = scores.rcd + scores.loto;
+      const total = Math.min(100, elecTotal + scores.quiz);
+      document.getElementById('hudElec').textContent = elecTotal;
+      document.getElementById('hudQuiz').textContent = scores.quiz;
+      document.getElementById('hudTotal').textContent = total;
+      const shEl = document.getElementById('hudShield');
+      if (shEl) {
+        shEl.textContent = `${gamify.shield}%`;
+        shEl.style.color = gamify.shield > 50 ? 'var(--accent-emerald)' : gamify.shield > 25 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+      }
+      const cbEl = document.getElementById('hudCombo');
+      if (cbEl) cbEl.textContent = `x${gamify.combo}`;
+      const xpEl = document.getElementById('hudXp');
+      if (xpEl) xpEl.textContent = gamify.xp;
+      LabLMS.saveLocalScore('lab2d_physics_elec', {
+        title: 'Physics & Electrical Lab 2D: LOTO, RCD & Laser Safety',
+        score: total,
+        max_score: 100,
+        clo: 'CLO1,CLO3,CLO4'
+      });
+    }
+
+    function addXp(base) {
+      const gained = base * gamify.combo;
+      gamify.xp += gained;
+      gamify.combo = Math.min(4, gamify.combo + 1);
+      LabAudio.combo(gamify.combo);
+      updateHUD();
+      return gained;
+    }
+
+    function damageShield(amt) {
+      gamify.shield = Math.max(0, gamify.shield - amt);
+      gamify.combo = 1;
+      LabAudio.shieldBreak();
+      updateHUD();
+    }
+
+    // =========================================================================
+    // PART 1: ELECTRICAL SAFETY & LOTO SIMULATOR
+    // =========================================================================
+    const elec = {
+      mcbOn: true,
+      rcdOn: true,
+      loadA: 6.0,
+      leakMa: 0,
+      locked: false,
+      tagged: false,
+      verifiedZero: false,
+      lotoStep: 0,
+      tripReason: '',
+      sparks: [],
+      phase: 0
+    };
+
+    function isEnergized() {
+      return elec.mcbOn && elec.rcdOn && !elec.locked;
+    }
+
+    function setElecAlert(msg, type = '') {
+      const el = document.getElementById('elecAlert');
+      el.className = 'status-banner ' + type;
+      el.innerHTML = msg;
+    }
+
+    function spawnSparks(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        elec.sparks.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 8,
+          vy: (Math.random() - 0.5) * 8,
+          life: 1.0
+        });
+      }
+    }
+
+    function evaluateCircuit() {
+      if (elec.mcbOn && elec.rcdOn) {
+        if (elec.leakMa >= 30) {
+          const first = scores.rcd === 0;
+          elec.rcdOn = false;
+          elec.tripReason = 'RCD TRIP (ΔI ≥ 30 mA ใน 22 ms!)';
+          spawnSparks(390, 185, 22);
+          LabAudio.spark();
+          scores.rcd = 20;
+          const xp = first ? addXp(120) : 0;
+          updateHUD();
+          LabDebrief.render(document.getElementById('elecAlert'), {
+            ok: true,
+            title: '⚡ RCD ตัดวงจรอัตโนมัติใน 22 ms! (+20 คะแนน)',
+            summary: 'ตรวจพบกระแสรั่วลงดิน ΔI = |I_L − I_N| ≥ 30 mA ตัดไฟก่อนเกิดอันตรายถึงชีวิต',
+            whyMatters: 'ตามกฎเคอร์ชอฟฟ์ (KCL) วงจรปกติต้องมี I_Live = I_Neutral หากมีกระแสรั่วผ่านร่างกายมนุษย์ ≥ 30 mA นานเกินเสี้ยววินาทีอาจทำให้หัวใจเต้นผิดจังหวะ (Ventricular Fibrillation)',
+            standardRef: 'IEC 61008 · RCD 30 mA',
+            pts: xp,
+            streak: gamify.combo
+          });
+        } else if (elec.loadA > 16.0) {
+          elec.mcbOn = false;
+          elec.tripReason = 'MCB OVERLOAD TRIP (> 16 A)';
+          spawnSparks(230, 185, 20);
+          LabAudio.spark();
+          LabDebrief.render(document.getElementById('elecAlert'), {
+            ok: false,
+            title: `🔥 MCB 16A ตัดวงจรกระแสเกิน (P = ${(220 * elec.loadA).toFixed(0)} W > 3,520 W)`,
+            summary: 'กระแสเกินพิกัด 16 A — กรุณาลดกระแสโหลดก่อนสับเบรกเกอร์ขึ้นใหม่',
+            whyMatters: 'ความร้อนสะสมในสายไฟแปรผันตามกำลังสองของกระแส (P_loss = I²R) เบรกเกอร์ MCB ช่วยตัดวงจรก่อนฉนวนสายไฟละลายและเกิดเพลิงไหม้',
+            standardRef: 'Ohm/Joule Law · MCB 16A'
+          });
+        }
+      }
+
+      const live = isEnergized();
+      document.getElementById('mVolt').textContent = live ? '220.0 V' : '0.0 V';
+      document.getElementById('mVolt').style.color = live ? 'var(--accent-amber)' : 'var(--accent-emerald)';
+      document.getElementById('mCurr').textContent = live ? `${elec.loadA.toFixed(1)} A` : '0.0 A';
+      document.getElementById('mLeak').textContent = live ? `${elec.leakMa} mA` : '0 mA';
+      document.getElementById('mLeak').style.color = (live && elec.leakMa >= 15) ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+      document.getElementById('mState').textContent = live ? 'จ่ายไฟ 220V' : (elec.locked ? '🔒 LOTO LOCKED' : (elec.tripReason || 'ตัดไฟ OFF'));
+      document.getElementById('mState').style.color = live ? 'var(--accent-amber)' : (elec.locked ? 'var(--accent-emerald)' : 'var(--accent-rose)');
+      document.getElementById('mcbText').textContent = elec.mcbOn ? 'ON' : 'OFF';
+    }
+
+    document.getElementById('loadSlider').addEventListener('input', (e) => {
+      elec.loadA = Number(e.target.value);
+      document.getElementById('loadSliderVal').textContent = `${elec.loadA.toFixed(1)} A`;
+      evaluateCircuit();
+    });
+
+    document.getElementById('leakSlider').addEventListener('input', (e) => {
+      elec.leakMa = Number(e.target.value);
+      document.getElementById('leakSliderVal').textContent = `${elec.leakMa} mA`;
+      evaluateCircuit();
+    });
+
+    document.getElementById('btnToggleMCB').addEventListener('click', () => {
+      if (elec.locked) {
+        LabAudio.wrong();
+        setElecAlert('🔒 <strong>ไม่สามารถสับเบรกเกอร์ขึ้นได้!</strong> มีแม่กุญแจ Lockout คล้องล็อกอยู่ตามมาตรฐานความปลอดภัย LOTO', 'warn');
+        return;
+      }
+      elec.mcbOn = !elec.mcbOn;
+      elec.tripReason = '';
+      LabAudio.switchFlip(elec.mcbOn);
+      evaluateCircuit();
+    });
+
+    document.getElementById('btnResetRCD').addEventListener('click', () => {
+      elec.leakMa = 0;
+      document.getElementById('leakSlider').value = 0;
+      document.getElementById('leakSliderVal').textContent = '0 mA';
+      elec.rcdOn = true;
+      elec.tripReason = '';
+      LabAudio.switchFlip(true);
+      evaluateCircuit();
+    });
+
+    document.getElementById('btnTestRCD').addEventListener('click', () => {
+      if (!elec.mcbOn) {
+        LabAudio.wrong();
+        setElecAlert('⚠️ กรุณาเปิดสวิตช์ MCB เป็น ON ก่อนกดปุ่มทดสอบ RCD', 'warn');
+        return;
+      }
+      elec.leakMa = 32;
+      document.getElementById('leakSlider').value = 32;
+      document.getElementById('leakSliderVal').textContent = '32 mA';
+      evaluateCircuit();
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      LabAudio.click();
+      elec.mcbOn = true; elec.rcdOn = true; elec.loadA = 6.0; elec.leakMa = 0;
+      elec.locked = false; elec.tagged = false; elec.verifiedZero = false; elec.lotoStep = 0; elec.tripReason = '';
+      document.getElementById('loadSlider').value = 6;
+      document.getElementById('loadSliderVal').textContent = '6.0 A';
+      document.getElementById('leakSlider').value = 0;
+      document.getElementById('leakSliderVal').textContent = '0 mA';
+      document.querySelectorAll('.loto-step-btn').forEach((b) => {
+        b.classList.remove('done');
+        b.querySelector('.step-mark').textContent = '⬜';
+      });
+      document.getElementById('lotoStatus').className = 'status-banner';
+      document.getElementById('lotoStatus').innerHTML = 'ความคืบหน้า LOTO: <strong>0 / 6 ขั้นตอน</strong>';
+      evaluateCircuit();
+    });
+
+    // 6-Step LOTO Sequence Handler
+    document.querySelectorAll('.loto-step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const step = Number(btn.dataset.step);
+        const lotoBox = document.getElementById('lotoStatus');
+
+        if (step <= elec.lotoStep) return; // already done
+
+        if (step !== elec.lotoStep + 1) {
+          LabAudio.spark();
+          spawnSparks(610, 210, 24);
+          damageShield(step === 6 && isEnergized() ? 20 : 10);
+          if (step === 6 && isEnergized()) {
+            LabDebrief.render(lotoBox, {
+              ok: false,
+              title: '⚡🚨 อันตรายไฟดูด 220V! (-20% Shield)',
+              summary: 'คุณพยายามเปิดฝาเครื่องทั้งที่ยังไม่ได้ตัดไฟและทำ LOTO! กรุณาทำตามลำดับ 1 → 6',
+              whyMatters: 'ความต้านทานร่างกายมนุษย์มือเปียกอาจต่ำถึง ~1,000 Ω ทำให้ I = V/R = 220/1000 = 220 mA ซึ่งสูงกว่าขีดอันตรายถึงชีวิต (50–100 mA)',
+              standardRef: 'OSHA 1910.147 LOTO'
+            });
+          } else {
+            LabDebrief.render(lotoBox, {
+              ok: false,
+              title: `❌ ข้ามขั้นตอน LOTO! (-10% Shield)`,
+              summary: `กรุณาดำเนินการขั้นตอนที่ ${elec.lotoStep + 1} ก่อนเสมอ`,
+              whyMatters: 'ลำดับ 6 ขั้นตอน LOTO ป้องกันการเกิดอาร์กขณะปลดโหลด การสับไฟคืนโดยไม่ตั้งใจ และไฟค้างในตัวเก็บประจุ',
+              standardRef: 'OSHA 1910.147 LOTO'
+            });
+          }
+          return;
+        }
+
+        // Execute valid step
+        elec.lotoStep = step;
+        btn.classList.add('done');
+        btn.querySelector('.step-mark').textContent = '✅';
+
+        if (step === 1) {
+          elec.loadA = 0;
+          document.getElementById('loadSlider').value = 0;
+          document.getElementById('loadSliderVal').textContent = '0.0 A';
+          LabAudio.click();
+        } else if (step === 2) {
+          elec.mcbOn = false;
+          LabAudio.switchFlip(false);
+        } else if (step === 3) {
+          elec.locked = true;
+          LabAudio.lockClick();
+        } else if (step === 4) {
+          elec.tagged = true;
+          LabAudio.click();
+        } else if (step === 5) {
+          elec.verifiedZero = true;
+          LabAudio.correct();
+        } else if (step === 6) {
+          const first = scores.loto === 0;
+          scores.loto = 40;
+          if (first) addXp(180);
+          LabAudio.success();
+          updateHUD();
+        }
+
+        evaluateCircuit();
+        if (step === 6) {
+          LabDebrief.render(lotoBox, {
+            ok: true,
+            title: '🏆 ปฏิบัติการ LOTO ครบ 6 ขั้นตอนสมบูรณ์! (+40 คะแนน)',
+            summary: 'แรงดัน 0.0 V ล็อกกุญแจและแขวนป้ายครบ ซ่อมบำรุงได้อย่างปลอดภัย',
+            whyMatters: 'หลัก "Test Before Touch" (วัด 0.0 V ด้วยมัลติมิเตอร์หลังคล้องกุญแจ) เป็นปราการด่านสุดท้ายที่ยืนยันว่าไม่มีแรงดันย้อนกลับหรือประจุค้าง',
+            standardRef: 'OSHA 1910.147 · Zero Energy',
+            streak: gamify.combo
+          });
+        } else {
+          lotoBox.className = 'status-banner';
+          lotoBox.style.background = '';
+          lotoBox.style.borderColor = '';
+          lotoBox.style.color = '';
+          lotoBox.innerHTML = `✅ ผ่านขั้นตอนที่ ${step}/6 แล้ว — ดำเนินการขั้นตอนที่ ${step + 1} ต่อไป`;
+        }
+      });
+    });
+
+    // 60 FPS Electrical Circuit Canvas Renderer (HiDPI)
+    const ELEC_W = 760, ELEC_H = 410;
+    const eCanvas = document.getElementById('elecCanvas');
+    const eCtx = LabCanvas.setupHiDPI(eCanvas, ELEC_W, ELEC_H);
+
+    function drawElecCanvas() {
+      elec.phase += 0.07;
+      const w = ELEC_W, h = ELEC_H;
+      eCtx.clearRect(0, 0, w, h);
+
+      const live = isEnergized();
+
+      // Background subtle grid
+      eCtx.strokeStyle = 'rgba(148,163,184,0.06)';
+      eCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 38) { eCtx.beginPath(); eCtx.moveTo(x, 0); eCtx.lineTo(x, h); eCtx.stroke(); }
+      for (let y = 0; y < h; y += 38) { eCtx.beginPath(); eCtx.moveTo(0, y); eCtx.lineTo(w, y); eCtx.stroke(); }
+
+      // Wires: L (Live Brown/Amber), N (Neutral Blue), PE (Ground Green)
+      // Live line: Source(95,120) -> MCB(220,120) -> RCD(390,120) -> Load(590,120)
+      eCtx.lineWidth = 5;
+      eCtx.strokeStyle = '#f59e0b';
+      eCtx.beginPath(); eCtx.moveTo(95, 130); eCtx.lineTo(200, 130); eCtx.stroke();
+
+      eCtx.strokeStyle = elec.mcbOn ? '#f59e0b' : '#475569';
+      eCtx.beginPath(); eCtx.moveTo(260, 130); eCtx.lineTo(360, 130); eCtx.stroke();
+
+      eCtx.strokeStyle = live ? '#f59e0b' : '#475569';
+      eCtx.beginPath(); eCtx.moveTo(430, 130); eCtx.lineTo(575, 130); eCtx.stroke();
+
+      // Neutral line: y = 230
+      eCtx.strokeStyle = live ? '#38bdf8' : '#334155';
+      eCtx.beginPath(); eCtx.moveTo(95, 230); eCtx.lineTo(575, 230); eCtx.stroke();
+
+      // Protective Earth (PE) line: y = 352 (well below LOTO tag box to prevent overlap)
+      eCtx.strokeStyle = '#10b981';
+      eCtx.setLineDash([10, 6]);
+      eCtx.beginPath(); eCtx.moveTo(95, 352); eCtx.lineTo(635, 352); eCtx.lineTo(635, 260); eCtx.stroke();
+      eCtx.setLineDash([]);
+
+      // Animated current particles if live & loadA > 0
+      if (live && elec.loadA > 0) {
+        const speed = 1 + elec.loadA * 0.25;
+        for (let i = 0; i < 10; i++) {
+          const px = 100 + ((i * 52 + elec.phase * 18 * speed) % 470);
+          eCtx.fillStyle = '#fde047';
+          eCtx.beginPath(); eCtx.arc(px, 130, 4, 0, Math.PI * 2); eCtx.fill();
+
+          const nx = 570 - ((i * 52 + elec.phase * 18 * speed) % 470);
+          eCtx.fillStyle = '#7dd3fc';
+          eCtx.beginPath(); eCtx.arc(nx, 230, 4, 0, Math.PI * 2); eCtx.fill();
+        }
+      }
+
+      // Leakage current particles on PE wire
+      if (live && elec.leakMa > 0) {
+        for (let i = 0; i < 5; i++) {
+          const gx = 630 - ((i * 110 + elec.phase * 25) % 520);
+          eCtx.fillStyle = '#f43f5e';
+          eCtx.beginPath(); eCtx.arc(gx, 352, 4.5, 0, Math.PI * 2); eCtx.fill();
+        }
+      }
+
+      // 1. Source Box
+      eCtx.fillStyle = '#1e293b'; eCtx.strokeStyle = '#38bdf8'; eCtx.lineWidth = 2;
+      eCtx.fillRect(24, 95, 72, 170); eCtx.strokeRect(24, 95, 72, 170);
+      eCtx.fillStyle = '#f8fafc'; eCtx.font = 'bold 13px JetBrains Mono';
+      eCtx.fillText('220V', 42, 172); eCtx.fillText('50Hz', 44, 192);
+
+      // 2. MCB 16A Breaker
+      eCtx.fillStyle = '#1e293b'; eCtx.strokeStyle = elec.mcbOn ? '#10b981' : '#f43f5e';
+      eCtx.fillRect(195, 95, 70, 165); eCtx.strokeRect(195, 95, 70, 165);
+      eCtx.fillStyle = '#cbd5e1'; eCtx.font = 'bold 12px Chakra Petch';
+      eCtx.fillText('MCB 16A', 204, 115);
+      // Breaker handle
+      eCtx.fillStyle = elec.mcbOn ? '#10b981' : '#ef4444';
+      eCtx.fillRect(216, elec.mcbOn ? 145 : 185, 28, 36);
+      eCtx.fillStyle = '#fff'; eCtx.font = 'bold 11px JetBrains Mono';
+      eCtx.fillText(elec.mcbOn ? 'ON' : 'OFF', 220, elec.mcbOn ? 168 : 208);
+
+      // Lockout Padlock & Tagout visual on MCB
+      if (elec.locked) {
+        eCtx.fillStyle = '#f59e0b';
+        eCtx.fillRect(212, 224, 36, 28);
+        eCtx.strokeStyle = '#fde68a'; eCtx.lineWidth = 3;
+        eCtx.beginPath(); eCtx.arc(230, 224, 11, Math.PI, 0); eCtx.stroke();
+        eCtx.fillStyle = '#0f172a'; eCtx.font = 'bold 10px JetBrains Mono';
+        eCtx.fillText('LOCK', 217, 242);
+      }
+      if (elec.tagged) {
+        eCtx.fillStyle = '#ef4444';
+        eCtx.fillRect(190, 266, 84, 34);
+        eCtx.fillStyle = '#fff'; eCtx.font = 'bold 10px Sarabun';
+        eCtx.fillText('DANGER: LOTO', 196, 281);
+        eCtx.fillText('ห้ามสับไฟ!', 206, 294);
+      }
+
+      // 3. RCD 30 mA
+      eCtx.fillStyle = '#1e293b'; eCtx.strokeStyle = elec.rcdOn ? '#38bdf8' : '#f43f5e'; eCtx.lineWidth = 2;
+      eCtx.fillRect(355, 95, 82, 165); eCtx.strokeRect(355, 95, 82, 165);
+      eCtx.fillStyle = '#cbd5e1'; eCtx.font = 'bold 12px Chakra Petch';
+      eCtx.fillText('RCD 30mA', 364, 115);
+      // Differential core ring
+      eCtx.strokeStyle = '#a855f7'; eCtx.lineWidth = 4;
+      eCtx.beginPath(); eCtx.arc(396, 180, 22, 0, Math.PI * 2); eCtx.stroke();
+      eCtx.fillStyle = elec.rcdOn ? '#10b981' : '#f43f5e'; eCtx.font = 'bold 11px JetBrains Mono';
+      eCtx.fillText(elec.rcdOn ? 'ARMED' : 'TRIP!', 376, 245);
+
+      // 4. Lab Power Supply Load
+      eCtx.fillStyle = '#1e293b'; eCtx.strokeStyle = live ? '#f59e0b' : (elec.verifiedZero ? '#10b981' : '#64748b'); eCtx.lineWidth = 2;
+      eCtx.fillRect(575, 95, 145, 165); eCtx.strokeRect(575, 95, 145, 165);
+      eCtx.fillStyle = '#f8fafc'; eCtx.font = 'bold 13px Sarabun';
+      eCtx.fillText('เครื่องจ่ายไฟห้องแล็บ', 588, 122);
+      eCtx.font = '12px JetBrains Mono';
+      eCtx.fillStyle = live ? '#fbbf24' : '#34d399';
+      eCtx.fillText(live ? '⚡ LIVE 220V' : '✓ 0.0V SAFE', 602, 165);
+      if (elec.verifiedZero) {
+        eCtx.fillStyle = '#38bdf8';
+        eCtx.fillText('Multimeter: 0.0V', 590, 195);
+      }
+      if (elec.lotoStep === 6) {
+        eCtx.fillStyle = '#10b981';
+        eCtx.fillText('🛠️ MAINTENANCE OK', 586, 228);
+      }
+
+      // Wire labels & Live Physics Formula Readout (Zero overlap)
+      eCtx.fillStyle = '#f59e0b'; eCtx.font = '11px JetBrains Mono'; eCtx.fillText('L (Live 220V)', 106, 118);
+      eCtx.fillStyle = '#38bdf8'; eCtx.fillText('N (Neutral 0V)', 106, 218);
+      eCtx.fillStyle = '#10b981'; eCtx.fillText('PE (Protective Earth Ground)', 106, 342);
+
+      // Live Ohm/KCL Telemetry pill at top
+      const powerW = live ? (220 * elec.loadA).toFixed(0) : '0';
+      const rLoad = (live && elec.loadA > 0) ? (220 / elec.loadA).toFixed(1) + ' Ω' : '∞ Ω';
+      const iNeut = live ? Math.max(0, elec.loadA - elec.leakMa / 1000).toFixed(3) : '0.000';
+      eCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      eCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      eCtx.lineWidth = 1;
+      eCtx.beginPath();
+      eCtx.roundRect(24, 18, 712, 34, 8);
+      eCtx.fill();
+      eCtx.stroke();
+      eCtx.fillStyle = '#cbd5e1';
+      eCtx.font = '11.5px JetBrains Mono';
+      eCtx.fillText(`P = V·I = ${powerW} W   |   R_load = ${rLoad}   |   KCL: I_L(${live ? elec.loadA.toFixed(2) : '0.00'}A) − I_N(${iNeut}A) = ΔI(${live ? elec.leakMa : 0} mA)`, 38, 39);
+
+      // Sparks
+      elec.sparks.forEach((s) => {
+        s.x += s.vx; s.y += s.vy; s.life -= 0.04;
+        eCtx.fillStyle = `rgba(250, 204, 21, ${Math.max(0, s.life)})`;
+        eCtx.beginPath(); eCtx.arc(s.x, s.y, 3.5, 0, Math.PI * 2); eCtx.fill();
+      });
+      elec.sparks = elec.sparks.filter((s) => s.life > 0);
+
+      requestAnimationFrame(drawElecCanvas);
+    }
+
+    // =========================================================================
+    // PART 2: LASER CLASS 1-4 & LAB LAW QUICK QUIZ
+    // =========================================================================
+    const quizData = [
+      {
+        q: '1. เลเซอร์ระดับใดที่มีกำลังสูงกว่า 500 mW และเป็นอันตรายต่อดวงตาแม้เพียงแสงสะท้อนแบบฟุ้งกระจาย (Diffuse Reflection) รวมถึงเสี่ยงเกิดอัคคีภัย?',
+        opts: ['Class 2', 'Class 3R', 'Class 3B', 'Class 4'],
+        ans: 3,
+        exp: 'Class 4 (> 500 mW) เป็นระดับอันตรายสูงสุด ทำลายดวงตา ผิวหนัง และจุดติดไฟได้ ต้องมีระบบ Interlock ประตูห้อง'
+      },
+      {
+        q: '2. เมื่อต้องปฏิบัติงานกับเลเซอร์ Class 3B ความยาวคลื่น 532 nm (แสงสีเขียว) ข้อใดคือวิธีเลือกแว่นตานิรภัยเลเซอร์ที่ถูกต้อง?',
+        opts: ['ใช้แว่นกันแดดสีเข้มทั่วไปแทนได้', 'เลือกแว่นที่มีค่า Optical Density (OD) เหมาะสมและระบุช่วงความยาวคลื่นครอบคลุม 532 nm', 'เลือกแว่นใสกันสารเคมี Goggles', 'ไม่ต้องสวมแว่นหากยืนด้านข้าง'],
+        ans: 1,
+        exp: 'แว่นตานิรภัยเลเซอร์ต้องระบุช่วงความยาวคลื่น (λ) และค่า Optical Density (OD) ที่ตรงกับเลเซอร์ที่ใช้งานเท่านั้น'
+      },
+      {
+        q: '3. ค่า Optical Density (OD = 4) ของแว่นตานิรภัยเลเซอร์ หมายความว่าสามารถลดทอนความเข้มแสงเลเซอร์ลงกี่เท่า?',
+        opts: ['4 เท่า', '40 เท่า', '1,000 เท่า (10³)', '10,000 เท่า (10⁴)'],
+        ans: 3,
+        exp: 'OD = log₁₀(I₀ / I) ดังนั้น OD = 4 หมายถึงลดทอนพลังงานแสงลง 10⁴ = 10,000 เท่า'
+      },
+      {
+        q: '4. เครื่องตัดไฟรั่ว (RCD / ELCB) สำหรับเต้ารับในห้องปฏิบัติการเปียกชื้นควรตั้งค่าพิกัดกระแสรั่วไหล (IΔn) ไม่เกินเท่าใด?',
+        opts: ['30 mA (ตัดภายใน ≤ 40 ms)', '300 mA', '1,000 mA (1 A)', '16 A'],
+        ans: 0,
+        exp: 'กระแสไฟฟ้าตั้งแต่ 30–50 mA ขึ้นไปสามารถทำให้หัวใจเต้นผิดจังหวะ (Ventricular Fibrillation) จึงต้องใช้ RCD พิกัด ≤ 30 mA'
+      },
+      {
+        q: '5. ในขั้นตอน Lockout/Tagout (LOTO) เหตุใดจึงต้องใช้มัลติมิเตอร์วัดแรงดันยืนยัน 0.0 V (Verify Zero Energy) หลังสับเบรกเกอร์และคล้องกุญแจแล้ว?',
+        opts: ['เพื่อทดสอบว่าถ่านมัลติมิเตอร์ยังไม่หมด', 'เพื่อยืนยันว่าไม่มีแรงดันไฟฟ้าย้อนกลับหรือประจุค้างในตัวเก็บประจุก่อนสัมผัสวงจร', 'เพื่อเพิ่มความต้านทานของสายดิน', 'เพื่อบันทึกค่าไฟฟ้าประจำเดือน'],
+        ans: 1,
+        exp: 'หลัก "Test Before Touch" เป็นขั้นตอนสำคัญที่สุดเพื่อยืนยันว่าตัดแหล่งจ่ายไฟถูกวงจรและไม่มีพลังงานสะสมตกค้าง'
+      },
+      {
+        q: '6. กฎหมายหลักของประเทศไทยที่ควบคุมการครอบครอง การจัดเก็บ และการขนส่งสารเคมีอันตรายในห้องปฏิบัติการคือฉบับใด?',
+        opts: ['พ.ร.บ. วัตถุอันตราย พ.ศ. 2535 (และที่แก้ไขเพิ่มเติม)', 'พ.ร.บ. จราจรทางบก พ.ศ. 2522', 'พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537', 'พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522'],
+        ans: 0,
+        exp: 'พ.ร.บ. วัตถุอันตราย พ.ศ. 2535 แบ่งวัตถุอันตรายเป็นชนิดที่ 1–4 เพื่อควบคุมความปลอดภัยตลอดวงจรชีวิตสารเคมี'
+      },
+      {
+        q: '7. มาตรฐานการยกระดับความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย (วช.) ที่ครอบคลุมองค์ประกอบ 7 ด้าน คือมาตรฐานใด?',
+        opts: ['ESPReL (Enhancement of Safety Practice of Research Laboratory in Thailand)', 'HTML5 Standard', 'Wi-Fi 6E', 'USB-PD'],
+        ans: 0,
+        exp: 'ESPReL เป็นมาตรฐานความปลอดภัยห้องปฏิบัติการของไทย 7 องค์ประกอบ (บริหารจัดการ, สารเคมี, ของเสีย, กายภาพ, ป้องกันภัย, ให้ความรู้, ข้อมูล)'
+      },
+      {
+        q: '8. มาตรฐานสากลสำหรับความสามารถของห้องปฏิบัติการทดสอบและสอบเทียบ (Testing and Calibration Laboratories) คือข้อใด?',
+        opts: ['ISO 9001', 'ISO/IEC 17025', 'ISO 14001', 'GMP'],
+        ans: 1,
+        exp: 'ISO/IEC 17025 เป็นมาตรฐานสากลเฉพาะทางสำหรับความสามารถด้านเทคนิคและการสอบเทียบของห้องปฏิบัติการทดสอบ'
+      }
+    ];
+
+    let qIdx = 0, qCorrect = 0;
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      document.getElementById('qScoreTxt').textContent = `คะแนนสะสม: ${qCorrect * 5} / 40`;
+
+      if (qIdx >= quizData.length) {
+        document.getElementById('qCounter').textContent = `เสร็จสิ้น ${qCorrect}/${quizData.length} ข้อ`;
+        box.innerHTML = `
+          <div class="status-banner ok" style="text-align:center;padding:1.4rem;">
+            <div style="font-size:2.2rem;">${qCorrect >= 6 ? '🏆' : '📘'}</div>
+            <div style="font-family:var(--font-heading);font-size:1.25rem;margin:0.4rem 0;">
+              คะแนนควิซเลเซอร์ & กฎหมายห้องปฏิบัติการ: ${qCorrect * 5} / 40 คะแนน
+            </div>
+            <button id="btnRetryQuiz" class="btn-tool primary" type="button" style="margin-top:0.6rem;">🔄 ทำควิซใหม่อีกครั้ง</button>
+          </div>
+        `;
+        document.getElementById('btnRetryQuiz').addEventListener('click', () => {
+          LabAudio.click();
+          qIdx = 0; qCorrect = 0;
+          document.getElementById('quizFeedback').className = 'status-banner';
+          document.getElementById('quizFeedback').textContent = 'เริ่มทำควิซใหม่! เลือกคำตอบที่ถูกต้องที่สุด';
+          renderQuiz();
+        });
+        LabAudio.success();
+        return;
+      }
+
+      const item = quizData[qIdx];
+      document.getElementById('qCounter').textContent = `ข้อที่ ${qIdx + 1} / ${quizData.length}`;
+      box.innerHTML = `
+        <div style="font-size:1rem;font-weight:600;margin-bottom:0.5rem;line-height:1.55;">${item.q}</div>
+        ${item.opts.map((o, i) => `<button class="quiz-choice" data-idx="${i}" type="button">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+      `;
+
+      box.querySelectorAll('.quiz-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.idx);
+          box.querySelectorAll('.quiz-choice').forEach((b) => { b.disabled = true; });
+          const fb = document.getElementById('quizFeedback');
+          if (picked === item.ans) {
+            qCorrect++;
+            scores.quiz = Math.max(scores.quiz, qCorrect * 5);
+            const xp = addXp(75);
+            LabDebrief.render(fb, {
+              ok: true,
+              title: '✅ ถูกต้อง! (+5 คะแนน)',
+              summary: item.opts[item.ans],
+              whyMatters: item.exp,
+              standardRef: 'IEC 60825 / ESPreL Law',
+              pts: xp,
+              streak: gamify.combo
+            });
+          } else {
+            damageShield(8);
+            LabDebrief.render(fb, {
+              ok: false,
+              title: '❌ ยังไม่ถูกต้อง (-8% Shield)',
+              summary: `คำตอบที่ถูกต้อง: ${item.opts[item.ans]}`,
+              whyMatters: item.exp,
+              standardRef: 'IEC 60825 / ESPreL Law'
+            });
+          }
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn-tool primary';
+          nextBtn.style.marginTop = '0.7rem';
+          nextBtn.textContent = qIdx < quizData.length - 1 ? 'ไปข้อถัดไป →' : 'ดูสรุปคะแนนควิซ →';
+          nextBtn.addEventListener('click', () => {
+            qIdx++;
+            renderQuiz();
+          });
+          fb.appendChild(nextBtn);
+          updateHUD();
+        });
+      });
+    }
+
+    // =========================================================================
+    // TABS, AUDIO, LMS SYNC
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        LabAudio.click();
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-section').forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const btnSound = document.getElementById('btnSound');
+    const syncSound = () => { btnSound.textContent = LabAudio.isMuted() ? '🔇 ปิดเสียง' : '🔊 เสียง'; };
+    btnSound.addEventListener('click', () => { LabAudio.toggleMute(); syncSound(); });
+
+    document.getElementById('btnSyncLMS').addEventListener('click', () => {
+      const total = Math.min(100, scores.rcd + scores.loto + scores.quiz);
+      LabLMS.submitScore({
+        module_id: 'lab2d_physics_elec',
+        title: 'Physics & Electrical Lab 2D: LOTO, RCD & Laser Safety',
+        score: total,
+        max_score: 100,
+        clo: 'CLO1,CLO3,CLO4',
+        payload: scores
+      });
+    });
+
+    LabLMS.initShell();
+    syncSound();
+    evaluateCircuit();
+    renderQuiz();
+    drawElecCanvas();
+  </script>
+</body>
+</html>

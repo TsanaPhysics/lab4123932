@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตำราเรียนอิเล็กทรอนิกส์ 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล | RBRU</title>
+  <meta name="description" content="ตำราวิชาการและเอกสารประกอบการสอน รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล มหาวิทยาลัยราชภัฏรำไพพรรณี ภาคเรียนที่ 2/2569">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/book.css">
+  <style>
+    .toc-search {
+      width: 100%;
+      padding: 7px 10px;
+      margin: 0.45rem 0 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .toc-search:focus { border-color: var(--accent-cyan); }
+    .flash-check-card {
+      margin: 1.15rem 0;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .flash-check-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .flash-check-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+    }
+    .flash-check-btn {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .flash-check-btn:hover { filter: brightness(1.12); }
+    .flash-check-answer {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent-emerald);
+      font-size: 0.9rem;
+    }
+    .flash-check-answer.open { display: block; }
+    @media print {
+      .flash-check-btn, .toc-search { display: none !important; }
+      .flash-check-answer { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- Top Academic Navigation Bar -->
+  <header class="book-topbar">
+    <div class="topbar-left">
+      <button class="btn-nav sidebar-toggle" id="sidebarToggle" aria-label="เปิดสารบัญ">☰ สารบัญ</button>
+      <div class="topbar-brand">
+        <span class="topbar-badge">4123932</span>
+        <span>ตำราเรียนการจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</span>
+      </div>
+    </div>
+    <nav class="topbar-nav" aria-label="นำทางหลัก">
+      <a href="../index.html" class="btn-nav">🏠 หน้าหลักรายวิชา</a>
+      <a href="../lms/index.html" class="btn-nav">🎓 ระบบ LMS</a>
+      <a href="lab-manual.html" class="btn-nav">📋 คู่มือปฏิบัติการพกพา</a>
+      <a href="../latex_textbook/InterLab2027_AssocProf_Textbook_B5.pdf" target="_blank" class="btn-nav" style="border-color:rgba(245,158,11,0.6); color:#fbbf24;">📥 PDF ตำรา รศ. (B5)</a>
+      <button class="btn-nav" id="fontDec" title="ลดขนาดตัวอักษร">A−</button>
+      <button class="btn-nav" id="fontInc" title="เพิ่มขนาดตัวอักษร">A+</button>
+      <button class="btn-nav" id="themeToggle" title="สลับโหมดสีเข้มและสว่าง">☀️ โหมดสว่าง</button>
+      <button class="btn-nav btn-primary" onclick="window.print()">🖨️ พิมพ์เป็น PDF / A4</button>
+    </nav>
+  </header>
+
+  <div class="book-shell">
+    <!-- Left Sidebar TOC -->
+    <aside class="book-sidebar" id="bookSidebar" aria-label="สารบัญตำรา">
+      <div class="toc-header">สารบัญตำราเรียน 9 บท</div>
+      <input type="search" id="tocSearchInput" class="toc-search" placeholder="🔍 ค้นหาบทเรียน / หัวข้อ..." autocomplete="off">
+      <ul class="toc-list">
+        <li><a href="#front-matter" class="toc-link active">คำนำและข้อมูลรายวิชา (มคอ.3)</a></li>
+        <li><a href="#chaiyapruek-model" class="toc-link">กรอบชัยพฤกษ์โมเดล (8 รูปแบบ)</a></li>
+      </ul>
+
+      <div class="toc-part-label">ภาคที่ 1 ชีวภาพ (สัปดาห์ 1–7)</div>
+      <ul class="toc-list">
+        <li><a href="#ch1" class="toc-link">บทที่ 1 มาตรฐานห้องแล็บชีวภาพ ESPreL และ BSL-2</a></li>
+        <li><a href="#ch2" class="toc-link">บทที่ 2 การแยกประเภทและจัดเก็บอุปกรณ์ชีวภาพ</a></li>
+        <li><a href="#ch3" class="toc-link">บทที่ 3 การจัดเตรียมปฏิบัติการชีวภาพ ป.4–ม.3</a></li>
+      </ul>
+
+      <div class="toc-part-label">ภาคที่ 2 เคมีภัณฑ์ (สัปดาห์ 8–12)</div>
+      <ul class="toc-list">
+        <li><a href="#ch4" class="toc-link">บทที่ 4 เอกสารข้อมูลความปลอดภัย MSDS/SDS 16 หัวข้อ</a></li>
+        <li><a href="#ch5" class="toc-link">บทที่ 5 สัญลักษณ์และระดับอันตราย GHS และ NFPA 704</a></li>
+        <li><a href="#ch6" class="toc-link">บทที่ 6 การแยกเก็บสารเคมี ของเสีย และการปฐมพยาบาล</a></li>
+      </ul>
+
+      <div class="toc-part-label">ภาคที่ 3 ฟิสิกส์และกฎหมาย (สัปดาห์ 13–15)</div>
+      <ul class="toc-list">
+        <li><a href="#ch7" class="toc-link">บทที่ 7 ความปลอดภัยไฟฟ้า LOTO เลเซอร์ และความดันสูง</a></li>
+        <li><a href="#ch8" class="toc-link">บทที่ 8 คลังอุปกรณ์ฟิสิกส์และมาตรฐานแล็บโรงเรียนสากล</a></li>
+        <li><a href="#ch9" class="toc-link">บทที่ 9 กฎหมายที่เกี่ยวข้องกับห้องปฏิบัติการ</a></li>
+      </ul>
+
+      <div class="toc-part-label">เอกสารอ้างอิง</div>
+      <ul class="toc-list">
+        <li><a href="#references" class="toc-link">บรรณานุกรมและมาตรฐานอ้างอิง</a></li>
+      </ul>
+
+      <div class="toc-meta-box">
+        <strong>คะแนนแบบฝึกหัดท้ายบทสะสม</strong><br>
+        ทำถูกต้องแล้ว <span id="globalQuizScore">0</span> / <span id="globalQuizTotal">18</span> ข้อ<br>
+        Flash-Check ภารกิจ: <span id="globalFlashCount">0</span> / <span id="globalFlashTotal">6</span> (+30 XP/ข้อ)<br>
+        <span style="font-size:0.74rem;">หลักสูตร ค.บ.วิทยาศาสตร์ทั่วไป มรภ.รำไพพรรณี ภาคเรียนที่ 2/2569</span>
+      </div>
+    </aside>
+
+    <!-- Main Reading Area -->
+    <main class="book-main">
+      <div class="book-container">
+
+        <!-- COVER & FRONT MATTER -->
+        <section id="front-matter" class="book-cover-hero">
+          <div class="cover-kicker">MODERN ACADEMIC E-BOOK • TQF3 2/2569 • RBRU</div>
+          <h1 class="cover-title">การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</h1>
+          <div class="cover-subtitle">Science Laboratory Management According to International Standardization</div>
+          <p style="color:#e2e8f0;font-size:0.95rem;max-width:740px;">
+            ตำราเรียนอิเล็กทรอนิกส์และเอกสารประกอบการสอนฉบับสมบูรณ์ รายวิชา <strong>4123932</strong> หน่วยกิต 3(2-2-5)
+            สำหรับนักศึกษาระดับปริญญาตรี ชั้นปีที่ 3 หมู่เรียนที่ 1 สาขาวิชาวิทยาศาสตร์ทั่วไป คณะวิทยาศาสตร์และเทคโนโลยี
+            มหาวิทยาลัยราชภัฏรำไพพรรณี พัฒนาตามกรอบมาตรฐานคุณวุฒิระดับอุดมศึกษา พ.ศ. 2565 และคู่มือมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL
+          </p>
+          <div class="cover-meta-grid">
+            <div class="cover-meta-item">
+              <strong>ผู้รับผิดชอบรายวิชาและผู้สอน (สัปดาห์ 8–15)</strong>
+              ผศ.ดร.ชีวะ ทัศนา<br>
+              ห้องพัก 9219 • chewa.t@rbru.ac.th • 093-7422654
+            </div>
+            <div class="cover-meta-item">
+              <strong>อาจารย์ผู้สอนร่วม (สัปดาห์ 1–7)</strong>
+              ผศ.ดร.วิญญู ภักดี<br>
+              ห้องพัก 9411 • โทร. 089-9397190
+            </div>
+            <div class="cover-meta-item">
+              <strong>ตารางเรียนและสถานที่</strong>
+              อาคาร 9 ห้อง 9210 ศูนย์วิทยาศาสตร์<br>
+              วันจันทร์ 08.30–11.30 น. และ 12.30–15.30 น.
+            </div>
+          </div>
+          <div style="margin-top:1.2rem; padding:1rem 1.2rem; border-radius:12px; background:rgba(15,23,42,0.72); border:1px solid rgba(245,158,11,0.45); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="display:flex; align-items:center; gap:0.9rem;">
+              <img src="../latex_textbook/figures/cover_front_1800x2700.png" alt="ปกตำรา B5 XeLaTeX" style="width:54px; height:81px; object-fit:cover; border-radius:6px; border:1px solid rgba(245,158,11,0.6);">
+              <div>
+                <div style="font-weight:700; color:#fbbf24; font-size:0.95rem;">📘 ตำราฉบับพิมพ์ Academic B5 (XeLaTeX ระดับ รศ. • 10 บท + ภาคผนวก ก–ค • 151 หน้า)</div>
+                <div style="font-size:0.82rem; color:#cbd5e1;">ผู้เขียนร่วม ผศ.ดร.ชีวะ ทัศนา &amp; ผศ.ดร.วิญญู ภักดี • พร้อมแผนบริหารการสอน ภาคผนวก ก–ค บรรณานุกรม APA 7th อภิธานศัพท์ และ MakeIndex</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a href="../latex_textbook/InterLab2027_AssocProf_Textbook_B5.pdf" target="_blank" class="btn-nav btn-primary" style="text-decoration:none;">📥 ดาวน์โหลด PDF (B5)</a>
+              <a href="../latex_textbook/figures/cover_front_1800x2700.png" target="_blank" class="btn-nav" style="text-decoration:none;">🖼️ หน้าปก 1800×2700</a>
+              <a href="../latex_textbook/PEER_REVIEW_EVALUATION_CRITERIA.md" target="_blank" class="btn-nav" style="text-decoration:none;">📋 เกณฑ์ Peer Review ก.พ.อ.</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- COURSE OVERVIEW & CLO MATRIX -->
+        <section class="chapter-section" style="page-break-before: auto; break-before: auto;">
+          <h2 style="margin-top:0;">คำอธิบายรายวิชาและผลลัพธ์การเรียนรู้ตาม มคอ.3</h2>
+          <p>
+            รายวิชา <strong>4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</strong> มุ่งสร้างสมรรถนะครูวิทยาศาสตร์ยุคใหม่ให้รู้หลักการเรียกชื่ออุปกรณ์และสารเคมี วิธีการใช้อย่างถูกต้องปลอดภัยตามเอกสารข้อมูลความปลอดภัย (MSDS/SDS) ความหมายของสัญลักษณ์และระดับอันตรายของสารเคมี การจัดการสารเคมีทั้งด้านการแยกประเภทหมวดหมู่ การจัดเก็บ และการกำจัดของเสีย ตลอดจนการแยกประเภทและจัดเก็บอุปกรณ์ทางวิทยาศาสตร์เพื่อบริหารจัดการห้องปฏิบัติการในโรงเรียนตามหลักปฏิบัติสากล สามารถจัดเตรียมห้องปฏิบัติการและใช้อุปกรณ์เพื่อจัดกิจกรรมปฏิบัติการสำหรับนักเรียนผ่านกระบวนการทางวิทยาศาสตร์ตามสาระการเรียนรู้ระดับประถมศึกษาและมัธยมศึกษาตอนต้นของหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน
+          </p>
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 0.1 โครงสร้างผลลัพธ์การเรียนรู้รายวิชา (CLO) และผลลัพธ์การเรียนรู้ย่อย (Sub-CLO) ตาม มคอ.3 ภาคเรียนที่ 2/2569</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:16%;">รหัส</th>
+                  <th style="width:54%;">คำอธิบายผลลัพธ์การเรียนรู้</th>
+                  <th style="width:30%;">เกณฑ์การผ่าน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CLO 1</strong></td>
+                  <td>มีทักษะการปฏิบัติการวิทยาศาสตร์ และใช้ห้องปฏิบัติการวิทยาศาสตร์ตามหลักปฏิบัติสากลและมาตรฐานความปลอดภัยห้องปฏิบัติการ (ESPReL)</td>
+                  <td>ผ่านการประเมินการปฏิบัติไม่น้อยกว่าร้อยละ 80</td>
+                </tr>
+                <tr>
+                  <td><strong>Sub-CLO 1.1</strong></td>
+                  <td>สามารถจัดเตรียมห้องปฏิบัติการและอุปกรณ์เพื่อการจัดการเรียนการสอนวิทยาศาสตร์ตามมาตรฐานความปลอดภัยของห้องปฏิบัติการสากล</td>
+                  <td>ประเมินการปฏิบัติไม่น้อยกว่าร้อยละ 80</td>
+                </tr>
+                <tr>
+                  <td><strong>Sub-CLO 1.2</strong></td>
+                  <td>ปฏิบัติตนให้เกิดความปลอดภัยและทราบแนวปฏิบัติในการป้องกันอันตรายขณะใช้ห้องปฏิบัติการวิทยาศาสตร์</td>
+                  <td>ประเมินการปฏิบัติไม่น้อยกว่าร้อยละ 80</td>
+                </tr>
+                <tr>
+                  <td><strong>Sub-CLO 1.3</strong></td>
+                  <td>ใช้เครื่องมือวิทยาศาสตร์ และจัดระบบหมวดหมู่ของสารเคมี อุปกรณ์ และของเสียในห้องปฏิบัติการวิทยาศาสตร์ได้</td>
+                  <td>ประเมินการปฏิบัติไม่น้อยกว่าร้อยละ 80</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RBRU CHAIYAPHRUEK MODEL (8 ACTIVE LEARNING MODELS) -->
+        <section id="chaiyapruek-model" class="chapter-section" style="page-break-before: auto; break-before: auto;">
+          <div class="chapter-banner" style="border-left-color:#f59e0b; border-right-color:#10b981;">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge" style="color:#fbbf24;">RBRU PEDAGOGICAL FRAMEWORK • ACTIVE LEARNING</span>
+              <span class="chapter-week-pill">หน่วยกิต 3(2-2-5) • บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.</span>
+            </div>
+            <h1 class="chapter-title">กรอบการจัดการเรียนรู้ตามชัยพฤกษ์โมเดล (RBRU Chaiyaphruek Model)</h1>
+            <div class="chapter-en-title">Student-Centered Active Learning Architecture (4 Lecture-Based + 4 Practice-Based Models)</div>
+          </div>
+
+          <p>
+            <strong>ชัยพฤกษ์โมเดล (Chaiyaphruek Model)</strong> คือนวัตกรรมการจัดการเรียนรู้โดยเน้นผู้เรียนเป็นสำคัญ (Student-Centered Learning) ที่พัฒนาขึ้นจากการถอดบทเรียนการสอนของคณาจารย์มหาวิทยาลัยราชภัฏรำไพพรรณี ประกอบด้วย <strong>8 รูปแบบการสอนย่อย</strong> แบ่งเป็นกลุ่มรายวิชาบรรยาย 4 รูปแบบ และกลุ่มรายวิชาปฏิบัติ 4 รูปแบบ สำหรับรายวิชา <strong>4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล 3(2-2-5)</strong> ได้บูรณาการทั้ง 8 รูปแบบเข้ากับภาคบรรยาย (2 ชั่วโมง) ภาคปฏิบัติการจริงและห้องปฏิบัติการเสมือนจริง 2D/3D/AR (2 ชั่วโมง) และการสร้างชิ้นงานชุดกล่องปฏิบัติการวิทยาศาสตร์ขยายผลสู่โรงเรียนเครือข่ายในจังหวัดจันทบุรี
+          </p>
+
+          <!-- INLINE SVG 0.1: RBRU Chaiyaphruek Model 8-Model Architecture for 4123932 -->
+          <div class="figure-card">
+            <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังกรอบการจัดการเรียนรู้ชัยพฤกษ์โมเดล 8 รูปแบบสำหรับรายวิชา 4123932">
+              <defs>
+                <linearGradient id="chpGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="760" height="270" rx="14" fill="#0f172a"/>
+              <text x="380" y="26" text-anchor="middle" fill="#fbbf24" font-family="Chakra Petch, sans-serif" font-size="15" font-weight="700">สถาปัตยกรรมชัยพฤกษ์โมเดล (RBRU Chaiyaphruek Model) รายวิชา 4123932 — 3(2-2-5)</text>
+
+              <!-- Left Column: 4 Lecture Models (2h) -->
+              <rect x="20" y="42" width="248" height="208" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="144" y="64" text-anchor="middle" fill="#38bdf8" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">ภาคบรรยาย 2 ชม. (4 รูปแบบ)</text>
+              <rect x="34" y="76" width="220" height="34" rx="6" fill="#0f172a" stroke="#0284c7"/><text x="144" y="97" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">1. Infinity Knowledge (IK) Model</text>
+              <rect x="34" y="118" width="220" height="34" rx="6" fill="#0f172a" stroke="#0284c7"/><text x="144" y="139" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">2. แคะ คิด ค้น คาย ครบ Model</text>
+              <rect x="34" y="160" width="220" height="34" rx="6" fill="#0f172a" stroke="#0284c7"/><text x="144" y="181" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">3. สุย Model (อภิปรายสองทาง)</text>
+              <rect x="34" y="202" width="220" height="34" rx="6" fill="#0f172a" stroke="#0284c7"/><text x="144" y="223" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">4. 5B Model (Bright–Beauty)</text>
+
+              <!-- Center Hub: KDA + 5P 1C Bridge -->
+              <line x1="268" y1="146" x2="298" y2="146" stroke="#fbbf24" stroke-width="2.5"/>
+              <line x1="462" y1="146" x2="492" y2="146" stroke="#fbbf24" stroke-width="2.5"/>
+              <rect x="298" y="64" width="164" height="164" rx="14" fill="url(#chpGrad)" stroke="#fde68a" stroke-width="2"/>
+              <text x="380" y="92" text-anchor="middle" fill="#0f172a" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">KDA + 5P 1C</text>
+              <text x="380" y="114" text-anchor="middle" fill="#1e293b" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">Know → สังเคราะห์ทฤษฎี</text>
+              <text x="380" y="136" text-anchor="middle" fill="#1e293b" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">Drills → 2D/3D/AR Lab</text>
+              <text x="380" y="158" text-anchor="middle" fill="#1e293b" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">Action → ปฏิบัติการจริง</text>
+              <rect x="312" y="174" width="136" height="40" rx="8" fill="#0f172a"/>
+              <text x="380" y="191" text-anchor="middle" fill="#34d399" font-family="Sarabun, sans-serif" font-size="11" font-weight="700">เกณฑ์ผ่าน CLO ≥ 80%</text>
+              <text x="380" y="206" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="10">Lab Kit สู่โรงเรียนจันทบุรี</text>
+
+              <!-- Right Column: 4 Practice Models (2h) -->
+              <rect x="492" y="42" width="248" height="208" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+              <text x="616" y="64" text-anchor="middle" fill="#34d399" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">ภาคปฏิบัติ 2 ชม. (4 รูปแบบ)</text>
+              <rect x="506" y="76" width="220" height="34" rx="6" fill="#0f172a" stroke="#059669"/><text x="616" y="97" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">5. PPP+P และการสื่อสารสองทาง</text>
+              <rect x="506" y="118" width="220" height="34" rx="6" fill="#0f172a" stroke="#059669"/><text x="616" y="139" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">6. KDA Model (Know–Drills–Action)</text>
+              <rect x="506" y="160" width="220" height="34" rx="6" fill="#0f172a" stroke="#059669"/><text x="616" y="181" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">7. PC Model (5P 1C Coaching)</text>
+              <rect x="506" y="202" width="220" height="34" rx="6" fill="#0f172a" stroke="#059669"/><text x="616" y="223" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="600">8. Share Identity Model (Peer Review)</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 0.1 แผนผังการบูรณาการชัยพฤกษ์โมเดลทั้ง 8 รูปแบบ (4 บรรยาย + 4 ปฏิบัติ) เข้ากับโครงสร้างรายวิชา 4123932 หน่วยกิต 3(2-2-5)</div>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 0.2 การจับคู่ชัยพฤกษ์โมเดลทั้ง 8 รูปแบบกับบทเรียน กิจกรรมปฏิบัติการ และผลลัพธ์การเรียนรู้รายวิชา 4123932</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:14%;">กลุ่ม / ลำดับ</th>
+                  <th style="width:22%;">ชื่อรูปแบบการสอน</th>
+                  <th style="width:36%;">กลไกการเรียนรู้และการประยุกต์ในวิชา 4123932</th>
+                  <th style="width:28%;">บทเรียนและ CLO ที่รองรับ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>บรรยาย 1</strong></td>
+                  <td><strong>Infinity Knowledge (IK) Model</strong></td>
+                  <td>สืบค้นและเชื่อมโยงองค์ความรู้มาตรฐานสากล (ESPReL, GHS Rev.10, WHO BSL-2) ผ่านตำราและแหล่งเรียนรู้ออนไลน์</td>
+                  <td>บทที่ 1, 4, 5 (CLO 1, Sub-CLO 1.2)</td>
+                </tr>
+                <tr>
+                  <td><strong>บรรยาย 2</strong></td>
+                  <td><strong>แคะ คิด ค้น คาย ครบ Model</strong></td>
+                  <td>5 ขั้นตอนวิเคราะห์กรณีศึกษาอุบัติเหตุในห้องปฏิบัติการ (แคะปัญหา → คิดเชื่อมโยง → ค้น SDS/กฎหมาย → คายอภิปราย → สรุปครบ)</td>
+                  <td>กรณีศึกษาทุกบท 1–9 (Sub-CLO 1.2)</td>
+                </tr>
+                <tr>
+                  <td><strong>บรรยาย 3</strong></td>
+                  <td><strong>สุย Model</strong></td>
+                  <td>พูดคุยแลกเปลี่ยนและสื่อสารสองทางเชิงลึกด้านกฎหมายวัตถุอันตราย หน้าที่ความระมัดระวังของครู (Duty of Care) และจรรยาบรรณ</td>
+                  <td>บทที่ 9 กฎหมายห้องแล็บ (CLO 1)</td>
+                </tr>
+                <tr>
+                  <td><strong>บรรยาย 4</strong></td>
+                  <td><strong>5B Model</strong></td>
+                  <td>ขับเคลื่อน <em>Bright, Brain, Bring, Best, Beauty</em> ตามวงจร PDCA เพื่อออกแบบและขยายผลนวัตกรรมห้องแล็บสู่โรงเรียนท้องถิ่น</td>
+                  <td>บทที่ 3, 8 และโครงงาน Lab Kit (Sub-CLO 1.1)</td>
+                </tr>
+                <tr>
+                  <td><strong>ปฏิบัติ 5</strong></td>
+                  <td><strong>PPP+P และการสื่อสารสองทาง</strong></td>
+                  <td>ฝึกปฏิบัติทีละขั้นพร้อมผลป้อนกลับทันทีในงานที่มีความเสี่ยงสูง เช่น การเจือจางกรด ตู้ดูดควัน และขั้นตอนล็อก LOTO</td>
+                  <td>บทที่ 6, 7 ปฏิบัติการเคมี-ไฟฟ้า (Sub-CLO 1.2)</td>
+                </tr>
+                <tr>
+                  <td><strong>ปฏิบัติ 6</strong></td>
+                  <td><strong>KDA Model</strong></td>
+                  <td><strong>Know</strong> ศึกษาหลักการ → <strong>Drills</strong> ฝึกซ้ำผ่านห้องแล็บเสมือนจริง 2D/3D/AR → <strong>Action</strong> ลงมือปฏิบัติจริงในห้องแล็บ 9210</td>
+                  <td>บทที่ 1–7 ทุกฐานปฏิบัติการ (CLO 1, Sub-CLO 1.3)</td>
+                </tr>
+                <tr>
+                  <td><strong>ปฏิบัติ 7</strong></td>
+                  <td><strong>PC Model (5P 1C)</strong></td>
+                  <td><strong>5P</strong> (Prepare–Propose–Plan–Practice–Presentation) ผสาน <strong>1C</strong> (Continuous Coaching) ในการสร้างชุดกล่องทดลอง ป.4–ม.3</td>
+                  <td>บทที่ 3, 8 และคู่มือพกพา (Sub-CLO 1.1, 1.3)</td>
+                </tr>
+                <tr>
+                  <td><strong>ปฏิบัติ 8</strong></td>
+                  <td><strong>Share Identity Model</strong></td>
+                  <td>สร้างอัตลักษณ์ครูวิทยาศาสตร์มืออาชีพผ่านการทำงานเป็นทีม การตรวจประเมินความปลอดภัยร่วมกัน และการวิพากษ์ผลงาน (Peer Review)</td>
+                  <td>การนำเสนอและตรวจประเมินห้องแล็บ (CLO 1)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <div class="tip-box-title">การเชื่อมโยงชัยพฤกษ์โมเดลกับระบบนิเวศดิจิทัล InterLab 2027 และโรงเรียนเครือข่ายจังหวัดจันทบุรี</div>
+            <p style="margin-bottom:0;">
+              ผู้เรียนใช้ตำราเล่มนี้ในขั้น <strong>Know</strong> ฝึกทักษะความปลอดภัยผ่านห้องปฏิบัติการเสมือนจริง 2D/3D/AR และเกม ChemSafe ในขั้น <strong>Drills</strong> ก่อนเข้าปฏิบัติจริงในห้อง 9210 ในขั้น <strong>Action</strong> จากนั้นบูรณาการ <strong>5B Model</strong> และ <strong>PC Model (5P 1C)</strong> ผลิตชุดกล่องปฏิบัติการวิทยาศาสตร์ (Science Lab Kit) และคู่มือปฏิบัติการพกพาที่มีเกณฑ์ผ่านการประเมินไม่น้อยกว่าร้อยละ 80 เพื่อนำไปใช้จริงในโรงเรียนเครือข่ายจังหวัดจันทบุรีและภาคตะวันออก
+            </p>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             PART 1 (WEEKS 1–7) BIOLOGICAL LABORATORY MANAGEMENT
+             ============================================================ -->
+        <div class="part-divider">
+          <div class="part-divider-kicker">ภาคที่ 1 • สัปดาห์ที่ 1–7 • อาจารย์ผู้สอน ผศ.ดร.วิญญู ภักดี</div>
+          <h2>การจัดการห้องปฏิบัติการวิทยาศาสตร์ชีวภาพ</h2>
+          <p>ครอบคลุมมาตรฐานความปลอดภัย ESPreL และ BSL-2 การแยกประเภทและบำรุงรักษาอุปกรณ์ชีวภาพ และการจัดเตรียมปฏิบัติการสำหรับ ป.4–ป.6 และ ม.1–ม.3</p>
+        </div>
+
+        <!-- ==================== CHAPTER 1 ==================== -->
+        <article id="ch1" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 01 • PART 1 BIOLOGICAL LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 1–2 • ผศ.ดร.วิญญู ภักดี</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 1 การจัดการห้องปฏิบัติการวิทยาศาสตร์ชีวภาพและมาตรฐานความปลอดภัยสากล</h1>
+            <div class="chapter-en-title">Biological Laboratory Management, ESPreL Standard, and Biosafety Levels (BSL-1 to BSL-4)</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>CLO 1 / Sub-CLO 1.2</strong> อธิบายองค์ประกอบทั้ง 7 ด้านของมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL และประยุกต์ใช้ในบริบทห้องปฏิบัติการโรงเรียนได้</li>
+              <li><strong>Sub-CLO 1.1</strong> จำแนกระดับความปลอดภัยทางชีวภาพ (BSL-1 ถึง BSL-4) และเลือกใช้ตู้ชีวนิรภัย (BSC) ได้อย่างเหมาะสมกับชนิดของเชื้อจุลินทรีย์</li>
+            </ul>
+          </div>
+
+          <h2>1.1 แนวคิดการจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</h2>
+          <p>
+            ห้องปฏิบัติการวิทยาศาสตร์มิใช่เพียงพื้นที่วางโต๊ะทดลองและตู้เก็บเครื่องแก้ว แต่เป็นระบบนิเวศการเรียนรู้ที่ต้องควบคุมความเสี่ยงด้านกายภาพ เคมี และชีวภาพควบคู่กันอย่างเป็นระบบ การบริหารจัดการห้องปฏิบัติการในสถานศึกษาต้องอาศัยแนวทางมาตรฐานสากลเพื่อให้ผู้เรียนและบุคลากรสามารถทำการทดลองได้อย่างปลอดภัย ถูกต้องตามหลักวิชาการ และลดผลกระทบต่อสิ่งแวดล้อม
+          </p>
+          <p>
+            ในประเทศไทย สำนักงานการวิจัยแห่งชาติ (วช.) ร่วมกับจุฬาลงกรณ์มหาวิทยาลัยได้พัฒนาโครงการยกระดับมาตรฐานความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย หรือ <strong>ESPReL</strong> (Enhancement of Safety Practice of Research Laboratory in Thailand) ซึ่งวางกรอบการตรวจประเมินความพร้อมของห้องปฏิบัติการออกเป็น 7 องค์ประกอบหลัก การนำกรอบดังกล่าวมาปรับใช้กับห้องปฏิบัติการโรงเรียนช่วยให้ครูวิทยาศาสตร์สามารถตรวจสอบจุดเสี่ยงและวางแผนปรับปรุงพื้นที่ได้อย่างเป็นรูปธรรม
+          </p>
+
+          <!-- INLINE SVG 1.1: ESPreL 7 Elements -->
+          <div class="figure-card">
+            <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL 7 องค์ประกอบ">
+              <defs>
+                <linearGradient id="esprelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="760" height="360" rx="14" fill="#0f172a"/>
+              <!-- Center Hub -->
+              <circle cx="380" cy="180" r="64" fill="url(#esprelGrad)" stroke="#38bdf8" stroke-width="3"/>
+              <text x="380" y="172" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="18" font-weight="700">ESPReL</text>
+              <text x="380" y="194" text-anchor="middle" fill="#e0f2fe" font-family="Sarabun, sans-serif" font-size="13">7 องค์ประกอบ</text>
+
+              <!-- Spokes & Nodes -->
+              <!-- 1 Top -->
+              <line x1="380" y1="116" x2="380" y2="62" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="255" y="18" width="250" height="44" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="380" y="38" text-anchor="middle" fill="#38bdf8" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">1. การบริหารระบบการจัดการด้านความปลอดภัย</text>
+              <text x="380" y="54" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">โครงสร้างคณะกรรมการ แผนงาน และนโยบาย</text>
+
+              <!-- 2 Top-Right -->
+              <line x1="436" y1="148" x2="515" y2="105" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="515" y="76" width="225" height="48" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+              <text x="627" y="96" text-anchor="middle" fill="#34d399" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">2. ระบบการจัดการสารเคมี</text>
+              <text x="627" y="113" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">คลังสาร บัญชี SDS การจัดเก็บ และฉลาก</text>
+
+              <!-- 3 Bottom-Right -->
+              <line x1="438" y1="206" x2="515" y2="232" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="515" y="206" width="225" height="48" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="627" y="226" text-anchor="middle" fill="#fbbf24" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">3. ระบบการจัดการของเสีย</text>
+              <text x="627" y="243" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">การคัดแยก ภาชนะรองรับ และการกำจัด</text>
+
+              <!-- 4 Bottom-Right-Low -->
+              <line x1="412" y1="236" x2="455" y2="294" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="400" y="294" width="240" height="48" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="1.8"/>
+              <text x="520" y="314" text-anchor="middle" fill="#fb7185" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">4. ลักษณะทางกายภาพและอุปกรณ์</text>
+              <text x="520" y="331" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">ทางออกฉุกเฉิน อ่างล้างตา และตู้ดูดควัน</text>
+
+              <!-- 5 Bottom-Left-Low -->
+              <line x1="348" y1="236" x2="305" y2="294" stroke="#a855f7" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="120" y="294" width="240" height="48" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+              <text x="240" y="314" text-anchor="middle" fill="#c084fc" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">5. ระบบป้องกันและแก้ไขภัยอันตราย</text>
+              <text x="240" y="331" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">แผนระงับเหตุอัคคีภัย สารหกรั่วไหล และ PPE</text>
+
+              <!-- 6 Bottom-Left -->
+              <line x1="322" y1="206" x2="245" y2="232" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="20" y="206" width="225" height="48" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="1.8"/>
+              <text x="132" y="226" text-anchor="middle" fill="#22d3ee" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">6. การให้ความรู้พื้นฐานความปลอดภัย</text>
+              <text x="132" y="243" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">การอบรมผู้เรียนก่อนเข้าปฏิบัติการ</text>
+
+              <!-- 7 Top-Left -->
+              <line x1="324" y1="148" x2="245" y2="105" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="20" y="76" width="225" height="48" rx="10" fill="#1e293b" stroke="#ec4899" stroke-width="1.8"/>
+              <text x="132" y="96" text-anchor="middle" fill="#f472b6" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">7. การจัดการข้อมูลและเอกสาร</text>
+              <text x="132" y="113" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">คู่มือปฏิบัติงาน บันทึกอุบัติเหตุ และตรวจติดตาม</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 1.1 แผนผังโครงสร้างมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPReL ทั้ง 7 องค์ประกอบ</div>
+          </div>
+
+          <h2>1.2 ระดับความปลอดภัยทางชีวภาพ (Biosafety Levels)</h2>
+          <p>
+            ห้องปฏิบัติการชีววิทยาและจุลชีววิทยามีความเสี่ยงเฉพาะจากเชื้อจุลินทรีย์ สารคัดหลั่ง ตัวอย่างพืชและสัตว์ รวมถึงสารเคมีที่ใช้ย้อมสีและดองตัวอย่าง องค์การอนามัยโลก (WHO) และศูนย์ควบคุมโรคสหรัฐอเมริกา (CDC) แบ่งระดับความปลอดภัยทางชีวภาพออกเป็น 4 ระดับ ตามความรุนแรงของเชื้อและวิธีการแพร่กระจาย
+          </p>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 1.1 การจำแนกระดับความปลอดภัยทางชีวภาพ (BSL-1 ถึง BSL-4) และข้อกำหนดด้านวิศวกรรม</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:12%;">ระดับ</th>
+                  <th style="width:28%;">ตัวอย่างเชื้อจุลินทรีย์</th>
+                  <th style="width:32%;">ข้อกำหนดการปฏิบัติและอุปกรณ์</th>
+                  <th style="width:28%;">บริบทการใช้งาน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BSL-1</strong></td>
+                  <td><em>E. coli</em> สายพันธุ์ไม่ก่อโรค (K-12), <em>Bacillus subtilis</em>, ยีสต์ทำขนมปัง</td>
+                  <td>ปฏิบัติการบนโต๊ะเปิด ล้างมือก่อนและหลังทำแล็บ สวมเสื้อกาวน์และถุงมือ</td>
+                  <td>ห้องปฏิบัติการชีววิทยาในโรงเรียนมัธยมศึกษาและปริญญาตรีพื้นฐาน</td>
+                </tr>
+                <tr>
+                  <td><strong>BSL-2</strong></td>
+                  <td><em>Staphylococcus aureus</em>, <em>Salmonella</em> spp., ตัวอย่างเลือดมนุษย์</td>
+                  <td>จำกัดสิทธิ์เข้าออก ติดป้าย Biohazard ใช้ตู้ชีวนิรภัย BSC Class II และหม้อนึ่ง Autoclave</td>
+                  <td>ห้องปฏิบัติการจุลชีววิทยามหาวิทยาลัย และโรงพยาบาลทั่วไป</td>
+                </tr>
+                <tr>
+                  <td><strong>BSL-3</strong></td>
+                  <td><em>Mycobacterium tuberculosis</em>, ไวรัสไข้หวัดนก H5N1</td>
+                  <td>ห้องความดันลบ ระบบกรอง HEPA สองชั้น ทำงานใน BSC ตลอดเวลา สวมหน้ากากกรองอนุภาค</td>
+                  <td>ศูนย์วิจัยโรคติดต่ออันตรายระดับประเทศ</td>
+                </tr>
+                <tr>
+                  <td><strong>BSL-4</strong></td>
+                  <td>ไวรัสอีโบลา (Ebola), ไวรัสมาร์บวร์ก (Marburg)</td>
+                  <td>ชุดป้องกันแรงดันบวกทั้งตัว (Positive Pressure Suit) อาบน้ำฆ่าเชื้อก่อนออก</td>
+                  <td>ห้องปฏิบัติการควบคุมสูงสุดระดับนานาชาติ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>1.3 หลักการทำงานของตู้ชีวนิรภัย (Biological Safety Cabinet Class II)</h2>
+          <p>
+            ตู้ชีวนิรภัย (BSC Class II Type A2) แตกต่างจากตู้ปลอดเชื้อแบบลมเป่าแนวนอน (Laminar Flow Hood) อย่างสิ้นเชิง ตู้ Laminar Flow ปกป้องเฉพาะชิ้นงานแต่เป่าลมเข้าหาหน้าผู้ปฏิบัติงาน จึงห้ามใช้กับเชื้อก่อโรค ส่วนตู้ BSC Class II ใช้ม่านอากาศด้านหน้า (Inflow Air Curtain) ดูดอากาศเข้าผ่านตะแกรงหน้าและส่งผ่านแผ่นกรอง <strong>HEPA Filter</strong> (High-Efficiency Particulate Air) ที่ดักจับอนุภาคขนาด 0.3 ไมโครเมตรได้ไม่น้อยกว่าร้อยละ 99.97 จึงปกป้องได้พร้อมกันทั้งผู้ปฏิบัติงาน ตัวอย่างชีวภาพ และสิ่งแวดล้อมภายนอก
+          </p>
+
+          <div class="flash-check-card" data-flash="fc1">
+            <div class="flash-check-head">
+              <span class="flash-check-badge">⚡ BITE-SIZED MISSION #1 • +30 XP</span>
+              <button type="button" class="flash-check-btn no-print">เปิดเฉลย Flash-Check ▾</button>
+            </div>
+            <div><strong>ภารกิจท้าคิด:</strong> ทำไมห้ามนำเชื้อแบคทีเรียก่อโรคระดับ BSL-2 เข้าไปเขี่ยเชื้อในตู้ <em>Horizontal Laminar Flow Hood</em>?</div>
+            <div class="flash-check-answer">
+              <strong>เฉลย:</strong> เพราะตู้ Horizontal Laminar Flow เป่าลมจากด้านหลังผ่านตัวอย่างออกมา <strong>ปะทะใบหน้าผู้ปฏิบัติงานโดยตรง</strong> ไม่ได้ดูดอากาศลงตะแกรงหน้าและไม่กรองอากาศเสียก่อนปล่อยออก จึงต้องใช้ <strong>BSC Class II</strong> ที่มีม่านอากาศด้านหน้าและแผ่นกรอง HEPA 99.97% เท่านั้น
+            </div>
+          </div>
+
+          <!-- INLINE SVG 1.2: BSC Class II Airflow -->
+          <div class="figure-card">
+            <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพการไหลเวียนอากาศในตู้ชีวนิรภัย BSC Class II">
+              <rect x="0" y="0" width="720" height="320" rx="14" fill="#0f172a"/>
+              <!-- Cabinet Outer Frame -->
+              <rect x="170" y="25" width="380" height="270" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Exhaust HEPA -->
+              <rect x="305" y="33" width="110" height="24" rx="4" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+              <text x="360" y="49" text-anchor="middle" fill="#ecfdf5" font-family="Sarabun, sans-serif" font-size="11" font-weight="700">Exhaust HEPA (30%)</text>
+              <!-- Exhaust Arrow -->
+              <path d="M360 33 L360 10" stroke="#34d399" stroke-width="3" marker-end="url(#arrGreen)"/>
+              <defs>
+                <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#34d399"/>
+                </marker>
+                <marker id="arrCyan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+                </marker>
+                <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/>
+                </marker>
+              </defs>
+
+              <!-- Supply HEPA -->
+              <rect x="200" y="88" width="320" height="24" rx="4" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="360" y="104" text-anchor="middle" fill="#f0f9ff" font-family="Sarabun, sans-serif" font-size="12" font-weight="700">Downflow Supply HEPA Filter (70% Recirculated)</text>
+
+              <!-- Work Chamber -->
+              <rect x="200" y="116" width="320" height="122" fill="#0b1324" stroke="#334155" stroke-width="1.5"/>
+              <!-- Downflow Clean Air Arrows -->
+              <line x1="250" y1="122" x2="250" y2="215" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrCyan)"/>
+              <line x1="360" y1="122" x2="360" y2="215" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrCyan)"/>
+              <line x1="470" y1="122" x2="470" y2="215" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrCyan)"/>
+
+              <!-- Sash Glass -->
+              <rect x="170" y="116" width="12" height="84" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="1.5"/>
+              <text x="95" y="160" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="12" font-weight="700">กระจกบานเลื่อน</text>
+              <text x="95" y="176" text-anchor="middle" fill="#94a3b8" font-family="Sarabun, sans-serif" font-size="11">(Sash สูง 20 ซม.)</text>
+
+              <!-- Front Inflow Curtain -->
+              <path d="M125 224 L208 224 L208 265" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrAmber)"/>
+              <text x="88" y="218" text-anchor="middle" fill="#fbbf24" font-family="Sarabun, sans-serif" font-size="12" font-weight="700">Inflow Air</text>
+              <text x="88" y="234" text-anchor="middle" fill="#fde68a" font-family="Sarabun, sans-serif" font-size="10">ม่านลมป้องกันผู้ปฏิบัติงาน</text>
+
+              <!-- Work Surface & Under Plenum -->
+              <line x1="200" y1="238" x2="520" y2="238" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 4"/>
+              <text x="360" y="258" text-anchor="middle" fill="#94a3b8" font-family="Sarabun, sans-serif" font-size="11">ช่องดูดลมใต้พื้นโต๊ะ (Contaminated Plenum)</text>
+
+              <!-- Rear Duct Return -->
+              <path d="M510 265 L534 265 L534 68 L440 68" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+
+              <!-- Legend Right -->
+              <rect x="572" y="96" width="132" height="128" rx="8" fill="#111827" stroke="#334155"/>
+              <text x="584" y="118" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="12" font-weight="700">สัญลักษณ์ทิศทางลม</text>
+              <line x1="584" y1="138" x2="610" y2="138" stroke="#38bdf8" stroke-width="3"/>
+              <text x="618" y="142" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">ลมสะอาดปลอดเชื้อ</text>
+              <line x1="584" y1="166" x2="610" y2="166" stroke="#f59e0b" stroke-width="3"/>
+              <text x="618" y="170" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">ลมปนเปื้อนดูดกลับ</text>
+              <line x1="584" y1="194" x2="610" y2="194" stroke="#34d399" stroke-width="3"/>
+              <text x="618" y="198" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">ลมกรองผ่าน HEPA</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 1.2 แผนภาพระบบการไหลเวียนอากาศแบบหมุนเวียน 70% และระบายทิ้ง 30% ในตู้ชีวนิรภัย BSC Class II Type A2</div>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 1.1 การใช้ตะเกียงแอลกอฮอล์ภายในตู้ชีวนิรภัย BSC Class II</div>
+            <p>
+              <strong>สถานการณ์</strong> นักศึกษาฝึกสอนรายหนึ่งจุดตะเกียงแอลกอฮอล์เพื่อลนไฟห่วงเขี่ยเชื้อภายในตู้ BSC Class II ขณะเปิดระบบพัดลมดูดอากาศ ปรากฏว่าเกิดความร้อนสะสมและไอแอลกอฮอล์หมุนเวียนกลับเข้าสู่แผ่นกรอง HEPA
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>การวิเคราะห์และแนวทางแก้ไขตามมาตรฐานสากล</strong> ห้ามใช้เปลวไฟเปิดภายในตู้ BSC เพราะความร้อนทำลายโครงสร้างการไหลแบบราบเรียบ (Laminar Downflow) และไอระเหยไวไฟที่หมุนเวียน 70% อาจเกิดการระเบิดภายในท่อลม แนวทางที่ถูกต้องคือใช้เครื่องฆ่าเชื้อด้วยความร้อนอินฟราเรด (Micro-incinerator) หรือห่วงเขี่ยเชื้อพลาสติกแบบใช้ครั้งเดียวทิ้ง
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="1">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 1</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="1" data-explain="มาตรฐาน ESPReL แบ่งการประเมินออกเป็น 7 องค์ประกอบหลัก ครอบคลุมตั้งแต่ระบบบริหารจัดการไปจนถึงระบบข้อมูลและเอกสาร">
+              <div class="quiz-q-text">1. มาตรฐานความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย (ESPReL) ประกอบด้วยองค์ประกอบหลักกี่ด้าน</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. 5 องค์ประกอบ</button>
+                <button class="quiz-opt" data-idx="1">ข. 7 องค์ประกอบ</button>
+                <button class="quiz-opt" data-idx="2">ค. 9 องค์ประกอบ</button>
+                <button class="quiz-opt" data-idx="3">ง. 12 องค์ประกอบ</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="2" data-explain="ตู้ BSC Class II Type A2 มีม่านลมด้านหน้าและแผ่นกรอง HEPA จึงปกป้องทั้งผู้ปฏิบัติงาน ตัวอย่างชีวภาพ และสิ่งแวดล้อม">
+              <div class="quiz-q-text">2. ข้อใดกล่าวถูกต้องเกี่ยวกับตู้ชีวนิรภัย BSC Class II</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. ปกป้องเฉพาะชิ้นงานแต่ไม่ปกป้องผู้ปฏิบัติงาน</button>
+                <button class="quiz-opt" data-idx="1">ข. ควรจุดตะเกียงแอลกอฮอล์ภายในตู้ตลอดเวลาเพื่อฆ่าเชื้อ</button>
+                <button class="quiz-opt" data-idx="2">ค. ปกป้องได้ทั้งผู้ปฏิบัติงาน ตัวอย่างชีวภาพ และสิ่งแวดล้อมด้วยแผ่นกรอง HEPA</button>
+                <button class="quiz-opt" data-idx="3">ง. ใช้สำหรับระบายไอระเหยกรดกัดกร่อนเข้มข้นแทนตู้ดูดควันเคมี</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== CHAPTER 2 ==================== -->
+        <article id="ch2" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 02 • PART 1 BIOLOGICAL LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 3–4 • ผศ.ดร.วิญญู ภักดี</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 2 การแยกประเภท การจัดเก็บ และการบำรุงรักษาอุปกรณ์ชีวภาพ</h1>
+            <div class="chapter-en-title">Classification, Storage, and Maintenance of Biological Laboratory Equipment</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.3</strong> แยกประเภทอุปกรณ์ชีววิทยาและจัดทำระบบรหัสทะเบียนคลังอุปกรณ์ได้อย่างเป็นหมวดหมู่</li>
+              <li><strong>CLO 1</strong> ปฏิบัติการใช้และบำรุงรักษากล้องจุลทรรศน์แบบใช้แสง เครื่องนึ่งฆ่าเชื้อ Autoclave และชุดอุปกรณ์ผ่าตัดได้อย่างถูกต้อง</li>
+            </ul>
+          </div>
+
+          <h2>2.1 การจำแนกหมวดหมู่อุปกรณ์ห้องปฏิบัติการชีวภาพ</h2>
+          <p>
+            อุปกรณ์ชีววิทยาในสถานศึกษามีความละเอียดอ่อนและมีอายุการใช้งานต่างกัน การจำแนกหมวดหมู่ตามลักษณะการใช้งานและความต้องการด้านสิ่งแวดล้อมช่วยป้องกันความเสียหายจากความชื้น เชื้อรา และการปนเปื้อนข้าม โดยทั่วไปแบ่งออกเป็น 5 กลุ่มหลัก
+          </p>
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 2.1 หมวดหมู่อุปกรณ์วิทยาศาสตร์ชีวภาพและเงื่อนไขการจัดเก็บมาตรฐาน</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;">หมวดหมู่</th>
+                  <th style="width:32%;">ตัวอย่างอุปกรณ์</th>
+                  <th style="width:48%;">มาตรฐานการจัดเก็บและการบำรุงรักษา</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. อุปกรณ์ทัศนศาสตร์</strong></td>
+                  <td>กล้องจุลทรรศน์แบบใช้แสง (Compound) กล้องสเตอริโอ แว่นขยาย</td>
+                  <td>เก็บในตู้ควบคุมความชื้น (ความชื้นสัมพัทธ์ 40–50% RH) หมุนเลนส์กำลังขยายต่ำสุด (4x) ลดแท่นวางสไลด์ลงสุด และคลุมผ้ากันฝุ่น</td>
+                </tr>
+                <tr>
+                  <td><strong>2. อุปกรณ์ฆ่าเชื้อและเพาะเลี้ยง</strong></td>
+                  <td>หม้อนึ่งความดันไอ (Autoclave) ตู้อบเพาะเชื้อ (Incubator) ตู้อบลมร้อน</td>
+                  <td>ตรวจสอบระดับน้ำกลั่นและวาล์วนิรภัยก่อนเดินเครื่องทุกครั้ง ทำความสะอาดภายในตู้อบด้วยเอทานอล 70% สม่ำเสมอ</td>
+                </tr>
+                <tr>
+                  <td><strong>3. เครื่องแก้วและพลาสติกชีวภาพ</strong></td>
+                  <td>จานเพาะเชื้อ (Petri dish) สไลด์ กระจกปิดสไลด์ ปิเปตตวงไมโครลิตร</td>
+                  <td>แยกเก็บเครื่องแก้วที่ผ่านการฆ่าเชื้อออกจากเครื่องแก้วใช้แล้ว วางไมโครปิเปตบนขาตั้งแนวตั้งและปรับสเกลคืนค่าสูงสุดหลังใช้งาน</td>
+                </tr>
+                <tr>
+                  <td><strong>4. ชุดอุปกรณ์ผ่าตัดและเก็บตัวอย่าง</strong></td>
+                  <td>มีดผ่าตัด (Scalpel) กรรไกรปลายแหลม ปากคีบ เข็มเขี่ย ถาดผ่าตัด</td>
+                  <td>ล้างคราบเนื้อเยื่อด้วยน้ำสบู่อ่อน แช่แอลกอฮอล์ เช็ดให้แห้งสนิทและทาน้ำมันบางป้องกันสนิม เก็บใบมีดใช้แล้วในกล่องทิ้งของมีคม (Sharps Box)</td>
+                </tr>
+                <tr>
+                  <td><strong>5. ตัวอย่างถาวรและหุ่นจำลอง</strong></td>
+                  <td>สไลด์ถาวร ตัวอย่างดองในโหลแก้ว โมเดลเซลล์และอวัยวะ</td>
+                  <td>เก็บสไลด์ถาวรในกล่องแนวนอนหลีกเลี่ยงแสงแดดจัด ตรวจสอบระดับน้ำยาดองและปิดฝาให้สนิทเพื่อป้องกันไอฟอร์มาลินรั่วซึม</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2.2 หลักการบำรุงรักษากล้องจุลทรรศน์แบบใช้แสง (Compound Microscope)</h2>
+          <p>
+            กล้องจุลทรรศน์เป็นครุภัณฑ์ราคาสูงที่นักเรียนใช้งานบ่อยที่สุด ความเสียหายส่วนใหญ่เกิดจากเชื้อราขึ้นบนผิวเลนส์และการใช้กระดาษเช็ดเลนส์ผิดประเภท ขั้นตอนการดูแลรักษามาตรฐานมี 4 ข้อสำคัญ ได้แก่ การเคลื่อนย้ายด้วยมือทั้งสองข้างโดยจับที่แขนกล้องและประคองฐาน การทำความสะอาดเลนส์ใกล้วัตถุหัว 100x (Oil Immersion) ทันทีหลังใช้งานด้วยกระดาษเช็ดเลนส์ (Lens Tissue) ชุบน้ำยาเช็ดเลนส์เฉพาะทางห้ามใช้กระดาษทิชชูทั่วไป การลดความสว่างหลอดไฟให้ต่ำสุดก่อนปิดสวิตช์เพื่อยืดอายุหลอดไฟ และการเก็บในตู้กันชื้นที่มีสารดูดความชื้นซิลิกาเจลพร้อมเครื่องวัดความชื้น
+          </p>
+
+          <h2>2.3 ความปลอดภัยในการใช้หม้อนึ่งความดันไอ (Autoclave)</h2>
+          <p>
+            การฆ่าเชื้ออาหารเลี้ยงเชื้อและของเสียติดเชื้อด้วยหม้อนึ่งความดันไอใช้มาตรฐานอุณหภูมิ <strong>121 องศาเซลเซียส</strong> ที่ความดัน <strong>15 ปอนด์ต่อตารางนิ้ว (15 psi)</strong> เป็นเวลานานอย่างน้อย 15–20 นาที เพื่อทำลายสปอร์ของแบคทีเรียทนความร้อน
+          </p>
+          <div class="safety-box">
+            <div class="safety-box-title">ข้อควรระวังอันตรายจากหม้อนึ่งความดันไอ (Autoclave Hazard)</div>
+            <p style="margin-bottom:0;">
+              ห้ามเปิดฝาหม้อนึ่งขณะที่เข็มวัดความดันยังไม่ลดลงสู่ระดับศูนย์ (0 psi) และอุณหภูมิภายในยังสูงกว่า 80 องศาเซลเซียส เพราะไอน้ำแรงดันสูงอาจพุ่งลวกใบหน้าและขวดแก้วของเหลวอาจเดือดพลุ่งแตกได้ นอกจากนี้ต้องคลายฝาเกลียวขวดอาหารเลี้ยงเชื้อออกครึ่งรอบก่อนนึ่ง และติดเทปวัดการฆ่าเชื้อ (Autoclave Tape) เพื่อยืนยันผลทุกครั้ง
+            </p>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 2.1 คราบน้ำมัน Immersion Oil แข็งติดเลนส์ 40x และ 100x</div>
+            <p>
+              <strong>สถานการณ์</strong> หลังจบภาคเรียน ครูผู้ดูแลห้องแล็บตรวจพบว่าภาพจากเลนส์ 40x มัวผิดปกติและเลนส์ 100x มีคราบเหลืองเหนียวเกาะแน่น เนื่องจากนักเรียนหมุนเลนส์ 40x ผ่านหยดน้ำมันแล้วไม่เช็ดทำความสะอาด
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>แนวทางแก้ไขและการป้องกัน</strong> ใช้กระดาษเช็ดเลนส์ชุบน้ำยาเช็ดเลนส์สูตรปลอดภัย (Ethanol ผสม Ether หรือน้ำยาเช็ดเลนส์มาตรฐาน ไม่ควรใช้ Xylene เพราะทำลายกาวติดเลนส์) เช็ดวนเป็นก้นหอยจากกึ่งกลางออกสู่ขอบ พร้อมกำหนดใบตรวจรับคืนกล้องจุลทรรศน์ (Microscope Return Checklist) ที่ครูต้องตรวจเลนส์ 4x เข้าตำแหน่งก่อนลงชื่อรับคืนทุกคาบเรียน
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="2">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 2</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="0" data-explain="สภาวะมาตรฐานของ Autoclave สำหรับฆ่าเชื้อและทำลายสปอร์คือ 121 °C ความดัน 15 psi เป็นเวลา 15–20 นาที">
+              <div class="quiz-q-text">1. สภาวะมาตรฐานสำหรับการฆ่าเชื้อด้วยหม้อนึ่งความดันไอ (Autoclave) คือข้อใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. อุณหภูมิ 121 °C ความดัน 15 psi เวลา 15–20 นาที</button>
+                <button class="quiz-opt" data-idx="1">ข. อุณหภูมิ 100 °C ความดัน 0 psi เวลา 10 นาที</button>
+                <button class="quiz-opt" data-idx="2">ค. อุณหภูมิ 80 °C ความดัน 30 psi เวลา 5 นาที</button>
+                <button class="quiz-opt" data-idx="3">ง. อุณหภูมิ 160 °C ความดัน 5 psi เวลา 60 นาที</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="3" data-explain="การเก็บกล้องจุลทรรศน์ต้องหมุนเลนส์กำลังขยายต่ำสุด (4x) เข้าตำแหน่ง ลดแท่นวางสไลด์ลงสุด และเก็บในตู้ควบคุมความชื้น 40–50% RH">
+              <div class="quiz-q-text">2. ข้อใดเป็นขั้นตอนที่ถูกต้องก่อนจัดเก็บกล้องจุลทรรศน์เข้าตู้หลังใช้งาน</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. หมุนเลนส์ 100x ค้างไว้ตรงกลางและยกแท่นวางสไลด์ขึ้นสูงสุด</button>
+                <button class="quiz-opt" data-idx="1">ข. ใช้กระดาษทิชชูเปียกเช็ดเลนส์ทุกหัว</button>
+                <button class="quiz-opt" data-idx="2">ค. ปิดสวิตช์ทันทีขณะเปิดไฟสว่างสุดแล้วเก็บในห้องที่มีความชื้นสูง</button>
+                <button class="quiz-opt" data-idx="3">ง. เช็ดน้ำมันที่เลนส์ 100x ด้วยกระดาษเช็ดเลนส์ หมุนเลนส์ 4x เข้าตำแหน่ง และเก็บในตู้คุมความชื้น</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== CHAPTER 3 ==================== -->
+        <article id="ch3" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 03 • PART 1 BIOLOGICAL LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 5–7 • ผศ.ดร.วิญญู ภักดี</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 3 การจัดเตรียมปฏิบัติการชีวภาพสำหรับ ป.4–ป.6 และ ม.1–ม.3</h1>
+            <div class="chapter-en-title">Preparing Biological Experiments for Primary (Grades 4–6) and Lower Secondary (Grades 7–9)</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.1</strong> ออกแบบและจัดเตรียมชุดปฏิบัติการชีววิทยาให้สอดคล้องกับตัวชี้วัดหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560)</li>
+              <li><strong>Sub-CLO 1.2</strong> เลือกใช้สารเคมีและวัสดุทดแทนที่ปลอดภัยเหมาะกับช่วงวัยของนักเรียนระดับประถมศึกษาและมัธยมศึกษาตอนต้น</li>
+            </ul>
+          </div>
+
+          <h2>3.1 หลักการออกแบบปฏิบัติการวิทยาศาสตร์ตามช่วงวัย</h2>
+          <p>
+            การจัดเตรียมปฏิบัติการชีววิทยาในโรงเรียนต้องคำนึงถึงพัฒนาการทางกล้ามเนื้อมัดเล็ก วุฒิภาวะในการควบคุมอันตราย และข้อจำกัดของเวลาเรียน (50–60 นาทีต่อคาบ) ครูวิทยาศาสตร์ต้องประยุกต์ใช้หลักการ <strong>Microscale Laboratory</strong> หรือการใช้ปริมาณสารเคมีในระดับหยดและมิลลิลิตร เพื่อลดต้นทุน ลดปริมาณของเสีย และลดความเสี่ยงจากการกระเด็นเข้าตา
+          </p>
+          <p>
+            การเตรียมการสอนปฏิบัติการที่มีประสิทธิภาพต้องดำเนินการล่วงหน้า 3 ขั้นตอน คือ ขั้นทดสอบปฏิบัติการก่อนสอนจริง (Pre-Lab Trial) เพื่อตรวจสอบความสดของตัวอย่างพืชและประสิทธิภาพของสารละลายทดสอบ เช่น สารละลายไอโอดีนและสารละลายเบเนดิกต์ ขั้นจัดชุดอุปกรณ์แบบถาดประจำกลุ่ม (Group Tray Kit) เพื่อลดการเดินชนกันในห้องแล็บ และขั้นชี้แจงกฎความปลอดภัยและจุดทิ้งขยะชีวภาพก่อนเริ่มกิจกรรม 5 นาที
+          </p>
+
+          <h2>3.2 แผนการจัดเตรียมปฏิบัติการชีวภาพตามหลักสูตรแกนกลาง</h2>
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 3.1 ตัวอย่างการออกแบบและจัดเตรียมชุดปฏิบัติการชีวภาพ ระดับ ป.4–ป.6 และ ม.1–ม.3</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:12%;">ระดับชั้น</th>
+                  <th style="width:26%;">หัวข้อปฏิบัติการ</th>
+                  <th style="width:32%;">ชุดอุปกรณ์และตัวอย่างชีวภาพ</th>
+                  <th style="width:30%;">มาตรการความปลอดภัยเฉพาะจุด</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ป.4</strong></td>
+                  <td>หน้าที่ของรากและลำต้นในการลำเลียงน้ำ</td>
+                  <td>ต้นเทียนหรือผักกาดขาว บีกเกอร์พลาสติก สีผสมอาหาร แว่นขยาย ใบมีดพลาสติก</td>
+                  <td>ใช้บีกเกอร์พลาสติกแทนแก้วเพื่อป้องกันบาดมือ หลีกเลี่ยงมีดโกนคมโดยให้ครูตัดตัวอย่างให้</td>
+                </tr>
+                <tr>
+                  <td><strong>ป.5–ป.6</strong></td>
+                  <td>การทดสอบสารอาหารแป้ง น้ำตาล และโปรตีน</td>
+                  <td>สารละลายไอโอดีนเจือจาง หลอดหยด จานหลุมกระเบื้อง ขนมปัง นมสด</td>
+                  <td>ใช้จานหลุมแบบ Microscale หลีกเลี่ยงการต้มเบเนดิกต์ด้วยตะเกียงในระดับ ป.6 โดยใช้น้ำร้อนจากกระติกแทน</td>
+                </tr>
+                <tr>
+                  <td><strong>ม.1</strong></td>
+                  <td>การศึกษาโครงสร้างเซลล์พืชและเซลล์สัตว์ด้วยกล้องจุลทรรศน์</td>
+                  <td>กล้องจุลทรรศน์ สไลด์ กระจกปิดสไลด์ เยื่อหอม สาหร่ายหางกระรอก เมทิลีนบลู 0.1%</td>
+                  <td>ระวังกระจกปิดสไลด์แตกบาดนิ้ว ห้ามขูดเซลล์เยื่อบุข้างแก้มด้วยไม้จิ้มฟันปลายแหลม ให้ใช้ก้านสำลีปลอดเชื้อและทิ้งในถุงขยะติดเชื้อ</td>
+                </tr>
+                <tr>
+                  <td><strong>ม.2</strong></td>
+                  <td>การทดสอบวิตามินซีและการทำงานของเอนไซม์อะไมเลส</td>
+                  <td>น้ำแป้งสุก สารละลายไอโอดีน น้ำผลไม้ หลอดทดลอง ที่จับหลอดทดลอง</td>
+                  <td>ควบคุมการใช้อ่างน้ำร้อน (Water Bath) แทนเปลวไฟตรง เพื่อป้องกันหลอดทดลองพุ่งกระเด็น</td>
+                </tr>
+                <tr>
+                  <td><strong>ม.3</strong></td>
+                  <td>การจำลองการแบ่งเซลล์และการสำรวจระบบนิเวศท้องถิ่น</td>
+                  <td>สไลด์ถาวรปลายรากหอม ชุดวัดคุณภาพน้ำ (pH, DO) แว่นขยาย ถุงมือยาง</td>
+                  <td>สวมถุงมือเมื่อเก็บตัวอย่างน้ำธรรมชาติ ล้างมือด้วยสบู่ทันทีหลังกลับเข้าห้องเรียน</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 3.1 การเตรียมปฏิบัติการทดสอบแป้งในใบพืช (สกัดคลอโรฟิลล์ด้วยแอลกอฮอล์) สำหรับ ม.1</div>
+            <p>
+              <strong>ปัญหาที่พบบ่อยในโรงเรียน</strong> นักเรียนต้มใบพืชในหลอดทดลองที่บรรจุเอทานอล 95% บนเปลวไฟตะเกียงแอลกอฮอล์โดยตรง ทำให้ไอเอทานอลลุกติดไฟพุ่งออกจากปากหลอดทดลอง
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>วิธีจัดการตามมาตรฐานสากล</strong> เปลี่ยนจากการใช้เปลวไฟเปิดมาใช้ <strong>หม้อต้มน้ำไฟฟ้า (Electric Water Bath หรือกาต้มน้ำร้อน)</strong> โดยต้มน้ำให้เดือดแล้วปิดสวิตช์ไฟก่อนนำหลอดทดลองบรรจุเอทานอลลงแช่ในบีกเกอร์น้ำร้อน ความร้อนที่จุดเดือดน้ำ (100 °C) เพียงพอจะทำให้อุณหภูมิแอลกอฮอล์ถึงจุดเดือด (78.4 °C) โดยไม่มีแหล่งจุดติดไฟใดๆ
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="3">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 3</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="1" data-explain="การต้มแอลกอฮอล์เพื่อสกัดคลอโรฟิลล์ต้องใช้อ่างน้ำร้อนไฟฟ้า (Water Bath) และดับเปลวไฟทุกชนิดเพื่อป้องกันไฟลุกติดไอเอทานอล">
+              <div class="quiz-q-text">1. วิธีที่ปลอดภัยที่สุดในการสกัดคลอโรฟิลล์ออกจากใบพืชด้วยเอทานอลสำหรับนักเรียน ม.1 คือข้อใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. ต้มหลอดทดลองบรรจุเอทานอลบนเปลวไฟตะเกียงแอลกอฮอล์โดยตรง</button>
+                <button class="quiz-opt" data-idx="1">ข. แช่หลอดทดลองบรรจุเอทานอลในบีกเกอร์น้ำร้อนที่ต้มจากกาต้มน้ำไฟฟ้าโดยไม่มีเปลวไฟ</button>
+                <button class="quiz-opt" data-idx="2">ค. ปิดจุกยางหลอดทดลองให้แน่นสนิทแล้วนำไปอังไฟ</button>
+                <button class="quiz-opt" data-idx="3">ง. ใช้กรดซัลฟิวริกเข้มข้นแทนเอทานอล</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="2" data-explain="Microscale Laboratory ช่วยลดปริมาณสารเคมีเหลือระดับหยด ทำให้ปลอดภัย ลดต้นทุน และลดของเสียอันตรายในโรงเรียน">
+              <div class="quiz-q-text">2. แนวคิด Microscale Laboratory มีประโยชน์หลักอย่างไรในการสอนวิทยาศาสตร์ระดับโรงเรียน</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. ทำให้ต้องใช้เครื่องแก้วขนาดใหญ่ราคาแพงขึ้น</button>
+                <button class="quiz-opt" data-idx="1">ข. เพิ่มปริมาณของเสียเคมีเพื่อให้ฝึกกำจัดได้มากขึ้น</button>
+                <button class="quiz-opt" data-idx="2">ค. ลดความเสี่ยงอันตราย ลดค่าใช้จ่ายสารเคมี และลดปริมาณของเสียจากห้องปฏิบัติการ</button>
+                <button class="quiz-opt" data-idx="3">ง. ใช้ได้เฉพาะในระดับมหาวิทยาลัยเท่านั้น</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PART 2 (WEEKS 8–12) CHEMICAL LABORATORY MANAGEMENT
+             ============================================================ -->
+        <div class="part-divider">
+          <div class="part-divider-kicker">ภาคที่ 2 • สัปดาห์ที่ 8–12 • อาจารย์ผู้สอน ผศ.ดร.ชีวะ ทัศนา</div>
+          <h2>การจัดการสารเคมี ความปลอดภัย และมาตรฐานห้องปฏิบัติการเคมีสากล</h2>
+          <p>ครอบคลุมเอกสารข้อมูลความปลอดภัย MSDS/SDS 16 หัวข้อ ระบบสัญลักษณ์ GHS และ NFPA 704 การแยกเก็บสารเข้ากันไม่ได้ ปฐมพยาบาล ของเสีย และการขนย้ายสารเคมี</p>
+        </div>
+
+        <!-- ==================== CHAPTER 4 ==================== -->
+        <article id="ch4" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 04 • PART 2 CHEMICAL LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 8–9 • ผศ.ดร.ชีวะ ทัศนา</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 4 เอกสารข้อมูลความปลอดภัยเคมีภัณฑ์ (MSDS/SDS 16 หัวข้อ)</h1>
+            <div class="chapter-en-title">Material Safety Data Sheet (MSDS) and Globally Harmonized Safety Data Sheet (SDS)</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.2</strong> อ่านและตีความเอกสารข้อมูลความปลอดภัย (SDS) ทั้ง 16 หัวข้อมาตรฐานสากลเพื่อวางแผนป้องกันอันตรายก่อนเริ่มปฏิบัติการเคมีได้</li>
+              <li><strong>CLO 1</strong> เลือกใช้อุปกรณ์คุ้มครองความปลอดภัยส่วนบุคคล (PPE) และมาตรการระงับเหตุจากข้อมูลในหัวข้อที่ 4, 5, 6 และ 8 ของ SDS ได้อย่างถูกต้อง</li>
+            </ul>
+          </div>
+
+          <h2>4.1 ความสำคัญและวิวัฒนาการจาก MSDS สู่ SDS</h2>
+          <p>
+            เอกสารข้อมูลความปลอดภัยสารเคมี หรือ <strong>SDS</strong> (Safety Data Sheet เดิมเรียกว่า MSDS) คือเอกสารทางเทคนิคที่ผู้ผลิตหรือผู้นำเข้าสารเคมีต้องจัดทำขึ้นเพื่อสื่อสารข้อมูลความเป็นอันตราย สมบัติทางกายภาพและเคมี วิธีจัดเก็บ วิธีปฐมพยาบาล และวิธีกำจัดอย่างปลอดภัย ปัจจุบันองค์การสหประชาชาติกำหนดให้ใช้รูปแบบมาตรฐานเดียวกันทั่วโลกจำนวน <strong>16 หัวข้อเรียงลำดับคงที่</strong> ตามระบบ GHS เพื่อให้ผู้ปฏิบัติงานค้นหาข้อมูลวิกฤตในภาวะฉุกเฉินได้ภายในไม่กี่วินาที
+          </p>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 4.1 โครงสร้างเอกสารข้อมูลความปลอดภัยสารเคมี (SDS) ครบทั้ง 16 หัวข้อตามมาตรฐาน GHS</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:10%;">หัวข้อ</th>
+                  <th style="width:32%;">ชื่อหัวข้อภาษาไทยและภาษาอังกฤษ</th>
+                  <th style="width:58%;">สาระสำคัญและการนำไปใช้ในห้องปฏิบัติการ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>ข้อมูลผลิตภัณฑ์และบริษัท (Identification)</td><td>ชื่อทางการค้า สูตรเคมี รหัส CAS Number และเบอร์โทรศัพท์ฉุกเฉิน 24 ชั่วโมง</td></tr>
+                <tr><td><strong>2</strong></td><td>ข้อมูลระบุความเป็นอันตราย (Hazard Identification)</td><td>รูปสัญลักษณ์ GHS คำสัญญาณ (Danger/Warning) ข้อความแสดงอันตราย (H-Statement) และข้อควรระวัง (P-Statement)</td></tr>
+                <tr><td><strong>3</strong></td><td>ส่วนประกอบและข้อมูลส่วนผสม (Composition)</td><td>รายชื่อสารเคมีบริสุทธิ์ สัดส่วนร้อยละของสารเจือปน และเลขทะเบียน CAS</td></tr>
+                <tr><td><strong>4</strong></td><td>มาตรการปฐมพยาบาล (First-Aid Measures)</td><td>ขั้นตอนช่วยเหลือเร่งด่วนเมื่อสูดดม สัมผัสผิวหนัง กระเด็นเข้าตา หรือกลืนกิน</td></tr>
+                <tr><td><strong>5</strong></td><td>มาตรการผจญเพลิง (Fire-Fighting Measures)</td><td>ชนิดสารดับเพลิงที่เหมาะสมและห้ามใช้ รวมถึงอันตรายจากแก๊สพิษขณะลุกไหม้</td></tr>
+                <tr><td><strong>6</strong></td><td>มาตรการจัดการเมื่อหกรั่วไหล (Accidental Release)</td><td>วิธีปิดกั้นพื้นที่ วัสดุดูดซับที่เข้ากันได้ (Spill Kit) และการทำความสะอาด</td></tr>
+                <tr><td><strong>7</strong></td><td>การขนถ่าย เคลื่อนย้าย และจัดเก็บ (Handling &amp; Storage)</td><td>เงื่อนไขอุณหภูมิ การระบายอากาศ และกลุ่มสารที่ห้ามจัดเก็บร่วมกัน</td></tr>
+                <tr><td><strong>8</strong></td><td>การควบคุมการรับสัมผัสและ PPE (Exposure Controls)</td><td>ค่าขีดจำกัดความเข้มข้นในอากาศ (TLV/PEL) ชนิดถุงมือ แว่นตา และหน้ากาก</td></tr>
+                <tr><td><strong>9</strong></td><td>สมบัติทางกายภาพและเคมี (Physical &amp; Chemical)</td><td>สถานะ สี กลิ่น ค่า pH จุดเดือด จุดวาบไฟ (Flash Point) ความหนาแน่นไอ</td></tr>
+                <tr><td><strong>10</strong></td><td>ความเสถียรและการเกิดปฏิกิริยา (Stability &amp; Reactivity)</td><td>สภาวะที่ต้องหลีกเลี่ยง สารที่เข้ากันไม่ได้ (Incompatible Materials) และผลิตภัณฑ์สลายตัว</td></tr>
+                <tr><td><strong>11</strong></td><td>ข้อมูลด้านพิษวิทยา (Toxicological Information)</td><td>ค่าความเป็นพิษเฉียบพลัน (LD50/LC50) การก่อมะเร็ง และการระคายเคือง</td></tr>
+                <tr><td><strong>12</strong></td><td>ข้อมูลด้านนิเวศวิทยา (Ecological Information)</td><td>ความเป็นพิษต่อสัตว์น้ำ การย่อยสลายทางชีวภาพ และการสะสมในห่วงโซ่อาหาร</td></tr>
+                <tr><td><strong>13</strong></td><td>ข้อพิจารณาในการกำจัด (Disposal Considerations)</td><td>รหัสของเสียอันตราย วิธีทำลายฤทธิ์เบื้องต้น และการส่งกำจัดตามกฎหมาย</td></tr>
+                <tr><td><strong>14</strong></td><td>ข้อมูลการขนส่ง (Transport Information)</td><td>หมายเลข UN Number กลุ่มบรรจุภัณฑ์ (Packing Group) และประเภทอันตรายขนส่ง</td></tr>
+                <tr><td><strong>15</strong></td><td>ข้อมูลด้านกฎข้อบังคับ (Regulatory Information)</td><td>บัญชีวัตถุอันตรายชนิดที่ 1–4 ตามกฎหมายไทยและอนุสัญญาระหว่างประเทศ</td></tr>
+                <tr><td><strong>16</strong></td><td>ข้อมูลอื่นๆ (Other Information)</td><td>วันที่จัดทำและปรับปรุงเอกสาร คำย่อ และแหล่งอ้างอิงข้อมูล</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <div class="tip-box-title">เทคนิคการอ่าน SDS ฉบับเร่งด่วนใน 60 วินาทีก่อนทำปฏิบัติการ (Quick-Read Rule 2-4-7-8-10)</div>
+            <p style="margin-bottom:0;">
+              ก่อนหยิบขวดสารเคมีทุกครั้ง ให้ตรวจสอบ 5 หัวข้อวิกฤต ได้แก่ <strong>หัวข้อ 2</strong> (อันตรายหลัก), <strong>หัวข้อ 4</strong> (วิธีปฐมพยาบาล), <strong>หัวข้อ 7</strong> (วิธีจัดเก็บ), <strong>หัวข้อ 8</strong> (อุปกรณ์ PPE ที่ต้องสวม เช่น ถุงมือ Nitrile หรือ Neoprene) และ <strong>หัวข้อ 10</strong> (สารที่ห้ามผสมเด็ดขาด)
+            </p>
+          </div>
+
+          <div class="flash-check-card" data-flash="fc2">
+            <div class="flash-check-head">
+              <span class="flash-check-badge">⚡ BITE-SIZED MISSION #2 • +30 XP</span>
+              <button type="button" class="flash-check-btn no-print">เปิดเฉลย Flash-Check ▾</button>
+            </div>
+            <div><strong>ภารกิจท้าคิด:</strong> หากเกิดเหตุฉุกเฉินกรดกระเด็นโดนเพื่อนร่วมห้อง ต้องเปิดดู SDS หัวข้อใดทันที?</div>
+            <div class="flash-check-answer">
+              <strong>เฉลย:</strong> <strong>หัวข้อที่ 4 (First-Aid Measures)</strong> เพื่อดูวิธีปฐมพยาบาลเร่งด่วน และตรวจสอบ <strong>หัวข้อที่ 8 (PPE)</strong> ก่อนเข้าช่วยเหลือเพื่อไม่ให้ผู้ช่วยสัมผัสสารอันตรายซ้ำ
+            </div>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 4.1 การเลือกถุงมือผิดชนิดเมื่อใช้งานสารละลาย Chloroform</div>
+            <p>
+              <strong>สถานการณ์</strong> นักศึกษาสวมถุงมือยางธรรมชาติ (Latex) เพื่อสกัดสารด้วย Chloroform ปรากฏว่าภายในเวลาไม่ถึง 2 นาที ถุงมือบวมพองและสารละลายซึมผ่านเข้าสู่ผิวหนังจนเกิดอาการแสบร้อน
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>การวิเคราะห์จาก SDS หัวข้อที่ 8</strong> ตัวทำละลายอินทรีย์กลุ่มคลอริเนต (เช่น Chloroform และ Dichloromethane) สามารถทะลุผ่านถุงมือ Latex และ Nitrile แบบบางได้ภายในไม่กี่วินาที เอกสาร SDS หัวข้อที่ 8 ระบุให้ใช้ถุงมือชนิด <strong>Viton หรือ PVA</strong> และปฏิบัติงานภายในตู้ดูดควันสารเคมีเท่านั้น
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="4">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 4</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="2" data-explain="หัวข้อที่ 8 ในเอกสาร SDS ระบุค่าขีดจำกัดการรับสัมผัส (TLV/PEL) และรายละเอียดการเลือกใช้อุปกรณ์คุ้มครองความปลอดภัยส่วนบุคคล (PPE)">
+              <div class="quiz-q-text">1. หากต้องการตรวจสอบชนิดของถุงมือและหน้ากากป้องกันไอสารเคมีที่เหมาะสม ควรเปิดดู SDS หัวข้อใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. หัวข้อที่ 3 ส่วนประกอบและข้อมูลส่วนผสม</button>
+                <button class="quiz-opt" data-idx="1">ข. หัวข้อที่ 5 มาตรการผจญเพลิง</button>
+                <button class="quiz-opt" data-idx="2">ค. หัวข้อที่ 8 การควบคุมการรับสัมผัสและการป้องกันส่วนบุคคล</button>
+                <button class="quiz-opt" data-idx="3">ง. หัวข้อที่ 14 ข้อมูลการขนส่ง</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="1" data-explain="หัวข้อที่ 10 ของ SDS ให้ข้อมูลความเสถียรของสาร สภาวะที่ต้องหลีกเลี่ยง และรายชื่อสารที่เข้ากันไม่ได้ (Incompatible Materials)">
+              <div class="quiz-q-text">2. ข้อมูลรายชื่อสารเคมีที่เข้ากันไม่ได้ (Incompatible Materials) อยู่ใน SDS หัวข้อใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. หัวข้อที่ 1</button>
+                <button class="quiz-opt" data-idx="1">ข. หัวข้อที่ 10</button>
+                <button class="quiz-opt" data-idx="2">ค. หัวข้อที่ 12</button>
+                <button class="quiz-opt" data-idx="3">ง. หัวข้อที่ 16</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== CHAPTER 5 ==================== -->
+        <article id="ch5" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 05 • PART 2 CHEMICAL LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 10 • ผศ.ดร.ชีวะ ทัศนา</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 5 สัญลักษณ์และระดับอันตรายของสารเคมี (GHS และ NFPA 704)</h1>
+            <div class="chapter-en-title">Chemical Hazard Communication: GHS 9 Pictograms and NFPA 704 Fire Diamond</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.2</strong> จำแนกความหมายของรูปสัญลักษณ์ความเป็นอันตรายตามระบบ GHS ทั้ง 9 รูปสัญลักษณ์ และองค์ประกอบฉลาก 6 ส่วนได้อย่างแม่นยำ</li>
+              <li><strong>Sub-CLO 1.3</strong> แปลความหมายระดับตัวเลข 0–4 และสัญลักษณ์พิเศษบนเพชรไฟ NFPA 704 เพื่อประเมินความเสี่ยงในภาวะฉุกเฉินได้</li>
+            </ul>
+          </div>
+
+          <h2>5.1 ระบบจำแนกประเภทและการติดฉลากสารเคมีที่เป็นระบบเดียวกันทั่วโลก (GHS)</h2>
+          <p>
+            ระบบ <strong>GHS</strong> (Globally Harmonized System of Classification and Labelling of Chemicals) พัฒนาโดยองค์การสหประชาชาติเพื่อขจัดความสับสนของฉลากสารเคมีระหว่างประเทศ ฉลากมาตรฐาน GHS บนภาชนะบรรจุสารเคมีต้องมีองค์ประกอบครบ 6 ส่วน ได้แก่ ชื่อผลิตภัณฑ์ รูปสัญลักษณ์ความเป็นอันตราย (กรอบสี่เหลี่ยมข้าวหลามตัดขอบสีแดงพื้นสีขาวสัญลักษณ์สีดำ) คำสัญญาณ (<strong>อันตราย / Danger</strong> สำหรับระดับรุนแรง และ <strong>ระวัง / Warning</strong> สำหรับระดับรองลงมา) ข้อความแสดงความเป็นอันตราย (H-Statements) ข้อความแสดงข้อควรระวัง (P-Statements) และข้อมูลผู้ผลิตหรือผู้จัดจำหน่าย
+          </p>
+
+          <!-- INLINE SVG 5.1: GHS 9 Pictograms -->
+          <div class="figure-card">
+            <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="สัญลักษณ์ความเป็นอันตรายของสารเคมีตามระบบ GHS ครบทั้ง 9 รูปสัญลักษณ์">
+              <rect x="0" y="0" width="760" height="340" rx="14" fill="#0f172a"/>
+              <text x="380" y="28" text-anchor="middle" fill="#f8fafc" font-family="Chakra Petch, sans-serif" font-size="16" font-weight="700">ระบบสัญลักษณ์ความเป็นอันตราย GHS ทั้ง 9 รูปสัญลักษณ์ (GHS01–GHS09)</text>
+
+              <!-- Row 1: 5 Pictograms (x = 85, 232, 380, 528, 675; y = 98) -->
+              <!-- GHS01 Explosive -->
+              <g transform="translate(85,98)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <circle cx="-6" cy="4" r="10" fill="#0f172a"/>
+                <path d="M2,-4 L16,-14 M4,2 L20,0 M2,8 L14,18 M-2,-6 L2,-20" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS01 วัตถุระเบิด</text>
+              </g>
+              <!-- GHS02 Flammable -->
+              <g transform="translate(232,98)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <path d="M0,-22 C8,-10 15,-4 12,10 C10,16 5,18 0,18 C-7,18 -13,12 -12,2 C-11,-6 -4,-10 0,-22 Z" fill="#0f172a"/>
+                <line x1="-18" y1="21" x2="18" y2="21" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS02 สารไวไฟ</text>
+              </g>
+              <!-- GHS03 Oxidizing -->
+              <g transform="translate(380,98)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <circle cx="0" cy="8" r="10" fill="none" stroke="#0f172a" stroke-width="3"/>
+                <path d="M0,-22 C6,-12 9,-6 6,0 L-6,0 C-9,-6 -6,-12 0,-22 Z" fill="#0f172a"/>
+                <line x1="-18" y1="21" x2="18" y2="21" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS03 สารออกซิไดส์</text>
+              </g>
+              <!-- GHS04 Gas Under Pressure -->
+              <g transform="translate(528,98)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <rect x="-19" y="-7" width="32" height="14" rx="7" fill="#0f172a"/>
+                <rect x="13" y="-3" width="7" height="6" fill="#0f172a"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS04 แก๊สความดัน</text>
+              </g>
+              <!-- GHS05 Corrosive -->
+              <g transform="translate(675,98)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <rect x="-18" y="-14" width="12" height="5" transform="rotate(28 -12 -11)" fill="#0f172a"/>
+                <rect x="6" y="-14" width="12" height="5" transform="rotate(-28 12 -11)" fill="#0f172a"/>
+                <rect x="-20" y="10" width="15" height="6" fill="#0f172a"/>
+                <rect x="5" y="10" width="16" height="6" rx="2" fill="#0f172a"/>
+                <circle cx="-11" cy="2" r="2.2" fill="#0f172a"/>
+                <circle cx="11" cy="2" r="2.2" fill="#0f172a"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS05 สารกัดกร่อน</text>
+              </g>
+
+              <!-- Row 2: 4 Pictograms (x = 158, 306, 454, 602; y = 242) -->
+              <!-- GHS06 Acute Toxicity -->
+              <g transform="translate(158,242)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <circle cx="0" cy="-6" r="10" fill="#0f172a"/>
+                <circle cx="-4" cy="-7" r="2.2" fill="#ffffff"/>
+                <circle cx="4" cy="-7" r="2.2" fill="#ffffff"/>
+                <line x1="-15" y1="6" x2="15" y2="18" stroke="#0f172a" stroke-width="3"/>
+                <line x1="15" y1="6" x2="-15" y2="18" stroke="#0f172a" stroke-width="3"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS06 พิษเฉียบพลัน</text>
+              </g>
+              <!-- GHS07 Exclamation Mark -->
+              <g transform="translate(306,242)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <rect x="-3.5" y="-20" width="7" height="26" rx="3" fill="#0f172a"/>
+                <circle cx="0" cy="16" r="4" fill="#0f172a"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS07 ระคายเคือง/ระวัง</text>
+              </g>
+              <!-- GHS08 Health Hazard -->
+              <g transform="translate(454,242)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <circle cx="0" cy="-14" r="6.5" fill="#0f172a"/>
+                <path d="M-14,18 C-14,2 -8,-4 0,-4 C8,-4 14,2 14,18 Z" fill="#0f172a"/>
+                <polygon points="0,-1 2.5,5 8,5 3.5,8.5 5,14 0,10.5 -5,14 -3.5,8.5 -8,5 -2.5,5" fill="#ffffff"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS08 อันตรายสุขภาพเรื้อรัง</text>
+              </g>
+              <!-- GHS09 Environment -->
+              <g transform="translate(602,242)">
+                <polygon points="0,-42 42,0 0,42 -42,0" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+                <line x1="-10" y1="16" x2="-10" y2="-12" stroke="#0f172a" stroke-width="3"/>
+                <line x1="-10" y1="-2" x2="-18" y2="-10" stroke="#0f172a" stroke-width="2"/>
+                <line x1="-10" y1="-5" x2="-2" y2="-13" stroke="#0f172a" stroke-width="2"/>
+                <ellipse cx="9" cy="11" rx="10" ry="5" fill="#0f172a"/>
+                <polygon points="18,11 24,6 24,16" fill="#0f172a"/>
+                <text x="0" y="60" text-anchor="middle" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">GHS09 อันตรายสิ่งแวดล้อม</text>
+              </g>
+            </svg>
+            <div class="figure-caption">ภาพที่ 5.1 รูปสัญลักษณ์ความเป็นอันตรายของสารเคมีตามระบบ GHS ครบทั้ง 9 รูปสัญลักษณ์</div>
+          </div>
+
+          <h2>5.2 เพชรไฟ NFPA 704 (National Fire Protection Association)</h2>
+          <p>
+            ระบบ <strong>NFPA 704</strong> ออกแบบขึ้นเพื่อช่วยนักผจญเพลิงและผู้ระงับเหตุฉุกเฉินประเมินระดับอันตรายของสารเคมีได้ทันทีจากระยะไกล แบ่งเป็น 4 ช่องสี และใช้ตัวเลข <strong>0 (ปลอดภัย/ไม่มีอันตราย)</strong> จนถึง <strong>4 (อันตรายร้ายแรงสูงสุด)</strong> ซึ่งตรงข้ามกับระบบตัวเลขประเภทย่อยของ GHS ที่เลข 1 หมายถึงรุนแรงที่สุด
+          </p>
+
+          <div class="flash-check-card" data-flash="fc3">
+            <div class="flash-check-head">
+              <span class="flash-check-badge">⚡ BITE-SIZED MISSION #3 • +30 XP</span>
+              <button type="button" class="flash-check-btn no-print">เปิดเฉลย Flash-Check ▾</button>
+            </div>
+            <div><strong>ภารกิจท้าคิด:</strong> ขวดสารเคมีติดเพชรไฟ NFPA 704: น้ำเงิน 3 · แดง 2 · เหลือง 2 · ขาว <s>W</s> แปลว่าอะไร และห้ามดับไฟด้วยสิ่งใด?</div>
+            <div class="flash-check-answer">
+              <strong>เฉลย:</strong> อันตรายต่อสุขภาพระดับสูง (3), ไวไฟปานกลาง (2), ไม่เสถียรระดับ 2 และ <strong><s>W</s> = ห้ามใช้น้ำดับไฟเด็ดขาด</strong> (เช่น โลหะโซเดียม โพแทสเซียม) ให้ใช้ถังดับเพลิงชนิดผงเคมีแห้ง Class D หรือทรายแห้ง
+            </div>
+          </div>
+
+          <!-- INLINE SVG 5.2: NFPA 704 Diamond -->
+          <div class="figure-card">
+            <svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพเพชรไฟ NFPA 704 และความหมายของแต่ละสีและระดับตัวเลข">
+              <rect x="0" y="0" width="720" height="310" rx="14" fill="#0f172a"/>
+              <!-- Diamond Center (205, 155) -->
+              <!-- Top Red: Flammability -->
+              <polygon points="205,35 265,95 205,155 145,95" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="205" y="106" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="34" font-weight="700">3</text>
+              <!-- Left Blue: Health -->
+              <polygon points="145,95 205,155 145,215 85,155" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="145" y="166" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="34" font-weight="700">2</text>
+              <!-- Right Yellow: Instability -->
+              <polygon points="265,95 325,155 265,215 205,155" fill="#eab308" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="265" y="166" text-anchor="middle" fill="#0f172a" font-family="Chakra Petch, sans-serif" font-size="34" font-weight="700">1</text>
+              <!-- Bottom White: Special -->
+              <polygon points="205,155 265,215 205,275 145,215" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+              <text x="205" y="225" text-anchor="middle" fill="#0f172a" font-family="Chakra Petch, sans-serif" font-size="24" font-weight="700">W</text>
+              <line x1="188" y1="216" x2="222" y2="216" stroke="#dc2626" stroke-width="3"/>
+
+              <!-- Legend Cards Right -->
+              <rect x="365" y="32" width="325" height="54" rx="8" fill="#1e293b" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="380" y="54" fill="#f87171" font-family="Sarabun, sans-serif" font-size="13.5" font-weight="700">สีแดง (ด้านบน) ความไวไฟ (Flammability)</text>
+              <text x="380" y="73" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11.5">0 ไม่ติดไฟ • 3 จุดวาบไฟต่ำกว่า 37.8 °C • 4 ไวไฟมาก (&lt;22.8 °C)</text>
+
+              <rect x="365" y="96" width="325" height="54" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.8"/>
+              <text x="380" y="118" fill="#60a5fa" font-family="Sarabun, sans-serif" font-size="13.5" font-weight="700">สีน้ำเงิน (ด้านซ้าย) อันตรายต่อสุขภาพ (Health)</text>
+              <text x="380" y="137" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11.5">0 ไม่อันตราย • 2 บาดเจ็บชั่วคราว • 4 อาจถึงแก่ชีวิตทันที</text>
+
+              <rect x="365" y="160" width="325" height="54" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.8"/>
+              <text x="380" y="182" fill="#facc15" font-family="Sarabun, sans-serif" font-size="13.5" font-weight="700">สีเหลือง (ด้านขวา) ความไวต่อปฏิกิริยา (Instability)</text>
+              <text x="380" y="201" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11.5">0 เสถียร • 2 เปลี่ยนแปลงเคมีรุนแรง • 4 ระเบิดได้ง่ายที่อุณหภูมิห้อง</text>
+
+              <rect x="365" y="224" width="325" height="54" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+              <text x="380" y="246" fill="#f8fafc" font-family="Sarabun, sans-serif" font-size="13.5" font-weight="700">สีขาว (ด้านล่าง) อันตรายเฉพาะ (Special Hazard)</text>
+              <text x="380" y="265" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11.5">W ขีดฆ่า = ห้ามใช้น้ำดับไฟ • OX = สารออกซิไดส์ • SA = แก๊สแทนที่ออกซิเจน</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 5.2 แผนภาพเพชรไฟ NFPA 704 และเกณฑ์การแปลความหมายระดับอันตราย 0–4</div>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 5.1 การตีความรหัส NFPA 704 ของโลหะโซเดียม (Sodium Metal)</div>
+            <p>
+              <strong>ข้อมูลฉลาก</strong> โลหะโซเดียมมีรหัส NFPA 704 คือ สีน้ำเงิน 3, สีแดง 3, สีเหลือง 2 และสีขาวมีสัญลักษณ์ <strong>W ขีดฆ่า</strong>
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>การนำไปปฏิบัติในห้องปฏิบัติการ</strong> สัญลักษณ์ W ขีดฆ่าเตือนว่าสารทำปฏิกิริยารุนแรงกับน้ำเกิดแก๊สไฮโดรเจนและระเบิดติดไฟได้ ดังนั้นต้องเก็บโลหะโซเดียมจมอยู่ใต้น้ำมันพาราฟิน (Mineral Oil) เสมอ และหากเกิดเพลิงไหม้ห้ามฉีดน้ำหรือโฟมเด็ดขาด ให้ใช้ถังดับเพลิงชนิดผงเคมีแห้งสำหรับโลหะ (Class D) หรือทรายแห้งกลบ
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="5">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 5</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="3" data-explain="ในระบบ NFPA 704 ช่องสีขาวที่มีตัวอักษร W ขีดฆ่า หมายถึงห้ามใช้น้ำเพราะสารทำปฏิกิริยารุนแรงกับน้ำ">
+              <div class="quiz-q-text">1. สัญลักษณ์ W ขีดฆ่าในช่องสีขาวของเพชรไฟ NFPA 704 มีความหมายว่าอย่างไร</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. สารละลายน้ำได้ดีและปลอดภัย</button>
+                <button class="quiz-opt" data-idx="1">ข. สารกัมมันตรังสี</button>
+                <button class="quiz-opt" data-idx="2">ค. สารออกซิไดส์รุนแรง</button>
+                <button class="quiz-opt" data-idx="3">ง. ห้ามใช้น้ำเพราะสารทำปฏิกิริยารุนแรงกับน้ำ</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="0" data-explain="GHS08 รูปโครงร่างมนุษย์มีดาวแฉกกลางหน้าอก หมายถึงอันตรายต่อสุขภาพเรื้อรัง เช่น สารก่อมะเร็ง สารก่อกลายพันธุ์ หรือเป็นพิษต่อระบบสืบพันธุ์">
+              <div class="quiz-q-text">2. รูปสัญลักษณ์ GHS08 (ภาพโครงร่างบุคคลมีดาวแฉกกลางหน้าอก) สื่อถึงอันตรายประเภทใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. อันตรายต่อสุขภาพเรื้อรัง เช่น สารก่อมะเร็ง หรือพิษต่ออวัยวะเป้าหมาย</button>
+                <button class="quiz-opt" data-idx="1">ข. สารไวไฟที่มีจุดวาบไฟต่ำ</button>
+                <button class="quiz-opt" data-idx="2">ค. แก๊สบรรจุภายใต้ความดัน</button>
+                <button class="quiz-opt" data-idx="3">ง. สารกัดกร่อนโลหะและผิวหนัง</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== CHAPTER 6 ==================== -->
+        <article id="ch6" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 06 • PART 2 CHEMICAL LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 11–12 • ผศ.ดร.ชีวะ ทัศนา</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 6 การแยกเก็บสารเคมี การจัดการของเสีย ปฐมพยาบาล และมาตรฐานห้องแล็บเคมีสากล</h1>
+            <div class="chapter-en-title">Chemical Incompatibility Storage, Waste Disposal, First Aid, Transport, and Fume Hood Standards</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.3</strong> จัดวางผังคลังสารเคมีตามหลักความเข้ากันได้ (Chemical Compatibility) และคัดแยกของเสียเคมีลงถังมาตรฐาน 5 ประเภทได้</li>
+              <li><strong>Sub-CLO 1.2</strong> ปฏิบัติการปฐมพยาบาลเบื้องต้น การขนย้ายสารเคมี และการใช้งานตู้ดูดควันสารเคมี (Fume Hood) ได้อย่างปลอดภัย</li>
+            </ul>
+          </div>
+
+          <h2>6.1 หลักการแยกเก็บสารเคมีที่เข้ากันไม่ได้ (Chemical Storage Compatibility)</h2>
+          <p>
+            ความผิดพลาดร้ายแรงที่สุดในการจัดคลังสารเคมีในโรงเรียนคือ <strong>การจัดเรียงขวดสารเคมีตามลำดับตัวอักษร A–Z เพียงอย่างเดียว</strong> เพราะอาจทำให้สารที่ทำปฏิกิริยารุนแรงต่อกันวางอยู่ติดกัน เช่น กรดไนตริก (สารออกซิไดส์และกรดแก่) วางติดกับอะซิโตน (สารไวไฟ) หรือกรดไฮโดรคลอริกวางติดกับโซเดียมไซยาไนด์ การจัดเก็บมาตรฐานสากลต้องแยกกลุ่มตามสมบัติความเข้ากันได้เป็นลำดับแรก แล้วจึงเรียงตามตัวอักษรภายในตู้เดียวกัน พร้อมมีถาดรองรับการรั่วไหล (Secondary Containment) ที่ทนสารเคมีรองใต้ขวดเสมอ
+          </p>
+
+          <!-- INLINE SVG 6.1: Chemical Storage Compatibility Matrix -->
+          <div class="figure-card">
+            <svg viewBox="0 0 740 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เมทริกซ์ความเข้ากันได้ในการจัดเก็บสารเคมี">
+              <rect x="0" y="0" width="740" height="310" rx="14" fill="#0f172a"/>
+              <text x="370" y="28" text-anchor="middle" fill="#f8fafc" font-family="Chakra Petch, sans-serif" font-size="15.5" font-weight="700">เมทริกซ์ความเข้ากันได้ในการจัดเก็บสารเคมี (Chemical Compatibility Matrix)</text>
+
+              <!-- Column Headers -->
+              <g font-family="Sarabun, sans-serif" font-size="12" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+                <text x="245" y="58">สารไวไฟ</text>
+                <text x="345" y="58">สารออกซิไดส์</text>
+                <text x="445" y="58">กรดอนินทรีย์</text>
+                <text x="545" y="58">ด่าง (เบส)</text>
+                <text x="645" y="58">สารพิษ/ไซยาไนด์</text>
+              </g>
+              <!-- Row Headers -->
+              <g font-family="Sarabun, sans-serif" font-size="12" font-weight="700" fill="#cbd5e1" text-anchor="end">
+                <text x="180" y="96">1. สารไวไฟ (Flammable)</text>
+                <text x="180" y="138">2. สารออกซิไดส์ (Oxidizer)</text>
+                <text x="180" y="180">3. กรดอนินทรีย์ (Acids)</text>
+                <text x="180" y="222">4. ด่าง/เบส (Bases)</text>
+                <text x="180" y="264">5. สารพิษ/ไซยาไนด์</text>
+              </g>
+
+              <!-- Matrix Cells (5x5): Green=OK, Red=X (Danger), Amber=Sep -->
+              <!-- Row 1: Flammable -->
+              <rect x="198" y="72" width="94" height="36" rx="5" fill="#065f46"/><text x="245" y="95" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">✓ เก็บร่วมได้</text>
+              <rect x="298" y="72" width="94" height="36" rx="5" fill="#991b1b"/><text x="345" y="95" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="398" y="72" width="94" height="36" rx="5" fill="#991b1b"/><text x="445" y="95" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="498" y="72" width="94" height="36" rx="5" fill="#92400e"/><text x="545" y="95" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">△ แยกตู้</text>
+              <rect x="598" y="72" width="94" height="36" rx="5" fill="#991b1b"/><text x="645" y="95" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+
+              <!-- Row 2: Oxidizer -->
+              <rect x="198" y="114" width="94" height="36" rx="5" fill="#991b1b"/><text x="245" y="137" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ไฟไหม้/ระเบิด</text>
+              <rect x="298" y="114" width="94" height="36" rx="5" fill="#065f46"/><text x="345" y="137" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">✓ เก็บร่วมได้</text>
+              <rect x="398" y="114" width="94" height="36" rx="5" fill="#92400e"/><text x="445" y="137" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">△ แยกถาด</text>
+              <rect x="498" y="114" width="94" height="36" rx="5" fill="#991b1b"/><text x="545" y="137" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="598" y="114" width="94" height="36" rx="5" fill="#991b1b"/><text x="645" y="137" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+
+              <!-- Row 3: Acids -->
+              <rect x="198" y="156" width="94" height="36" rx="5" fill="#991b1b"/><text x="245" y="179" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="298" y="156" width="94" height="36" rx="5" fill="#92400e"/><text x="345" y="179" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">△ แยกกรดอินทรีย์</text>
+              <rect x="398" y="156" width="94" height="36" rx="5" fill="#065f46"/><text x="445" y="179" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">✓ ตู้กรดเฉพาะ</text>
+              <rect x="498" y="156" width="94" height="36" rx="5" fill="#991b1b"/><text x="545" y="179" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ คายความร้อน</text>
+              <rect x="598" y="156" width="94" height="36" rx="5" fill="#991b1b"/><text x="645" y="179" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ แก๊ส HCN พิษ</text>
+
+              <!-- Row 4: Bases -->
+              <rect x="198" y="198" width="94" height="36" rx="5" fill="#92400e"/><text x="245" y="221" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">△ แยกตู้</text>
+              <rect x="298" y="198" width="94" height="36" rx="5" fill="#991b1b"/><text x="345" y="221" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="398" y="198" width="94" height="36" rx="5" fill="#991b1b"/><text x="445" y="221" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ปฏิกิริยารุนแรง</text>
+              <rect x="498" y="198" width="94" height="36" rx="5" fill="#065f46"/><text x="545" y="221" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">✓ ตู้ด่างเฉพาะ</text>
+              <rect x="598" y="198" width="94" height="36" rx="5" fill="#92400e"/><text x="645" y="221" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">△ แยกชั้น</text>
+
+              <!-- Row 5: Toxics -->
+              <rect x="198" y="240" width="94" height="36" rx="5" fill="#991b1b"/><text x="245" y="263" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="298" y="240" width="94" height="36" rx="5" fill="#991b1b"/><text x="345" y="263" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ ห้ามเด็ดขาด</text>
+              <rect x="398" y="240" width="94" height="36" rx="5" fill="#991b1b"/><text x="445" y="263" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">✕ แก๊สพิษ</text>
+              <rect x="498" y="240" width="94" height="36" rx="5" fill="#92400e"/><text x="545" y="263" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">△ แยกชั้น</text>
+              <rect x="598" y="240" width="94" height="36" rx="5" fill="#065f46"/><text x="645" y="263" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">✓ ตู้ล็อกกุญแจ</text>
+
+              <text x="370" y="296" text-anchor="middle" fill="#94a3b8" font-family="Sarabun, sans-serif" font-size="11.5">หมายเหตุ เก็บขวดสารเคมีขนาดใหญ่และสารกัดกร่อนไว้ที่ชั้นล่างต่ำกว่าระดับสายตาเสมอ และใช้ถาดรองกันรั่วไหลทุกตู้</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 6.1 เมทริกซ์ความเข้ากันได้ในการจัดเก็บสารเคมี 5 กลุ่มหลักเพื่อป้องกันปฏิกิริยาอันตรายในคลังสารเคมี</div>
+          </div>
+
+          <h2>6.2 การคัดแยกของเสียอันตราย การปฐมพยาบาล และการขนย้ายสารเคมี</h2>
+          <p>
+            ของเสียจากห้องปฏิบัติการเคมีห้ามเทลงอ่างล้างมือโดยตรง ต้องคัดแยกใส่แกลลอนพลาสติกความหนาแน่นสูง (HDPE) ที่มีฉลากระบุชื่อสาร ความเข้มข้น วันที่ และผู้รับผิดชอบ โดยบรรจุไม่เกินร้อยละ 80 ของความจุภาชนะ แบ่งเป็น 5 ประเภทหลัก ได้แก่ (1) ตัวทำละลายอินทรีย์ชนิดมีฮาโลเจน (Halogenated Organic) เช่น Chloroform (2) ตัวทำละลายอินทรีย์ไม่มีฮาโลเจน เช่น Ethanol และ Acetone (3) ของเสียกรดและเบส (4) ของเสียโลหะหนัก เช่น ตะกั่ว แคดเมียม โครเมียม และปรอท และ (5) ขยะปนเปื้อนสารเคมีและแก้วแตก (Sharps &amp; Contaminated Solid)
+          </p>
+          <p>
+            ด้าน<strong>การปฐมพยาบาลเบื้องต้น</strong> หากสารเคมีกระเด็นเข้าตาหรือผิวหนัง ให้รีบเปิดน้ำสะอาดจากอ่างล้างตาฉุกเฉิน (Eyewash) หรือฝักบัวฉุกเฉิน (Safety Shower) ชะล้างต่อเนื่องอย่างน้อย <strong>15 นาที</strong> พร้อมถอดเสื้อผ้าที่เปื้อนสารออก ห้ามใช้น้ำยาสะเทินกรด-เบสราดลงบนผิวหนังโดยตรงเพราะความร้อนจากปฏิกิริยาสะเทินจะทำให้เนื้อเยื่อไหม้รุนแรงขึ้น และสำหรับ<strong>การขนย้ายสารเคมี</strong> ระหว่างห้องหรืออาคาร ต้องใช้ถังหิ้วนิรภัย (Bottle Carrier) หรือรถเข็นมีขอบกันตก ห้ามถือคอขวดสารเคมีเดินด้วยมือเปล่า และห้ามนำสารเคมีขึ้นลิฟต์โดยสารร่วมกับบุคคลทั่วไป
+          </p>
+
+          <h2>6.3 มาตรฐานตู้ดูดควันสารเคมี (Chemical Fume Hood)</h2>
+          <p>
+            ตู้ดูดควันสารเคมีทำหน้าที่ดึงไอระเหยพิษและสารระเหยง่ายออกจากบริเวณการหายใจของผู้ปฏิบัติงาน ความเร็วลมหน้าตู้ (Face Velocity) ตามมาตรฐาน OSHA/ANSI ต้องอยู่ในช่วง <strong>80–120 ฟุตต่อนาที (0.4–0.6 เมตรต่อวินาที)</strong> โดยต้องวางอุปกรณ์ห่างจากขอบหน้าตู้เข้าไปด้านในอย่างน้อย 15 เซนติเมตร (6 นิ้ว) และลดกระจกบานเลื่อน (Sash) ให้อยู่ที่ระดับเส้นความปลอดภัยไม่เกิน 45 เซนติเมตรขณะทำงาน
+          </p>
+
+          <!-- INLINE SVG 6.2: Chemical Fume Hood Airflow -->
+          <div class="figure-card">
+            <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพการไหลเวียนอากาศในตู้ดูดควันสารเคมี">
+              <rect x="0" y="0" width="700" height="280" rx="14" fill="#0f172a"/>
+              <!-- Exhaust Duct Top -->
+              <rect x="330" y="12" width="70" height="36" fill="#334155" stroke="#64748b" stroke-width="2"/>
+              <path d="M365 44 L365 14" stroke="#34d399" stroke-width="3" marker-end="url(#arrGreen)"/>
+              <text x="485" y="34" fill="#34d399" font-family="Sarabun, sans-serif" font-size="12" font-weight="700">ท่อดูดไอระเหยสู่ระบบบำบัด (Scrubber)</text>
+
+              <!-- Hood Body -->
+              <rect x="210" y="48" width="310" height="190" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Rear Baffle -->
+              <rect x="492" y="68" width="12" height="145" fill="#475569"/>
+              <text x="565" y="138" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">แผ่นกั้นลมหลัง</text>
+              <text x="565" y="154" fill="#94a3b8" font-family="Sarabun, sans-serif" font-size="11">(Baffle Slots)</text>
+
+              <!-- Sash -->
+              <rect x="210" y="48" width="12" height="104" fill="#38bdf8" fill-opacity="0.38" stroke="#7dd3fc" stroke-width="1.5"/>
+              <line x1="196" y1="152" x2="230" y2="152" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="108" y="148" text-anchor="middle" fill="#fbbf24" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">ระดับเปิด Sash สูงสุด</text>
+              <text x="108" y="164" text-anchor="middle" fill="#fde68a" font-family="Sarabun, sans-serif" font-size="11">(ไม่เกิน 45 ซม.)</text>
+
+              <!-- Air Inflow Arrows -->
+              <path d="M120 192 L285 192 L485 192 L485 62" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+              <path d="M120 214 L340 214 L485 214" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="108" y="210" text-anchor="middle" fill="#38bdf8" font-family="Sarabun, sans-serif" font-size="12" font-weight="700">Face Velocity</text>
+              <text x="108" y="226" text-anchor="middle" fill="#bae6fd" font-family="Sarabun, sans-serif" font-size="11">80–120 fpm</text>
+
+              <!-- Flask Inside (>15 cm from edge) -->
+              <line x1="210" y1="238" x2="520" y2="238" stroke="#94a3b8" stroke-width="3"/>
+              <polygon points="355,190 367,190 377,234 345,234" fill="#f43f5e" fill-opacity="0.7" stroke="#fda4af" stroke-width="1.8"/>
+              <!-- 15 cm safe zone -->
+              <line x1="222" y1="254" x2="345" y2="254" stroke="#10b981" stroke-width="2"/>
+              <text x="284" y="269" text-anchor="middle" fill="#34d399" font-family="Sarabun, sans-serif" font-size="11" font-weight="700">ระยะปลอดภัย ≥ 15 ซม. (6 นิ้ว)</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 6.2 แผนภาพการทำงานของตู้ดูดควันสารเคมี ความเร็วลมหน้าตู้ 80–120 fpm และระยะวางอุปกรณ์ปลอดภัย</div>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 6.1 การเจือจางกรดซัลฟิวริกเข้มข้นผิดลำดับ</div>
+            <p>
+              <strong>สถานการณ์</strong> นักศึกษาเทน้ำกลั่นลงในบีกเกอร์ที่มีกรดซัลฟิวริกเข้มข้น 98% ส่งผลให้เกิดความร้อนสูงเฉียบพลันและกรดเดือดพุ่งกระเด็นโดนแขน
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>กฎทองการเจือจางกรด (Add Acid to Water — A &amp; W)</strong> ต้องค่อยๆ รินกรดลงในน้ำปริมาณมากพร้อมคนเบาๆ เสมอ เพราะน้ำมีความจุความร้อนจำเพาะสูงสามารถดูดซับความร้อนจากการละลายได้ หากกรดกระเด็นโดนผิวหนังต้องรีบล้างด้วยน้ำไหลต่อเนื่องทันทีอย่างน้อย 15 นาที
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="6">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 6</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="1" data-explain="เมื่อสารเคมีกระเด็นเข้าตาหรือผิวหนัง ต้องล้างด้วยน้ำสะอาดไหลผ่านต่อเนื่องอย่างน้อย 15 นาทีทันที และห้ามราดสารสะเทินบนผิวหนัง">
+              <div class="quiz-q-text">1. หากกรดเข้มข้นกระเด็นเข้าตาขณะปฏิบัติการ ข้อใดคือการปฐมพยาบาลอันดับแรกที่ถูกต้อง</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. หยอดสารละลายเบสอ่อนเพื่อสะเทินกรดในดวงตา</button>
+                <button class="quiz-opt" data-idx="1">ข. ล้างตาด้วยน้ำสะอาดจากอ่างล้างตาฉุกเฉินต่อเนื่องอย่างน้อย 15 นาทีโดยเปิดเปลือกตา</button>
+                <button class="quiz-opt" data-idx="2">ค. ใช้ผ้าแห้งเช็ดออกแล้วปิดตาพักผ่อน</button>
+                <button class="quiz-opt" data-idx="3">ง. รอให้ครบคาบเรียนแล้วค่อยไปพบแพทย์</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="2" data-explain="ความเร็วลมหน้าตู้ดูดควันสารเคมีมาตรฐาน OSHA/ANSI อยู่ที่ 80–120 ฟุตต่อนาที (fpm) และต้องวางอุปกรณ์ลึกเข้าไปอย่างน้อย 15 ซม.">
+              <div class="quiz-q-text">2. ความเร็วลมหน้าตู้ (Face Velocity) มาตรฐานของตู้ดูดควันสารเคมีควรอยู่ในช่วงใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. 10–30 ฟุตต่อนาที</button>
+                <button class="quiz-opt" data-idx="1">ข. 40–60 ฟุตต่อนาที</button>
+                <button class="quiz-opt" data-idx="2">ค. 80–120 ฟุตต่อนาที</button>
+                <button class="quiz-opt" data-idx="3">ง. 250–350 ฟุตต่อนาที</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             PART 3 (WEEKS 13–15) PHYSICS, ELECTRICAL & LABORATORY LAWS
+             ============================================================ -->
+        <div class="part-divider">
+          <div class="part-divider-kicker">ภาคที่ 3 • สัปดาห์ที่ 13–15 • อาจารย์ผู้สอน ผศ.ดร.ชีวะ ทัศนา</div>
+          <h2>การจัดการห้องปฏิบัติการไฟฟ้า ฟิสิกส์ยุคใหม่ และกฎหมายที่เกี่ยวข้อง</h2>
+          <p>ครอบคลุมระบบล็อกนิรภัย LOTO เลเซอร์ ความดันสูง การจัดหมวดหมู่คลังอุปกรณ์ฟิสิกส์ มาตรฐานห้องแล็บโรงเรียนสากล และกฎหมายความปลอดภัยห้องปฏิบัติการ</p>
+        </div>
+
+        <!-- ==================== CHAPTER 7 ==================== -->
+        <article id="ch7" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 07 • PART 3 MODERN PHYSICS LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 13 • ผศ.ดร.ชีวะ ทัศนา</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 7 ความปลอดภัยในห้องปฏิบัติการไฟฟ้าและฟิสิกส์ยุคใหม่</h1>
+            <div class="chapter-en-title">Electrical Safety (LOTO &amp; RCD), Laser Classification (Class 1–4), and High-Pressure Gas Cylinders</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.2</strong> อธิบายขั้นตอนระบบตัดแยกพลังงาน ล็อก และติดป้าย (LOTO) และหลักการทำงานของเครื่องตัดไฟรั่ว (RCD/ELCB) ในห้องปฏิบัติการไฟฟ้าได้</li>
+              <li><strong>CLO 1</strong> จำแนกระดับอันตรายของเลเซอร์คลาส 1–4 และปฏิบัติการยึดตรึงและขนย้ายถังแก๊สความดันสูงตามมาตรฐานสากลได้</li>
+            </ul>
+          </div>
+
+          <h2>7.1 ความปลอดภัยทางไฟฟ้าและระบบล็อก-ติดป้าย (Lockout / Tagout — LOTO)</h2>
+          <p>
+            อันตรายจากไฟฟ้าในห้องปฏิบัติการฟิสิกส์มิได้ขึ้นอยู่กับแรงดันไฟฟ้าเพียงอย่างเดียว แต่ขึ้นกับ<strong>ปริมาณกระแสไฟฟ้าที่ไหลผ่านร่างกาย</strong> กระแสไฟฟ้าสลับเพียง 10–20 มิลลิแอมแปร์ทำให้กล้ามเนื้อหดเกร็งจนปล่อยมือไม่ได้ (Let-go Threshold) และกระแส 50–100 มิลลิแอมแปร์อาจทำให้หัวใจเต้นพลิ้ว (Ventricular Fibrillation) ถึงแก่ชีวิต ห้องปฏิบัติการมาตรฐานสากลจึงต้องติดตั้ง<strong>เครื่องตัดไฟรั่วอัตโนมัติ (RCD หรือ ELCB)</strong> ที่ตัดวงจรภายใน 30 มิลลิวินาทีเมื่อมีกระแสรั่วไหลเกิน 30 มิลลิแอมแปร์ พร้อมระบบสายดิน (Ground) ที่มีความต้านทานต่ำกว่า 5 โอห์ม
+          </p>
+          <p>
+            ก่อนซ่อมบำรุงตู้จ่ายไฟหรือปรับเปลี่ยนวงจรไฟฟ้าแรงสูง ต้องปฏิบัติตามขั้นตอน <strong>LOTO 6 ขั้นตอน</strong> ได้แก่ (1) แจ้งเตือนผู้เกี่ยวข้อง (2) ปิดสวิตช์โหลดและสวิตช์เมนเบรกเกอร์ (3) ตัดแยกแหล่งจ่ายพลังงานทั้งหมด (4) คล้องแม่กุญแจล็อกและติดป้ายชื่อผู้ปฏิบัติงาน (Lock &amp; Tag) (5) คายพลังงานสะสม เช่น ตัวเก็บประจุแรงสูง และ (6) <strong>ทดสอบแรงดันศูนย์ (Verify Zero Energy)</strong> ด้วยโวลต์มิเตอร์ก่อนสัมผัสตัวนำ
+          </p>
+
+          <!-- INLINE SVG 7.1: LOTO & RCD Electrical Safety Circuit -->
+          <div class="figure-card">
+            <svg viewBox="0 0 740 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพระบบความปลอดภัยทางไฟฟ้า เครื่องตัดไฟรั่ว RCD และระบบล็อก LOTO">
+              <rect x="0" y="0" width="740" height="290" rx="14" fill="#0f172a"/>
+              <text x="370" y="28" text-anchor="middle" fill="#f8fafc" font-family="Chakra Petch, sans-serif" font-size="15.5" font-weight="700">สถาปัตยกรรมความปลอดภัยวงจรไฟฟ้าห้องปฏิบัติการ (RCD + Grounding + LOTO)</text>
+
+              <!-- Main Power Box -->
+              <rect x="28" y="74" width="120" height="92" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+              <text x="88" y="108" text-anchor="middle" fill="#fbbf24" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">AC 220V</text>
+              <text x="88" y="128" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11.5">แหล่งจ่ายหลัก</text>
+              <text x="88" y="146" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">L / N / PE</text>
+
+              <!-- Wires to LOTO Isolator -->
+              <line x1="148" y1="98" x2="210" y2="98" stroke="#f43f5e" stroke-width="3"/>
+              <line x1="148" y1="138" x2="210" y2="138" stroke="#38bdf8" stroke-width="3"/>
+
+              <!-- LOTO Lockout Switch -->
+              <rect x="210" y="64" width="150" height="112" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="2.2"/>
+              <text x="285" y="88" text-anchor="middle" fill="#fb7185" font-family="Chakra Petch, sans-serif" font-size="13.5" font-weight="700">LOTO ISOLATOR</text>
+              <!-- Padlock icon -->
+              <path d="M275 112 V104 A10 10 0 0 1 295 104 V112" fill="none" stroke="#fbbf24" stroke-width="3"/>
+              <rect x="270" y="112" width="30" height="24" rx="4" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
+              <circle cx="285" cy="124" r="3" fill="#ffffff"/>
+              <text x="285" y="158" text-anchor="middle" fill="#fde68a" font-family="Sarabun, sans-serif" font-size="11">ล็อกกุญแจ + ป้ายชื่อ</text>
+
+              <!-- Wires to RCD -->
+              <line x1="360" y1="98" x2="418" y2="98" stroke="#f43f5e" stroke-width="3"/>
+              <line x1="360" y1="138" x2="418" y2="138" stroke="#38bdf8" stroke-width="3"/>
+
+              <!-- RCD / ELCB Box -->
+              <rect x="418" y="64" width="140" height="112" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2.2"/>
+              <text x="488" y="88" text-anchor="middle" fill="#34d399" font-family="Chakra Petch, sans-serif" font-size="13.5" font-weight="700">RCD / ELCB</text>
+              <text x="488" y="112" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">IΔn ≤ 30 mA</text>
+              <text x="488" y="132" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11.5">Trip ≤ 30 ms</text>
+              <text x="488" y="156" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">ตรวจจับกระแสรั่ว</text>
+
+              <!-- Wires to Lab Bench -->
+              <line x1="558" y1="98" x2="606" y2="98" stroke="#f43f5e" stroke-width="3"/>
+              <line x1="558" y1="138" x2="606" y2="138" stroke="#38bdf8" stroke-width="3"/>
+
+              <!-- Lab Bench Load -->
+              <rect x="606" y="74" width="108" height="92" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+              <text x="660" y="112" text-anchor="middle" fill="#38bdf8" font-family="Sarabun, sans-serif" font-size="13" font-weight="700">โต๊ะปฏิบัติการ</text>
+              <text x="660" y="132" text-anchor="middle" fill="#cbd5e1" font-family="Sarabun, sans-serif" font-size="11">โครงโลหะต่อสายดิน</text>
+
+              <!-- Ground Line (PE) -->
+              <path d="M88 166 L88 228 L660 228 L660 166" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <!-- Earth Symbol -->
+              <line x1="370" y1="228" x2="370" y2="248" stroke="#22c55e" stroke-width="2.5"/>
+              <line x1="350" y1="248" x2="390" y2="248" stroke="#22c55e" stroke-width="2.5"/>
+              <line x1="358" y1="255" x2="382" y2="255" stroke="#22c55e" stroke-width="2.5"/>
+              <line x1="364" y1="262" x2="376" y2="262" stroke="#22c55e" stroke-width="2.5"/>
+              <text x="485" y="254" fill="#86efac" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">สายดินป้องกัน PE (ความต้านทานดิน &lt; 5 Ω)</text>
+              <text x="190" y="254" fill="#fca5a5" font-family="Sarabun, sans-serif" font-size="11.5" font-weight="700">ห้ามทำงานไฟฟ้าขณะมือเปียก / ใช้กฎมือเดียว</text>
+            </svg>
+            <div class="figure-caption">ภาพที่ 7.1 แผนภาพวงจรความปลอดภัยไฟฟ้าห้องปฏิบัติการ ประกอบด้วยสวิตช์ล็อก LOTO เครื่องตัดไฟรั่ว RCD และระบบสายดิน</div>
+          </div>
+
+          <h2>7.2 ความปลอดภัยด้านแสงเลเซอร์และถังแก๊สความดันสูง</h2>
+          <p>
+            การทดลองด้านทัศนศาสตร์สมัยใหม่นิยมใช้เลเซอร์ไดโอดและเลเซอร์ฮีเลียม-นีออน มาตรฐาน <strong>IEC 60825-1</strong> จำแนกระดับอันตรายของเลเซอร์ตามกำลังแสงและความยาวคลื่นดังตารางที่ 7.1 โดยในห้องปฏิบัติการโรงเรียนควรจำกัดการใช้ไม่เกิน <strong>Class 2</strong> (&lt; 1 mW) และต้องจัดวางแนวลำแสงให้ต่ำกว่าระดับสายตาเสมอ ถอดนาฬิกาหรือแหวนโลหะที่อาจสะท้อนลำแสง และมีฉากกั้นลำแสง (Beam Stop) สีดำด้านรับที่ปลายรางแสง
+          </p>
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 7.1 การจำแนกคลาสของเลเซอร์ตามมาตรฐาน IEC 60825-1 และมาตรการควบคุม</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:16%;">คลาสเลเซอร์</th>
+                  <th style="width:24%;">กำลังแสงโดยประมาณ</th>
+                  <th style="width:60%;">ระดับอันตรายและมาตรการควบคุมความปลอดภัย</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Class 1 / 1M</strong></td><td>&lt; 0.39 mW</td><td>ปลอดภัยภายใต้สภาวะใช้งานปกติ (Class 1M ห้ามมองผ่านเลนส์ขยาย)</td></tr>
+                <tr><td><strong>Class 2 / 2M</strong></td><td>&lt; 1 mW (แสงที่ตามองเห็น)</td><td>ปลอดภัยจากการกระพริบตาอัตโนมัติ (0.25 วินาที) ห้ามจ้องลำแสงโดยตรง เหมาะกับแล็บโรงเรียน</td></tr>
+                <tr><td><strong>Class 3R</strong></td><td>1–5 mW</td><td>เสี่ยงต่อจอประสาทตาหากจ้องตรง ต้องควบคุมแนวลำแสงไม่ให้กวาดผ่านระดับสายตา</td></tr>
+                <tr><td><strong>Class 3B</strong></td><td>5–500 mW</td><td>ทำลายจอประสาทตาทันทีเมื่อมองตรงหรือสะท้อนกระจก ต้องสวมแว่นตากันเลเซอร์เฉพาะความยาวคลื่น (OD ที่เหมาะสม)</td></tr>
+                <tr><td><strong>Class 4</strong></td><td>&gt; 500 mW</td><td>ทำลายดวงตาแม้แสงสะท้อนแบบกระจาย เผาไหม้ผิวหนังและก่อเพลิงไหม้ ต้องมีระบบ Interlock ประตูห้อง</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            สำหรับ<strong>ถังแก๊สความดันสูง</strong> (เช่น ไนโตรเจน ออกซิเจน คาร์บอนไดออกไซด์ หรือไฮโดรเจน) ซึ่งมีความดันภายในสูงถึง 150–200 บาร์ ต้องยึดตรึงตัวถังกับผนังหรือโครงเหล็กที่แข็งแรงด้วยโซ่หรือสายรัดสองจุดที่ระดับความสูงสองในสามของถังเสมอ สวมฝาครอบวาล์วทุกครั้งขณะเคลื่อนย้ายด้วยรถเข็นที่มีสายรัด ห้ามกลิ้งหรือลากถัง และห้ามใช้น้ำมันหรือจาระบีหล่อลื่นเกลียววาล์วถังแก๊สออกซิเจนเพราะอาจเกิดการระเบิดจากการออกซิเดชันเฉียบพลัน
+          </p>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 7.1 การทำงานกับตัวเก็บประจุไฟฟ้าแรงสูงในชุดทดลองฟิสิกส์</div>
+            <p>
+              <strong>สถานการณ์</strong> นักศึกษาปิดสวิตช์แหล่งจ่ายไฟ DC 300V ของชุดทดลองแล้วจึงเอามือไปถอดสายไฟที่ขั้วตัวเก็บประจุ ส่งผลให้ถูกไฟฟ้าดูดอย่างแรง
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>หลักการแก้ไข</strong> ตัวเก็บประจุแรงสูงยังคงกักเก็บประจุไฟฟ้าไว้แม้ปิดสวิตช์แล้ว ตามหลัก LOTO ขั้นที่ 5 และ 6 ต้องคายประจุผ่านตัวต้านทานคายประจุ (Bleeder Resistor) ที่มีด้ามฉนวน และใช้โวลต์มิเตอร์วัดยืนยันแรงดันเป็น 0 โวลต์ก่อนสัมผัสวงจรทุกครั้ง
+            </p>
+          </div>
+
+          <div class="flash-check-card" data-flash="fc4">
+            <div class="flash-check-head">
+              <span class="flash-check-badge">⚡ BITE-SIZED MISSION #4 • +30 XP</span>
+              <button type="button" class="flash-check-btn no-print">เปิดเฉลย Flash-Check ▾</button>
+            </div>
+            <div><strong>ภารกิจท้าคิด:</strong> LOTO 6 ขั้นตอน คืออะไรบ้าง และเหตุใด "ปิดสวิตช์หลัก" อย่างเดียวจึงยังไม่ปลอดภัย?</div>
+            <div class="flash-check-answer">
+              <strong>เฉลย:</strong> 1) แจ้งเตือน → 2) ปิดสวิตช์ → 3) ตัดแยกแหล่งจ่าย → 4) คล้องกุญแจล็อกและติดป้าย (Lock &amp; Tag) → 5) ระบายพลังงานค้าง (คายประจุตัวเก็บประจุ/ลดความดัน) → 6) วัดยืนยันแรงดัน <strong>0 V</strong> ด้วยโวลต์มิเตอร์ เพราะตัวเก็บประจุยังเก็บพลังงานค้างได้และผู้อื่นอาจเผลอเปิดสวิตช์กลับมา
+            </div>
+          </div>
+
+          <div class="quiz-box" data-chapter="7">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 7</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="2" data-explain="หลังปิดและล็อกสวิตช์ LOTO แล้ว ต้องคายพลังงานสะสมและใช้โวลต์มิเตอร์วัดยืนยันแรงดันเป็นศูนย์ (Verify Zero Energy) ก่อนสัมผัสวงจร">
+              <div class="quiz-q-text">1. ขั้นตอนสำคัญสุดท้ายของระบบ LOTO ก่อนสัมผัสตัวนำไฟฟ้าเพื่อซ่อมบำรุงคือข้อใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. ทดลองแตะด้วยหลังมืออย่างรวดเร็ว</button>
+                <button class="quiz-opt" data-idx="1">ข. ฉีดน้ำลดอุณหภูมิตู้ไฟฟ้า</button>
+                <button class="quiz-opt" data-idx="2">ค. คายพลังงานสะสมและตรวจวัดยืนยันแรงดันศูนย์ด้วยเครื่องวัดแรงดัน</button>
+                <button class="quiz-opt" data-idx="3">ง. ถอดสายดินออกเพื่อให้วงจรลอยตัว</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="0" data-explain="เลเซอร์ Class 2 มีกำลังแสงไม่เกิน 1 mW อาศัยปฏิกิริยาการกระพริบตาป้องกันอันตราย จึงเหมาะสมและปลอดภัยที่สุดสำหรับแล็บทัศนศาสตร์โรงเรียน">
+              <div class="quiz-q-text">2. เลเซอร์ระดับใดที่เหมาะสมและปลอดภัยสำหรับนำมาใช้ในการทดลองการแทรกสอดและเลี้ยวเบนของแสงในระดับโรงเรียน</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. Class 2 (กำลังแสงไม่เกิน 1 mW)</button>
+                <button class="quiz-opt" data-idx="1">ข. Class 3B (กำลังแสง 200 mW)</button>
+                <button class="quiz-opt" data-idx="2">ค. Class 4 (กำลังแสงมากกว่า 500 mW)</button>
+                <button class="quiz-opt" data-idx="3">ง. เลเซอร์อินฟราเรดกำลังสูงที่ตามองไม่เห็น</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== CHAPTER 8 ==================== -->
+        <article id="ch8" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 08 • PART 3 MODERN PHYSICS LAB</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 14 • ผศ.ดร.ชีวะ ทัศนา</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 8 การจัดหมวดหมู่คลังอุปกรณ์ฟิสิกส์และมาตรฐานห้องแล็บโรงเรียนสากล</h1>
+            <div class="chapter-en-title">Physics Equipment Inventory, Calibration, and International School Laboratory Design Standards</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.3</strong> ออกแบบระบบรหัสหมวดหมู่คลังอุปกรณ์ฟิสิกส์ การควบคุมการสอบเทียบเครื่องมือวัด และระบบยืม-คืนแบบดิจิทัลได้</li>
+              <li><strong>Sub-CLO 1.1</strong> ออกแบบผังห้องปฏิบัติการวิทยาศาสตร์โรงเรียนตามมาตรฐานสากลด้านพื้นที่ใช้สอย แสงสว่าง การระบายอากาศ และเส้นทางหนีไฟได้</li>
+            </ul>
+          </div>
+
+          <h2>8.1 การจัดหมวดหมู่และการบำรุงรักษาคลังอุปกรณ์ฟิสิกส์</h2>
+          <p>
+            อุปกรณ์ฟิสิกส์ประกอบด้วยเครื่องมือวัดความละเอียดสูง ชิ้นส่วนกลไก อุปกรณ์ทัศนศาสตร์ และเครื่องมือวัดไฟฟ้า การจัดทำรหัสครุภัณฑ์แบบลำดับชั้น เช่น <code>PHY-ELEC-014</code> (หมวดวิชา–กลุ่มย่อย–ลำดับชิ้น) ช่วยให้ครูตรวจสอบสถานะความพร้อมใช้ได้ทันที โดยแบ่งกลุ่มอุปกรณ์ฟิสิกส์ออกเป็น 5 กลุ่ม ได้แก่ (1) <strong>กลุ่มกลศาสตร์และมาตรวิทยา</strong> เช่น เวอร์เนียร์คาลิปเปอร์ ไมโครมิเตอร์ เครื่องชั่งสปริง รางลม (2) <strong>กลุ่มไฟฟ้าและแม่เหล็ก</strong> เช่น มัลติมิเตอร์ ออสซิลโลสโคป แหล่งจ่ายไฟ DC แท่งแม่เหล็ก (3) <strong>กลุ่มคลื่น เสียง และทัศนศาสตร์</strong> เช่น ส้อมเสียง รางแสง เลนส์ ปริซึม เลเซอร์ (4) <strong>กลุ่มความร้อนและของไหล</strong> เช่น แคลอริมิเตอร์ เทอร์โมมิเตอร์ บารอมิเตอร์ และ (5) <strong>กลุ่มเซนเซอร์ดิจิทัลและ AIoT</strong> เช่น หัววัดอุณหภูมิ ความเข้มแสง และแรงดันไฟฟ้าเชื่อมต่อคอมพิวเตอร์
+          </p>
+          <p>
+            หัวใจของการดูแลเครื่องมือวัดฟิสิกส์คือ<strong>การตรวจสอบศูนย์และการสอบเทียบ (Zero-Check &amp; Calibration)</strong> ตามแนวคิดมาตรฐาน <strong>ISO/IEC 17025</strong> เช่น การตรวจค่าคลาดเคลื่อนศูนย์ของเวอร์เนียร์และไมโครมิเตอร์ การถอดแบตเตอรี่ออกจากมัลติมิเตอร์เมื่อปิดภาคเรียนเพื่อป้องกันสารเคมีในถ่านรั่วกัดกร่อนแผงวงจร การเก็บแท่งแม่เหล็กคู่แบบสลับขั้วพร้อมแผ่นเหล็กปิดขั้ว (Keeper) เพื่อรักษาสภาพแม่เหล็ก และการติดป้ายสถานะสีเขียว (พร้อมใช้) สีเหลือง (รอสอบเทียบ) และสีแดง (ชำรุดห้ามใช้)
+          </p>
+
+          <h2>8.2 เกณฑ์มาตรฐานการออกแบบห้องปฏิบัติการวิทยาศาสตร์โรงเรียนสากล</h2>
+          <p>
+            ตามแนวทางของสมาคมครูวิทยาศาสตร์แห่งชาติสหรัฐอเมริกา (NSTA) และมาตรฐานห้องปฏิบัติการโรงเรียนในประเทศไทย การจัดผังห้องปฏิบัติการวิทยาศาสตร์ที่ปลอดภัยต้องเป็นไปตามเกณฑ์เชิงกายภาพดังตารางที่ 8.1
+          </p>
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 8.1 เกณฑ์มาตรฐานการออกแบบพื้นที่และสภาพแวดล้อมห้องปฏิบัติการวิทยาศาสตร์โรงเรียนสากล</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">องค์ประกอบพื้นที่</th>
+                  <th style="width:36%;">เกณฑ์มาตรฐานสากล (NSTA / ESPReL)</th>
+                  <th style="width:40%;">เหตุผลด้านความปลอดภัยและการเรียนรู้</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>พื้นที่ต่อผู้เรียน</strong></td>
+                  <td>ไม่น้อยกว่า 4.2–5.5 ตารางเมตรต่อนักเรียน 1 คน (จำกัดไม่เกิน 24–30 คนต่อห้อง)</td>
+                  <td>ลดการเดินชนกันขณะถือเครื่องแก้วหรือสารเคมีร้อน และให้ครูเข้าถึงทุกกลุ่มได้รวดเร็ว</td>
+                </tr>
+                <tr>
+                  <td><strong>ประตูทางออกฉุกเฉิน</strong></td>
+                  <td>อย่างน้อย 2 ประตูอยู่คนละด้าน ผลักเปิดออกด้านนอก (Outward Swing) ไม่มีสิ่งกีดขวาง</td>
+                  <td>ป้องกันการติดค้างเมื่อเกิดเพลิงไหม้หรือสารเคมีรั่วไหลบริเวณประตูหลัก</td>
+                </tr>
+                <tr>
+                  <td><strong>การระบายอากาศ</strong></td>
+                  <td>อัตราหมุนเวียนอากาศ 6–12 ครั้งต่อชั่วโมง (ACH) และความดันห้องเป็นลบเล็กน้อยเทียบกับทางเดิน</td>
+                  <td>ป้องกันไอสารเคมีสะสมและไม่ให้กลิ่นสารเคมีรั่วไหลไปยังห้องเรียนข้างเคียง</td>
+                </tr>
+                <tr>
+                  <td><strong>แสงสว่างและพื้นผิว</strong></td>
+                  <td>ความส่องสว่างบนโต๊ะปฏิบัติการ ≥ 500 ลักซ์ พื้นห้องกันลื่นทนสารเคมี ไม่มีพรม</td>
+                  <td>อ่านสเกลเครื่องมือวัดได้แม่นยำ ทำความสะอาดสารหกได้ง่าย และลดอุบัติเหตุลื่นล้ม</td>
+                </tr>
+                <tr>
+                  <td><strong>ตำแหน่งอุปกรณ์ฉุกเฉิน</strong></td>
+                  <td>อ่างล้างตาและฝักบัวฉุกเฉินเข้าถึงได้ภายใน 10 วินาที (ระยะไม่เกิน 15 เมตร) ปราศจากสิ่งกีดขวาง</td>
+                  <td>ลดความรุนแรงของการบาดเจ็บทางตาและผิวหนังในวินาทีวิกฤต</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 8.1 การปรับปรุงห้องเรียนสามัญเป็นห้องปฏิบัติการวิทยาศาสตร์โรงเรียนขยายโอกาส</div>
+            <p>
+              <strong>โจทย์</strong> โรงเรียนขนาดกลางมีห้องเรียนขนาด 7 × 9 เมตร (63 ตารางเมตร) มีประตูทางออกเพียงด้านหน้าห้อง และต้องการรองรับนักเรียน 36 คนพร้อมกัน
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>ข้อเสนอแนะเชิงมาตรฐาน</strong> พื้นที่ 63 ตร.ม. เหมาะสำหรับผู้เรียนไม่เกิน 15–20 คน หากมี 36 คนควรแบ่งจัดกิจกรรมเป็น 2 ผลัดหรือใช้ระบบฐานปฏิบัติการหมุนเวียน พร้อมเจาะเพิ่มประตูทางออกฉุกเฉินด้านหลังห้องที่ผลักเปิดออกด้านนอก ติดตั้งพัดลมดูดอากาศระดับพื้นและเพดาน และจัดมุมเก็บสารเคมีแยกออกจากโต๊ะนักเรียนพร้อมกุญแจล็อก
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="8">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 8</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="1" data-explain="มาตรฐานสากลกำหนดให้เข้าถึงอ่างล้างตาและฝักบัวฉุกเฉินได้ภายใน 10 วินาที หรือระยะเดินไม่เกิน 15 เมตรโดยไม่มีสิ่งกีดขวาง">
+              <div class="quiz-q-text">1. ตำแหน่งการติดตั้งอ่างล้างตาและฝักบัวฉุกเฉินตามมาตรฐานสากลต้องเข้าถึงได้ภายในกี่วินาที</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. 3 วินาที</button>
+                <button class="quiz-opt" data-idx="1">ข. 10 วินาที</button>
+                <button class="quiz-opt" data-idx="2">ค. 45 วินาที</button>
+                <button class="quiz-opt" data-idx="3">ง. 2 นาที</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="3" data-explain="ประตูทางออกฉุกเฉินของห้องปฏิบัติการต้องมีอย่างน้อย 2 ประตูอยู่คนละด้านและผลักเปิดออกด้านนอกเพื่อการอพยพที่รวดเร็ว">
+              <div class="quiz-q-text">2. ลักษณะของประตูทางออกฉุกเฉินในห้องปฏิบัติการวิทยาศาสตร์ที่ถูกต้องตามมาตรฐานคือข้อใด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. มีประตูเดียวและเปิดเข้าด้านในเพื่อประหยัดพื้นที่ทางเดิน</button>
+                <button class="quiz-opt" data-idx="1">ข. ล็อกแม่กุญแจด้านนอกไว้ตลอดคาบเรียนเพื่อกันนักเรียนออก</button>
+                <button class="quiz-opt" data-idx="2">ค. วางตู้เก็บสารเคมีบังประตูหลังไว้ชั่วคราว</button>
+                <button class="quiz-opt" data-idx="3">ง. มีอย่างน้อย 2 ประตูคนละด้าน ผลักเปิดออกด้านนอก และไม่มีสิ่งกีดขวาง</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== CHAPTER 9 ==================== -->
+        <article id="ch9" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">CHAPTER 09 • PART 3 LABORATORY LAWS</span>
+              <span class="chapter-week-pill">สัปดาห์ที่ 15 • ผศ.ดร.ชีวะ ทัศนา</span>
+            </div>
+            <h1 class="chapter-title">บทที่ 9 กฎหมายและระเบียบที่เกี่ยวข้องกับการจัดการห้องปฏิบัติการวิทยาศาสตร์</h1>
+            <div class="chapter-en-title">Thai Legislation and Regulatory Compliance for Science Laboratories</div>
+          </div>
+
+          <div class="clo-box">
+            <div class="clo-box-title">ผลลัพธ์การเรียนรู้ประจำบท (CLO &amp; Sub-CLO Mapping)</div>
+            <ul>
+              <li><strong>Sub-CLO 1.2</strong> อธิบายสาระสำคัญของ พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 และกฎกระทรวงด้านความปลอดภัยเกี่ยวกับสารเคมีและไฟฟ้าที่เกี่ยวข้องกับห้องปฏิบัติการได้</li>
+              <li><strong>CLO 1</strong> ตระหนักถึงหน้าที่ความรับผิดชอบทางกฎหมายและจรรยาบรรณวิชาชีพครูวิทยาศาสตร์ในการกำกับดูแลความปลอดภัยผู้เรียนในห้องปฏิบัติการ</li>
+            </ul>
+          </div>
+
+          <h2>9.1 พระราชบัญญัติวัตถุอันตราย พ.ศ. 2535 และที่แก้ไขเพิ่มเติม</h2>
+          <p>
+            พระราชบัญญัติวัตถุอันตราย พ.ศ. 2535 (แก้ไขเพิ่มเติมฉบับที่ 2–4) เป็นกฎหมายหลักในการควบคุมการผลิต นำเข้า ส่งออก และมีไว้ในครอบครองซึ่งสารเคมีและวัตถุอันตรายในประเทศไทย โดยจำแนกวัตถุอันตรายออกเป็น 4 ชนิดตามระดับความเข้มงวดในการควบคุม ดังแสดงในตารางที่ 9.1 สถานศึกษาและมหาวิทยาลัยที่มีสารเคมีควบคุมไว้ในครอบครองต้องจัดทำบัญชีรายการสารเคมี การรายงานการครอบครองตามปริมาณที่กำหนด และจัดให้มีระบบฉลาก GHS ตามประกาศกระทรวงอุตสาหกรรม พ.ศ. 2555
+          </p>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 9.1 การจำแนกประเภทวัตถุอันตราย 4 ชนิดตาม พ.ร.บ.วัตถุอันตราย พ.ศ. 2535</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">ประเภทวัตถุอันตราย</th>
+                  <th style="width:42%;">ระดับการควบคุมตามกฎหมาย</th>
+                  <th style="width:40%;">ตัวอย่างสารที่พบในงานห้องปฏิบัติการ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ชนิดที่ 1</strong></td>
+                  <td>ต้องปฏิบัติตามหลักเกณฑ์และวิธีการที่กำหนด (ไม่ต้องแจ้งหรือขออนุญาตล่วงหน้า)</td>
+                  <td>สารเคมีทั่วไปที่มีอันตรายระดับต่ำ เช่น โซเดียมคาร์บอเนตบางกลุ่ม</td>
+                </tr>
+                <tr>
+                  <td><strong>ชนิดที่ 2</strong></td>
+                  <td>ต้อง<strong>แจ้งการดำเนินการ</strong>ต่อพนักงานเจ้าหน้าที่และปฏิบัติตามหลักเกณฑ์ที่กำหนด</td>
+                  <td>สารเคมีควบคุมระดับกลางบางชนิดที่ใช้ในงานวิเคราะห์</td>
+                </tr>
+                <tr>
+                  <td><strong>ชนิดที่ 3</strong></td>
+                  <td>ต้อง<strong>ได้รับใบอนุญาต</strong>ก่อนผลิต นำเข้า ส่งออก หรือมีไว้ในครอบครอง</td>
+                  <td>กรดซัลฟิวริก กรดไฮโดรคลอริก กรดไนตริก เมทานอล โซเดียมไฮดรอกไซด์ โซเดียมไซยาไนด์</td>
+                </tr>
+                <tr>
+                  <td><strong>ชนิดที่ 4</strong></td>
+                  <td><strong>ห้ามมิให้ผลิต นำเข้า ส่งออก หรือมีไว้ในครอบครองโดยเด็ดขาด</strong></td>
+                  <td>สารก่อมะเร็งรุนแรงและสารพิษตกค้างยาวนาน เช่น เบนซิดีน (Benzidine), DDT, ใยหินโครซิโดไลต์</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>9.2 กฎหมายความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน</h2>
+          <p>
+            ภายใต้ <strong>พ.ร.บ.ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554</strong> มีกฎกระทรวงสำคัญ 2 ฉบับที่นำมาเทียบเคียงและบังคับใช้เป็นมาตรฐานการจัดการห้องปฏิบัติการวิทยาศาสตร์ในสถานศึกษาและสถาบันอุดมศึกษา
+          </p>
+          <ul>
+            <li><strong>กฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับสารเคมีอันตราย พ.ศ. 2556</strong> กำหนดให้หน่วยงานต้องจัดทำบัญชีรายชื่อสารเคมีอันตรายและเอกสารข้อมูลความปลอดภัย (SDS) ไว้ ณ จุดปฏิบัติงาน ปิดป้ายข้อความเตือนและฉลากให้ชัดเจน จัดให้มีการระบายอากาศและอุปกรณ์ล้างตา-ฝักบัวฉุกเฉิน ตรวจวัดความเข้มข้นสารเคมีในบรรยากาศการทำงาน และจัดให้มีอุปกรณ์ PPE ที่เหมาะสม</li>
+            <li><strong>กฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับไฟฟ้า พ.ศ. 2558</strong> กำหนดให้ติดตั้งระบบสายดินและเครื่องตัดไฟรั่ว ตรวจสอบและบำรุงรักษาระบบไฟฟ้าประจำปีโดยวิศวกรผู้ได้รับใบอนุญาต และใช้มาตรการตัดแยกพลังงาน ล็อก และติดป้าย (LOTO) ทุกครั้งก่อนซ่อมบำรุงอุปกรณ์ไฟฟ้า</li>
+            <li><strong>พ.ร.บ.เชื้อโรคและพิษจากสัตว์ พ.ศ. 2558</strong> ควบคุมการครอบครองและใช้งานเชื้อจุลินทรีย์ก่อโรคและพิษจากสัตว์ในห้องปฏิบัติการชีววิทยาและจุลชีววิทยา โดยแบ่งกลุ่มเชื้อตามระดับความเสี่ยงและกำหนดให้มีผู้รับรองการดำเนินการและหนังสือรับรองการแจ้ง</li>
+          </ul>
+
+          <div class="safety-box">
+            <div class="safety-box-title">ความรับผิดทางละเมิดและหน้าที่ความระมัดระวังของครูวิทยาศาสตร์ (Duty of Care)</div>
+            <p style="margin-bottom:0;">
+              ตามประมวลกฎหมายแพ่งและพาณิชย์และจรรยาบรรณวิชาชีพครู ครูผู้สอนวิทยาศาสตร์มีหน้าที่ดูแลความปลอดภัยของนักเรียนอย่างใกล้ชิด (Duty of Care) ครอบคลุม 3 ประการ คือ (1) <strong>หน้าที่ในการสอนและชี้แจงวิธีปฏิบัติที่ปลอดภัย</strong>ก่อนลงมือทำ (2) <strong>หน้าที่ในการกำกับดูแลอย่างต่อเนื่อง</strong> ห้ามละทิ้งห้องปฏิบัติการขณะนักเรียนทำการทดลอง และ (3) <strong>หน้าที่ในการตรวจสอบความสมบูรณ์ของอุปกรณ์และสารเคมี</strong>ก่อนใช้งานทุกคาบเรียน
+            </p>
+          </div>
+
+          <div class="flash-check-card" data-flash="fc5">
+            <div class="flash-check-head">
+              <span class="flash-check-badge">⚡ BITE-SIZED MISSION #5 • +30 XP</span>
+              <button type="button" class="flash-check-btn no-print">เปิดเฉลย Flash-Check ▾</button>
+            </div>
+            <div><strong>ภารกิจท้าคิด:</strong> หากตรวจพบขวดสารเคมีต้องสงสัยว่าเป็นวัตถุอันตรายชนิดที่ 4 (เช่น เบนซิดีน) ในห้องเก็บของโรงเรียน ต้องทำอย่างไร?</div>
+            <div class="flash-check-answer">
+              <strong>เฉลย:</strong> ห้ามเปิดใช้ ห้ามเททิ้งลงอ่างหรือขยะทั่วไป ให้แยกเก็บในภาชนะปิดมิดชิด ติดป้ายห้ามใช้ รายงานผู้บริหาร และประสานผู้รับกำจัดของเสียอันตรายที่ได้รับใบอนุญาตกรมโรงงานอุตสาหกรรม (ร.ง. 101/105/106) เพื่อนำไปกำจัดอย่างถูกต้องตาม พ.ร.บ.วัตถุอันตราย พ.ศ. 2535
+            </div>
+          </div>
+
+          <div class="case-study-box">
+            <div class="case-study-title">กรณีศึกษาที่ 9.1 การพบขวดสารเคมีเก่าไม่ทราบชื่อและอาจเข้าข่ายวัตถุอันตรายชนิดที่ 4 ในห้องเก็บของโรงเรียน</div>
+            <p>
+              <strong>สถานการณ์</strong> ครูบรรจุใหม่ตรวจคลังสารเคมีเก่าของโรงเรียน พบขวดสารเคมีฉลากเลือนลางและมีขวดปรอทโลหะตกค้างอยู่หลายขวด
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>แนวทางปฏิบัติที่ถูกต้องตามกฎหมาย</strong> ห้ามเปิดดม ห้ามเทลงท่อระบายน้ำ และห้ามนำไปทิ้งรวมกับขยะเทศบาล ให้บันทึกภาพ แยกเก็บไว้ในภาชนะรองรับที่ปิดมิดชิด ติดป้าย "สารเคมีรอการพิสูจน์และกำจัด — ห้ามใช้งาน" รายงานผู้อำนวยการสถานศึกษา และประสานสำนักงานสิ่งแวดล้อมหรือบริษัทรับกำจัดของเสียอันตรายที่ได้รับใบอนุญาตจากกรมโรงงานอุตสาหกรรม (ใบ ร.ง. 101/105/106) เพื่อรับไปกำจัดอย่างถูกกฎหมาย
+            </p>
+          </div>
+
+          <div class="quiz-box" data-chapter="9">
+            <div class="quiz-header">
+              <span class="quiz-title">แบบฝึกหัดทบทวนท้ายบทที่ 9</span>
+              <span class="quiz-score-pill">ยังไม่ได้ทำ</span>
+            </div>
+            <div class="quiz-q" data-answer="3" data-explain="วัตถุอันตรายชนิดที่ 4 ตาม พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 ห้ามผลิต นำเข้า ส่งออก หรือมีไว้ในครอบครองโดยเด็ดขาด">
+              <div class="quiz-q-text">1. ตาม พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 วัตถุอันตรายชนิดใดที่ห้ามผลิต นำเข้า ส่งออก หรือมีไว้ในครอบครองโดยเด็ดขาด</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. วัตถุอันตรายชนิดที่ 1</button>
+                <button class="quiz-opt" data-idx="1">ข. วัตถุอันตรายชนิดที่ 2</button>
+                <button class="quiz-opt" data-idx="2">ค. วัตถุอันตรายชนิดที่ 3</button>
+                <button class="quiz-opt" data-idx="3">ง. วัตถุอันตรายชนิดที่ 4</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="quiz-q" data-answer="1" data-explain="กฎกระทรวงความปลอดภัยเกี่ยวกับสารเคมีอันตราย พ.ศ. 2556 บังคับให้จัดทำบัญชีรายชื่อสารเคมีและมีเอกสาร SDS ไว้ ณ บริเวณที่ปฏิบัติงาน">
+              <div class="quiz-q-text">2. กฎหมายใดที่กำหนดให้หน่วยงานต้องจัดทำบัญชีสารเคมีอันตรายและมีเอกสาร SDS ไว้ ณ จุดปฏิบัติงาน</div>
+              <div class="quiz-options">
+                <button class="quiz-opt" data-idx="0">ก. กฎกระทรวงความปลอดภัยเกี่ยวกับไฟฟ้า พ.ศ. 2558</button>
+                <button class="quiz-opt" data-idx="1">ข. กฎกระทรวงความปลอดภัยเกี่ยวกับสารเคมีอันตราย พ.ศ. 2556</button>
+                <button class="quiz-opt" data-idx="2">ค. พ.ร.บ.ลิขสิทธิ์ พ.ศ. 2537</button>
+                <button class="quiz-opt" data-idx="3">ง. พ.ร.บ.การจราจรทางบก พ.ศ. 2522</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== REFERENCES ==================== -->
+        <section id="references" class="chapter-section">
+          <h2 style="margin-top:0;">บรรณานุกรมและเอกสารมาตรฐานอ้างอิง</h2>
+          <ul class="bib-list">
+            <li>กระทรวงศึกษาธิการ. (2560). <em>ตัวชี้วัดและสาระการเรียนรู้แกนกลาง กลุ่มสาระการเรียนรู้วิทยาศาสตร์ (ฉบับปรับปรุง พ.ศ. 2560) ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551</em>. กรุงเทพฯ โรงพิมพ์ชุมนุมสหกรณ์การเกษตรแห่งประเทศไทย.</li>
+            <li>กฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับสารเคมีอันตราย พ.ศ. 2556. (2556, 20 พฤศจิกายน). <em>ราชกิจจานุเบกษา</em>. เล่ม 130 ตอนที่ 113 ก, หน้า 1–13.</li>
+            <li>กฎกระทรวงกำหนดมาตรฐานในการบริหาร จัดการ และดำเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานเกี่ยวกับไฟฟ้า พ.ศ. 2558. (2558, 2 ตุลาคม). <em>ราชกิจจานุเบกษา</em>. เล่ม 132 ตอนที่ 95 ก, หน้า 6–15.</li>
+            <li>พระราชบัญญัติวัตถุอันตราย พ.ศ. 2535 และที่แก้ไขเพิ่มเติม. (2535, 6 เมษายน). <em>ราชกิจจานุเบกษา</em>. เล่ม 109 ตอนที่ 39, หน้า 1–30.</li>
+            <li>ศูนย์ความปลอดภัย อาชีวอนามัยและสิ่งแวดล้อม จุฬาลงกรณ์มหาวิทยาลัย และสำนักงานการวิจัยแห่งชาติ. (2564). <em>คู่มือการประเมินความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย (ESPReL Checklist)</em>. กรุงเทพฯ สำนักงานการวิจัยแห่งชาติ.</li>
+            <li>National Fire Protection Association (NFPA). (2022). <em>NFPA 704 Standard System for the Identification of the Hazards of Materials for Emergency Response</em>. Quincy, MA NFPA.</li>
+            <li>National Science Teaching Association (NSTA). (2020). <em>Safety in the Science Classroom, Laboratory, or Field Sites</em>. Arlington, VA NSTA Press.</li>
+            <li>United Nations. (2023). <em>Globally Harmonized System of Classification and Labelling of Chemicals (GHS)</em> (10th rev. ed.). New York &amp; Geneva United Nations.</li>
+            <li>World Health Organization (WHO). (2020). <em>Laboratory Biosafety Manual</em> (4th ed.). Geneva World Health Organization.</li>
+          </ul>
+        </section>
+
+        <footer class="book-footer">
+          <strong>รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (3(2-2-5))</strong><br>
+          สาขาวิชาวิทยาศาสตร์ทั่วไป คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี • ภาคเรียนที่ 2/2569<br>
+          ผู้รับผิดชอบรายวิชา ผศ.ดร.ชีวะ ทัศนา และ ผศ.ดร.วิญญู ภักดี • <a href="lab-manual.html">เปิดคู่มือปฏิบัติการฉบับพกพา</a> • <a href="../index.html">กลับหน้าหลักแพลตฟอร์ม</a>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme Toggle (Quantum Obsidian Dark / Springer Light)
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('interlab2027_book_theme') || 'dark';
+      applyTheme(savedTheme);
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        localStorage.setItem('interlab2027_book_theme', t);
+      }
+
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // 2. Font Size Adjuster
+      let fontSize = parseInt(localStorage.getItem('interlab2027_book_font') || '17', 10);
+      root.style.setProperty('--base-font-size', fontSize + 'px');
+      document.getElementById('fontInc').addEventListener('click', () => {
+        fontSize = Math.min(22, fontSize + 1);
+        root.style.setProperty('--base-font-size', fontSize + 'px');
+        localStorage.setItem('interlab2027_book_font', fontSize);
+      });
+      document.getElementById('fontDec').addEventListener('click', () => {
+        fontSize = Math.max(14, fontSize - 1);
+        root.style.setProperty('--base-font-size', fontSize + 'px');
+        localStorage.setItem('interlab2027_book_font', fontSize);
+      });
+
+      // 3. Mobile Sidebar Toggle
+      const sidebar = document.getElementById('bookSidebar');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', () => sidebar.classList.remove('open'));
+      });
+
+      // 4. Reading Progress & Scroll-Spy TOC
+      const progressEl = document.getElementById('readingProgress');
+      const sections = document.querySelectorAll('#front-matter, .chapter-section[id], #references');
+      const tocLinks = document.querySelectorAll('.toc-link');
+
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + '%';
+      }, { passive: true });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      sections.forEach(sec => observer.observe(sec));
+
+      // 5. Interactive End-of-Chapter Quizzes & Bite-Sized Flash-Checks
+      const allQuestions = document.querySelectorAll('.quiz-q');
+      const globalTotalEl = document.getElementById('globalQuizTotal');
+      const globalScoreEl = document.getElementById('globalQuizScore');
+      const globalFlashEl = document.getElementById('globalFlashCount');
+      const globalFlashTotalEl = document.getElementById('globalFlashTotal');
+      globalTotalEl.textContent = allQuestions.length;
+
+      let flashSet = new Set();
+      try { flashSet = new Set(JSON.parse(localStorage.getItem('interlab2027_flash_checks') || '[]')); } catch (_) {}
+
+      const flashCards = document.querySelectorAll('.flash-check-card');
+      if (globalFlashTotalEl) globalFlashTotalEl.textContent = flashCards.length;
+
+      function syncBookXp() {
+        const quizCorrect = document.querySelectorAll('.quiz-q[data-result="correct"]').length;
+        globalScoreEl.textContent = quizCorrect;
+        if (globalFlashEl) globalFlashEl.textContent = flashSet.size;
+        try {
+          localStorage.setItem('interlab2027_book_xp', JSON.stringify({
+            quizCorrect: quizCorrect,
+            flashDone: flashSet.size
+          }));
+        } catch (_) {}
+      }
+
+      flashCards.forEach(card => {
+        const fid = card.dataset.flash;
+        const btn = card.querySelector('.flash-check-btn');
+        const ans = card.querySelector('.flash-check-answer');
+        if (flashSet.has(fid)) {
+          ans.classList.add('open');
+          btn.textContent = '✓ ปลดล็อกแล้ว (+30 XP)';
+        }
+        btn.addEventListener('click', () => {
+          const opening = !ans.classList.contains('open');
+          ans.classList.toggle('open', opening);
+          if (fid && !flashSet.has(fid)) {
+            flashSet.add(fid);
+            localStorage.setItem('interlab2027_flash_checks', JSON.stringify([...flashSet]));
+          }
+          btn.textContent = opening ? '✓ ปลดล็อกแล้ว (+30 XP)' : 'ดูเฉลยอีกครั้ง ▾';
+          syncBookXp();
+        });
+      });
+
+      // 6. Quick TOC Search Filter
+      const tocSearch = document.getElementById('tocSearchInput');
+      if (tocSearch) {
+        tocSearch.addEventListener('input', () => {
+          const term = tocSearch.value.trim().toLowerCase();
+          tocLinks.forEach(a => {
+            const li = a.closest('li');
+            if (!li) return;
+            li.style.display = (!term || a.textContent.toLowerCase().includes(term)) ? '' : 'none';
+          });
+        });
+      }
+
+      syncBookXp();
+
+      document.querySelectorAll('.quiz-box').forEach(box => {
+        const qs = box.querySelectorAll('.quiz-q');
+        const pill = box.querySelector('.quiz-score-pill');
+        qs.forEach(q => {
+          const ans = parseInt(q.dataset.answer, 10);
+          const explain = q.dataset.explain || '';
+          const fb = q.querySelector('.quiz-feedback');
+          const opts = q.querySelectorAll('.quiz-opt');
+
+          opts.forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (q.dataset.answered) return;
+              q.dataset.answered = '1';
+              const picked = parseInt(btn.dataset.idx, 10);
+              opts.forEach(o => o.disabled = true);
+              if (picked === ans) {
+                btn.classList.add('correct');
+                q.dataset.result = 'correct';
+                fb.className = 'quiz-feedback show ok';
+                fb.textContent = '✓ ถูกต้อง — ' + explain;
+              } else {
+                btn.classList.add('wrong');
+                opts[ans].classList.add('correct');
+                q.dataset.result = 'wrong';
+                fb.className = 'quiz-feedback show err';
+                fb.textContent = '✕ ยังไม่ถูกต้อง — ' + explain;
+              }
+              const done = box.querySelectorAll('.quiz-q[data-answered="1"]').length;
+              const ok = box.querySelectorAll('.quiz-q[data-result="correct"]').length;
+              pill.textContent = 'ได้ ' + ok + ' / ' + qs.length + ' ข้อ' + (done === qs.length ? ' (ครบแล้ว)' : '');
+              syncBookXp();
+            });
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือปฏิบัติการฉบับพกพาและชุดอุปกรณ์ห้องแล็บโรงเรียน | 4123932 RBRU</title>
+  <meta name="description" content="คู่มือปฏิบัติการฉบับพกพา ชุดอุปกรณ์วิทยาศาสตร์ ป.4–ม.3 แบบตรวจสอบความปลอดภัย แบบฟอร์มประเมินความเสี่ยง และทะเบียนคุมคลังอุปกรณ์และสารเคมี">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/book.css">
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- Top Navigation -->
+  <header class="book-topbar">
+    <div class="topbar-left">
+      <button class="btn-nav sidebar-toggle" id="sidebarToggle" aria-label="เปิดสารบัญ">☰ เมนูคู่มือ</button>
+      <div class="topbar-brand">
+        <span class="topbar-badge">POCKET MANUAL</span>
+        <span>คู่มือปฏิบัติการฉบับพกพา 4123932</span>
+      </div>
+    </div>
+    <nav class="topbar-nav" aria-label="นำทางคู่มือ">
+      <a href="../index.html" class="btn-nav">🏠 หน้าหลักรายวิชา</a>
+      <a href="../lms/index.html" class="btn-nav">🎓 ระบบ LMS</a>
+      <a href="index.html" class="btn-nav">📖 ตำราเรียน 9 บท</a>
+      <button class="btn-nav" id="themeToggle">☀️ โหมดสว่าง</button>
+      <button class="btn-nav btn-primary" onclick="window.print()">🖨️ พิมพ์แบบฟอร์ม A4</button>
+    </nav>
+  </header>
+
+  <div class="book-shell">
+    <!-- Sidebar TOC -->
+    <aside class="book-sidebar" id="bookSidebar">
+      <div class="toc-header">คู่มือปฏิบัติการฉบับพกพา</div>
+      <ul class="toc-list">
+        <li><a href="#manual-cover" class="toc-link active">หน้าปกและแนวทางการใช้งาน</a></li>
+      </ul>
+      <div class="toc-part-label">ส่วนที่ 1 ชุดอุปกรณ์โรงเรียน</div>
+      <ul class="toc-list">
+        <li><a href="#kit-primary" class="toc-link">ชุดปฏิบัติการ ป.4–ป.6 (ประถม)</a></li>
+        <li><a href="#kit-secondary" class="toc-link">ชุดปฏิบัติการ ม.1–ม.3 (มัธยมต้น)</a></li>
+      </ul>
+      <div class="toc-part-label">ส่วนที่ 2 แบบตรวจสอบความปลอดภัย</div>
+      <ul class="toc-list">
+        <li><a href="#checklist-section" class="toc-link">Checklist ก่อน–หลังปฏิบัติการ &amp; ESPreL</a></li>
+      </ul>
+      <div class="toc-part-label">ส่วนที่ 3 แบบฟอร์มมาตรฐาน</div>
+      <ul class="toc-list">
+        <li><a href="#risk-form" class="toc-link">แบบฟอร์มประเมินความเสี่ยง (Risk Assessment)</a></li>
+        <li><a href="#inventory-form" class="toc-link">ทะเบียนคุมอุปกรณ์และสารเคมี (Inventory)</a></li>
+      </ul>
+
+      <div class="toc-meta-box">
+        <strong>ความคืบหน้า Checklist</strong><br>
+        ตรวจผ่านแล้ว <span id="checkCount">0</span> / <span id="checkTotal">18</span> รายการ (<span id="checkPct">0%</span>)<br>
+        <span style="font-size:0.74rem;">ออกแบบสำหรับพิมพ์ลงกระดาษ A4 เพื่อใช้งานจริงในห้องปฏิบัติการโรงเรียน</span>
+      </div>
+    </aside>
+
+    <!-- Main Manual Content -->
+    <main class="book-main">
+      <div class="book-container">
+
+        <!-- Cover -->
+        <section id="manual-cover" class="book-cover-hero">
+          <div class="cover-kicker">POCKET LAB MANUAL • SCHOOL SCIENCE LAB KIT GUIDE • 4123932</div>
+          <h1 class="cover-title">คู่มือปฏิบัติการฉบับพกพาและชุดอุปกรณ์วิทยาศาสตร์โรงเรียน</h1>
+          <div class="cover-subtitle">Pocket Lab Manual, Safety Checklists, Risk Assessment Form &amp; Inventory Template (ป.4–ป.6 และ ม.1–ม.3)</div>
+          <p style="color:#e2e8f0;font-size:0.94rem;max-width:740px;">
+            เอกสารปฏิบัติงานภาคสนามสำหรับนักศึกษาครูวิทยาศาสตร์และครูผู้รับผิดชอบห้องปฏิบัติการโรงเรียน ประกอบด้วยรายการชุดอุปกรณ์มาตรฐานตามหลักสูตรแกนกลาง แบบตรวจสอบความปลอดภัย ESPreL แบบประเมินความเสี่ยงก่อนทดลอง และแบบฟอร์มทะเบียนคุมคลังอุปกรณ์-สารเคมีที่กรอกออนไลน์และสั่งพิมพ์เป็นเอกสาร A4 ได้ทันที
+          </p>
+          <div class="cover-meta-grid">
+            <div class="cover-meta-item">
+              <strong>รายวิชาและสังกัด</strong>
+              4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล<br>
+              สาขาวิชาวิทยาศาสตร์ทั่วไป มรภ.รำไพพรรณี (2/2569)
+            </div>
+            <div class="cover-meta-item">
+              <strong>คณาจารย์ผู้พัฒนา</strong>
+              ผศ.ดร.ชีวะ ทัศนา และ ผศ.ดร.วิญญู ภักดี<br>
+              อาคาร 9 ศูนย์วิทยาศาสตร์ ห้อง 9210
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: PRIMARY SCHOOL KIT -->
+        <article id="kit-primary" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">SECTION 01 • PRIMARY SCHOOL LAB KIT</span>
+              <span class="chapter-week-pill">ระดับประถมศึกษาตอนปลาย ป.4–ป.6</span>
+            </div>
+            <h1 class="chapter-title">ชุดอุปกรณ์ปฏิบัติการวิทยาศาสตร์มาตรฐาน ระดับประถมศึกษา (ป.4–ป.6)</h1>
+            <div class="chapter-en-title">Safe Microscale &amp; Green Chemistry Lab Kits for Grades 4–6</div>
+          </div>
+
+          <p>
+            การจัดชุดอุปกรณ์สำหรับนักเรียนประถมศึกษาเน้นหลักความปลอดภัยสูงสุด (Zero-Glass-Break &amp; Non-Toxic) โดยเปลี่ยนจากเครื่องแก้วบางเป็นพลาสติกเกรดห้องปฏิบัติการ (PP/PC) และเลือกใช้สารเคมีในครัวเรือนหรือสารละลายเจือจางแทนกรด-เบสเข้มข้น
+          </p>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 1 รายการชุดอุปกรณ์ปฏิบัติการประจำกลุ่ม (ต่อ 4–5 คน) สำหรับระดับ ป.4–ป.6</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:16%;">สาระวิชา</th>
+                  <th style="width:28%;">ชุดกิจกรรมหลัก</th>
+                  <th style="width:32%;">รายการอุปกรณ์ในถาดประจำกลุ่ม</th>
+                  <th style="width:24%;">สารทดแทนปลอดภัย</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ชีววิทยา</strong></td>
+                  <td>การลำเลียงน้ำของพืช การสืบพันธุ์พืช และทดสอบสารอาหาร</td>
+                  <td>แว่นขยาย 5x, บีกเกอร์พลาสติก 250 mL, จานหลุมกระเบื้อง, หลอดหยดพลาสติก, ถาดรอง</td>
+                  <td>สีผสมอาหาร, น้ำคั้นกะหล่ำปลีม่วง, สารละลายไอโอดีนเจือจาง</td>
+                </tr>
+                <tr>
+                  <td><strong>เคมีพื้นฐาน</strong></td>
+                  <td>การเปลี่ยนสถานะ การละลาย การแยกสาร และกรด-เบสในชีวิตประจำวัน</td>
+                  <td>กรวยกรองพลาสติก, กระดาษกรอง, แม่เหล็กแท่งหุ้มพลาสติก, กระดาษลิตมัส, ช้อนตักสาร</td>
+                  <td>น้ำส้มสายชู, เบกกิ้งโซดา (NaHCO₃), เกลือแกง, น้ำตาลทราย</td>
+                </tr>
+                <tr>
+                  <td><strong>ฟิสิกส์พื้นฐาน</strong></td>
+                  <td>วงจรไฟฟ้าอย่างง่าย แรงและการเคลื่อนที่ แสงและเงา</td>
+                  <td>กระบะถ่านไฟฉาย AA (1.5V), หลอดไฟ LED, สายไฟปากคีบ, เครื่องชั่งสปริง 5 N, ปริซึมอะคริลิก</td>
+                  <td>ใช้ไฟกระแสตรงไม่เกิน 6 โวลต์ ห้ามต่อไฟบ้าน 220V เด็ดขาด</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SECTION 2: LOWER SECONDARY KIT -->
+        <article id="kit-secondary" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">SECTION 02 • LOWER SECONDARY LAB KIT</span>
+              <span class="chapter-week-pill">ระดับมัธยมศึกษาตอนต้น ม.1–ม.3</span>
+            </div>
+            <h1 class="chapter-title">ชุดอุปกรณ์ปฏิบัติการวิทยาศาสตร์มาตรฐาน ระดับมัธยมศึกษาตอนต้น (ม.1–ม.3)</h1>
+            <div class="chapter-en-title">Standardized Biology, Chemistry, and Physics Kits for Grades 7–9</div>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 2 รายการชุดอุปกรณ์และข้อกำหนด PPE สำหรับระดับ ม.1–ม.3</div>
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th style="width:16%;">สาระวิชา</th>
+                  <th style="width:28%;">หัวข้อปฏิบัติการหลัก</th>
+                  <th style="width:32%;">ชุดเครื่องมือมาตรฐาน</th>
+                  <th style="width:24%;">PPE และข้อควรระวัง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ชีววิทยา</strong></td>
+                  <td>กล้องจุลทรรศน์และเซลล์ การสังเคราะห์ด้วยแสง ระบบย่อยอาหาร</td>
+                  <td>กล้องจุลทรรศน์แบบใช้แสง (4x–40x), สไลด์และกระจกปิดสไลด์, ก้านสำลีปลอดเชื้อ, อ่างน้ำร้อนไฟฟ้า</td>
+                  <td>สวมเสื้อกาวน์ ถุงมือไนไตรล์ และทิ้งขยะชีวภาพในถุงแดง</td>
+                </tr>
+                <tr>
+                  <td><strong>เคมี</strong></td>
+                  <td>การไทเทรตกรด-เบส การกลั่นอย่างง่าย ปฏิกิริยาเคมีและอัตราการเกิดปฏิกิริยา</td>
+                  <td>แก้วบอโรซิลิเกต (บีกเกอร์, ขวดรูปชมพู่, บิวเรตต์ 50 mL), ขาตั้งและแคลมป์, เทอร์โมมิเตอร์แอลกอฮอล์</td>
+                  <td>แว่นตานิรภัย (Safety Goggles) ตลอดเวลา ใช้กรด/เบส ≤ 1.0 M เท่านั้น</td>
+                </tr>
+                <tr>
+                  <td><strong>ฟิสิกส์</strong></td>
+                  <td>กฎของโอห์ม วงจรอนุกรม-ขนาน การหักเหของแสงและเลนส์</td>
+                  <td>แหล่งจ่ายไฟ DC 0–12V แบบจำกัดกระแส, มัลติมิเตอร์ดิจิทัล, รางแสง, เลนส์นูน-เว้า, เลเซอร์ Class 2</td>
+                  <td>ตรวจขั้วมิเตอร์ก่อนเปิดไฟ ห้ามส่องเลเซอร์เข้าตา</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SECTION 3: INTERACTIVE CHECKLISTS -->
+        <article id="checklist-section" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">SECTION 03 • SAFETY CHECKLISTS</span>
+              <span class="chapter-week-pill">แบบตรวจสอบประจำคาบเรียนและ ESPreL</span>
+            </div>
+            <h1 class="chapter-title">แบบตรวจสอบความปลอดภัยห้องปฏิบัติการ (Interactive &amp; Printable Checklists)</h1>
+            <div class="chapter-en-title">Pre-Lab Readiness, ESPreL Quick Audit, and Post-Lab Shutdown Checklists</div>
+          </div>
+
+          <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <span style="font-size:0.9rem;color:var(--text-secondary);">คลิกทำเครื่องหมายแต่ละรายการเพื่อบันทึกความพร้อม (บันทึกอัตโนมัติในเบราว์เซอร์)</span>
+            <button class="btn-nav" id="resetChecklist">↺ รีเซ็ต Checklist ทั้งหมด</button>
+          </div>
+
+          <h2>3.1 แบบตรวจสอบความพร้อมก่อนเริ่มปฏิบัติการ (Pre-Lab Checklist)</h2>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-chk="pre1"> <span>ตรวจสอบประตูทางออกฉุกเฉินทั้ง 2 ด้าน ไม่ล็อกกุญแจและไม่มีสิ่งกีดขวาง</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="pre2"> <span>ทดสอบการทำงานของอ่างล้างตาฉุกเฉิน (Eyewash) และฝักบัวฉุกเฉิน (Safety Shower) น้ำไหลสะอาด</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="pre3"> <span>จัดเตรียมเอกสาร SDS ฉบับย่อของสารเคมีที่ใช้ในคาบเรียนวางไว้จุดที่มองเห็นชัดเจน</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="pre4"> <span>ตรวจสอบนักเรียนทุกคนสวมรองเท้าหุ้มส้น มัดผมเรียบร้อย และสวมแว่นตานิรภัย/เสื้อกาวน์ครบถ้วน</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="pre5"> <span>ตรวจสอบถังดับเพลิง (ชนิด CO₂ หรือผงเคมีแห้ง) เข็มวัดแรงดันอยู่ในแถบสีเขียว</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="pre6"> <span>จัดเตรียมชุดดูดซับสารเคมีหกรั่วไหล (Spill Kit) และกล่องปฐมพยาบาลพร้อมใช้งาน</span></label>
+          </div>
+
+          <h2>3.2 แบบตรวจประเมินด่วนตามมาตรฐาน ESPreL 7 ด้าน (Quick Audit)</h2>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-chk="esp1"> <span><strong>ด้านที่ 1 การบริหาร</strong> มีป้ายรายชื่อครูผู้รับผิดชอบและเบอร์โทรศัพท์ฉุกเฉินติดหน้าห้อง</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="esp2"> <span><strong>ด้านที่ 2 สารเคมี</strong> ขวดสารเคมีทุกขวดมีฉลาก GHS ชัดเจน และแยกเก็บตามความเข้ากันได้พร้อมถาดรอง</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="esp3"> <span><strong>ด้านที่ 3 ของเสีย</strong> มีภาชนะรองรับของเสียแยกประเภท (สารเคมี แก้วแตก ขยะติดเชื้อ) บรรจุไม่เกิน 80%</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="esp4"> <span><strong>ด้านที่ 4 กายภาพ</strong> ระบบระบายอากาศหรือตู้ดูดควันทำงานปกติ แสงสว่างเพียงพอ พื้นแห้งไม่ลื่น</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="esp5"> <span><strong>ด้านที่ 5 ป้องกันภัย</strong> ตู้ไฟฟ้ามีเครื่องตัดไฟรั่ว RCD/ELCB และสายดิน ถังแก๊สความดันสูงมีโซ่ยึดตรึง</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="esp6"> <span><strong>ด้านที่ 6–7 ความรู้และเอกสาร</strong> ผู้เรียนผ่านการปฐมนิเทศความปลอดภัยและมีสมุดบันทึกการใช้อุปกรณ์/อุบัติเหตุ</span></label>
+          </div>
+
+          <h2>3.3 แบบตรวจสอบหลังเสร็จสิ้นปฏิบัติการ (Post-Lab Shutdown Checklist)</h2>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-chk="post1"> <span>ปิดวาล์วแก๊ส น้ำประปา และถอดปลั๊กเครื่องใช้ไฟฟ้าทุกชนิดออกจากเต้ารับ</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="post2"> <span>ล้างทำความสะอาดเครื่องแก้ว คว่ำผึ่งให้แห้ง และเช็ดโต๊ะปฏิบัติการด้วยน้ำสะอาดหรือแอลกอฮอล์ 70%</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="post3"> <span>ตรวจนับอุปกรณ์ทุกชุด (เช่น กล้องจุลทรรศน์หมุนเลนส์ 4x เข้าตำแหน่ง) และลงชื่อรับคืน</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="post4"> <span>เทของเสียลงแกลลอนแยกประเภทที่กำหนดและปิดฝาให้สนิท ห้ามเทสารอันตรายลงอ่างล้างมือ</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="post5"> <span>เก็บขวดสารเคมีกลับเข้าตู้ล็อกกุญแจตามหมวดหมู่และปิดกระจกตู้ดูดควันลงสุด</span></label>
+            <label class="check-item"><input type="checkbox" data-chk="post6"> <span>ผู้เรียนทุกคนล้างมือด้วยสบู่อย่างถูกวิธีก่อนออกจากห้องปฏิบัติการ และปิดเมนเบรกเกอร์ห้อง</span></label>
+          </div>
+        </article>
+
+        <!-- SECTION 4: RISK ASSESSMENT FORM -->
+        <article id="risk-form" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">SECTION 04 • RISK ASSESSMENT FORM</span>
+              <span class="chapter-week-pill">แบบฟอร์ม รภ.4123932-RA01</span>
+            </div>
+            <h1 class="chapter-title">แบบฟอร์มประเมินความเสี่ยงก่อนปฏิบัติการ (Laboratory Risk Assessment Form)</h1>
+            <div class="chapter-en-title">Interactive Pre-Activity Hazard Identification &amp; 5×5 Risk Matrix Calculator</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="raTitle">ชื่อกิจกรรมปฏิบัติการ</label>
+              <input id="raTitle" type="text" placeholder="เช่น การไทเทรตกรด-เบสระดับ ม.2">
+            </div>
+            <div class="form-field">
+              <label for="raTeacher">ครูผู้ควบคุมปฏิบัติการ</label>
+              <input id="raTeacher" type="text" placeholder="ชื่อ-นามสกุลผู้รับผิดชอบ">
+            </div>
+            <div class="form-field">
+              <label for="raRoom">ห้องปฏิบัติการและวันที่</label>
+              <input id="raRoom" type="text" placeholder="เช่น ห้อง 9210 วันที่ ...">
+            </div>
+            <div class="form-field">
+              <label for="raLevel">ระดับชั้นและจำนวนนักเรียน</label>
+              <input id="raLevel" type="text" placeholder="เช่น ม.2/1 จำนวน 24 คน">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="raHazard">อันตรายหลักที่ระบุได้ (เคมี / ชีวภาพ / ไฟฟ้า / ความร้อน)</label>
+              <textarea id="raHazard" rows="2" placeholder="ระบุสารเคมี อุปกรณ์ หรือขั้นตอนที่มีความเสี่ยง"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="raControl">มาตรการควบคุมและ PPE ที่กำหนด</label>
+              <textarea id="raControl" rows="2" placeholder="เช่น เจือจางสารเหลือ 0.5 M ทำงานในตู้ดูดควัน สวมแว่นตานิรภัยและถุงมือไนไตรล์"></textarea>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="raLikelihood">โอกาสเกิดเหตุ (Likelihood 1–5)</label>
+              <select id="raLikelihood">
+                <option value="1">1 — น้อยมาก (แทบไม่เคยเกิด)</option>
+                <option value="2" selected>2 — น้อย (อาจเกิดได้นานๆ ครั้ง)</option>
+                <option value="3">3 — ปานกลาง (อาจเกิดได้บางคาบ)</option>
+                <option value="4">4 — สูง (มีโอกาสเกิดบ่อย)</option>
+                <option value="5">5 — สูงมาก (เกิดเกือบทุกครั้งหากไม่คุม)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="raSeverity">ความรุนแรงของผลกระทบ (Severity 1–5)</label>
+              <select id="raSeverity">
+                <option value="1">1 — เล็กน้อย (ไม่บาดเจ็บ)</option>
+                <option value="2">2 — ปฐมพยาบาลเบื้องต้น</option>
+                <option value="3" selected>3 — บาดเจ็บต้องพบแพทย์</option>
+                <option value="4">4 — บาดเจ็บรุนแรงหรือทุพพลภาพ</option>
+                <option value="5">5 — ถึงแก่ชีวิตหรืออัคคีภัยรุนแรง</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>ผลการคำนวณระดับความเสี่ยง (L × S)</label>
+              <div style="padding:0.55rem 0.75rem;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-card-alt);display:flex;align-items:center;justify-content:space-between;">
+                <span>คะแนน <strong id="raScore">6</strong> / 25</span>
+                <span id="raBadge" class="risk-badge risk-med">ความเสี่ยงปานกลาง</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-box" style="margin-top:0.5rem;">
+            <div class="tip-box-title">เกณฑ์การตัดสินใจอนุมัติปฏิบัติการ</div>
+            <p style="margin-bottom:0;">
+              <strong>คะแนน 1–4 (เสี่ยงต่ำ)</strong> ดำเนินการได้ตามขั้นตอนปกติ • <strong>คะแนน 5–12 (เสี่ยงปานกลาง)</strong> ต้องมีมาตรการควบคุมเพิ่มเติมและครูดูแลใกล้ชิด • <strong>คะแนน 15–25 (เสี่ยงสูง)</strong> ห้ามดำเนินการในระดับโรงเรียน ต้องเปลี่ยนวิธีทดลองหรือสารทดแทนก่อนอนุมัติ
+            </p>
+          </div>
+        </article>
+
+        <!-- SECTION 5: INVENTORY TEMPLATE -->
+        <article id="inventory-form" class="chapter-section">
+          <div class="chapter-banner">
+            <div class="chapter-badge-row">
+              <span class="chapter-badge">SECTION 05 • LABORATORY INVENTORY TEMPLATE</span>
+              <span class="chapter-week-pill">แบบฟอร์ม รภ.4123932-INV01</span>
+            </div>
+            <h1 class="chapter-title">แบบฟอร์มทะเบียนคุมอุปกรณ์และคลังสารเคมี (Inventory Template)</h1>
+            <div class="chapter-en-title">Editable &amp; Printable Chemical / Equipment Registry with CSV Export</div>
+          </div>
+
+          <div class="no-print" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <button class="btn-nav" id="addInvRow">+ เพิ่มรายการใหม่</button>
+            <button class="btn-nav" id="exportCsv">⬇ ส่งออกเป็นไฟล์ CSV</button>
+            <button class="btn-nav btn-primary" onclick="window.print()">🖨️ พิมพ์ทะเบียนคุม A4</button>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-caption">ตารางที่ 3 ทะเบียนคุมครุภัณฑ์ อุปกรณ์วิทยาศาสตร์ และสารเคมีประจำห้องปฏิบัติการ</div>
+            <table class="academic-table" id="inventoryTable">
+              <thead>
+                <tr>
+                  <th style="width:14%;">รหัส</th>
+                  <th style="width:26%;">ชื่ออุปกรณ์ / สารเคมี</th>
+                  <th style="width:16%;">หมวดหมู่ / GHS</th>
+                  <th style="width:12%;">จำนวนคงเหลือ</th>
+                  <th style="width:16%;">ตำแหน่งจัดเก็บ</th>
+                  <th style="width:12%;">สถานะ</th>
+                  <th class="no-print" style="width:4%;">ลบ</th>
+                </tr>
+              </thead>
+              <tbody id="invBody">
+                <tr>
+                  <td contenteditable="true">BIO-MIC-001</td>
+                  <td contenteditable="true">กล้องจุลทรรศน์แบบใช้แสง 4x–100x</td>
+                  <td contenteditable="true">ชีวภาพ / ทัศนศาสตร์</td>
+                  <td contenteditable="true">15 เครื่อง</td>
+                  <td contenteditable="true">ตู้คุมความชื้น B1</td>
+                  <td contenteditable="true">พร้อมใช้</td>
+                  <td class="no-print"><button class="btn-nav" onclick="this.closest('tr').remove()">✕</button></td>
+                </tr>
+                <tr>
+                  <td contenteditable="true">CHM-ACD-004</td>
+                  <td contenteditable="true">กรดไฮโดรคลอริก (HCl 1.0 M)</td>
+                  <td contenteditable="true">เคมี / GHS05</td>
+                  <td contenteditable="true">2 ขวด (1 L)</td>
+                  <td contenteditable="true">ตู้เก็บกรด C2</td>
+                  <td contenteditable="true">มี SDS ครบ</td>
+                  <td class="no-print"><button class="btn-nav" onclick="this.closest('tr').remove()">✕</button></td>
+                </tr>
+                <tr>
+                  <td contenteditable="true">CHM-FLM-009</td>
+                  <td contenteditable="true">เอทานอล 95% (Ethanol)</td>
+                  <td contenteditable="true">เคมี / GHS02</td>
+                  <td contenteditable="true">4 ขวด (500 mL)</td>
+                  <td contenteditable="true">ตู้สารไวไฟ C1</td>
+                  <td contenteditable="true">พร้อมใช้</td>
+                  <td class="no-print"><button class="btn-nav" onclick="this.closest('tr').remove()">✕</button></td>
+                </tr>
+                <tr>
+                  <td contenteditable="true">PHY-ELC-012</td>
+                  <td contenteditable="true">ดิจิทัลมัลติมิเตอร์ (Digital Multimeter)</td>
+                  <td contenteditable="true">ฟิสิกส์ / ไฟฟ้า</td>
+                  <td contenteditable="true">12 เครื่อง</td>
+                  <td contenteditable="true">ตู้ฟิสิกส์ P3</td>
+                  <td contenteditable="true">สอบเทียบแล้ว</td>
+                  <td class="no-print"><button class="btn-nav" onclick="this.closest('tr').remove()">✕</button></td>
+                </tr>
+                <tr>
+                  <td contenteditable="true">PHY-OPT-003</td>
+                  <td contenteditable="true">ชุดเลเซอร์ไดโอด Class 2 (&lt;1 mW)</td>
+                  <td contenteditable="true">ฟิสิกส์ / แสง</td>
+                  <td contenteditable="true">8 ชุด</td>
+                  <td contenteditable="true">ตู้ฟิสิกส์ P2</td>
+                  <td contenteditable="true">พร้อมใช้</td>
+                  <td class="no-print"><button class="btn-nav" onclick="this.closest('tr').remove()">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:2rem;font-size:0.88rem;color:var(--text-secondary);">
+            <div style="text-align:center;">
+              ลงชื่อ ....................................................... ผู้จัดทำ/ตรวจสอบ<br>
+              (.......................................................)<br>
+              วันที่ ......... / .................... / 2569
+            </div>
+            <div style="text-align:center;">
+              ลงชื่อ ....................................................... ผู้อนุมัติ/หัวหน้ากลุ่มสาระ<br>
+              (.......................................................)<br>
+              วันที่ ......... / .................... / 2569
+            </div>
+          </div>
+        </article>
+
+        <footer class="book-footer">
+          <strong>คู่มือปฏิบัติการฉบับพกพา รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</strong><br>
+          มหาวิทยาลัยราชภัฏรำไพพรรณี • <a href="index.html">อ่านตำราเรียนฉบับเต็ม 9 บท</a> • <a href="../index.html">กลับหน้าหลักแพลตฟอร์ม</a>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Theme Toggle
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('interlab2027_book_theme') || 'dark';
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        localStorage.setItem('interlab2027_book_theme', t);
+      }
+      applyTheme(savedTheme);
+      themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+      // Sidebar mobile
+      const sidebar = document.getElementById('bookSidebar');
+      document.getElementById('sidebarToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+      document.querySelectorAll('.toc-link').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+      // Progress bar
+      const progressEl = document.getElementById('readingProgress');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progressEl.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0).toFixed(1) + '%';
+      }, { passive: true });
+
+      // Checklists persistence
+      const boxes = document.querySelectorAll('input[data-chk]');
+      const checkTotal = document.getElementById('checkTotal');
+      const checkCount = document.getElementById('checkCount');
+      const checkPct = document.getElementById('checkPct');
+      checkTotal.textContent = boxes.length;
+
+      function syncChecks() {
+        let done = 0;
+        const state = {};
+        boxes.forEach(b => {
+          state[b.dataset.chk] = b.checked;
+          b.closest('.check-item').classList.toggle('checked', b.checked);
+          if (b.checked) done++;
+        });
+        checkCount.textContent = done;
+        checkPct.textContent = Math.round((done / boxes.length) * 100) + '%';
+        localStorage.setItem('interlab2027_manual_checks', JSON.stringify(state));
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem('interlab2027_manual_checks') || '{}');
+        boxes.forEach(b => { if (saved[b.dataset.chk]) b.checked = true; });
+      } catch (e) {}
+      syncChecks();
+      boxes.forEach(b => b.addEventListener('change', syncChecks));
+
+      document.getElementById('resetChecklist').addEventListener('click', () => {
+        boxes.forEach(b => { b.checked = false; });
+        syncChecks();
+      });
+
+      // Risk Matrix Calculator & Local Persistence
+      const selL = document.getElementById('raLikelihood');
+      const selS = document.getElementById('raSeverity');
+      const raScore = document.getElementById('raScore');
+      const raBadge = document.getElementById('raBadge');
+      const raFieldIds = ['raTitle', 'raTeacher', 'raRoom', 'raLevel', 'raHazard', 'raControl', 'raLikelihood', 'raSeverity'];
+
+      function saveRiskForm() {
+        try {
+          const obj = {};
+          raFieldIds.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
+          localStorage.setItem('interlab2027_risk_form', JSON.stringify(obj));
+        } catch (_) {}
+      }
+      try {
+        const savedRa = JSON.parse(localStorage.getItem('interlab2027_risk_form') || 'null');
+        if (savedRa) {
+          raFieldIds.forEach(id => { const el = document.getElementById(id); if (el && savedRa[id] !== undefined) el.value = savedRa[id]; });
+        }
+      } catch (_) {}
+      raFieldIds.forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', saveRiskForm); });
+
+      function calcRisk() {
+        const score = parseInt(selL.value, 10) * parseInt(selS.value, 10);
+        raScore.textContent = score;
+        if (score <= 4) {
+          raBadge.className = 'risk-badge risk-low';
+          raBadge.textContent = 'ความเสี่ยงต่ำ (อนุมัติได้)';
+        } else if (score <= 12) {
+          raBadge.className = 'risk-badge risk-med';
+          raBadge.textContent = 'ความเสี่ยงปานกลาง (คุมเข้ม)';
+        } else {
+          raBadge.className = 'risk-badge risk-high';
+          raBadge.textContent = 'ความเสี่ยงสูง (ห้ามทำ/ปรับวิธี)';
+        }
+        saveRiskForm();
+      }
+      selL.addEventListener('change', calcRisk);
+      selS.addEventListener('change', calcRisk);
+      calcRisk();
+
+      // Inventory Add Row & CSV Export
+      const invBody = document.getElementById('invBody');
+      document.getElementById('addInvRow').addEventListener('click', () => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td contenteditable="true">LAB-NEW-001</td>' +
+          '<td contenteditable="true">ระบุชื่ออุปกรณ์หรือสารเคมี</td>' +
+          '<td contenteditable="true">ระบุหมวดหมู่</td>' +
+          '<td contenteditable="true">1 หน่วย</td>' +
+          '<td contenteditable="true">ระบุตู้จัดเก็บ</td>' +
+          '<td contenteditable="true">พร้อมใช้</td>' +
+          '<td class="no-print"><button class="btn-nav" onclick="this.closest(\'tr\').remove()">✕</button></td>';
+        invBody.appendChild(tr);
+      });
+
+      document.getElementById('exportCsv').addEventListener('click', () => {
+        const rows = [['รหัส', 'ชื่ออุปกรณ์/สารเคมี', 'หมวดหมู่/GHS', 'จำนวนคงเหลือ', 'ตำแหน่งจัดเก็บ', 'สถานะ']];
+        invBody.querySelectorAll('tr').forEach(tr => {
+          const cells = Array.from(tr.querySelectorAll('td')).slice(0, 6).map(td => '"' + td.textContent.trim().replace(/"/g, '""') + '"');
+          rows.push(cells);
+        });
+        const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'inventory_4123932_lab.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

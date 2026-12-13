@@ -1,0 +1,13 @@
+{
+  "version": "2027.2",
+  "course_code": "4123932",
+  "course_name_th": "การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล",
+  "mode": "auto",
+  "gas_webapp_url": "",
+  "spreadsheet_id": "19hYzsCglQL_Jz5pE3tyVBM64A8AmcosFCgtFuqPw1fw",
+  "drive_json_filename": "interlab2027_4123932_scores.json",
+  "dual_sync_on_php": true,
+  "php_api_origin": "",
+  "offline_queue_retry_ms": 15000,
+  "notes": "วาง Google Apps Script Web App URL ใน gas_webapp_url (ลงท้ายด้วย /exec) เพื่อให้ GitHub Pages ส่งและดึงคะแนนจาก Google Sheets + JSON บน Google Drive อัตโนมัติ"
+}

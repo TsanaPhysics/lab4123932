@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Virtual Laboratories Hub — InterLab 2027 (4123932 RBRU)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 20%, rgba(168, 85, 247, 0.12), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 95%, rgba(16, 185, 129, 0.10), transparent 60%),
+        var(--bg-void);
+      overflow-x: hidden;
+    }
+
+    .hub-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 2.2rem 2.4rem;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-glow);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(56, 189, 248, 0.08), rgba(168, 85, 247, 0.06), rgba(16, 185, 129, 0.06));
+      pointer-events: none;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-chip.emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-chip.purple {
+      background: rgba(168, 85, 247, 0.14);
+      color: var(--accent-purple);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .badge-chip.amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 1rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      margin: 2rem 0 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 1.4rem;
+    }
+
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .lab-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .lab-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .lab-phase-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-secondary);
+    }
+
+    .lab-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .lab-instructor {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+
+    .lab-features {
+      list-style: none;
+      margin: 0.4rem 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .lab-features li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .lab-features li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+    }
+
+    .lab-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-control);
+      color: var(--text-muted);
+    }
+
+    .score-pill.passed {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .companion-banner {
+      margin-top: 2rem;
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), rgba(18, 25, 41, 0.82));
+    }
+
+    .companion-banner h3 {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      color: var(--accent-amber);
+      margin-bottom: 0.25rem;
+    }
+
+    .quick-links-bar {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <nav class="lab-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">🏠 InterLab 2027</a>
+      <span class="separator">/</span>
+      <span class="current">🧪 2D Virtual Laboratories</span>
+    </nav>
+    <div class="header-tools">
+      <a href="../index.html" class="btn-tool">🏠 หน้าหลัก</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 ระบบ LMS</a>
+      <a href="../chem_safety_game/index.html" class="btn-tool">🎮 ChemSafe Game</a>
+      <button id="btnSoundToggle" class="btn-tool" type="button" title="เปิด/ปิดเสียง">🔊 เสียง</button>
+      <button class="btn-tool" type="button" onclick="window.InterLabShell?.toggleTheme()">🌓 ธีม</button>
+      <button class="cmd-k-trigger" type="button" onclick="window.openCommandPalette?.()">
+        <span>ค้นหาด่วน</span>
+        <span class="kbd-badge">⌘K</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="hub-container">
+    <section class="glass-panel hero-card">
+      <div class="hero-badge-row">
+        <span class="badge-chip">📘 รหัสวิชา 4123932 (2/2569)</span>
+        <span class="badge-chip emerald">🏛️ มหาวิทยาลัยราชภัฏรำไพพรรณี (RBRU)</span>
+        <span class="badge-chip purple">🎯 เกณฑ์ผ่าน มคอ.3 ≥ 80%</span>
+        <span class="badge-chip amber">🔊 60 FPS Canvas + Web Audio SFX</span>
+      </div>
+      <h1 class="hero-title">ศูนย์ปฏิบัติการเสมือนจริง 2D & เกมการเรียนรู้</h1>
+      <p class="hero-desc">
+        ชุดแล็บเสมือนจริงแบบโต้ตอบ 2 มิติ ออกแบบตรงตาม <strong>3 ระยะการสอนของ มคอ.3 รายวิชา การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</strong>
+        ฝึกทักษะการใช้กล้องจุลทรรศน์ ความปลอดภัยชีวภาพ BSL-2 การอ่าน SDS 16 หัวข้อ การไทเทรต การคัดแยกของเสียอันตราย 5 ถัง
+        ระบบตัดไฟรั่ว RCD/LOTO และความปลอดภัยเลเซอร์ พร้อมระบบส่งคะแนนอัตโนมัติเข้าสู่ LMS
+      </p>
+
+      <div class="progress-strip">
+        <div class="progress-head">
+          <span>📊 ความก้าวหน้าชุดแล็บ 2D ของคุณ (<strong id="studentBadge">ยังไม่ได้ระบุรหัสนักศึกษา</strong>)</span>
+          <span id="overallScoreText" style="font-family:var(--font-mono);color:var(--accent-cyan);font-weight:600;">0 / 300 คะแนน (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="progress-pills">
+          <span class="progress-pill" id="pillBio">🔬 ชีวภาพ: —/100</span>
+          <span class="progress-pill" id="pillChem">⚗️ เคมี & MSDS: —/100</span>
+          <span class="progress-pill" id="pillPhys">⚡ ไฟฟ้า & ฟิสิกส์: —/100</span>
+          <button type="button" class="btn-tool" style="margin-left:auto;padding:3px 10px;font-size:0.78rem;" onclick="promptStudentId()">🔐 ตั้งค่ารหัสนักศึกษา</button>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-heading">🧭 เลือกห้องปฏิบัติการตาม 3 ระยะการสอน (มคอ.3)</h2>
+
+    <section class="labs-grid">
+      <!-- Phase 1: Bio Lab -->
+      <article class="glass-panel lab-card">
+        <div class="lab-card-top">
+          <div class="lab-icon-box" style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);">🔬</div>
+          <span class="lab-phase-tag">ระยะที่ 1 · สัปดาห์ 1–7</span>
+        </div>
+        <h3>ปฏิบัติการชีวภาพ 2D: กล้องจุลทรรศน์ & BSL-2</h3>
+        <div class="lab-instructor">👨‍🏫 ผู้สอน: ผศ.ดร.วิญญู ภักดี · CLO 1, 2, 3</div>
+        <ul class="lab-features">
+          <li><strong>Compound Microscope Focuser:</strong> ปรับกำลังขยาย 4x / 10x / 40x / 100x Oil Immersion, ปุ่มหยาบ-ละเอียด, ไดอะแฟรมแสง และเลื่อนสไลด์ 4 ตัวอย่างมีชีวิต</li>
+          <li><strong>Immersion Oil & Slide Safety:</strong> เตือนเมื่อใช้ปุ่มหยาบที่ 40x/100x หรือลืมหยดน้ำมันที่ 100x</li>
+          <li><strong>Bio Equipment & BSL-2 Sorting Game:</strong> เกมจำแนกอุปกรณ์ชีวภาพ การฆ่าเชื้อ Autoclave และคัดแยกขยะติดเชื้อ/ของมีคม</li>
+        </ul>
+        <div class="lab-card-footer">
+          <span class="score-pill" id="cardScoreBio">คะแนน: ยังไม่ทำ</span>
+          <a href="bio_lab_2d.html" class="btn-tool primary">เข้าสู่แล็บชีวภาพ →</a>
+        </div>
+      </article>
+
+      <!-- Phase 2: Chem & MSDS Lab -->
+      <article class="glass-panel lab-card">
+        <div class="lab-card-top">
+          <div class="lab-icon-box" style="background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.35);">⚗️</div>
+          <span class="lab-phase-tag">ระยะที่ 2 · สัปดาห์ 8–12</span>
+        </div>
+        <h3>ปฏิบัติการเคมี & MSDS 2D: ไทเทรต & ของเสีย 5 ถัง</h3>
+        <div class="lab-instructor">👨‍🏫 ผู้สอน: ผศ.ดร.ชีวะ ทัศนา · CLO 1, 2, 4</div>
+        <ul class="lab-features">
+          <li><strong>MSDS/SDS 16-Section Inspector:</strong> ตรวจสอบข้อมูลความปลอดภัย GHS & NFPA 704 ครบ 16 หัวข้อของสารเคมีหลัก</li>
+          <li><strong>Acid-to-Water & Titration 2D Simulator:</strong> จำลองกฎ AAA (เทกรดลงน้ำ) และการไทเทรต HCl/NaOH พร้อมกราฟ pH Curve และสี Phenolphthalein แบบเรียลไทม์</li>
+          <li><strong>5-Bin Hazardous Waste Sorter:</strong> เกมคัดแยกของเสียเคมี 5 ถังมาตรฐานห้องปฏิบัติการ</li>
+        </ul>
+        <div class="lab-card-footer">
+          <span class="score-pill" id="cardScoreChem">คะแนน: ยังไม่ทำ</span>
+          <a href="chem_msds_2d.html" class="btn-tool primary">เข้าสู่แล็บเคมี →</a>
+        </div>
+      </article>
+
+      <!-- Phase 3: Physics & Electrical Lab -->
+      <article class="glass-panel lab-card">
+        <div class="lab-card-top">
+          <div class="lab-icon-box" style="background:rgba(168,85,247,0.16);border:1px solid rgba(168,85,247,0.35);">⚡</div>
+          <span class="lab-phase-tag">ระยะที่ 3 · สัปดาห์ 13–15</span>
+        </div>
+        <h3>ปฏิบัติการไฟฟ้า & ฟิสิกส์ยุคใหม่ 2D: LOTO & เลเซอร์</h3>
+        <div class="lab-instructor">👨‍🏫 ผู้สอน: ผศ.ดร.ชีวะ ทัศนา · CLO 1, 3, 4</div>
+        <ul class="lab-features">
+          <li><strong>Electrical Safety & LOTO Simulator:</strong> จำลองตู้เบรกเกอร์ MCB 16A, เครื่องตัดไฟรั่ว RCD 30 mA, กราฟกระแสรั่วไหล และขั้นตอน Lockout/Tagout 6 ขั้นตอน</li>
+          <li><strong>Live Arc & RCD Trip Visualization:</strong> เห็นกระแสไหลในสาย L-N-PE และการตัดวงจรอัตโนมัติใน &lt;30 ms</li>
+          <li><strong>Laser Class 1–4 & Lab Law Quiz:</strong> คู่มือเลเซอร์และควิซกฎหมายห้องปฏิบัติการไทย (พ.ร.บ. วัตถุอันตราย / ESPReL)</li>
+        </ul>
+        <div class="lab-card-footer">
+          <span class="score-pill" id="cardScorePhys">คะแนน: ยังไม่ทำ</span>
+          <a href="physics_elec_2d.html" class="btn-tool primary">เข้าสู่แล็บไฟฟ้า-ฟิสิกส์ →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Companion Game Link -->
+    <section class="glass-panel companion-banner">
+      <div>
+        <h3>🎮 เกมเสริมทักษะ: ChemSafe 2D — เกมความปลอดภัยห้องปฏิบัติการเคมี</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">
+          ฝึกไหวพริบการจัดการเหตุฉุกเฉินสารเคมี สัญลักษณ์ GHS และอุปกรณ์ป้องกันอันตรายส่วนบุคคล (PPE) ในรูปแบบเกมผจญภัย 2 มิติ
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span class="score-pill" id="cardScoreGame">ChemSafe: ยังไม่เล่น</span>
+        <a href="../chem_safety_game/index.html" class="btn-tool primary" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;">
+          🚀 เล่นเกม ChemSafe 2D →
+        </a>
+      </div>
+    </section>
+
+    <div class="quick-links-bar">
+      <a href="../index.html" class="btn-tool">🏠 กลับหน้าหลัก InterLab 2027</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 ไปยังระบบเรียนรู้ออนไลน์ LMS</a>
+      <a href="../chem_safety_game/index.html" class="btn-tool">🎮 เกมความปลอดภัยสารเคมี ChemSafe</a>
+    </div>
+
+    <footer>
+      รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล · ภาคเรียนที่ 2/2569 · อาคาร 9 ห้อง 9210<br />
+      สาขาวิชาฟิสิกส์ และ สาขาวิชาจุลชีววิทยา คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+    </footer>
+  </main>
+
+  <script src="../core/js/interlab-shell.js"></script>
+  <script src="labs_2d_common.js"></script>
+  <script>
+    function updateSoundBtn() {
+      const btn = document.getElementById('btnSoundToggle');
+      if (!btn) return;
+      btn.textContent = LabAudio.isMuted() ? '🔇 ปิดเสียง' : '🔊 เสียง';
+    }
+
+    function applyProgressScores(scores, gameBest) {
+      const sBio = scores.lab2d_bio?.score ?? null;
+      const sChem = scores.lab2d_chem_msds?.score ?? null;
+      const sPhys = scores.lab2d_physics_elec?.score ?? null;
+
+      const setCard = (id, pillId, label, val) => {
+        const el = document.getElementById(id);
+        const pill = document.getElementById(pillId);
+        if (val !== null) {
+          el.textContent = `คะแนนสูงสุด: ${val}/100 ${val >= 80 ? '✅' : ''}`;
+          el.classList.toggle('passed', val >= 80);
+          pill.textContent = `${label}: ${val}/100`;
+        } else {
+          el.textContent = 'คะแนน: ยังไม่ทำ';
+          pill.textContent = `${label}: —/100`;
+        }
+      };
+
+      setCard('cardScoreBio', 'pillBio', '🔬 ชีวภาพ', sBio);
+      setCard('cardScoreChem', 'pillChem', '⚗️ เคมี & MSDS', sChem);
+      setCard('cardScorePhys', 'pillPhys', '⚡ ไฟฟ้า & ฟิสิกส์', sPhys);
+
+      const gamePill = document.getElementById('cardScoreGame');
+      if (gamePill) {
+        const gs = scores.chem_safety_game?.score ?? null;
+        if (gs !== null) {
+          gamePill.textContent = `LMS: ${gs}/100 ${gs >= 80 ? '✅' : ''}`;
+          gamePill.classList.toggle('passed', gs >= 80);
+        } else if (gameBest && typeof gameBest.score === 'number') {
+          gamePill.textContent = `สถิติ: ${gameBest.score} XP (${gameBest.rank || 'Pass'})`;
+        }
+      }
+
+      const total = (sBio || 0) + (sChem || 0) + (sPhys || 0);
+      const pct = Math.round((total / 300) * 100);
+      document.getElementById('overallScoreText').textContent = `${total} / 300 คะแนน (${pct}%)`;
+      document.getElementById('overallProgressFill').style.width = `${pct}%`;
+    }
+
+    async function refreshProgress() {
+      const sid = LabLMS.getStudentId();
+      document.getElementById('studentBadge').textContent = sid || 'ยังไม่ได้ระบุรหัสนักศึกษา';
+
+      const scores = LabLMS.getSavedScores();
+      let gameBest = null;
+      try { gameBest = JSON.parse(localStorage.getItem('interlab2027_chemsafe_best') || 'null'); } catch (_) {}
+      applyProgressScores(scores, gameBest);
+
+      if (sid) {
+        try {
+          const res = await fetch(`../api/lms.php?action=progress&student_id=${encodeURIComponent(sid)}`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.scores)) {
+            data.scores.forEach((sc) => {
+              const mid = sc.module_id;
+              const maxS = Math.max(1, Number(sc.max_score) || 100);
+              const pct = Math.round((Number(sc.score) / maxS) * 100);
+              if (['lab2d_bio', 'lab2d_chem_msds', 'lab2d_physics_elec', 'chem_safety_game'].includes(mid)) {
+                const prev = scores[mid]?.score ?? 0;
+                scores[mid] = { ...(scores[mid] || {}), score: Math.max(prev, pct) };
+              }
+            });
+            applyProgressScores(scores, gameBest);
+          }
+        } catch (_) {}
+      }
+    }
+
+    async function promptStudentId() {
+      LabAudio.click();
+      await LabLMS.promptCredentials();
+      refreshProgress();
+    }
+
+    document.getElementById('btnSoundToggle').addEventListener('click', () => {
+      LabAudio.toggleMute();
+      updateSoundBtn();
+    });
+
+    LabLMS.initShell();
+    updateSoundBtn();
+    refreshProgress();
+  </script>
+</body>
+</html>

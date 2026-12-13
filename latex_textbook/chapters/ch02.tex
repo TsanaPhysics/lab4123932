@@ -1,0 +1,276 @@
+\chapter{การจัดการห้องปฏิบัติการวิทยาศาสตร์ชีวภาพและความปลอดภัยทางชีวภาพ}
+\label{ch:biosafety}
+
+\begin{application}[แผนบริหารการสอนประจำบทที่ 2 (Chapter Teaching Plan)]
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    หัวข้อเนื้อหาประจำบท & ระดับความปลอดภัยทางชีวภาพ BSL-1 ถึง BSL-4 ตู้ชีวนิรภัย BSC Class I--III จลนพลศาสตร์การนึ่งฆ่าเชื้อ Autoclave ($D, z, F_0$) และการจัดการขยะติดเชื้อ \\
+    วัตถุประสงค์เชิงพฤติกรรม & จำแนกระดับ BSL-1--4 อธิบายกลไกแผ่นกรอง HEPA คำนวณค่า $D$-value/$F_0$ และปฏิบัติเทคนิคปลอดเชื้อได้อย่างปลอดภัย (CLO 1, CLO 3) \\
+    วิธีสอนชัยพฤกษ์โมเดล & KDA Model (Know ศึกษาหลักการ $\to$ Drills ฝึกซ้อม 2D/3D/AR Virtual Lab $\to$ Action ปฏิบัติจริงภายใต้การโค้ชชิ่ง) \\
+    สื่อการสอน 2D/3D/AR & Bio-Lab 2D Simulator, 3D/AR BSL-2 Virtual Lab, ตู้ BSC Class II, หม้อนึ่ง Autoclave และระบบ InterLab 2027 LMS \\
+    จำนวนชั่วโมงสอน & 8 ชั่วโมง (สัปดาห์ที่ 3--4 บรรยาย 4 ชั่วโมง ปฏิบัติการ 4 ชั่วโมง) \\
+    วิธีวัดและเกณฑ์ผ่าน & คะแนนฝึกซ้อม 2D/3D Virtual Lab การคำนวณค่า $F_0$ และรูบริกทักษะปฏิบัติการปลอดเชื้อ (เกณฑ์ผ่าน $\ge 80\%$) \\
+    \bottomrule
+\end{tabularx}
+\end{application}
+
+\begin{keyconcept}[วัตถุประสงค์การเรียนรู้ประจำบท (Course Learning Outcomes)]
+เมื่อศึกษาบทเรียนนี้จบแล้ว ผู้เรียนสามารถดำเนินการดังต่อไปนี้ได้
+\begin{enumerate}
+    \item จำแนกระดับความเสี่ยงของเชื้อจุลินทรีย์ (Risk Groups 1--4) และกำหนดระดับความปลอดภัยทางชีวภาพ (BSL-1 ถึง BSL-4) ให้เหมาะสมกับกิจกรรมในห้องปฏิบัติการชีววิทยาและจุลชีววิทยาได้
+    \item อธิบายหลักการทำงาน ระบบการไหลเวียนอากาศแบบลามินาร์ และแผ่นกรอง HEPA ของตู้ชีวนิรภัย (BSC Class I, II และ III) รวมถึงเลือกใช้งานได้อย่างถูกต้องตามมาตรฐานสากล
+    \item คำนวณพารามิเตอร์จลนพลศาสตร์การทำลายเชื้อด้วยความร้อนชื้นในหม้อนึ่งความดันไอ (Autoclave) โดยใช้ค่า $D$-value ค่า $z$-value และค่าสมมูลการฆ่าเชื้อ $F_0$ ได้อย่างแม่นยำ
+    \item ออกแบบขั้นตอนการจัดการขยะติดเชื้อ การทำลายเชื้อ และมาตรการป้องกันการปนเปื้อนทางชีวภาพในห้องปฏิบัติการสถานศึกษาและมหาวิทยาลัยได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{หลักการความปลอดภัยทางชีวภาพและระดับความปลอดภัยทางชีวภาพ (BSL-1 ถึง BSL-4)}
+\index{ความปลอดภัยทางชีวภาพ (Biosafety)}
+\index{ระดับความปลอดภัยทางชีวภาพ (BSL)}
+\index{Risk Group}
+
+ความปลอดภัยทางชีวภาพ (Biosafety) หมายถึง หลักการ เทคโนโลยี และแนวปฏิบัติในการกักกันทางชีวภาพ (Containment) เพื่อป้องกันมิให้ผู้ปฏิบัติงาน ชุมชน และสิ่งแวดล้อมได้รับสัมผัสเชื้อจุลินทรีย์ สารพิษชีวภาพ หรือสารพันธุกรรมดัดแปลงโดยไม่ตั้งใจ ตามคู่มือความปลอดภัยทางชีวภาพในห้องปฏิบัติการฉบับที่ 4 ขององค์การอนามัยโลก (World Health Organization [WHO], 2020) และคู่มือ BMBL ฉบับที่ 6 (CDC \& NIH, 2020) การประเมินความเสี่ยงทางชีวภาพสมัยใหม่มุ่งเน้นแนวทางที่ยึดความเสี่ยงเป็นฐาน (Risk-Based Approach) โดยพิจารณาทั้ง \textbf{กลุ่มความเสี่ยงของเชื้อ (Risk Group 1--4)} ปริมาตรและความเข้มข้นของเชื้อ และความเสี่ยงในการเกิดละอองลอย (Aerosol Generation)\index{ละอองลอย (Aerosol)} ระหว่างปฏิบัติงาน ทั้งนี้ การตรวจประเมินห้องปฏิบัติการ BSL-2 ในงานวิจัยร่วมสมัยของ Cong et al. (2025) ชี้ให้เห็นว่าจุดเปราะบางสำคัญยังคงอยู่ที่การบำรุงรักษาตู้ชีวนิรภัยและวินัยการปฏิบัติงานปลอดเชื้อ เช่นเดียวกับงานวิจัยด้านจุลชีววิทยาสิ่งแวดล้อมของคณะวิทยาศาสตร์และเทคโนโลยีในการคัดแยกแบคทีเรีย \textit{Gordonia} sp. JC11 ที่ต้องอาศัยเทคนิคปลอดเชื้ออย่างเคร่งครัด (Chanthamalee \& Luepromchai, 2012)
+
+การกักกันทางชีวภาพแบ่งออกเป็น 2 ชั้นสำคัญ ได้แก่ \textbf{การกักกันปฐมภูมิ (Primary Containment)} ซึ่งประกอบด้วยเทคนิคปลอดเชื้อ อุปกรณ์ป้องกันส่วนบุคคล (PPE) และตู้ชีวนิรภัย (BSC) เพื่อปกป้องผู้ปฏิบัติงานและพื้นที่ใกล้ตัว และ \textbf{การกักกันทุติยภูมิ (Secondary Containment)} ซึ่งเป็นการออกแบบอาคาร ระบบความดันอากาศลบ (Negative Pressure) และระบบบำบัดอากาศก่อนปล่อยสู่ภายนอกเพื่อปกป้องชุมชนและสิ่งแวดล้อม โดยจัดแบ่งระดับห้องปฏิบัติการออกเป็น 4 ระดับ ดังแสดงในตารางที่~\ref{tab:ch02_bsl_levels}
+
+\begin{table}[htbp]
+    \centering
+    \caption{การจำแนกระดับความปลอดภัยทางชีวภาพ (BSL-1 ถึง BSL-4) ตัวอย่างเชื้อ และข้อกำหนดการกักกันตามมาตรฐาน WHO และ CDC/NIH}
+    \label{tab:ch02_bsl_levels}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{ระดับ} & \textbf{ลักษณะความเสี่ยง} & \textbf{ตัวอย่างจุลินทรีย์} & \textbf{ข้อกำหนดการกักกันหลัก} \\
+        \midrule
+        BSL-1 & ไม่ก่อโรคในคนปกติที่มีภูมิคุ้มกันสมบูรณ์ & \textit{E. coli} สายพันธุ์ K-12, \textit{Bacillus subtilis}, \textit{Saccharomyces cerevisiae} & โต๊ะปฏิบัติการเปิด อ่างล้างมือ เสื้อกาวน์ และเทคนิคจุลชีววิทยาที่ดี (GMT) \\
+        BSL-2 & ก่อโรคระดับปานกลาง มียารักษาหรือวัคซีนป้องกัน & \textit{Staphylococcus aureus}, \textit{Salmonella} spp., ไวรัสตับอักเสบบี & ป้ายสัญลักษณ์ Biohazard, ตู้ BSC Class II เมื่อเกิดละอองลอย, หม้อนึ่ง Autoclave, จำกัดสิทธิ์เข้าออก \\
+        BSL-3 & ก่อโรคร้ายแรง แพร่ทางอากาศได้ มียาหรือมาตรการควบคุม & \textit{Mycobacterium tuberculosis}, SARS-CoV-2, \textit{Bacillus anthracis} & ห้องความดันลบ ประตูสองชั้น (Airlock) กรองอากาศทิ้งผ่าน HEPA ปฏิบัติงานทุกขั้นตอนใน BSC \\
+        BSL-4 & ก่อโรคร้ายแรงถึงชีวิต ไม่มีวัคซีนหรือยารักษาจำเพาะ & ไวรัสอีโบลา (Ebola), ไวรัสมาร์บวร์ก (Marburg) & อาคารแยกเฉพาะ ชุดป้องกันแรงดันบวก (Positive-Pressure Suit) หรือ BSC Class III, ฝักบัวสารเคมี \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures/fig_3d_bsl2_microbio.jpg}{%
+        \includegraphics[width=0.92\textwidth]{figures/fig_3d_bsl2_microbio.jpg}%
+    }{%
+        \fbox{\parbox{0.88\textwidth}{\centering\vspace{1.5cm}\textit{[ภาพประกอบ figures/fig\_3d\_bsl2\_microbio.jpg]}\vspace{1.5cm}}}%
+    }
+    \caption{การจัดวางเครื่องมือหลักในห้องปฏิบัติการจุลชีววิทยาระดับ BSL-2 ประกอบด้วยตู้ชีวนิรภัย BSC Class II กล้องจุลทรรศน์แบบใช้แสง และหม้อนึ่งฆ่าเชื้อความดันไอ (Autoclave)}
+    \label{fig:ch02_bsl2_microbio}
+\end{figure}
+
+\section{ตู้ชีวนิรภัย (Biological Safety Cabinet) และกลศาสตร์การไหลเวียนอากาศ}
+\index{ตู้ชีวนิรภัย (BSC)}
+\index{HEPA Filter}
+\index{Laminar Airflow}
+
+ตู้ชีวนิรภัย (Biological Safety Cabinet หรือ BSC) เป็นอุปกรณ์กักกันปฐมภูมิที่สำคัญที่สุดในห้องปฏิบัติการชีวภาพ โดยมีหัวใจสำคัญคือ \textbf{แผ่นกรองอากาศประสิทธิภาพสูง HEPA (High-Efficiency Particulate Air Filter)} ซึ่งสามารถดักจับอนุภาคขนาด $0.3\ \mu\text{m}$ (ขนาดที่ทะลุผ่านได้ง่ายที่สุด หรือ Most Penetrating Particle Size) ได้อย่างน้อย $99.97\%$ ผ่านกลไกการสกัดกั้น (Interception) การชนปะทะ (Impaction) และการแพร่แบบบราวเนียน (Brownian Diffusion)
+
+ผู้ปฏิบัติงานต้องแยกแยะให้ชัดเจนระหว่าง \textbf{ตู้ชีวนิรภัย (BSC)} กับ \textbf{ตู้เขี่ยเชื้อแบบอากาศไหลราบ (Clean Bench หรือ Laminar Flow Hood)}\index{Clean Bench} เนื่องจาก Clean Bench เป่าอากาศผ่านแผ่นกรอง HEPA ออกมายังหน้าตู้เข้าหาผู้ปฏิบัติงานโดยตรง จึงช่วยป้องกันเพียงการปนเปื้อนของตัวอย่าง (Product Protection) แต่ \textbf{ไม่ปกป้องผู้ปฏิบัติงาน} และห้ามใช้กับเชื้อก่อโรคหรือสารเคมีพิษโดยเด็ดขาด
+
+\begin{table}[htbp]
+    \centering
+    \caption{การจำแนกประเภทและขอบเขตการป้องกันของตู้ชีวนิรภัย BSC Class I, II และ III}
+    \label{tab:ch02_bsc_types}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} c c c >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{ประเภทตู้} & \textbf{ปกป้องคน} & \textbf{ปกป้องตัวอย่าง} & \textbf{ปกป้องสิ่งแวดล้อม} & \textbf{กลไกอากาศและการใช้งาน} \\
+        \midrule
+        BSC Class I & $\checkmark$ & $\times$ & $\checkmark$ & ดูดอากาศเข้าหน้าตู้ ($v \ge 0.38\text{ m/s}$) ผ่าน HEPA ก่อนปล่อยทิ้ง \\
+        BSC Class II (Type A2) & $\checkmark$ & $\checkmark$ & $\checkmark$ & หมุนเวียนอากาศ $70\%$ ผ่าน Downflow HEPA และปล่อยทิ้ง $30\%$ ผ่าน Exhaust HEPA \\
+        BSC Class II (Type B2) & $\checkmark$ & $\checkmark$ & $\checkmark$ & ระบายอากาศทิ้ง $100\%$ ผ่านท่อออกนอกอาคาร ใช้ร่วมกับสารเคมีระเหยปริมาณน้อยได้ \\
+        BSC Class III & $\checkmark$ & $\checkmark$ & $\checkmark$ & ตู้ปิดสนิทสุญญากาศ (Glovebox) ความดันลบ กรอง HEPA สองชั้น ใช้ใน BSL-4 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.90, transform shape,
+        box/.style={draw=black!80, thick},
+        hepa/.style={draw=teal!80!black, fill=teal!20, thick, pattern=none},
+        airin/.style={-{Stealth[length=2.2mm]}, thick, blue!75!black},
+        airclean/.style={-{Stealth[length=2.2mm]}, thick, green!60!black},
+        aircont/.style={-{Stealth[length=2.2mm]}, thick, red!75!black}
+    ]
+        % Outer Cabinet
+        \draw[box, fill=gray!8] (0,0) rectangle (8.4,6.4);
+        % Plenum & Rear Duct
+        \draw[box, fill=red!6] (6.8,0.6) rectangle (8.1,5.6);
+        \draw[box, fill=red!6] (0.5,4.9) rectangle (8.1,5.9);
+        % Exhaust HEPA (Top)
+        \draw[hepa] (2.4,5.9) rectangle (5.8,6.35);
+        \node[font=\scriptsize\bfseries, teal!70!black] at (4.1,6.12) {Exhaust HEPA (30\%)};
+        % Downflow HEPA
+        \draw[hepa] (0.7,4.25) rectangle (6.2,4.75);
+        \node[font=\scriptsize\bfseries, teal!70!black] at (3.45,4.50) {Downflow HEPA (70\% Recirculation)};
+        % Work Zone
+        \draw[box, fill=white] (0.5,1.2) rectangle (6.6,4.25);
+        \node[font=\footnotesize\bfseries, gray!70] at (3.55,2.6) {พื้นที่ปฏิบัติงานปลอดเชื้อ (Work Zone)};
+        % Work Surface (Perforated Grilles)
+        \draw[thick, fill=gray!30] (0.5,1.0) rectangle (6.6,1.2);
+        \draw[fill=red!8, draw=red!50!black] (0.5,0.4) rectangle (6.8,1.0);
+        \node[font=\scriptsize, red!70!black] at (3.65,0.7) {ท่อดูดอากาศปนเปื้อนใต้พื้นตู้ (Negative Plenum)};
+        % Front Sash
+        \draw[ultra thick, cyan!70!black] (0.5,4.25) -- (0.5,2.05);
+        \node[font=\scriptsize, cyan!70!black, rotate=90, anchor=south] at (0.4,3.15) {กระจกบานเลื่อน (Sash)};
+        % Blower Fan
+        \draw[thick, fill=orange!20] (7.45,5.3) circle (0.38cm);
+        \node[font=\tiny\bfseries] at (7.45,5.3) {Fan};
+
+        % Room Inflow Arrows
+        \draw[airin] (-0.8,1.55) -- (0.65,1.55);
+        \draw[airin] (-0.8,1.80) -- (0.65,1.80);
+        \node[font=\scriptsize\bfseries, blue!75!black, align=center] at (-1.55,1.68) {อากาศเข้า\\(Inflow\\$\ge 0.5\text{ m/s}$)};
+
+        % Clean Downflow Arrows
+        \foreach \x in {1.4, 2.5, 3.6, 4.7, 5.7} {
+            \draw[airclean] (\x,4.20) -- (\x,3.15);
+        }
+        % Split to front & rear grille
+        \draw[aircont] (1.4,2.1) -- (0.95,1.15);
+        \draw[aircont] (5.7,2.1) -- (6.2,1.15);
+        % Under deck to rear duct
+        \draw[aircont] (1.3,0.7) -- (2.6,0.7);
+        \draw[aircont] (5.3,0.7) -- (7.2,0.7);
+        % Up rear duct
+        \draw[aircont] (7.45,1.2) -- (7.45,2.7);
+        \draw[aircont] (7.45,3.1) -- (7.45,4.8);
+        % Exhaust out
+        \draw[airclean] (3.4,6.40) -- (3.4,7.05);
+        \draw[airclean] (4.8,6.40) -- (4.8,7.05);
+        \node[font=\scriptsize\bfseries, green!55!black] at (4.1,7.25) {อากาศสะอาดปล่อยออก (30\%)};
+
+        % Legend
+        \draw[airin] (8.9,5.4) -- (9.6,5.4); \node[right, font=\scriptsize] at (9.65,5.4) {อากาศห้อง (Inflow)};
+        \draw[airclean] (8.9,4.8) -- (9.6,4.8); \node[right, font=\scriptsize] at (9.65,4.8) {อากาศผ่าน HEPA};
+        \draw[aircont] (8.9,4.2) -- (9.6,4.2); \node[right, font=\scriptsize] at (9.65,4.2) {อากาศปนเปื้อน};
+    \end{tikzpicture}
+    \caption{แผนผังกลศาสตร์การไหลเวียนอากาศแบบลามินาร์ภายในตู้ชีวนิรภัย BSC Class II Type A2 แสดงม่านอากาศด้านหน้า แผ่นกรอง Downflow HEPA และ Exhaust HEPA}
+    \label{fig:ch02_bsc_tikz}
+\end{figure}
+
+\begin{pathogen}[ข้อควรระวังในการใช้งานตู้ชีวนิรภัย BSC Class II]
+\begin{enumerate}
+    \item \textbf{ห้ามใช้ตะเกียงบุนเสน (Bunsen Burner) ภายในตู้ BSC} เนื่องจากความร้อนจากเปลวไฟจะรบกวนม่านอากาศลามินาร์ ทำลายกาวขอบแผ่นกรอง HEPA และเสี่ยงต่อการระเบิดของแก๊สเชื้อเพลิงที่หมุนเวียนในตู้ ให้ใช้เครื่องเผาห่วงเขี่ยเชื้อแบบอินฟราเรด (Micro-incinerator) หรือห่วงเขี่ยเชื้อพลาสติกปลอดเชื้อแบบใช้ครั้งเดียวแทน
+    \item \textbf{ห้ามวางสิ่งของขวางตะแกรงดูดอากาศด้านหน้าและด้านหลัง} เพราะจะทำให้ม่านอากาศล้มเหลวและเชื้อจุลินทรีย์หลุดรอดออกมาสู่ใบหน้าผู้ปฏิบัติงาน
+    \item เปิดตู้ทิ้งไว้ก่อนเริ่มงานและหลังเสร็จงานอย่างน้อย 5--10 นาที เพื่อชะล้างอนุภาคในพื้นที่ปฏิบัติงาน และเช็ดพื้นผิวด้วยแอลกอฮอล์ $70\%$ หรือสารฆ่าเชื้อที่เหมาะสม (หลีกเลี่ยงการใช้โซเดียมไฮโปคลอไรต์เข้มข้นทิ้งค้างไว้เพราะจะกัดกร่อนสเตนเลส)
+\end{enumerate}
+\end{pathogen}
+
+\section{จลนพลศาสตร์การทำลายเชื้อและการนึ่งฆ่าเชื้อด้วยหม้อนึ่งความดันไอ (Autoclave)}
+\index{หม้อนึ่งความดันไอ (Autoclave)}
+\index{D-value}
+\index{F0-value}
+\index{z-value}
+\index{Geobacillus stearothermophilus@\textit{Geobacillus stearothermophilus}}
+
+การทำลายเชื้อจุลินทรีย์และสปอร์ของแบคทีเรียในห้องปฏิบัติการชีวภาพอาศัยหม้อนึ่งฆ่าเชื้อความดันไอ (Steam Autoclave) ซึ่งใช้ไอน้ำอิ่มตัว (Saturated Steam) ภายใต้ความดันสูง (มาตรฐานคือ $121.1^\circ\text{C}$ หรือ $250^\circ\text{F}$ ที่ความดันเกจ $15\text{ psi}$ หรือ $103.4\text{ kPa}$) ความร้อนแฝงจากการควบแน่นของไอน้ำจะถ่ายเทพลังงานอย่างรวดเร็วและทำให้โปรตีนและเอนไซม์ภายในเซลล์จุลินทรีย์เสียสภาพ (Denaturation) อย่างถาวร
+
+\subsection{แบบจำลองจลนพลศาสตร์อันดับหนึ่งและค่า $D$-value}
+การตายของประชากรจุลินทรีย์ภายใต้ความร้อนคงที่เป็นไปตามจลนพลศาสตร์อันดับหนึ่ง (First-Order Death Kinetics)
+\begin{equation}
+    \frac{dN}{dt} = -k_d N \quad \Longrightarrow \quad \log_{10}\left(\frac{N_0}{N}\right) = \frac{t}{D_T}
+    \label{eq:ch02_dvalue}
+\end{equation}
+โดยที่ $N_0$ คือจำนวนจุลินทรีย์เริ่มต้น (CFU) $N$ คือจำนวนจุลินทรีย์ที่เหลือรอด ณ เวลา $t$ (นาที) $k_d$ คือค่าคงที่อัตราการตาย ($\text{min}^{-1}$) และ \textbf{ค่า $D_T$ (Decimal Reduction Time)} คือเวลา (นาที) ที่อุณหภูมิ $T$ ซึ่งสามารถลดจำนวนจุลินทรีย์ลงได้ร้อยละ 90 หรือลดลง $1\ \log_{10}$ รอบ โดยมีความสัมพันธ์ $D_T = \frac{\ln 10}{k_d} \approx \frac{2.303}{k_d}$
+
+สำหรับมาตรฐานการทำให้ปราศจากเชื้อทางการแพทย์และชีวภาพ (Sterility Assurance Level หรือ $\text{SAL} = 10^{-6}$)\index{Sterility Assurance Level (SAL)} ตามมาตรฐาน ISO 17665 (ISO, 2024) และการตรวจสอบความใช้ได้ด้วยเครื่องบันทึกข้อมูลอุณหภูมิ-ความดัน (Flinn et al., 2022) กำหนดให้กระบวนการนึ่งฆ่าเชื้อต้องลดปริมาณสปอร์เชื้อตัวชี้วัดมาตรฐาน \textit{Geobacillus stearothermophilus} ลงได้อย่างน้อย 12 รอบลอการิทึม (12D Concept) หรือผ่านเกณฑ์การพิสูจน์ด้วยตัวชี้วัดทางชีวภาพ (Biological Indicator)\index{Biological Indicator}
+
+\subsection{ความไวต่ออุณหภูมิ ($z$-value) และค่าสมมูลการฆ่าเชื้อ ($F_0$)}
+เนื่องจากอุณหภูมิภายในหม้อนึ่งความดันไอมีการเปลี่ยนแปลงตลอดช่วงการเพิ่มอุณหภูมิ (Come-up Time) ช่วงคงอุณหภูมิ (Holding Time) และช่วงลดอุณหภูมิ (Cooling Time) วิศวกรรมชีวภาพจึงนิยาม \textbf{ค่า $z$-value} คือช่วงอุณหภูมิ ($^\circ\text{C}$) ที่เปลี่ยนแปลงไปแล้วทำให้ค่า $D$-value เปลี่ยนแปลงไป 10 เท่า (สำหรับสปอร์ของ \textit{G. stearothermophilus} ในความร้อนชื้น นิยมใช้ค่ามาตรฐาน $z = 10^\circ\text{C}$)
+\begin{equation}
+    \log_{10}\left(\frac{D_{T_1}}{D_{T_2}}\right) = \frac{T_2 - T_1}{z}
+    \label{eq:ch02_zvalue}
+\end{equation}
+
+จากนั้นจึงรวมผลสะสมของการทำลายเชื้อตลอดรอบการทำงานเทียบกับอุณหภูมิอ้างอิง $T_{\text{ref}} = 121.1^\circ\text{C}$ เรียกว่า \textbf{ค่าสมมูลการฆ่าเชื้อ $F_0$ (Equivalent Sterilization Time)}
+\begin{equation}
+    F_0 = \int_{0}^{t_{\text{total}}} 10^{\frac{T(t) - 121.1}{z}} \, dt \approx \Delta t \sum_{i=1}^{n} 10^{\frac{T_i - 121.1}{z}}
+    \label{eq:ch02_f0}
+\end{equation}
+โดยที่ $\Delta t$ คือช่วงเวลาของการเก็บข้อมูลอุณหภูมิ (นาที) และ $T_i$ คืออุณหภูมิเฉลี่ย ($^\circ\text{C}$) ที่วัดได้จากจุดที่ร้อนช้าที่สุดภายในโหลด (Cold Spot) ณ ช่วงเวลาที่ $i$ สำหรับขยะติดเชื้อหรืออาหารเลี้ยงเชื้อมาตรฐาน มักกำหนดให้ $F_0 \ge 15\text{ นาที}$
+
+\begin{worked}[ตัวอย่างที่ 2.1 การคำนวณค่า $F_0$ และระดับความเชื่อมั่นการปราศจากเชื้อของหม้อนึ่ง Autoclave]
+ห้องปฏิบัติการจุลชีววิทยาทำการตรวจสอบความใช้ได้ (Validation) ของหม้อนึ่งความดันไอโดยติดหัววัดอุณหภูมิไว้กลางถุงขยะติดเชื้อซึ่งปนเปื้อนสปอร์ \textit{Geobacillus stearothermophilus} เริ่มต้น $N_0 = 10^6\text{ CFU}$ โดยเชื้อมีค่า $D_{121.1} = 1.5\text{ นาที}$ และ $z = 10^\circ\text{C}$ บันทึกอุณหภูมิในช่วงวิกฤตทุกช่วงเวลา $\Delta t = 2\text{ นาที}$ ได้ข้อมูล 6 ช่วงดังนี้ $111.1^\circ\text{C}$, $118.1^\circ\text{C}$, $121.1^\circ\text{C}$, $121.1^\circ\text{C}$, $121.1^\circ\text{C}$ และ $116.1^\circ\text{C}$ ตามลำดับ จงคำนวณ (ก) ค่าสมมูลการฆ่าเชื้อ $F_0$ ของรอบการทำงานนี้ และ (ข) ตรวจสอบว่ารอบนี้สามารถทำลายเชื้อให้ผ่านเกณฑ์ $\text{SAL} \le 10^{-6}$ หรือไม่ หากไม่ผ่านต้องเพิ่มเวลาคงอุณหภูมิที่ $121.1^\circ\text{C}$ อีกอย่างน้อยกี่นาที
+
+\textbf{วิธีทำ}
+\begin{enumerate}
+    \item \textbf{คำนวณอัตราการฆ่าเชื้อ (Lethal Rate, $L_i = 10^{(T_i - 121.1)/10}$) ของแต่ละช่วงเวลา}
+    \begin{align*}
+        L_1 &= 10^{(111.1 - 121.1)/10} = 10^{-1.0} = 0.100 \\
+        L_2 &= 10^{(118.1 - 121.1)/10} = 10^{-0.3} \approx 0.501 \\
+        L_3 = L_4 = L_5 &= 10^{(121.1 - 121.1)/10} = 10^{0} = 1.000 \\
+        L_6 &= 10^{(116.1 - 121.1)/10} = 10^{-0.5} \approx 0.316
+    \end{align*}
+    \item \textbf{คำนวณค่า $F_0$ รวมจากสมการที่~\eqref{eq:ch02_f0}}
+    \[
+        F_0 = 2 \times (0.100 + 0.501 + 1.000 + 1.000 + 1.000 + 0.316) = 2 \times 3.917 = 7.83\text{ นาที}
+    \]
+    \item \textbf{ตรวจสอบเกณฑ์ $\text{SAL} \le 10^{-6}$} จำนวนรอบการลดเชื้อที่ต้องการคือ
+    \[
+        \log_{10}\left(\frac{N_0}{N_{\text{target}}}\right) = \log_{10}\left(\frac{10^6}{10^{-6}}\right) = 12 \text{ รอบลอการิทึม}
+    \]
+    ดังนั้นค่า $F_0$ ขั้นต่ำที่ต้องการคือ
+    \[
+        F_{0,\text{req}} = 12 \times D_{121.1} = 12 \times 1.5 = 18.0\text{ นาที}
+    \]
+    \item \textbf{สรุปผลและเวลาที่ต้องเพิ่ม} เนื่องจาก $F_0 = 7.83\text{ นาที} < 18.0\text{ นาที}$ รอบการทำงานนี้จึง \textbf{ยังไม่ผ่านเกณฑ์ปราศจากเชื้อ} ต้องเพิ่มเวลาคงอุณหภูมิที่ $121.1^\circ\text{C}$ อีกอย่างน้อย
+    \[
+        \Delta t_{\text{add}} = 18.0 - 7.83 = 10.17 \approx 11\text{ นาที}
+    \]
+\end{enumerate}
+\end{worked}
+
+\section{การจัดการขยะติดเชื้อและสารฆ่าเชื้อทางเคมีในห้องปฏิบัติการ}
+\index{ขยะติดเชื้อ (Infectious Waste)}
+\index{สารฆ่าเชื้อ (Disinfectant)}
+
+ของเสียทางชีวภาพทุกชนิดที่สัมผัสเชื้อจุลินทรีย์ เลือด หรือสารคัดหลั่ง ต้องถูกคัดแยกใส่ถุงขยะติดเชื้อสีแดงที่มีสัญลักษณ์ Biohazard และผ่านการทำลายเชื้อก่อนส่งกำจัดภายนอก สำหรับสารฆ่าเชื้อทางเคมีที่นิยมใช้ในห้องปฏิบัติการชีววิทยามีข้อกำหนดความเข้มข้นและระยะเวลาสัมผัส (Contact Time) ดังนี้
+\begin{itemize}
+    \item \textbf{เอทานอลหรือไอโซโพรพานอล $70\%\text{ (v/v)}$} เหมาะสำหรับการเช็ดทำความสะอาดพื้นผิวเรียบและภายในตู้ BSC (ห้ามใช้ $95\%$--$100\%$ เพราะระเหยเร็วเกินไปและทำให้โปรตีนผิวเซลล์แข็งตัวทันทีจนแอลกอฮอล์ซึมผ่านไม่ได้)
+    \item \textbf{โซเดียมไฮโปคลอไรต์ (Sodium Hypochlorite, $\text{NaOCl}$)} ความเข้มข้น $0.1\%$ ($1{,}000\text{ ppm}$ free chlorine) สำหรับเช็ดพื้นผิวทั่วไป และ $0.5\%$ ($5{,}000\text{ ppm}$) สำหรับการหกรั่วไหลของเลือดหรือเชื้อเข้มข้น โดยมีระยะเวลาสัมผัสอย่างน้อย 15--30 นาที
+    \item \textbf{สารละลายฟีนอลิกและสารประกอบควอเทอร์นารีแอมโมเนียม (Quats)} ใช้สำหรับพื้นห้องและโต๊ะปฏิบัติการที่ไม่ก่อให้เกิดการกัดกร่อนโลหะ
+\end{itemize}
+
+\begin{application}[การตรวจสอบความใช้ได้ของหม้อนึ่ง Autoclave ในห้องปฏิบัติการมหาวิทยาลัย]
+นอกเหนือจากเทปเคมี (Autoclave Tape) ที่เปลี่ยนสีเป็นแถบดำเมื่อได้รับความร้อน ซึ่งบอกได้เพียงว่าอุปกรณ์ "ผ่านความร้อนแล้ว" แต่ไม่ได้ยืนยันว่าปราศจากเชื้อ ห้องปฏิบัติการมาตรฐาน BSL-2 ต้องใช้ \textbf{หลอดตัวชี้วัดทางชีวภาพ (Spore Ampoule)} บรรจุสปอร์ \textit{Geobacillus stearothermophilus} วางไว้กลางโหลดอย่างน้อยเดือนละ 1 ครั้ง หลังนึ่งเสร็จนำมาบ่มที่ $55$--$60^\circ\text{C}$ เป็นเวลา 24--48 ชั่วโมง หากสีอาหารเลี้ยงเชื้อไม่เปลี่ยนจากสีม่วงเป็นสีเหลือง แสดงว่ากระบวนการนึ่งฆ่าเชื้อมีประสิทธิภาพสมบูรณ์
+\end{application}
+
+\begin{chaiyapruekbox}[กิจกรรมการเรียนรู้ตามชัยพฤกษ์โมเดล (KDA Model -- Know, Drills, Action)]
+\index{ชัยพฤกษ์โมเดล}
+\index{Chaiyaphruek Model}
+\index{KDA Model}
+ในภาคปฏิบัติการความปลอดภัยทางชีวภาพและจุลชีววิทยา บูรณาการ \textbf{KDA Model} ตามแนวทางชัยพฤกษ์โมเดล มรภ.รำไพพรรณี เพื่อสร้างความชำนาญทางทักษะปลอดเชื้อและลดความเสี่ยงจากการติดเชื้อในห้องปฏิบัติการ ดังนี้
+\begin{enumerate}
+    \item \textbf{ขั้น Know (ศึกษาและสะท้อนความรู้)} ผู้เรียนศึกษาเกณฑ์การจำแนก BSL-1 ถึง BSL-4 กลไกแผ่นกรอง HEPA ในตู้ BSC Class II และคำนวณค่า $D$-value กับ $F_0$ ของหม้อนึ่ง Autoclave ก่อนเข้าห้องปฏิบัติการ
+    \item \textbf{ขั้น Drills (ฝึกซ้อมทักษะผ่านสื่อจำลอง 2D/3D/AR)} ฝึกซ้อมลำดับขั้นตอนการเปิด-ปิดตู้ชีวนิรภัย การจัดวางอุปกรณ์ไม่ให้ขวางตะแกรงลม และการตั้งค่าหม้อนึ่งความดันไอผ่านห้องปฏิบัติการเสมือนจริง InterLab 2027 ซ้ำอย่างเป็นระบบจนผ่านเกณฑ์คะแนน $\ge 80\%$
+    \item \textbf{ขั้น Action (ลงมือปฏิบัติจริงภายใต้การโค้ชชิ่ง)} ลงมือปฏิบัติเทคนิคปลอดเชื้อจริงในห้องปฏิบัติการจุลชีววิทยา พร้อมตรวจสอบความใช้ได้ของหม้อนึ่งด้วยตัวชี้วัดทางชีวภาพ โดยมีอาจารย์ผู้สอนคอยให้คำแนะนำและประเมินสมรรถนะรายบุคคล
+\end{enumerate}
+\end{chaiyapruekbox}
+
+\section{บทสรุป}
+ความปลอดภัยทางชีวภาพในห้องปฏิบัติการวางอยู่บนหลักการประเมินความเสี่ยง การกักกันปฐมภูมิด้วยตู้ชีวนิรภัย BSC Class II ที่มีการไหลเวียนอากาศลามินาร์ผ่านแผ่นกรอง HEPA และการทำลายเชื้ออย่างมีหลักฐานเชิงปริมาณด้วยหม้อนึ่งความดันไอผ่านค่า $D$-value และ $F_0$ ความเข้าใจเชิงลึกในกลไกเหล่านี้ช่วยป้องกันการติดเชื้อจากการปฏิบัติงานในห้องปฏิบัติการ (Laboratory-Acquired Infections หรือ LAIs)\index{Laboratory-Acquired Infections (LAIs)} ได้อย่างยั่งยืน
+
+\section{คำถามท้ายบทตามระดับพุทธิพิสัย (Bloom's Taxonomy)}
+\subsection*{ระดับที่ 1 ความจำและความเข้าใจ (Remembering \& Understanding)}
+\begin{enumerate}
+    \item จงเปรียบเทียบความแตกต่างระหว่างตู้ Clean Bench (Laminar Flow Hood) กับตู้ชีวนิรภัย BSC Class II Type A2 ทั้งในด้านทิศทางการไหลของอากาศและระดับการปกป้องผู้ปฏิบัติงาน
+    \item เหตุใดจึงต้องใช้แอลกอฮอล์ความเข้มข้น $70\%$ ในการเช็ดฆ่าเชื้อบนโต๊ะปฏิบัติการแทนการใช้แอลกอฮอล์บริสุทธิ์ $95\%$ และเหตุใดจึงห้ามใช้ตะเกียงบุนเสนภายในตู้ BSC
+\end{enumerate}
+
+\subsection*{ระดับที่ 2 การวิเคราะห์และการคำนวณ (Analyzing \& Calculating)}
+\begin{enumerate}
+    \item สปอร์แบคทีเรียชนิดหนึ่งมีค่า $D_{121.1} = 1.2\text{ นาที}$ และ $z = 10^\circ\text{C}$ จงคำนวณหาค่า $D$-value ของสปอร์ชนิดนี้ที่อุณหภูมิ $111.1^\circ\text{C}$ และที่อุณหภูมิ $131.1^\circ\text{C}$
+    \item หากขวดอาหารเลี้ยงเชื้อปนเปื้อนสปอร์เริ่มต้น $N_0 = 10^5\text{ CFU}$ และต้องการทำให้ได้ระดับความเชื่อมั่น $\text{SAL} = 10^{-6}$ ที่อุณหภูมิคงที่ $121.1^\circ\text{C}$ (กำหนด $D_{121.1} = 1.4\text{ นาที}$) จะต้องใช้เวลาคงอุณหภูมิอย่างน้อยกี่นาที
+\end{enumerate}
+
+\subsection*{ระดับที่ 3 การประยุกต์ใช้และการสังเคราะห์ (Applying \& Synthesizing)}
+\begin{enumerate}
+    \item จงออกแบบแผนขั้นตอนปฏิบัติงานมาตรฐาน (SOP) แบบย่อสำหรับการรับมือเหตุการณ์ "หลอดเพาะเชื้อแบคทีเรียระดับ BSL-2 ตกแตกบนพื้นห้องปฏิบัติการ" โดยระบุลำดับเวลาการรอให้ละอองลอยตกตะกอน การเลือกใช้สารฆ่าเชื้อ อุปกรณ์ PPE และการจัดการขยะติดเชื้ออย่างครบถ้วน
+\end{enumerate}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เอกสารอ่านเพิ่มเติม: ความปลอดภัยสารเคมี</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fff7ed;
+            /* orange-50 */
+            color: #1f2937;
+        }
+    </style>
+</head>
+
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-10 max-w-4xl pt-12">
+        <!-- Navigation / Back Button -->
+        <a href="../courses/lab_management/index.php"
+            class="inline-flex items-center text-orange-600 hover:text-orange-800 mb-6 font-medium transition-colors">
+            <i class="fas fa-arrow-left mr-2"></i> กลับหน้าหลักรายวิชา การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล
+        </a>
+
+        <!-- Header Section -->
+        <div class="bg-white rounded-2xl shadow-lg border border-orange-100 overflow-hidden mb-8">
+            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&q=80" alt="Chemical Liquid"
+                class="w-full h-64 object-cover">
+            <div class="p-8">
+                <span
+                    class="inline-block px-3 py-1 bg-orange-100 text-orange-800 text-sm font-bold rounded-full mb-3 border border-orange-200">สัปดาห์ที่
+                    6-8</span>
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ความปลอดภัยสารเคมีและ MSDS (Chemical
+                    Safety)</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    การอ่านสัญลักษณ์เคมีแบบสากล การทำความเข้าใจเอกสารความปลอดภัยสารเคมี (MSDS)
+                    เพื่อรับมือกับอุบัติเหตุในห้องปฏิบัติการเคมีอย่างถูกต้อง
+                </p>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="bg-white rounded-2xl shadow-md border border-orange-50 p-8 space-y-8">
+
+            <section>
+                <h2 class="text-2xl font-bold text-orange-700 mb-4 flex items-center border-b border-orange-100 pb-2">
+                    <i class="fas fa-file-contract mr-3"></i> 1. เอกสารข้อมูลความปลอดภัยสารเคมี (SDS/MSDS)
+                </h2>
+                <div class="text-gray-700 leading-relaxed text-md space-y-4 font-light">
+                    <p><strong>Safety Data Sheet (SDS)</strong> ถือเป็น "คู่มือคู่กาย"
+                        ของนักวิทยาศาสตร์และครูทุกท่านที่ต้องทำงานกับสารเคมี ในอดีตมักเรียกย่อว่า MSDS (Material Safety
+                        Data Sheet). ระบบ GHS (Globally Harmonized System) กำหนดให้ SDS แบ่งออกเป็น 16
+                        หัวข้อหลักตามมาตรฐานสากล:</p>
+                    <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-600">
+                        <ul class="list-disc list-inside space-y-2 text-sm text-orange-900 font-medium">
+                            <li><strong>หัวข้อ 1-3:</strong> ข้อมูลระบุสารเคมี, ข้อมูลความเป็นอันตราย
+                                และองค์ประกอบ/ข้อมูลเกี่ยวกับส่วนผสม</li>
+                            <li><strong>หัวข้อ 4-6:</strong> มาตรการปฐมพยาบาล, มาตรการผจญเพลิง
+                                และมาตรการจัดการเมื่อมีการหกรั่วไหล</li>
+                            <li><strong>หัวข้อ 7-8:</strong> การขนถ่าย เคลื่อนย้าย ใช้งาน จัดเก็บ
+                                และการควบคุมการรับสัมผัส/การป้องกันส่วนบุคคล</li>
+                            <li><strong>หัวข้อที่เหลือ:</strong> สมบัติทางเคมี/ฟิสิกส์, พิษวิทยา และข้อพิจารณาในการกำจัด
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-orange-700 mb-4 flex items-center border-b border-orange-100 pb-2">
+                    <i class="fas fa-exclamation-circle mr-3"></i> 2. สัญลักษณ์ความเป็นอันตราย GHS และ NFPA 704
+                </h2>
+                <div class="text-gray-700 leading-relaxed text-md space-y-4 font-light">
+                    <p>ฉลากบนขวดสารเคมีมีความสำคัญในการสื่อสารอันตรายอย่างรวดเร็ว
+                        โดยทั่วไปแบ่งออกเป็นสองระบบหลักที่สถานศึกษาควรสอนนักเรียน:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div
+                            class="bg-white border border-gray-200 shadow-sm rounded-xl p-5 hover:shadow-md transition-shadow">
+                            <h3 class="text-lg font-bold text-orange-900 mb-2">GHS Pictograms (แบบสากล)</h3>
+                            <p class="text-sm">เป็นสัญลักษณ์กรอบข้าวหลามตัดสีแดง พื้นขาว
+                                ข้างในมีรูปสีดำที่สื่อถึงความหมายตรงตัว เช่น รูปเปลวไฟ (ไวไฟ), รูปหัวกะโหลก
+                                (พิษเฉียบพลัน), รูปหลอดทดลองหยดสารลงบนมือ (กัดกร่อน), สัญลักษณ์ระเบิด และรูปปลาตาย
+                                (อันตรายต่อสิ่งแวดล้อม)</p>
+                        </div>
+                        <div
+                            class="bg-white border border-gray-200 shadow-sm rounded-xl p-5 hover:shadow-md transition-shadow">
+                            <h3 class="text-lg font-bold text-orange-900 mb-2">NFPA 704 (เพชร 4 สี)</h3>
+                            <p class="text-sm">ป้ายรูปข้าวหลามตัดแบ่งเป็น 4 ส่วนย่อย: <strong><span
+                                        class="text-blue-600">สีน้ำเงิน</span></strong> (อันตรายต่อสุขภาพ),
+                                <strong><span class="text-red-600">สีแดง</span></strong> (ความไวไฟ), <strong><span
+                                        class="text-yellow-600">สีเหลือง</span></strong> (ความไวต่อปฏิกิริยา) และ
+                                <strong><span class="text-gray-500">สีขาว</span></strong> (ข้อควรระวังพิเศษ)
+                                ตัวเลขตั้งแต่ 0 (ปลอดภัยสุด) ถึง 4 (อันตรายสุด)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-orange-700 mb-4 flex items-center border-b border-orange-100 pb-2">
+                    <i class="fas fa-first-aid mr-3"></i> 3. มาตรการปฐมพยาบาลเบื้องต้น (First Aid)
+                </h2>
+                <div class="text-gray-700 leading-relaxed text-md space-y-4 font-light">
+                    <div class="mt-4 flex flex-col md:flex-row gap-6">
+                        <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?w=600&q=80"
+                            alt="Safety Shower / Lab Equipment"
+                            class="w-full md:w-1/3 rounded-xl shadow-md object-cover">
+                        <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-600 flex-grow">
+                            <h3 class="font-bold text-orange-900 mb-2">รู้หรือไม่? กฎทองคำแห่งห้องแล็บ</h3>
+                            <p class="text-sm">
+                                - <strong>สารเคมีเข้าตา:</strong> ต้องพานักเรียนไปล้างตาที่จุดล้างตา (Eye Wash Station)
+                                ทันที เปิดน้ำไหลผ่านตาอย่างต่อเนื่อง <strong>อย่างน้อย 15 นาที</strong>
+                                และห้ามขยี้ตาเด็ดขาด<br>
+                                - <strong>กรด/ด่างหกใส่ผิวหนัง:</strong> ถอดเสื้อผ้าที่เปื้อนออก
+                                ล้างผิวหนังด้วยน้ำสะอาดปริมาณมากๆ ทันที ไม่ใช้สารแก้ฤทธิ์กัน (Neutralizer) เด็ดขาด
+                                เพราะความร้อนจากปฏิกิริยาเคมีจะทำให้แผลลึกขึ้น<br>
+                                - <strong>สูดดมก๊าซพิษ:</strong> นำผู้ป่วยออกไปยังที่ที่มีอากาศบริสุทธิ์ทันที
+                                หากหยุดหายใจให้ทำ CPR เบื้องต้น และรีบติดต่อแพทย์
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 หลักสูตรครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ - เอกสารประกอบการสอนรายวิชา
+                การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

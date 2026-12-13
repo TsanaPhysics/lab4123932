@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterLab 2027 LMS | ระบบเรียนรู้ออนไลน์ OBE รายวิชา 4123932 (2/2569)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../core/css/theme.css">
+    <meta name="theme-color" content="#07090e">
+    <style>
+        .lms-wrap { max-width: 1360px; margin: 1.5rem auto 4rem; padding: 0 1.5rem; }
+
+        /* Hero & Course Banner */
+        .lms-hero {
+            background: linear-gradient(135deg, rgba(14, 22, 40, 0.96), rgba(7, 10, 18, 0.98));
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.25rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        [data-theme="light"] .lms-hero {
+            background: linear-gradient(135deg, #ffffff, #e0f2fe);
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+        }
+        .lms-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38);
+            color: var(--accent-cyan); font-family: var(--font-heading); font-size: 0.78rem; font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+        .lms-title {
+            font-family: var(--font-heading); font-size: 1.9rem; line-height: 1.25; margin-bottom: 0.45rem;
+            background: linear-gradient(135deg, #ffffff 20%, var(--accent-cyan) 70%, #34d399 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        [data-theme="light"] .lms-title {
+            background: linear-gradient(135deg, #0f172a 20%, #0284c7 75%, #059669 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .lms-meta-row {
+            display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;
+            font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.5rem;
+        }
+        .lms-meta-item { display: inline-flex; align-items: center; gap: 6px; }
+
+        /* Student Login Bar */
+        .login-bar {
+            background: var(--bg-card);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.35rem;
+            margin-bottom: 1.25rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.85rem;
+            backdrop-filter: blur(14px);
+        }
+        .login-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; flex: 1; }
+        .lms-select, .lms-input, .lms-textarea {
+            background: var(--bg-control);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .lms-select:focus, .lms-input:focus, .lms-textarea:focus { border-color: var(--accent-cyan); }
+        .lms-select option { background: var(--bg-surface); color: var(--text-primary); }
+        .pin-input { width: 130px; font-family: var(--font-mono); letter-spacing: 0.18em; text-align: center; }
+        .login-status-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+            background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24;
+        }
+        .login-status-pill.verified {
+            background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.45); color: #34d399;
+        }
+
+        /* Tabs */
+        .lms-tabs {
+            display: flex; gap: 0.55rem; flex-wrap: wrap;
+            margin-bottom: 1.35rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;
+        }
+        .lms-tab-btn {
+            background: var(--bg-control); border: 1px solid var(--border-subtle);
+            color: var(--text-secondary); padding: 10px 18px; border-radius: var(--radius-sm);
+            font-family: var(--font-ui); font-size: 0.92rem; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s;
+        }
+        .lms-tab-btn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+        .lms-tab-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.18));
+            border-color: var(--accent-cyan); color: var(--accent-cyan);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+        }
+        .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Phase Cards (Tab 1) */
+        .phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem; }
+        @media (max-width: 1024px) { .phase-grid { grid-template-columns: 1fr; } }
+        .phase-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md); padding: 1.4rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .phase-card:hover { transform: translateY(-3px); border-color: var(--border-glow); }
+        .phase-card.bio { border-top: 4px solid #10b981; }
+        .phase-card.chem { border-top: 4px solid #38bdf8; }
+        .phase-card.phys { border-top: 4px solid #a855f7; }
+        .phase-tag {
+            display: inline-block; padding: 3px 10px; border-radius: 999px;
+            font-size: 0.74rem; font-family: var(--font-heading); font-weight: 700; margin-bottom: 0.55rem;
+        }
+        .phase-card.bio .phase-tag { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+        .phase-card.chem .phase-tag { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+        .phase-card.phys .phase-tag { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+        .phase-title { font-family: var(--font-heading); font-size: 1.18rem; margin-bottom: 0.35rem; color: var(--text-primary); }
+        .phase-instructor { font-size: 0.85rem; color: var(--accent-amber); font-weight: 600; margin-bottom: 0.6rem; }
+        .phase-list { list-style: none; font-size: 0.88rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.35rem; }
+        .phase-list li::before { content: "▸ "; color: var(--accent-cyan); font-weight: 700; }
+        .phase-links { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); }
+
+        /* Lab Settings Status Grid */
+        .status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.85rem; }
+        .status-item {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+        }
+        .badge-open { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+        .badge-closed { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+
+        /* Quiz (Tab 2) */
+        .quiz-topbar {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 1.1rem 1.35rem; margin-bottom: 1.25rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+        }
+        .quiz-mode-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .quiz-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 1.2rem 1.4rem; margin-bottom: 0.95rem;
+        }
+        .quiz-q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .quiz-q-text { font-weight: 600; font-size: 0.98rem; color: var(--text-primary); }
+        .clo-chip {
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 8px; border-radius: 6px;
+            background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); white-space: nowrap;
+        }
+        .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+        @media (max-width: 720px) { .quiz-options { grid-template-columns: 1fr; } }
+        .quiz-opt {
+            display: flex; align-items: flex-start; gap: 8px; padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);
+            background: var(--bg-control); cursor: pointer; font-size: 0.9rem; color: var(--text-secondary);
+            transition: all 0.15s;
+        }
+        .quiz-opt:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+        .quiz-opt.selected { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); color: var(--text-primary); }
+        .quiz-opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+        .quiz-opt.wrong { border-color: #f43f5e; background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+        .quiz-explain {
+            margin-top: 0.65rem; padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);
+            background: rgba(16, 185, 129, 0.08); border-left: 3px solid #10b981;
+            font-size: 0.84rem; color: var(--text-secondary); display: none;
+        }
+        .quiz-explain.show { display: block; }
+        .result-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.14));
+            border: 1px solid rgba(16, 185, 129, 0.45); border-radius: var(--radius-md);
+            padding: 1.35rem 1.5rem; margin-bottom: 1.25rem; display: none;
+        }
+        .result-banner.show { display: block; }
+
+        /* Assignment Center (Tab 3) */
+        .assign-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 1.25rem; }
+        @media (max-width: 960px) { .assign-layout { grid-template-columns: 1fr; } }
+        .panel-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md); padding: 1.4rem;
+        }
+        .form-row { margin-bottom: 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; }
+        .form-row label { font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+        .lms-textarea { min-height: 110px; resize: vertical; line-height: 1.55; }
+        .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+        .preset-chip {
+            background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-cyan); padding: 5px 11px; border-radius: 999px;
+            font-size: 0.78rem; cursor: pointer; font-family: var(--font-ui); transition: all 0.15s;
+        }
+        .preset-chip:hover { background: rgba(56, 189, 248, 0.22); }
+
+        /* Transcript (Tab 4) */
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+        .kpi-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+        }
+        .kpi-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .kpi-val { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--accent-cyan); }
+        .kpi-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem; }
+        .clo-bar-row { margin-bottom: 0.85rem; }
+        .clo-bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.3rem; }
+        .clo-bar-track { height: 10px; background: var(--slider-track); border-radius: 999px; overflow: hidden; }
+        .clo-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald)); transition: width 0.45s ease; }
+
+        .data-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .data-table th, .data-table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+        .data-table th { background: rgba(56, 189, 248, 0.08); font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+
+        .toast-msg {
+            position: fixed; bottom: 20px; right: 20px; z-index: 3000;
+            background: var(--bg-surface); border: 1px solid var(--accent-cyan);
+            color: var(--text-primary); padding: 0.8rem 1.2rem; border-radius: var(--radius-sm);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); font-size: 0.9rem;
+            display: none; max-width: 380px;
+        }
+        .toast-msg.show { display: block; animation: fadeIn 0.2s ease; }
+
+        @media print {
+            .lab-header, .login-bar, .lms-tabs, .no-print, .toast-msg { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            .lms-wrap { margin: 0; padding: 0; max-width: 100%; }
+            .panel-card, .kpi-card, .lms-hero {
+                background: #ffffff !important; color: #0f172a !important;
+                border: 1px solid #cbd5e1 !important; box-shadow: none !important;
+            }
+            .lms-title { -webkit-text-fill-color: #0f172a !important; color: #0f172a !important; }
+        }
+    </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+    <header class="lab-header">
+        <div class="lab-breadcrumb">
+            <a href="../index.html">🧪 INTERLAB 2027</a>
+            <span class="separator">/</span>
+            <span class="current">LMS 4123932</span>
+        </div>
+        <div class="header-tools">
+            <button class="cmd-k-trigger" onclick="openCommandPalette()">
+                <span>🔍 ค้นหาด่วน</span>
+                <span class="kbd-badge">⌘K</span>
+            </button>
+            <a href="../textbook/index.html" class="btn-tool">📚 ตำรา 9 บท</a>
+            <a href="../labs_2d/index.html" class="btn-tool">🧪 2D Labs</a>
+            <a href="../labs_3d_ar/index.html" class="btn-tool">🧊 3D/AR Suite</a>
+            <a href="../admin/index.html" class="btn-tool" style="border-color:rgba(245,158,11,0.45); color:#fbbf24;">⚙️ Admin CMS</a>
+            <button class="btn-tool" onclick="InterLabShell.toggleTheme()">🌓 สลับโหมด</button>
+            <button class="btn-tool primary" onclick="InterLabShell.toggleFullscreen()">⛶ เต็มจอ</button>
+        </div>
+    </header>
+
+    <main class="lms-wrap">
+        <!-- Course Hero Banner -->
+        <section class="lms-hero">
+            <div class="lms-badge">🎓 RBRU OBE / LMS PORTAL • ภาคเรียนที่ 2/2569 • เกณฑ์ผ่าน 80% ตาม มคอ.3</div>
+            <h1 class="lms-title">ระบบเรียนรู้ออนไลน์ 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</h1>
+            <p style="color:var(--text-secondary); font-size:0.95rem; max-width:960px;">
+                Science Laboratory Management According to International Standardization 3(2-2-5) หลักสูตรครุศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ทั่วไป ชั้นปีที่ 3 หมู่เรียน 1 คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+            </p>
+            <div class="lms-meta-row">
+                <span class="lms-meta-item">👨‍🏫 <strong>ผศ.ดร.ชีวะ ทัศนา</strong> (ผู้ประสานงาน ห้อง 9219) และ <strong>ผศ.ดร.วิญญู ภักดี</strong> (ห้อง 9411)</span>
+                <span class="lms-meta-item">🏛️ อาคาร 9 ห้อง 9210 • จันทร์ 08:30–11:30 และ 12:30–15:30</span>
+                <span class="lms-meta-item">🎯 เกณฑ์ผ่านผลสัมฤทธิ์ <strong>≥ 80%</strong></span>
+            </div>
+        </section>
+
+        <!-- Student Login Bar -->
+        <section class="login-bar" aria-label="เข้าสู่ระบบนักศึกษา">
+            <div class="login-controls">
+                <span style="font-weight:700; font-size:0.92rem; white-space:nowrap;">👤 เข้าสู่ระบบผู้เรียน</span>
+                <select id="lmsStudentSelect" class="lms-select" style="min-width:260px; max-width:340px;" aria-label="เลือกรายชื่อนักศึกษา">
+                    <option value="">-- เลือกรายชื่อ นศ. 4123932-62 (20 คน) --</option>
+                </select>
+                <input id="lmsPinInput" type="password" inputmode="numeric" maxlength="4" class="lms-input pin-input" placeholder="PIN 4 หลัก" title="รหัส PIN เริ่มต้นคือเลขท้าย 4 หลักของรหัสนักศึกษา (TEACHER01 ใช้ 0000)">
+                <button id="lmsLoginBtn" class="btn-tool primary" onclick="handleLogin()">🔐 ยืนยันตัวตน</button>
+                <button id="lmsLogoutBtn" class="btn-tool" style="display:none;" onclick="handleLogout()">ออกจากระบบ</button>
+            </div>
+            <div id="loginStatusPill" class="login-status-pill">⏳ ยังไม่ได้ยืนยัน PIN (ใช้เลขท้าย 4 หลักของรหัส นศ.)</div>
+        </section>
+
+        <!-- Gen Z Gamified XP / Streak & Safety Mastery HUD -->
+        <section class="genz-hud-card no-print" style="margin-top:0; margin-bottom:1.25rem;" aria-label="แถบสถานะ XP และเหรียญความเชี่ยวชาญ">
+            <div class="genz-hud-top">
+                <div class="genz-level-group">
+                    <span class="genz-level-pill" id="lmsLevelPill">⚡ Lv.1 Rookie Observer</span>
+                    <span class="genz-streak-pill" id="lmsStreakPill">🔥 Streak 1 วัน</span>
+                </div>
+                <span class="genz-xp-meta" id="lmsXpMeta">0 / 250 XP • ปลดล็อก 0/4 Safety Badges</span>
+            </div>
+            <div class="progress-track" style="margin:0;"><div class="progress-fill" id="lmsXpFill" style="width:0%;"></div></div>
+            <div class="mastery-badges-row" id="lmsBadgesRow"></div>
+        </section>
+
+        <!-- 4 LMS Tabs -->
+        <nav class="lms-tabs" role="tablist">
+            <button class="lms-tab-btn active" data-tab="path" onclick="switchTab('path')">🗺️ 1. เส้นทางการเรียน 3 ระยะตาม มคอ.3</button>
+            <button class="lms-tab-btn" data-tab="quiz" onclick="switchTab('quiz')">📝 2. Pre-Test &amp; Post-Test (15 ข้อ CLO 1–4)</button>
+            <button class="lms-tab-btn" data-tab="assign" onclick="switchTab('assign')">📤 3. ศูนย์ส่งชิ้นงานและโครงงาน มคอ.3</button>
+            <button class="lms-tab-btn" data-tab="transcript" onclick="switchTab('transcript')">📊 4. รายงานผลสัมฤทธิ์ส่วนบุคคล (My CLO)</button>
+        </nav>
+
+        <!-- TAB 1: 3-Phase Learning Path -->
+        <section id="tab-path" class="tab-panel active">
+            <div class="phase-grid">
+                <!-- Phase 1 -->
+                <article class="phase-card bio">
+                    <div>
+                        <span class="phase-tag">ระยะที่ 1 • สัปดาห์ที่ 1–7</span>
+                        <h2 class="phase-title">ห้องปฏิบัติการวิทยาศาสตร์ชีวภาพและความปลอดภัยชีวภาพ</h2>
+                        <div class="phase-instructor">👨‍🏫 ผู้สอน ผศ.ดร.วิญญู ภักดี (ห้อง 9411 • 089-9397190)</div>
+                        <ul class="phase-list">
+                            <li>บทที่ 1–3 มาตรฐานความปลอดภัยชีวภาพ ESPreL และ BSL-2</li>
+                            <li>การจำแนก บำรุงรักษา และจัดเก็บอุปกรณ์ชีวภาพและกล้องจุลทรรศน์</li>
+                            <li>ตู้ชีวนิรภัย BSC และการฆ่าเชื้อด้วยหม้อนึ่งความดัน Autoclave</li>
+                            <li>การจัดเตรียมปฏิบัติการชีวภาพสำหรับ ป.4–ป.6 และ ม.1–ม.3</li>
+                        </ul>
+                    </div>
+                    <div class="phase-links">
+                        <a href="../textbook/index.html" class="btn-tool primary">📚 ตำราบทที่ 1–3</a>
+                        <a href="../textbook/lab-manual.html" class="btn-tool">📒 คู่มือพกพา</a>
+                        <a href="../labs_2d/bio_lab_2d.html" class="btn-tool" style="border-color:rgba(16,185,129,0.45); color:#34d399;">🔬 2D Bio Lab</a>
+                        <a href="../labs_hybrid/lab_iso17025_calib.html" class="btn-tool" style="border-color:rgba(16,185,129,0.55); color:#34d399;">◫ Hybrid Calib (W3–4)</a>
+                        <a href="../labs_hybrid/lab_labkit_builder.html" class="btn-tool" style="border-color:rgba(16,185,129,0.55); color:#34d399;">🧰 Hybrid Lab Kit (W5–7)</a>
+                        <a href="../labs_3d_ar/index.html" class="btn-tool">🧊 3D/AR BSC</a>
+                    </div>
+                </article>
+
+                <!-- Phase 2 -->
+                <article class="phase-card chem">
+                    <div>
+                        <span class="phase-tag">ระยะที่ 2 • สัปดาห์ที่ 8–12</span>
+                        <h2 class="phase-title">ห้องปฏิบัติการเคมี สารเคมี และมาตรฐาน MSDS / GHS</h2>
+                        <div class="phase-instructor">👨‍🏫 ผู้สอน ผศ.ดร.ชีวะ ทัศนา (ห้อง 9219 • chewa.t@rbru.ac.th)</div>
+                        <ul class="phase-list">
+                            <li>บทที่ 4–6 เอกสารข้อมูลความปลอดภัยเคมีภัณฑ์ MSDS / SDS 16 หัวข้อ</li>
+                            <li>สัญลักษณ์อันตราย GHS 9 รูปแบบ และเพชรไฟ NFPA 704</li>
+                            <li>การแยกเก็บสารเคมีเข้ากันไม่ได้ การขนย้าย และปฐมพยาบาลเบื้องต้น</li>
+                            <li>การจัดการของเสียอันตราย 5 ประเภท และมาตรฐานห้องแล็บเคมีสากล</li>
+                        </ul>
+                    </div>
+                    <div class="phase-links">
+                        <a href="../textbook/index.html" class="btn-tool primary">📚 ตำราบทที่ 4–6</a>
+                        <a href="../labs_2d/chem_msds_2d.html" class="btn-tool" style="border-color:rgba(56,189,248,0.45); color:#38bdf8;">⚗️ 2D Chem &amp; MSDS</a>
+                        <a href="../labs_hybrid/lab_fume_dilution.html" class="btn-tool" style="border-color:rgba(56,189,248,0.55); color:#38bdf8;">💨 Hybrid Fume/Acid (W8–10)</a>
+                        <a href="../labs_hybrid/lab_spill_firstaid.html" class="btn-tool" style="border-color:rgba(244,63,94,0.5); color:#fb7185;">🚨 Hybrid Spill/First-Aid (W11–12)</a>
+                        <a href="../chem_safety_game/index.html" class="btn-tool" style="border-color:rgba(16,185,129,0.45); color:#34d399;">🛡️ เกม ChemSafe</a>
+                    </div>
+                </article>
+
+                <!-- Phase 3 -->
+                <article class="phase-card phys">
+                    <div>
+                        <span class="phase-tag">ระยะที่ 3 • สัปดาห์ที่ 13–15</span>
+                        <h2 class="phase-title">ห้องปฏิบัติการไฟฟ้า ฟิสิกส์ยุคใหม่ และกฎหมายความปลอดภัย</h2>
+                        <div class="phase-instructor">👨‍🏫 ผู้สอน ผศ.ดร.ชีวะ ทัศนา (ห้อง 9219 • 093-7422654)</div>
+                        <ul class="phase-list">
+                            <li>บทที่ 7–9 ความปลอดภัยไฟฟ้าแรงสูง ระบบ LOTO และอุปกรณ์ตัดไฟ RCD</li>
+                            <li>ความปลอดภัยเลเซอร์ Class 1–4 และถังแก๊สความดันสูง</li>
+                            <li>การจัดหมวดหมู่คลังอุปกรณ์ฟิสิกส์และมาตรฐานห้องแล็บโรงเรียนสากล</li>
+                            <li>พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 และกฎกระทรวงความปลอดภัยในห้องแล็บ</li>
+                        </ul>
+                    </div>
+                    <div class="phase-links">
+                        <a href="../textbook/index.html" class="btn-tool primary">📚 ตำราบทที่ 7–9</a>
+                        <a href="../labs_2d/physics_elec_2d.html" class="btn-tool" style="border-color:rgba(168,85,247,0.5); color:#c084fc;">⚡ 2D Elec &amp; LOTO</a>
+                        <a href="../labs_hybrid/lab_iso17025_calib.html" class="btn-tool" style="border-color:rgba(168,85,247,0.55); color:#c084fc;">📏 Hybrid ISO 17025 (W13–14)</a>
+                        <a href="../labs_hybrid/index.html" class="btn-tool">◫ ศูนย์ Hybrid 2D+3D</a>
+                        <a href="../labs_3d_ar/index.html" class="btn-tool">🧊 3D/AR Laser Bench</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Lab Open/Close & Deadline Status from Backend -->
+            <div class="panel-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.9rem;">
+                    <div>
+                        <h3 style="font-family:var(--font-heading); font-size:1.08rem; margin:0;">🗓️ สถานะการเปิด-ปิดโมดูลปฏิบัติการและกำหนดส่งงาน (Live from LMS API)</h3>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">ผู้สอนสามารถเปิด-ปิดและกำหนดวันส่งงานได้จากระบบ Admin CMS</p>
+                    </div>
+                    <button class="btn-tool" onclick="loadLabSettings()">🔄 รีเฟรชสถานะ</button>
+                </div>
+                <div id="labSettingsGrid" class="status-grid">
+                    <div style="color:var(--text-muted); font-size:0.88rem;">กำลังเชื่อมต่อข้อมูลสถานะห้องปฏิบัติการ...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Pre-Test & Post-Test (15 Questions CLO 1-4) -->
+        <section id="tab-quiz" class="tab-panel">
+            <div class="quiz-topbar">
+                <div>
+                    <h2 style="font-family:var(--font-heading); font-size:1.2rem; margin:0;">📝 แบบทดสอบวัดผลสัมฤทธิ์ทางการเรียน (15 ข้อ ครอบคลุม CLO 1–4)</h2>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:3px;">
+                        เลือกโหมด Pre-Test หรือ Post-Test ระบบจะตรวจคะแนนทันที คำนวณค่า Hake's Normalized Gain และบันทึกคะแนนเข้าสู่ LMS อัตโนมัติ
+                    </p>
+                </div>
+                <div class="quiz-mode-group">
+                    <button id="modePreBtn" class="btn-tool primary" onclick="setQuizMode('pretest')">📌 โหมด Pre-Test (ก่อนเรียน)</button>
+                    <button id="modePostBtn" class="btn-tool" onclick="setQuizMode('posttest')">🏆 โหมด Post-Test (หลังเรียน)</button>
+                    <button class="btn-tool" onclick="resetQuiz()">🔄 ทำใหม่</button>
+                </div>
+            </div>
+
+            <div id="quizResultBanner" class="result-banner"></div>
+
+            <div id="quizContainer"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-top:1.25rem;">
+                <span id="quizAnsweredCount" style="font-size:0.9rem; color:var(--text-secondary);">ตอบแล้ว 0 / 15 ข้อ</span>
+                <button id="submitQuizBtn" class="btn-tool primary" style="padding:10px 24px; font-size:0.98rem;" onclick="submitQuiz()">✅ ส่งคำตอบและบันทึกคะแนนเข้า LMS</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: Assignment & Project Submission Center -->
+        <section id="tab-assign" class="tab-panel">
+            <div class="assign-layout">
+                <div class="panel-card">
+                    <h2 style="font-family:var(--font-heading); font-size:1.18rem; margin-bottom:0.35rem;">📤 ส่งชิ้นงานและโครงงานตาม มคอ.3</h2>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.9rem;">
+                        เลือกหัวข้อชิ้นงานมาตรฐานหรือกรอกรายละเอียด พร้อมแนบลิงก์เอกสาร Google Drive / Canva / PDF / YouTube
+                    </p>
+
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.4rem;">เลือกแบบฟอร์มชิ้นงานด่วน</div>
+                    <div class="preset-chips">
+                        <button type="button" class="preset-chip" onclick="applyAssignmentPreset(7, 'แผนการสอนและปฏิบัติการชีวภาพ ป.4–ม.3 (ผศ.ดร.วิญญู ภักดี)')">🧬 แผนปฏิบัติการชีวภาพ ป.4–ม.3</button>
+                        <button type="button" class="preset-chip" onclick="applyAssignmentPreset(12, 'คู่มือปฏิบัติการฉบับพกพา (Pocket Lab Manual & MSDS Guide)')">📒 คู่มือปฏิบัติการพกพา</button>
+                        <button type="button" class="preset-chip" onclick="applyAssignmentPreset(14, 'โครงงานชุดกล่อง Science Lab Kit สำหรับโรงเรียน')">🧰 ชุดกล่อง Science Lab Kit</button>
+                        <button type="button" class="preset-chip" onclick="applyAssignmentPreset(15, 'รายงานบัญชีอุปกรณ์และสารเคมี (Lab Inventory & Risk Assessment)')">📋 รายงานบัญชีอุปกรณ์ Inventory</button>
+                    </div>
+
+                    <form id="assignmentForm" onsubmit="submitAssignment(event)">
+                        <div class="form-row">
+                            <label for="assignWeek">สัปดาห์ที่ส่งตาม มคอ.3</label>
+                            <select id="assignWeek" class="lms-select" required>
+                                <option value="5">สัปดาห์ 5–6 ปฏิบัติการชีวภาพและกล้องจุลทรรศน์</option>
+                                <option value="7">สัปดาห์ 7 แผนการสอน/ทดลองชีวภาพ ป.4–ม.3</option>
+                                <option value="10">สัปดาห์ 10 วิเคราะห์ MSDS/GHS และคลังสารเคมี</option>
+                                <option value="12" selected>สัปดาห์ 12 คู่มือปฏิบัติการฉบับพกพา</option>
+                                <option value="14">สัปดาห์ 14 โครงงานชุดกล่อง Science Lab Kit</option>
+                                <option value="15">สัปดาห์ 15 รายงานบัญชีอุปกรณ์ (Inventory) &amp; Risk Assessment</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="assignTitle">ชื่อชิ้นงาน / โครงงาน</label>
+                            <input id="assignTitle" type="text" class="lms-input" required placeholder="เช่น คู่มือปฏิบัติการฉบับพกพา ระดับ ม.ต้น (กลุ่มที่ 1)">
+                        </div>
+                        <div class="form-row">
+                            <label for="assignContent">บทสรุปผลงาน รายการอุปกรณ์ หรือผลการประเมินความเสี่ยง</label>
+                            <textarea id="assignContent" class="lms-textarea" required placeholder="อธิบายวัตถุประสงค์ ขั้นตอนความปลอดภัย ESPreL/GHS และรายการอุปกรณ์สำคัญ..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <label for="assignLink">ลิงก์ไฟล์ผลงาน (Google Drive / PDF / YouTube / URL)</label>
+                            <input id="assignLink" type="url" class="lms-input" placeholder="https://drive.google.com/...">
+                        </div>
+                        <button type="submit" id="assignSubmitBtn" class="btn-tool primary" style="width:100%; justify-content:center; padding:10px;">
+                            🚀 บันทึกและส่งชิ้นงานเข้าสู่ระบบ LMS
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+                        <h2 style="font-family:var(--font-heading); font-size:1.15rem; margin:0;">🗂️ ประวัติการส่งชิ้นงานของฉัน</h2>
+                        <button class="btn-tool" onclick="loadStudentProgress()">🔄 โหลดล่าสุด</button>
+                    </div>
+                    <div id="assignmentHistoryBox" style="color:var(--text-muted); font-size:0.9rem;">
+                        กรุณาเลือกชื่อนักศึกษาและยืนยัน PIN เพื่อดูประวัติการส่งชิ้นงานและผลตรวจจากผู้สอน
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: My CLO & Score Transcript -->
+        <section id="tab-transcript" class="tab-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+                <div>
+                    <h2 style="font-family:var(--font-heading); font-size:1.25rem; margin:0;">📊 รายงานผลสัมฤทธิ์ทางการเรียนส่วนบุคคล (My CLO &amp; Score Transcript)</h2>
+                    <p id="transcriptStudentHeader" style="font-size:0.88rem; color:var(--text-secondary); margin-top:2px;">
+                        ผู้เรียน ยังไม่ได้เข้าสู่ระบบ • เกณฑ์ผ่านรายวิชา 4123932 คือร้อยละ 80 ขึ้นไปตาม มคอ.3
+                    </p>
+                </div>
+                <div style="display:flex; gap:8px;" class="no-print">
+                    <button class="btn-tool" onclick="loadStudentProgress()">🔄 อัปเดตคะแนนจากเซิร์ฟเวอร์</button>
+                    <button class="btn-tool primary" onclick="window.print()">🖨️ พิมพ์ Transcript / PDF</button>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">คะแนนเฉลี่ยรวมสะสม (เทียบเกณฑ์ 80%)</div>
+                    <div class="kpi-val" id="kpiAvgScore">--%</div>
+                    <div class="kpi-sub" id="kpiPassStatus">รอข้อมูลคะแนนผู้เรียน</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Hake's Normalized Gain (Pre → Post)</div>
+                    <div class="kpi-val" id="kpiHakeGain">--</div>
+                    <div class="kpi-sub" id="kpiHakeDetail">ทำ Pre-Test และ Post-Test เพื่อคำนวณ</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">จำนวนโมดูลปฏิบัติการที่บันทึกผลแล้ว</div>
+                    <div class="kpi-val" id="kpiScoreCount">0</div>
+                    <div class="kpi-sub">รวม 2D Lab, 3D/AR Lab, ChemSafe &amp; Quiz</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">ชิ้นงานและโครงงาน มคอ.3 ที่ส่งแล้ว</div>
+                    <div class="kpi-val" id="kpiAssignCount">0</div>
+                    <div class="kpi-sub" id="kpiAssignGraded">ตรวจแล้ว 0 รายการ</div>
+                </div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:1.25rem; border-color:rgba(56,189,248,0.42); background:linear-gradient(135deg, rgba(14,24,46,0.92), rgba(7,12,24,0.95));" id="aiCoachCard">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem;">
+                    <div>
+                        <span class="clo-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">🤖 AI LEARNING ANALYTICS &amp; COACHING</span>
+                        <h3 style="font-family:var(--font-heading); font-size:1.1rem; margin:6px 0 0;">การวิเคราะห์ผลสัมฤทธิ์อัตโนมัติด้วยปัญญาประดิษฐ์ (รายบุคคล)</h3>
+                    </div>
+                    <button class="btn-tool primary no-print" type="button" onclick="if(window.InterLabAgentBot) InterLabAgentBot.ask('วิเคราะห์คะแนน CLO ของฉันและแนะนำจุดที่ควรพัฒนา');">💬 ถาม Agent Bot เรื่องผลเรียน</button>
+                </div>
+                <div id="aiCoachBody" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.65;">
+                    กรุณาเลือกรายชื่อนักศึกษาเพื่อรับการวิเคราะห์จุดแข็ง จุดที่ควรพัฒนา และคำแนะนำรายบุคคลจากระบบ AI อัตโนมัติ
+                </div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:1.25rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:0.9rem;">🎯 ความก้าวหน้าตามผลลัพธ์การเรียนรู้ระดับรายวิชา (CLO 1–4)</h3>
+                <div id="cloBarsContainer"></div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:1.25rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:0.8rem;">🧪 รายการคะแนนแบบทดสอบและห้องปฏิบัติการเสมือนจริง</h3>
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>วันที่บันทึก</th>
+                                <th>โมดูล / รายการ</th>
+                                <th>ประเภท</th>
+                                <th>CLO</th>
+                                <th>คะแนนที่ได้</th>
+                                <th>ร้อยละ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transcriptScoresBody">
+                            <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">ยังไม่มีข้อมูลคะแนนในระบบ</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:0.8rem;">📑 รายการชิ้นงานและข้อเสนอแนะจากอาจารย์ผู้สอน</h3>
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>สัปดาห์</th>
+                                <th>ชื่อชิ้นงาน / โครงงาน</th>
+                                <th>สถานะ</th>
+                                <th>คะแนนผู้สอน</th>
+                                <th>ข้อเสนอแนะ (Feedback)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transcriptAssignBody">
+                            <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">ยังไม่มีประวัติการส่งชิ้นงาน</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+    <script src="../core/js/interlab-shell.js"></script>
+    <script>
+        InterLabShell.init();
+
+        const API_URL = '../api/lms.php';
+        let studentsList = [];
+        let currentStudent = null;
+        let currentPin = '';
+        let quizMode = 'pretest'; // 'pretest' | 'posttest'
+        let quizAnswers = {};
+        let quizSubmitted = false;
+        let lastProgressData = null;
+        let courseMetadata = null;
+
+        // Register Command Palette Items
+        InterLabShell.registerPaletteItems([
+            { icon: '🏠', title: 'หน้าหลัก InterLab 2027 Hub', subtitle: 'ศูนย์กลางรายวิชา 4123932', category: 'Hub', badge: 'HOME', url: '../index.html' },
+            { icon: '📚', title: 'ตำราเรียน 9 บท (4123932)', subtitle: 'เอกสารคำสอนฉบับสมบูรณ์พร้อมพิมพ์ A4', category: 'Textbook', badge: 'BOOK', url: '../textbook/index.html' },
+            { icon: '📒', title: 'คู่มือปฏิบัติการพกพา (Pocket Lab Manual)', subtitle: 'สำหรับ ป.4–ม.3 และ Science Lab Kit', category: 'Textbook', badge: 'MANUAL', url: '../textbook/lab-manual.html' },
+            { icon: '🔬', title: '2D Bio Lab กล้องจุลทรรศน์และ BSL-2', subtitle: 'สัปดาห์ 1–7 ผศ.ดร.วิญญู ภักดี', category: '2D Lab', badge: 'BIO', url: '../labs_2d/bio_lab_2d.html' },
+            { icon: '⚗️', title: '2D Chem & MSDS 16 หัวข้อ', subtitle: 'สัปดาห์ 8–12 ผศ.ดร.ชีวะ ทัศนา', category: '2D Lab', badge: 'CHEM', url: '../labs_2d/chem_msds_2d.html' },
+            { icon: '⚡', title: '2D Physics LOTO & Laser Safety', subtitle: 'สัปดาห์ 13–15 ผศ.ดร.ชีวะ ทัศนา', category: '2D Lab', badge: 'PHYS', url: '../labs_2d/physics_elec_2d.html' },
+            { icon: '🧊', title: '3D & AR Virtual Lab Suite', subtitle: '3 สถานี PBR + WebAR + MediaPipe Hands', category: '3D/AR', badge: '3D/AR', url: '../labs_3d_ar/index.html' },
+            { icon: '🛡️', title: 'ChemSafe Guard 2027', subtitle: 'เกมความปลอดภัยทางห้องปฏิบัติการเคมี 4 ด่าน', category: 'Game', badge: 'GAME', url: '../chem_safety_game/index.html' },
+            { icon: '⚙️', title: 'Admin & Instructor CMS', subtitle: 'ตรวจงาน คลังอุปกรณ์ และรายงาน มคอ.5', category: 'Admin', badge: 'ADMIN', url: '../admin/index.html' }
+        ]);
+
+        // 15 Official TQF3 Questions (CLO 1-4 across all 3 phases)
+        const QUIZ_BANK = [
+            {
+                id: 1, clo: 'CLO1', phase: 'ชีวภาพ (สัปดาห์ 1–7)',
+                q: 'มาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL ของประเทศไทยประกอบด้วยองค์ประกอบหลักกี่ด้าน',
+                opts: ['5 องค์ประกอบ', '7 องค์ประกอบ', '9 องค์ประกอบ', '12 องค์ประกอบ'],
+                ans: 1,
+                exp: 'มาตรฐาน ESPreL (Enhancement of Safety Practice of Research Laboratory in Thailand) มี 7 องค์ประกอบหลัก ครอบคลุมการบริหารจัดการ สารเคมี ของเสีย กายภาพ การป้องกันเหตุฉุกเฉิน การให้ความรู้ และข้อมูล/เอกสาร'
+            },
+            {
+                id: 2, clo: 'CLO1', phase: 'ชีวภาพ (สัปดาห์ 1–7)',
+                q: 'การปฏิบัติงานกับจุลินทรีย์ระดับความเสี่ยงปานกลางที่อาจก่อโรคในมนุษย์ (BSL-2) และเกิดละอองลอย ควรดำเนินการภายในอุปกรณ์ใด',
+                opts: ['ตู้ดูดควันสารเคมี (Chemical Fume Hood)', 'ตู้ชีวนิรภัย Class II (Biosafety Cabinet)', 'โต๊ะปฏิบัติการเปิดโล่งพร้อมพัดลมดูดอากาศ', 'ตู้บ่มเพาะเชื้อ (Incubator)'],
+                ans: 1,
+                exp: 'ตู้ชีวนิรภัย Class II (BSC) มีแผ่นกรอง HEPA กรองอากาศทั้งขาเข้าและขาออก ช่วยปกป้องผู้ปฏิบัติงาน ตัวอย่างชีวภาพ และสิ่งแวดล้อม'
+            },
+            {
+                id: 3, clo: 'CLO1', phase: 'ชีวภาพ (สัปดาห์ 1–7)',
+                q: 'สภาวะมาตรฐานในการฆ่าเชื้อขยะติดเชื้อและอาหารเลี้ยงเชื้อด้วยหม้อนึ่งความดันไอ (Autoclave) คือข้อใด',
+                opts: ['100 °C ความดัน 5 psi นาน 10 นาที', '121 °C ความดัน 15 psi นาน 15–20 นาที', '160 °C ความดันบรรยากาศ นาน 5 นาที', '85 °C ความดัน 10 psi นาน 30 นาที'],
+                ans: 1,
+                exp: 'Autoclave ใช้ไอน้ำอิ่มตัวที่อุณหภูมิ 121 °C ความดัน 15 psi (ประมาณ 103 kPa) เป็นเวลาอย่างน้อย 15–20 นาที เพื่อทำลายทั้งเซลล์และสปอร์ของแบคทีเรีย'
+            },
+            {
+                id: 4, clo: 'CLO1', phase: 'ชีวภาพ (สัปดาห์ 1–7)',
+                q: 'เมื่อใช้กล้องจุลทรรศน์แบบใช้แสงที่กำลังขยาย 100x (Oil Immersion) ข้อปฏิบัติใดถูกต้องที่สุดหลังใช้งานเสร็จ',
+                opts: ['ใช้กระดาษทิชชู่ทั่วไปเช็ดน้ำมันออกแรงๆ', 'ใช้กระดาษเช็ดเลนส์ (Lens Paper) ซับและเช็ดเบาๆ แล้วหมุนกลับไปที่เลนส์ 4x', 'ล้างเลนส์วัตถุด้วยน้ำประปาแล้วผึ่งลม', 'เปิดไฟทิ้งไว้และคลุมผ้าทันทีขณะเลนส์ยังอยู่ที่ 100x'],
+                ans: 1,
+                exp: 'ต้องใช้กระดาษเช็ดเลนส์โดยเฉพาะเช็ดน้ำมัน Immersion Oil ออกให้สะอาด หมุนหัวเลนส์กลับไปที่กำลังขยายต่ำสุด (4x) และลดแท่นวางสไลด์ลงก่อนเก็บ'
+            },
+            {
+                id: 5, clo: 'CLO2', phase: 'เคมี/MSDS (สัปดาห์ 8–12)',
+                q: 'เอกสารข้อมูลความปลอดภัยสารเคมีตามระบบสากล GHS (SDS / MSDS) ประกอบด้วยหัวข้อมาตรฐานทั้งหมดกี่หัวข้อ',
+                opts: ['8 หัวข้อ', '12 หัวข้อ', '16 หัวข้อ', '20 หัวข้อ'],
+                ans: 2,
+                exp: 'SDS (Safety Data Sheet) ตามระบบ GHS มีโครงสร้างมาตรฐาน 16 หัวข้อ เช่น ข้อมูลสาร ความเป็นอันตราย การปฐมพยาบาล (หัวข้อ 4) และ PPE (หัวข้อ 8)'
+            },
+            {
+                id: 6, clo: 'CLO2', phase: 'เคมี/MSDS (สัปดาห์ 8–12)',
+                q: 'ในสัญลักษณ์เพชรไฟ NFPA 704 ช่องสีน้ำเงิน สีแดง และสีเหลือง แสดงถึงอันตรายด้านใดตามลำดับ',
+                opts: ['ความไวไฟ — สุขภาพ — ความไม่เสถียร', 'สุขภาพ — ความไวไฟ — ความว่องไวในการเกิดปฏิกิริยา', 'ความเป็นกรด — ความไวไฟ — กัมมันตรังสี', 'สารออกซิไดซ์ — สุขภาพ — ห้ามใช้น้ำ'],
+                ans: 1,
+                exp: 'NFPA 704 ใช้รหัสสีมาตรฐาน ได้แก่ น้ำเงิน = อันตรายต่อสุขภาพ (Health), แดง = ความไวไฟ (Flammability), เหลือง = ความไม่เสถียร/ว่องไวต่อปฏิกิริยา (Instability) และขาว = อันตรายเฉพาะ'
+            },
+            {
+                id: 7, clo: 'CLO2', phase: 'เคมี/MSDS (สัปดาห์ 8–12)',
+                q: 'สัญลักษณ์ GHS รูป "เปลวไฟเหนือวงกลม (Flame over Circle)" หมายถึงสารเคมีประเภทใด',
+                opts: ['สารไวไฟ (Flammable)', 'สารออกซิไดซ์ (Oxidizing)', 'ก๊าซภายใต้ความดัน (Gas under Pressure)', 'สารระเบิดได้ (Explosive)'],
+                ans: 1,
+                exp: 'รูปเปลวไฟเหนือตัว O (Flame over Circle) คือสารออกซิไดซ์ ซึ่งให้ออกซิเจนเร่งการลุกไหม้หรือทำให้เกิดการระเบิดได้เมื่อสัมผัสสารไวไฟ'
+            },
+            {
+                id: 8, clo: 'CLO2', phase: 'ไฟฟ้า/ฟิสิกส์ (สัปดาห์ 13–15)',
+                q: 'มาตรการ LOTO (Lockout / Tagout) ในห้องปฏิบัติการไฟฟ้าและฟิสิกส์ยุคใหม่มีวัตถุประสงค์หลักเพื่อสิ่งใด',
+                opts: ['ลดค่าไฟฟ้าในช่วงนอกเวลาเรียน', 'ตัดและล็อกแหล่งจ่ายพลังงานพร้อมติดป้ายเตือนป้องกันการเปิดไฟโดยไม่ตั้งใจขณะซ่อมบำรุง', 'เพิ่มแรงดันไฟฟ้าให้คงที่สำหรับเครื่องมือวัด', 'ใช้ตรวจสอบระดับความเข้มแสงของเลเซอร์'],
+                ans: 1,
+                exp: 'LOTO คือการตัดพลังงาน ล็อกอุปกรณ์ตัดวงจรด้วยแม่กุญแจ และติดป้ายระบุชื่อผู้ปฏิบัติงาน เพื่อป้องกันอันตรายจากไฟฟ้าดูดหรือเครื่องจักรทำงานโดยไม่คาดคิด'
+            },
+            {
+                id: 9, clo: 'CLO3', phase: 'เคมี/MSDS (สัปดาห์ 8–12)',
+                q: 'เหตุใดจึงห้ามจัดเก็บสารละลายกรดแก่ร่วมกับเกลือไซยาไนด์ (Cyanide Salts) ในตู้เดียวกันอย่างเด็ดขาด',
+                opts: ['ทำให้ขวดแก้วขุ่นมัวและฉลากหลุดลอก', 'เกิดปฏิกิริยาปลดปล่อยก๊าซไฮโดรเจนไซยาไนด์ (HCN) ที่เป็นพิษร้ายแรงถึงชีวิต', 'ทำให้กรดเสื่อมสภาพกลายเป็นน้ำบริสุทธิ์', 'ทำให้เกิดน้ำแข็งแห้งตกตะกอน'],
+                ans: 1,
+                exp: 'กรดทำปฏิกิริยากับเกลือไซยาไนด์ทันที เกิดก๊าซ HCN ซึ่งยับยั้งการหายใจระดับเซลล์และเป็นอันตรายถึงชีวิตอย่างรวดเร็ว'
+            },
+            {
+                id: 10, clo: 'CLO3', phase: 'เคมี/MSDS (สัปดาห์ 8–12)',
+                q: 'ขั้นตอนที่ถูกต้องตามหลักความปลอดภัยในการเจือจางกรดซัลฟิวริกเข้มข้น (H2SO4) คือข้อใด',
+                opts: ['เทน้ำกลั่นลงในกรดเข้มข้นอย่างรวดเร็ว', 'ค่อยๆ รินกรดเข้มข้นลงในน้ำกลั่นพร้อมคนเบาๆ (Acid to Water)', 'ผสมกรดกับเบสเข้มข้นก่อนแล้วจึงเติมน้ำ', 'อุ่นกรดให้ร้อนก่อนแล้วจึงเทน้ำเย็นลงไป'],
+                ans: 1,
+                exp: 'กฎ "Acid to Water (Do as you oughta, add acid to water)" ช่วยให้น้ำที่มีความจุความร้อนสูงช่วยดูดซับความร้อนจากการละลาย ป้องกันการเดือดกระเด็นของกรด'
+            },
+            {
+                id: 11, clo: 'CLO3', phase: 'เคมี/MSDS (สัปดาห์ 8–12)',
+                q: 'ของเสียประเภทตัวทำละลายอินทรีย์ที่มีธาตุฮาโลเจน เช่น คลอโรฟอร์ม (CHCl3) ควรคัดแยกลงในภาชนะใด',
+                opts: ['ถังของเสียกรด-ด่างอนินทรีย์', 'ถังของเสียตัวทำละลายอินทรีย์ที่มีฮาโลเจน (Halogenated Organic Waste)', 'เทลงอ่างล้างมือพร้อมเปิดน้ำตามมากๆ', 'ถังขยะติดเชื้อสีแดง'],
+                ans: 1,
+                exp: 'ต้องแยกตัวทำละลายอินทรีย์กลุ่ม Halogenated ออกจาก Non-Halogenated เพราะมีขั้นตอนการเผาทำลายและบำบัดก๊าซกรดที่แตกต่างกัน'
+            },
+            {
+                id: 12, clo: 'CLO3', phase: 'ไฟฟ้า/ฟิสิกส์ (สัปดาห์ 13–15)',
+                q: 'ข้อใดคือแนวปฏิบัติที่ถูกต้องในการจัดเก็บและเคลื่อนย้ายถังแก๊สความดันสูงในห้องปฏิบัติการฟิสิกส์และเคมี',
+                opts: ['วางถังแก๊สนอนราบกับพื้นเพื่อไม่ให้ล้ม', 'ตั้งถังแก๊สแนวตั้ง ล่ามโซ่ยึดติดผนังให้มั่นคง ปิดฝาครอบวาล์ว และเข็นด้วยรถเข็นเฉพาะ', 'กลิ้งถังแก๊สไปตามพื้นห้องเพื่อความสะดวก', 'เก็บถังออกซิเจนติดกับถังอะเซทิลีนในห้องปิดทึบ'],
+                ans: 1,
+                exp: 'ถังแก๊สความดันสูงต้องตั้งตรง ยึดด้วยโซ่หรือสายรัด 2 ระดับ สวมฝาครอบวาล์วขณะไม่ใช้งาน และเคลื่อนย้ายด้วยรถเข็นที่มีสายรัดเสมอ'
+            },
+            {
+                id: 13, clo: 'CLO4', phase: 'เคมี/เหตุฉุกเฉิน (สัปดาห์ 8–12)',
+                q: 'หากสารเคมีกระเด็นเข้าตาขณะปฏิบัติการ ขั้นตอนปฐมพยาบาลเบื้องต้นที่ถูกต้องที่สุดคือข้อใด',
+                opts: ['ขยี้ตาแล้วหยอดยาหยอดตาแก้แพ้', 'รีบไปที่อ่างล้างตาฉุกเฉิน (Eyewash) ลืมตาล้างด้วยน้ำสะอาดไหลผ่านต่อเนื่องอย่างน้อย 15 นาที แล้วส่งแพทย์', 'ใช้สารละลายกรดหรือเบสอ่อนล้างเพื่อสะเทินทันที', 'หลับตาแน่นและรอให้สารเคมีแห้งเอง'],
+                ans: 1,
+                exp: 'ห้ามสะเทินสารเคมีบนดวงตาเพราะจะเกิดความร้อนทำลายเนื้อเยื่อ ต้องล้างด้วยน้ำสะอาดจาก Eyewash ต่อเนื่องอย่างน้อย 15 นาทีทันที'
+            },
+            {
+                id: 14, clo: 'CLO4', phase: 'การออกแบบห้องแล็บ (สัปดาห์ 1–15)',
+                q: 'ในการออกแบบชุดกล่องปฏิบัติการวิทยาศาสตร์ (Science Lab Kit) สำหรับนักเรียนระดับ ป.4–ป.6 ควรยึดหลักการใดเป็นสำคัญที่สุด',
+                opts: ['ใช้สารเคมีเข้มข้นระดับอุตสาหกรรมเพื่อให้เห็นผลชัดเจน', 'ความปลอดภัยสูงสุด (Microscale / Non-toxic) อุปกรณ์ทนทานไม่แตกง่าย มีคู่มือภาพชัดเจนและสอดคล้องตัวชี้วัดแกนกลาง', 'เน้นอุปกรณ์ราคาแพงที่สุดโดยไม่ต้องมีใบงาน', 'ตัดขั้นตอนการประเมินความเสี่ยงออกเพื่อประหยัดเวลา'],
+                ans: 1,
+                exp: 'การจัดการห้องปฏิบัติการระดับประถมศึกษาต้องเน้นความปลอดภัยสูงสุด ใช้เทคนิคย่อส่วน (Microscale) สารเคมีในครัวเรือนหรือสารอันตรายต่ำ และสอดคล้องหลักสูตรแกนกลาง'
+            },
+            {
+                id: 15, clo: 'CLO4', phase: 'กฎหมายความปลอดภัย (สัปดาห์ 13–15)',
+                q: 'กฎหมายหลักของประเทศไทยที่ควบคุมการครอบครอง การจัดเก็บ และการขนย้ายสารเคมีอันตรายในสถานศึกษาและห้องปฏิบัติการคือฉบับใด',
+                opts: ['พ.ร.บ.ลิขสิทธิ์ พ.ศ. 2537', 'พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 และที่แก้ไขเพิ่มเติม', 'พ.ร.บ.จราจรทางบก พ.ศ. 2522', 'พ.ร.บ.การทะเบียนราษฎร พ.ศ. 2534'],
+                ans: 1,
+                exp: 'พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 (และฉบับแก้ไข) จำแนกวัตถุอันตรายออกเป็น 4 ชนิด พร้อมกำหนดหน้าที่การแจ้งครอบครอง การจัดทำฉลาก SDS และการจัดการของเสียอย่างถูกกฎหมาย'
+            }
+        ];
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function showToast(msg, isError = false) {
+            const el = document.getElementById('toastMsg');
+            el.textContent = msg;
+            el.style.borderColor = isError ? '#f43f5e' : 'var(--accent-cyan)';
+            el.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
+        }
+
+        function switchTab(tabId) {
+            InterLabShell.playClick(680);
+            document.querySelectorAll('.lms-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+            if (tabId === 'transcript' || tabId === 'assign') {
+                loadStudentProgress();
+            }
+        }
+
+        // 1. Load Student Roster (API first, fallback to ../data/students.json)
+        async function loadStudents() {
+            try {
+                const res = await fetch(`${API_URL}?action=students`);
+                if (!res.ok) throw new Error('API unavailable');
+                const data = await res.json();
+                studentsList = data.students || data.data || (Array.isArray(data) ? data : []);
+            } catch (_) {
+                try {
+                    const res2 = await fetch('../data/students.json');
+                    const data2 = await res2.json();
+                    studentsList = data2.students || [];
+                } catch (e) {
+                    studentsList = [];
+                }
+            }
+
+            const sel = document.getElementById('lmsStudentSelect');
+            sel.innerHTML = '<option value="">-- เลือกรายชื่อ นศ. 4123932-62 (20 คน) --</option>';
+            studentsList.forEach((s, idx) => {
+                const opt = document.createElement('option');
+                opt.value = s.student_id;
+                const noLabel = (s.no && s.no <= 20) ? String(s.no).padStart(2, '0') + '. ' : (idx < 20 ? String(idx + 1).padStart(2, '0') + '. ' : '');
+                opt.textContent = `${noLabel}${s.student_id} ${s.full_name}`;
+                sel.appendChild(opt);
+            });
+
+            // Restore session
+            const savedId = localStorage.getItem('interlab2027_student_id') || '';
+            const savedPin = sessionStorage.getItem('interlab2027_pin') || '';
+            if (savedId) {
+                sel.value = savedId;
+                currentStudent = studentsList.find(s => s.student_id === savedId) || {
+                    student_id: savedId,
+                    full_name: localStorage.getItem('interlab2027_student_name') || savedId
+                };
+                if (savedPin) {
+                    currentPin = savedPin;
+                    document.getElementById('lmsPinInput').value = savedPin;
+                    updateLoginUI(true);
+                    loadStudentProgress();
+                } else {
+                    updateLoginUI(false);
+                }
+            }
+        }
+
+        function updateLoginUI(verified) {
+            const pill = document.getElementById('loginStatusPill');
+            const logoutBtn = document.getElementById('lmsLogoutBtn');
+            if (verified && currentStudent) {
+                pill.className = 'login-status-pill verified';
+                pill.textContent = `✅ ยืนยันแล้ว ${currentStudent.student_id} ${currentStudent.full_name}`;
+                logoutBtn.style.display = 'inline-flex';
+                document.getElementById('transcriptStudentHeader').textContent =
+                    `ผู้เรียน ${currentStudent.student_id} ${currentStudent.full_name} • สาขาวิชาวิทยาศาสตร์ทั่วไป (4123932-62 ภาค 2/2569) • เกณฑ์ผ่าน ≥ 80%`;
+            } else if (currentStudent) {
+                pill.className = 'login-status-pill';
+                pill.textContent = `⚠️ เลือก ${currentStudent.student_id} แล้ว — กรุณากรอก PIN 4 หลัก`;
+                logoutBtn.style.display = 'none';
+            } else {
+                pill.className = 'login-status-pill';
+                pill.textContent = '⏳ ยังไม่ได้ยืนยัน PIN (ใช้เลขท้าย 4 หลักของรหัส นศ.)';
+                logoutBtn.style.display = 'none';
+                document.getElementById('transcriptStudentHeader').textContent =
+                    'ผู้เรียน ยังไม่ได้เข้าสู่ระบบ • เกณฑ์ผ่านรายวิชา 4123932 คือร้อยละ 80 ขึ้นไปตาม มคอ.3';
+            }
+        }
+
+        async function handleLogin() {
+            InterLabShell.playClick(740);
+            const sid = document.getElementById('lmsStudentSelect').value;
+            const pin = document.getElementById('lmsPinInput').value.trim();
+            if (!sid) { showToast('กรุณาเลือกรายชื่อนักศึกษาก่อน', true); return; }
+            if (!/^\d{4}$/.test(pin)) { showToast('กรุณากรอกรหัส PIN ตัวเลข 4 หลัก (เริ่มต้นคือเลขท้าย 4 หลักของรหัส นศ.)', true); return; }
+
+            const found = studentsList.find(s => s.student_id === sid);
+            let verified = false;
+            let offlineMode = false;
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', student_id: sid, pin })
+                });
+                const data = await res.json();
+                if (data.ok || data.success || data.status === 'ok') {
+                    verified = true;
+                } else {
+                    showToast(data.error || data.message || 'รหัส PIN ไม่ถูกต้อง', true);
+                    return;
+                }
+            } catch (_) {
+                // Offline fallback verification
+                const expectedPin = sid === 'TEACHER01' ? '0000' : sid.slice(-4);
+                if (pin === expectedPin) {
+                    verified = true;
+                    offlineMode = true;
+                } else {
+                    showToast('รหัส PIN ไม่ถูกต้อง (โหมดออฟไลน์ใช้เลขท้าย 4 หลักของรหัส นศ.)', true);
+                    return;
+                }
+            }
+
+            if (verified) {
+                currentStudent = found || { student_id: sid, full_name: sid };
+                currentPin = pin;
+                localStorage.setItem('interlab2027_student_id', currentStudent.student_id);
+                localStorage.setItem('interlab2027_student_name', currentStudent.full_name);
+                sessionStorage.setItem('interlab2027_pin', pin);
+                updateLoginUI(true);
+                showToast(offlineMode
+                    ? `เข้าสู่ระบบแบบออฟไลน์สำเร็จ ยินดีต้อนรับ ${currentStudent.full_name}`
+                    : `ยืนยันตัวตนสำเร็จ ยินดีต้อนรับ ${currentStudent.full_name}`);
+                loadStudentProgress();
+            }
+        }
+
+        function handleLogout() {
+            InterLabShell.playClick(520);
+            currentStudent = null;
+            currentPin = '';
+            sessionStorage.removeItem('interlab2027_pin');
+            localStorage.removeItem('interlab2027_student_id');
+            localStorage.removeItem('interlab2027_student_name');
+            document.getElementById('lmsStudentSelect').value = '';
+            document.getElementById('lmsPinInput').value = '';
+            updateLoginUI(false);
+            showToast('ออกจากระบบเรียบร้อยแล้ว');
+        }
+
+        // 2. Load Lab Settings (Tab 1)
+        async function loadLabSettings() {
+            const grid = document.getElementById('labSettingsGrid');
+            const fallbackSettings = [
+                { module_id: 'pretest', title: 'แบบทดสอบก่อนเรียน (Pre-Test 15 ข้อ CLO 1–4)', is_open: 1, due_date: '2569-11-30' },
+                { module_id: 'posttest', title: 'แบบทดสอบหลังเรียน (Post-Test 15 ข้อ CLO 1–4)', is_open: 1, due_date: '2570-03-15' },
+                { module_id: 'bio_lab_p4m3', title: 'ระยะที่ 1: ปฏิบัติการชีววิทยา ป.4–ม.3 (สัปดาห์ 1–7)', is_open: 1, due_date: '2570-01-15' },
+                { module_id: 'chem_safety_game', title: 'ระยะที่ 2: เกมจำลองความปลอดภัยเคมี & MSDS (สัปดาห์ 8–12)', is_open: 1, due_date: '2570-02-20' },
+                { module_id: 'lab_2d_suite', title: 'ระยะที่ 2: ห้องปฏิบัติการ 2D Interactive Labs (GHS / PPE / Spill)', is_open: 1, due_date: '2570-02-25' },
+                { module_id: 'lab_3d_ar_suite', title: 'ระยะที่ 3: ห้องปฏิบัติการเสมือน 3D/AR Virtual Lab (สัปดาห์ 13–15)', is_open: 1, due_date: '2570-03-10' },
+                { module_id: 'elec_safety_lab', title: 'ระยะที่ 3: ความปลอดภัยทางไฟฟ้า กฎหมาย และมาตรฐาน ISO/IEC 17025', is_open: 1, due_date: '2570-03-12' },
+                { module_id: 'lab_labkit_builder', title: 'Hybrid 2D+3D: School Science Lab Kit & Microscale Builder (ป.4–ม.3)', is_open: 1, due_date: '2570-03-05' },
+                { module_id: 'lab_fume_dilution', title: 'Hybrid 2D+3D: Fume Hood Airflow (ACH) & Acid Dilution Studio', is_open: 1, due_date: '2570-02-18' },
+                { module_id: 'lab_spill_firstaid', title: 'Hybrid 2D+3D: Code-Red Spill, First-Aid & UN Transport Triage', is_open: 1, due_date: '2570-02-26' },
+                { module_id: 'lab_iso17025_calib', title: 'Hybrid 2D+3D: ISO/IEC 17025 Calibration, Inventory & Gas Cylinder', is_open: 1, due_date: '2570-03-10' }
+            ];
+            let list = fallbackSettings;
+            try {
+                const res = await fetch(`${API_URL}?action=lab_settings`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const srv = data.lab_settings || data.settings || data.data || (Array.isArray(data) ? data : null);
+                    if (srv && srv.length) list = srv;
+                }
+            } catch (_) {}
+
+            grid.innerHTML = list.map(item => {
+                const open = Number(item.is_open) !== 0;
+                return `
+                    <div class="status-item">
+                        <div>
+                            <div style="font-weight:600; font-size:0.9rem; color:var(--text-primary);">${escapeHtml(item.title || item.module_id)}</div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); font-family:var(--font-mono);">กำหนดส่ง ${escapeHtml(item.due_date || 'ตาม มคอ.3')}</div>
+                        </div>
+                        <span class="${open ? 'badge-open' : 'badge-closed'}">${open ? '● เปิดส่งงาน' : '● ปิดระบบ'}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 3. Quiz Engine (Tab 2)
+        function setQuizMode(mode) {
+            InterLabShell.playClick(700);
+            quizMode = mode;
+            document.getElementById('modePreBtn').className = mode === 'pretest' ? 'btn-tool primary' : 'btn-tool';
+            document.getElementById('modePostBtn').className = mode === 'posttest' ? 'btn-tool primary' : 'btn-tool';
+            resetQuiz();
+        }
+
+        function resetQuiz() {
+            quizAnswers = {};
+            quizSubmitted = false;
+            document.getElementById('quizResultBanner').classList.remove('show');
+            document.getElementById('submitQuizBtn').disabled = false;
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = QUIZ_BANK.map((item, idx) => {
+                const chosen = quizAnswers[item.id];
+                return `
+                    <article class="quiz-card" id="qcard-${item.id}">
+                        <div class="quiz-q-head">
+                            <div class="quiz-q-text">${idx + 1}. ${escapeHtml(item.q)}</div>
+                            <span class="clo-chip">${item.clo} · ${escapeHtml(item.phase)}</span>
+                        </div>
+                        <div class="quiz-options">
+                            ${item.opts.map((opt, oi) => {
+                                let cls = 'quiz-opt';
+                                if (quizSubmitted) {
+                                    if (oi === item.ans) cls += ' correct';
+                                    else if (chosen === oi) cls += ' wrong';
+                                } else if (chosen === oi) {
+                                    cls += ' selected';
+                                }
+                                const letter = ['ก', 'ข', 'ค', 'ง'][oi];
+                                return `
+                                    <label class="${cls}">
+                                        <input type="radio" name="q_${item.id}" value="${oi}" ${chosen === oi ? 'checked' : ''} ${quizSubmitted ? 'disabled' : ''} onchange="selectQuizOpt(${item.id}, ${oi})" style="margin-top:3px;">
+                                        <span><strong>${letter}.</strong> ${escapeHtml(opt)}</span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div class="quiz-explain ${quizSubmitted ? 'show' : ''}">
+                            💡 <strong>เฉลยและคำอธิบาย</strong> ${escapeHtml(item.exp)}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            updateQuizCount();
+        }
+
+        function selectQuizOpt(qid, optIdx) {
+            if (quizSubmitted) return;
+            InterLabShell.playClick(620);
+            quizAnswers[qid] = optIdx;
+            renderQuiz();
+        }
+
+        function updateQuizCount() {
+            const n = Object.keys(quizAnswers).length;
+            document.getElementById('quizAnsweredCount').textContent = `ตอบแล้ว ${n} / ${QUIZ_BANK.length} ข้อ`;
+        }
+
+        function calcHakeGain(prePct, postPct) {
+            if (typeof prePct !== 'number' || typeof postPct !== 'number') return null;
+            if (prePct >= 100) return null;
+            return (postPct - prePct) / (100 - prePct);
+        }
+
+        async function submitQuiz() {
+            const answered = Object.keys(quizAnswers).length;
+            if (answered < QUIZ_BANK.length) {
+                showToast(`กรุณาตอบให้ครบทั้ง ${QUIZ_BANK.length} ข้อ (เหลืออีก ${QUIZ_BANK.length - answered} ข้อ)`, true);
+                return;
+            }
+            InterLabShell.playClick(860);
+            quizSubmitted = true;
+            document.getElementById('submitQuizBtn').disabled = true;
+
+            let score = 0;
+            const cloStats = { CLO1: { c: 0, t: 0 }, CLO2: { c: 0, t: 0 }, CLO3: { c: 0, t: 0 }, CLO4: { c: 0, t: 0 } };
+            QUIZ_BANK.forEach(q => {
+                cloStats[q.clo].t++;
+                if (quizAnswers[q.id] === q.ans) {
+                    score++;
+                    cloStats[q.clo].c++;
+                }
+            });
+
+            const pct = Math.round((score / QUIZ_BANK.length) * 100);
+            const passed = pct >= 80;
+            renderQuiz();
+
+            // Save locally for Hake's Gain preview
+            const sidKey = currentStudent ? currentStudent.student_id : 'guest';
+            localStorage.setItem(`interlab2027_${quizMode}_${sidKey}`, JSON.stringify({
+                score, max_score: QUIZ_BANK.length, pct, cloStats, ts: new Date().toISOString()
+            }));
+
+            const preSaved = JSON.parse(localStorage.getItem(`interlab2027_pretest_${sidKey}`) || 'null');
+            const postSaved = JSON.parse(localStorage.getItem(`interlab2027_posttest_${sidKey}`) || 'null');
+            const g = (preSaved && postSaved) ? calcHakeGain(preSaved.pct, postSaved.pct) : null;
+            const gText = g !== null
+                ? `Hake's Normalized Gain = <strong>${g.toFixed(2)}</strong> (${g >= 0.7 ? 'ระดับสูง High Gain' : g >= 0.3 ? 'ระดับกลาง Medium Gain' : 'ระดับเริ่มต้น Low Gain'})`
+                : 'ทำครบทั้ง Pre-Test และ Post-Test เพื่อคำนวณค่า Hake\'s Normalized Gain';
+
+            const banner = document.getElementById('quizResultBanner');
+            banner.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--accent-cyan); font-weight:700;">${quizMode === 'pretest' ? 'ผลคะแนน PRE-TEST' : 'ผลคะแนน POST-TEST'} (4123932)</div>
+                        <div style="font-family:var(--font-heading); font-size:1.65rem; font-weight:700; margin:4px 0;">
+                            ได้คะแนน ${score} / ${QUIZ_BANK.length} คะแนน (${pct}%) — ${passed ? '🎉 ผ่านเกณฑ์ 80% ตาม มคอ.3' : '📚 ควรทบทวนเนื้อหาเพิ่ม (เกณฑ์ผ่าน 80%)'}
+                        </div>
+                        <div style="font-size:0.88rem; color:var(--text-secondary);">📈 ${gText}</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        ${Object.entries(cloStats).map(([k, v]) => `<span class="clo-chip">${k}: ${v.c}/${v.t}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            banner.classList.add('show');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Auto-submit to ../api/lms.php
+            const modId = quizMode === 'pretest' ? 'pretest' : 'posttest';
+            const title = quizMode === 'pretest' ? 'Pre-Test รายวิชา 4123932 (15 ข้อ)' : 'Post-Test รายวิชา 4123932 (15 ข้อ)';
+            await saveScoreToBackend({
+                module_id: modId,
+                module_type: quizMode,
+                title,
+                score,
+                max_score: QUIZ_BANK.length,
+                clo: 'CLO1,CLO2,CLO3,CLO4',
+                payload: { percent: pct, cloStats }
+            });
+        }
+
+        async function saveScoreToBackend(entry) {
+            // Also keep local fallback cache
+            const sid = currentStudent ? currentStudent.student_id : (localStorage.getItem('interlab2027_student_id') || '');
+            const pin = currentPin || sessionStorage.getItem('interlab2027_pin') || '';
+            if (sid) {
+                const key = `interlab2027_local_scores_${sid}`;
+                const arr = JSON.parse(localStorage.getItem(key) || '[]');
+                arr.unshift({ ...entry, created_at: new Date().toISOString() });
+                localStorage.setItem(key, JSON.stringify(arr.slice(0, 50)));
+            }
+
+            if (!sid || !pin) {
+                showToast('บันทึกผลในเครื่องแล้ว (กรุณายืนยันตัวตนด้วย PIN ด้านบนเพื่อส่งคะแนนขึ้นเซิร์ฟเวอร์ LMS)');
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'submit_score',
+                        student_id: sid,
+                        pin,
+                        ...entry
+                    })
+                });
+                const data = await res.json();
+                if (data.ok || data.success || data.status === 'ok') {
+                    showToast('✅ บันทึกคะแนนเข้าสู่ฐานข้อมูล LMS สำเร็จ');
+                    loadStudentProgress();
+                } else {
+                    showToast(data.error || data.message || 'ไม่สามารถส่งคะแนนขึ้นเซิร์ฟเวอร์ได้ (บันทึกในเครื่องแล้ว)', true);
+                }
+            } catch (_) {
+                showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ระบบบันทึกคะแนนไว้ในเครื่องเรียบร้อยแล้ว');
+            }
+        }
+
+        // 4. Assignment Submission (Tab 3)
+        function applyAssignmentPreset(week, title) {
+            InterLabShell.playClick(660);
+            document.getElementById('assignWeek').value = String(week);
+            document.getElementById('assignTitle').value = title;
+            document.getElementById('assignContent').focus();
+        }
+
+        async function submitAssignment(e) {
+            e.preventDefault();
+            const sid = currentStudent ? currentStudent.student_id : (localStorage.getItem('interlab2027_student_id') || '');
+            const pin = currentPin || sessionStorage.getItem('interlab2027_pin') || '';
+            if (!sid || !pin) {
+                showToast('กรุณาเลือกรายชื่อนักศึกษาและยืนยัน PIN 4 หลักด้านบนก่อนส่งชิ้นงาน', true);
+                return;
+            }
+
+            const week = Number(document.getElementById('assignWeek').value);
+            const title = document.getElementById('assignTitle').value.trim();
+            const content = document.getElementById('assignContent').value.trim();
+            const link = document.getElementById('assignLink').value.trim();
+
+            const btn = document.getElementById('assignSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ กำลังบันทึกชิ้นงาน...';
+
+            const record = { week, title, content, link, status: 'submitted', teacher_score: null, teacher_feedback: '', created_at: new Date().toISOString() };
+            const localKey = `interlab2027_local_assign_${sid}`;
+            const localArr = JSON.parse(localStorage.getItem(localKey) || '[]');
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'submit_assignment',
+                        student_id: sid,
+                        pin,
+                        week,
+                        title,
+                        content,
+                        link
+                    })
+                });
+                const data = await res.json();
+                if (data.ok || data.success || data.status === 'ok') {
+                    const ai = data.ai_evaluation;
+                    showToast(ai
+                        ? `✅ ส่งชิ้นงานและ AI ตรวจประเมินอัตโนมัติแล้ว (${ai.score}/100 คะแนน)`
+                        : '✅ ส่งชิ้นงานเข้าสู่ระบบ LMS เรียบร้อยแล้ว');
+                    document.getElementById('assignmentForm').reset();
+                    loadStudentProgress();
+                } else {
+                    showToast(data.error || data.message || 'ส่งชิ้นงานไม่สำเร็จ', true);
+                }
+            } catch (_) {
+                localArr.unshift(record);
+                localStorage.setItem(localKey, JSON.stringify(localArr.slice(0, 30)));
+                showToast('⚠️ โหมดออฟไลน์ บันทึกชิ้นงานไว้ในเครื่องแล้ว');
+                document.getElementById('assignmentForm').reset();
+                loadStudentProgress();
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🚀 บันทึกและส่งชิ้นงานเข้าสู่ระบบ LMS';
+            }
+        }
+
+        // 5. Load Progress & Transcript (Tab 3 & Tab 4)
+        async function loadStudentProgress() {
+            const sid = currentStudent ? currentStudent.student_id : (localStorage.getItem('interlab2027_student_id') || '');
+            if (!sid) {
+                renderTranscript([], [], null);
+                return;
+            }
+
+            let scores = [];
+            let assignments = [];
+            let serverClo = null;
+            let serverSummary = null;
+
+            try {
+                const res = await fetch(`${API_URL}?action=progress&student_id=${encodeURIComponent(sid)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const root = data.data || data;
+                    scores = root.scores || [];
+                    assignments = root.assignments || [];
+                    serverSummary = root.tqf3_summary || null;
+                    serverClo = root.clo_progress || (serverSummary && serverSummary.clo) || root.clo || null;
+                    if (root.course) courseMetadata = root.course;
+                }
+            } catch (_) {
+                scores = JSON.parse(localStorage.getItem(`interlab2027_local_scores_${sid}`) || '[]');
+                assignments = JSON.parse(localStorage.getItem(`interlab2027_local_assign_${sid}`) || '[]');
+            }
+
+            lastProgressData = { scores, assignments, serverClo, serverSummary };
+            renderAssignmentHistory(assignments);
+            renderTranscript(scores, assignments, serverClo, serverSummary);
+            updateLmsGamification(scores, assignments, serverSummary);
+            loadStudentAICoach(sid);
+        }
+
+        function updateLmsGamification(scores, assignments, serverSummary) {
+            if (typeof InterLabShell.getGamificationState !== 'function') return;
+            const sid = currentStudent ? currentStudent.student_id : (localStorage.getItem('interlab2027_student_id') || '');
+            const avgPct = (serverSummary && serverSummary.has_activity && typeof serverSummary.total_score === 'number')
+                ? Number(serverSummary.total_score)
+                : undefined;
+            const g = InterLabShell.getGamificationState({
+                studentId: sid,
+                scores: scores || [],
+                assignments: assignments || [],
+                avgPct
+            });
+            const lvEl = document.getElementById('lmsLevelPill');
+            const stEl = document.getElementById('lmsStreakPill');
+            const xmEl = document.getElementById('lmsXpMeta');
+            const xfEl = document.getElementById('lmsXpFill');
+            const brEl = document.getElementById('lmsBadgesRow');
+            if (lvEl) lvEl.textContent = `⚡ Lv.${g.level} ${g.levelTitle}`;
+            if (stEl) stEl.textContent = `🔥 Streak ${g.streak} วัน`;
+            if (xmEl) xmEl.textContent = `${g.xp} / ${g.nextXp} XP • ปลดล็อก ${g.unlockedCount}/4 Safety Badges`;
+            if (xfEl) xfEl.style.width = g.levelPct + '%';
+            if (brEl) {
+                brEl.innerHTML = g.badges.map(b =>
+                    `<span class="mastery-badge ${b.unlocked ? 'unlocked' : ''}">${b.icon} ${escapeHtml(b.label)} ${b.unlocked ? '✓' : '🔒'}</span>`
+                ).join('');
+            }
+        }
+
+        async function loadStudentAICoach(sid) {
+            const box = document.getElementById('aiCoachBody');
+            if (!box) return;
+            if (!sid) {
+                box.innerHTML = 'กรุณาเลือกรายชื่อนักศึกษาเพื่อรับการวิเคราะห์จุดแข็ง จุดที่ควรพัฒนา และคำแนะนำรายบุคคลจากระบบ AI อัตโนมัติ';
+                return;
+            }
+            try {
+                const res = await fetch(`../api/ai_engine.php?action=ai_student_coach&student_id=${encodeURIComponent(sid)}`);
+                const d = await res.json();
+                if (res.ok && d.ok && d.profile) {
+                    const p = d.profile;
+                    const tierColor = p.tier === 'high_achiever' ? '#34d399' : (p.tier === 'on_track' ? '#38bdf8' : (p.tier === 'at_risk' ? '#fb7185' : '#fbbf24'));
+                    box.innerHTML = `
+                        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:0.65rem;">
+                            <span style="padding:4px 12px; border-radius:999px; font-weight:700; font-size:0.82rem; background:rgba(255,255,255,0.06); border:1px solid ${tierColor}; color:${tierColor};">
+                                กลุ่มสมรรถนะ AI: ${escapeHtml(p.tier_label)}
+                            </span>
+                            <span style="font-size:0.84rem; color:var(--text-muted);">
+                                ค่าเฉลี่ยกลุ่มเรียน (Cohort Mean): <strong style="color:var(--text-primary);">${Number(d.cohort_mean || 0).toFixed(2)}%</strong>
+                            </span>
+                        </div>
+                        <div style="padding:0.75rem 1rem; border-radius:10px; background:rgba(56,189,248,0.08); border-left:4px solid ${tierColor}; color:var(--text-primary);">
+                            <strong>💡 แผนพัฒนาเฉพาะบุคคลโดย AI:</strong> ${escapeHtml(p.ai_advice)}
+                        </div>
+                    `;
+                }
+            } catch (_) {}
+        }
+
+        function renderAssignmentHistory(assignments) {
+            const box = document.getElementById('assignmentHistoryBox');
+            if (!assignments.length) {
+                box.innerHTML = `<div style="padding:1.25rem; text-align:center; color:var(--text-muted); border:1px dashed var(--border-subtle); border-radius:var(--radius-sm);">ยังไม่มีประวัติการส่งชิ้นงานในระบบ</div>`;
+                return;
+            }
+            box.innerHTML = assignments.map(a => {
+                const graded = a.teacher_score !== null && a.teacher_score !== undefined && a.teacher_score !== '';
+                return `
+                    <div style="border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:0.9rem 1rem; margin-bottom:0.75rem; background:var(--bg-control);">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+                            <div>
+                                <span class="clo-chip">สัปดาห์ ${escapeHtml(a.week || '-')}</span>
+                                <strong style="margin-left:6px; color:var(--text-primary);">${escapeHtml(a.title)}</strong>
+                            </div>
+                            <span class="${graded ? 'badge-open' : 'badge-closed'}" style="${graded ? '' : 'background:rgba(245,158,11,0.16); color:#fbbf24; border-color:rgba(245,158,11,0.4);'}">
+                                ${graded ? `ตรวจแล้ว ${a.teacher_score} คะแนน` : 'รอผู้สอนตรวจ'}
+                            </span>
+                        </div>
+                        <p style="font-size:0.84rem; color:var(--text-secondary); margin:0.45rem 0;">${escapeHtml(a.content || '')}</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; font-size:0.78rem; color:var(--text-muted);">
+                            <span>${a.link ? `<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener" style="color:var(--accent-cyan);">🔗 เปิดลิงก์ไฟล์งาน</a>` : 'ไม่มีลิงก์แนบ'}</span>
+                            <span>${escapeHtml((a.created_at || '').slice(0, 16).replace('T', ' '))}</span>
+                        </div>
+                        ${a.teacher_feedback ? `<div style="margin-top:0.5rem; padding:0.45rem 0.7rem; border-left:3px solid #10b981; background:rgba(16,185,129,0.08); font-size:0.82rem; color:#6ee7b7;">💬 ข้อเสนอแนะผู้สอน ${escapeHtml(a.teacher_feedback)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTranscript(scores, assignments, serverClo, serverSummary) {
+            const pctList = scores.map(s => {
+                const max = Number(s.max_score) || 100;
+                return Math.min(100, Math.round((Number(s.score || 0) / max) * 100));
+            });
+            const hasSrvScore = serverSummary && serverSummary.has_activity && typeof serverSummary.total_score === 'number';
+            const avg = hasSrvScore
+                ? Math.round(serverSummary.total_score)
+                : (pctList.length ? Math.round(pctList.reduce((a, b) => a + b, 0) / pctList.length) : null);
+            const gradeStr = (serverSummary && serverSummary.grade && serverSummary.grade !== '-') ? ` (เกรดคาดการณ์ ${serverSummary.grade})` : '';
+
+            document.getElementById('kpiAvgScore').textContent = avg !== null ? `${avg}%` : '--%';
+            const passEl = document.getElementById('kpiPassStatus');
+            if (avg === null) {
+                passEl.textContent = 'ยังไม่มีคะแนนบันทึกในระบบ';
+                passEl.style.color = 'var(--text-muted)';
+            } else if (avg >= 80) {
+                passEl.textContent = `✅ ผ่านเกณฑ์ผลสัมฤทธิ์ ≥ 80% ตาม มคอ.3${gradeStr}`;
+                passEl.style.color = '#34d399';
+            } else {
+                passEl.textContent = `⚠️ ต่ำกว่าเกณฑ์ 80% (ขาดอีก ${80 - avg}%)${gradeStr}`;
+                passEl.style.color = '#fbbf24';
+            }
+
+            // Hake's Gain from server summary, scores, or localStorage
+            const sidKey = currentStudent ? currentStudent.student_id : 'guest';
+            const preRow = scores.find(s => s.module_type === 'pretest' || s.module_id === 'pretest' || s.module_id === 'pretest_4123932');
+            const postRow = scores.find(s => s.module_type === 'posttest' || s.module_id === 'posttest' || s.module_id === 'posttest_4123932');
+            const preLocal = JSON.parse(localStorage.getItem(`interlab2027_pretest_${sidKey}`) || 'null');
+            const postLocal = JSON.parse(localStorage.getItem(`interlab2027_posttest_${sidKey}`) || 'null');
+            const prePct = (serverSummary && typeof serverSummary.pretest_pct === 'number')
+                ? Math.round(serverSummary.pretest_pct)
+                : (preRow ? Math.round((Number(preRow.score) / (Number(preRow.max_score) || 15)) * 100) : (preLocal ? preLocal.pct : null));
+            const postPct = (serverSummary && typeof serverSummary.posttest_pct === 'number')
+                ? Math.round(serverSummary.posttest_pct)
+                : (postRow ? Math.round((Number(postRow.score) / (Number(postRow.max_score) || 15)) * 100) : (postLocal ? postLocal.pct : null));
+            const g = (serverSummary && typeof serverSummary.hake_gain === 'number')
+                ? serverSummary.hake_gain
+                : calcHakeGain(prePct, postPct);
+            document.getElementById('kpiHakeGain').textContent = g !== null ? g.toFixed(2) : '--';
+            document.getElementById('kpiHakeDetail').textContent = (prePct !== null || postPct !== null)
+                ? `Pre-Test ${prePct !== null ? prePct + '%' : '-'} → Post-Test ${postPct !== null ? postPct + '%' : '-'}`
+                : 'ทำ Pre-Test และ Post-Test เพื่อคำนวณ';
+
+            document.getElementById('kpiScoreCount').textContent = String(scores.length);
+            document.getElementById('kpiAssignCount').textContent = String(assignments.length);
+            const gradedCount = assignments.filter(a => a.teacher_score !== null && a.teacher_score !== undefined && a.teacher_score !== '').length;
+            document.getElementById('kpiAssignGraded').textContent = `ผู้สอนตรวจแล้ว ${gradedCount} รายการ`;
+
+            // CLO 1-4 Bars (prefer live metadata from api/config.php)
+            const srvClos = (courseMetadata && courseMetadata.clos) ? courseMetadata.clos : {};
+            const cloDefs = [
+                { key: 'CLO1', name: srvClos.CLO1 || 'อธิบายหลักการจัดการห้องปฏิบัติการวิทยาศาสตร์ตามมาตรฐานสากล (ESPReL / ISO/IEC 17025) และกฎหมายความปลอดภัย' },
+                { key: 'CLO2', name: srvClos.CLO2 || 'วิเคราะห์ความเสี่ยง อ่านฉลาก GHS/MSDS และวางแผนป้องกันอุบัติภัยทางชีวภาพ เคมี และไฟฟ้า' },
+                { key: 'CLO3', name: srvClos.CLO3 || 'ออกแบบและจัดทำคู่มือปฏิบัติการพกพา ชุดกล่องปฏิบัติการ (Science Lab Kit) และระบบบัญชีสารเคมี-ครุภัณฑ์' },
+                { key: 'CLO4', name: srvClos.CLO4 || 'ประยุกต์ใช้เทคโนโลยีดิจิทัลและการจำลองเสมือนในการจัดการเรียนรู้และฝึกทักษะความปลอดภัยในห้องปฏิบัติการ' }
+            ];
+
+            document.getElementById('cloBarsContainer').innerHTML = cloDefs.map(def => {
+                let pct = 0;
+                const srvItem = serverClo ? serverClo[def.key] : null;
+                if (typeof srvItem === 'number') {
+                    pct = Math.round(srvItem);
+                } else if (srvItem && typeof srvItem.average === 'number') {
+                    pct = Math.round(srvItem.average);
+                } else {
+                    const matched = scores.filter(s => String(s.clo || '').toUpperCase().includes(def.key) || String(s.clo || '').includes('CLO1-4'));
+                    if (matched.length) {
+                        pct = Math.round(matched.reduce((acc, s) => acc + ((Number(s.score) / (Number(s.max_score) || 100)) * 100), 0) / matched.length);
+                    }
+                }
+                const ok = pct >= 80;
+                return `
+                    <div class="clo-bar-row">
+                        <div class="clo-bar-head">
+                            <span><strong>${def.key}</strong> ${def.name.replace(def.key + ' ', '')}</span>
+                            <span style="font-family:var(--font-mono); font-weight:700; color:${ok ? '#34d399' : 'var(--accent-cyan)'};">${pct}% ${ok ? '✓' : ''}</span>
+                        </div>
+                        <div class="clo-bar-track"><div class="clo-bar-fill" style="width:${Math.min(100, pct)}%;"></div></div>
+                    </div>
+                `;
+            }).join('');
+
+            // Scores Table
+            const HYBRID_TITLES = {
+                lab_fume_dilution: 'Hybrid 2D+3D: Fume Hood (ACH) & Acid Dilution',
+                lab_spill_firstaid: 'Hybrid 2D+3D: Code-Red Spill, First-Aid & UN',
+                lab_labkit_builder: 'Hybrid 2D+3D: School Lab Kit Builder (ป.4–ม.3)',
+                lab_iso17025_calib: 'Hybrid 2D+3D: ISO/IEC 17025 Calibration & Gas'
+            };
+            const stbody = document.getElementById('transcriptScoresBody');
+            if (!scores.length) {
+                stbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">ยังไม่มีข้อมูลคะแนนในระบบ</td></tr>';
+            } else {
+                stbody.innerHTML = scores.map(s => {
+                    const max = Number(s.max_score) || 100;
+                    const pct = Math.min(100, Math.round((Number(s.score || 0) / max) * 100));
+                    const displayTitle = s.title || HYBRID_TITLES[s.module_id] || s.module_id;
+                    const typeBadge = s.module_type === 'hybrid_2d_3d' ? '◫ Hybrid 2D+3D' : (s.module_type || 'lab');
+                    return `
+                        <tr>
+                            <td style="font-family:var(--font-mono); font-size:0.8rem;">${escapeHtml((s.created_at || '').slice(0, 16).replace('T', ' '))}</td>
+                            <td><strong>${escapeHtml(displayTitle)}</strong></td>
+                            <td><span class="clo-chip">${escapeHtml(typeBadge)}</span></td>
+                            <td>${escapeHtml(s.clo || '-')}</td>
+                            <td style="font-family:var(--font-mono);">${escapeHtml(s.score)} / ${max}</td>
+                            <td style="font-family:var(--font-mono); font-weight:700; color:${pct >= 80 ? '#34d399' : '#fbbf24'};">${pct}%</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Assignments Table
+            const atbody = document.getElementById('transcriptAssignBody');
+            if (!assignments.length) {
+                atbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">ยังไม่มีประวัติการส่งชิ้นงาน</td></tr>';
+            } else {
+                atbody.innerHTML = assignments.map(a => `
+                    <tr>
+                        <td style="font-family:var(--font-mono);">สัปดาห์ ${escapeHtml(a.week || '-')}</td>
+                        <td><strong>${escapeHtml(a.title)}</strong></td>
+                        <td>${a.teacher_score !== null && a.teacher_score !== undefined && a.teacher_score !== '' ? '<span class="badge-open">ตรวจแล้ว</span>' : '<span class="badge-closed" style="background:rgba(245,158,11,0.16); color:#fbbf24; border-color:rgba(245,158,11,0.4);">รอตรวจ</span>'}</td>
+                        <td style="font-family:var(--font-mono); font-weight:700;">${a.teacher_score !== null && a.teacher_score !== undefined && a.teacher_score !== '' ? escapeHtml(a.teacher_score) : '-'}</td>
+                        <td style="color:var(--text-secondary);">${escapeHtml(a.teacher_feedback || '-')}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Init
+        renderQuiz();
+        loadStudents();
+        loadLabSettings();
+        updateLmsGamification([], [], null);
+        (function activateLmsHash() {
+            const h = (window.location.hash || '').replace('#', '');
+            if (h === 'path' || h === 'quiz' || h === 'assign' || h === 'transcript') {
+                switchTab(h);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,298 +1,1055 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (4123932) - สื่อการเรียนรู้ออนไลน์ ค.บ. มรภ.รำไพพรรณี</title>
-  
-  <!-- CSS Design System -->
-  <link rel="stylesheet" href="assets/css/variables.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/interactive.css">
-  <link rel="stylesheet" href="assets/css/interactive-3d.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterLab 2027 | 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล & 3D Virtual Lab Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="core/css/theme.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#07090e">
+    <style>
+        .hub-hero { max-width: 1400px; margin: 1.75rem auto 1rem auto; padding: 0 1.5rem; }
+        .hub-banner {
+            background: linear-gradient(135deg, rgba(14, 20, 34, 0.96), rgba(7, 9, 14, 0.98));
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+        [data-theme="light"] .hub-banner {
+            background: linear-gradient(135deg, #ffffff, #e0f2fe);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+        [data-theme="light"] .hub-title {
+            background: linear-gradient(135deg, #0f172a 20%, #0284c7 75%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="light"] .res-card.featured,
+        [data-theme="light"] .launchpad-card,
+        [data-theme="light"] .eco-card {
+            background: linear-gradient(135deg, #ffffff, #f0f9ff);
+        }
+        /* 5-Pillar Ecosystem Suite */
+        .eco-section {
+            max-width: 1400px;
+            margin: 1.25rem auto 0.5rem;
+            padding: 0 1.5rem;
+        }
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.95rem;
+            margin-top: 0.85rem;
+        }
+        @media (max-width: 1180px) { .eco-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 720px) { .eco-grid { grid-template-columns: 1fr; } }
+        .eco-card {
+            background: linear-gradient(155deg, rgba(16, 25, 46, 0.94), rgba(7, 10, 20, 0.98));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .eco-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4); }
+        .eco-card.c-amber { border-top: 3px solid #f59e0b; }
+        .eco-card.c-emerald { border-top: 3px solid #10b981; }
+        .eco-card.c-purple { border-top: 3px solid #a855f7; }
+        .eco-card.c-cyan { border-top: 3px solid #38bdf8; }
+        .eco-card.c-blue { border-top: 3px solid #3b82f6; }
+        .eco-icon { font-size: 1.6rem; line-height: 1; }
+        .eco-title { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 700; color: var(--text-primary); margin: 0.35rem 0 0.3rem; }
+        .eco-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+        .eco-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 0.5rem; border-top: 1px solid var(--border-subtle); }
+        .course-meta-bar {
+            display: flex; flex-wrap: wrap; gap: 0.55rem 1.2rem;
+            margin-top: 0.6rem; font-size: 0.86rem; color: var(--text-secondary);
+        }
+        .hub-banner::after {
+            content: '';
+            position: absolute;
+            top: -110px;
+            right: -90px;
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(16, 185, 129, 0.11) 42%, transparent 72%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+            gap: 1.75rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-svg-box { display: none; }
+        }
+        .hub-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 13px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            border-radius: 999px;
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            color: #34d399;
+            margin-bottom: 0.9rem;
+        }
+        .hub-title {
+            font-family: var(--font-heading);
+            font-size: 2.35rem;
+            line-height: 1.22;
+            margin-bottom: 0.9rem;
+            background: linear-gradient(135deg, #ffffff 25%, var(--accent-cyan) 75%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hub-subtitle {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            max-width: 820px;
+            margin-bottom: 1.4rem;
+            line-height: 1.7;
+        }
+        .hero-svg-box {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 16px;
+            padding: 0.75rem;
+            box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.08);
+        }
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes spin-orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-bubble {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+        .anim-float { animation: float-slow 4s ease-in-out infinite; }
+        .anim-orbit { transform-origin: 180px 110px; animation: spin-orbit 22s linear infinite; }
+        .anim-bubble { transform-box: fill-box; transform-origin: center; animation: pulse-bubble 2.4s ease-in-out infinite; }
 
-  <!-- Three.js & OrbitControls for 3D Virtual Lab -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+            margin-top: 1.4rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 1.25rem;
+            position: relative;
+            z-index: 2;
+        }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-number { font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700; color: var(--accent-cyan); }
+        .stat-label { font-size: 0.84rem; color: var(--text-muted); }
+
+        /* Progress Strip (ModernPhysics2027 Standard) */
+        .progress-strip {
+            margin-top: 1.35rem;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            position: relative;
+            z-index: 2;
+        }
+        .progress-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+        .progress-track { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin: 0.65rem 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald)); border-radius: 999px; transition: width 0.35s ease; }
+        .progress-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.4rem; }
+        .progress-pill {
+            font-size: 0.78rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: var(--text-secondary);
+        }
+
+        /* Featured Launchpad (3D Sim v2 + ChemSafe Game) */
+        .launchpad-section {
+            max-width: 1400px;
+            margin: 1.25rem auto 1.75rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        @media (max-width: 900px) { .launchpad-section { grid-template-columns: 1fr; } }
+        .launchpad-card {
+            background: linear-gradient(135deg, rgba(16, 26, 48, 0.94), rgba(7, 11, 22, 0.98));
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            border-radius: var(--radius-lg);
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+        .launchpad-card.emerald { border-color: rgba(16, 185, 129, 0.48); }
+        .launchpad-card:hover { transform: translateY(-4px); border-color: var(--accent-cyan); }
+        .launchpad-card.emerald:hover { border-color: #34d399; }
+        .launchpad-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+        .launchpad-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); flex-shrink: 0;
+        }
+        .launchpad-card.emerald .launchpad-icon {
+            background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4);
+        }
+        .launchpad-title { font-family: var(--font-heading); font-size: 1.32rem; color: var(--text-primary); margin: 0.25rem 0 0.4rem; }
+        .launchpad-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
+        .launchpad-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip {
+            font-size: 0.76rem; padding: 3px 9px; border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+        }
+
+        /* 3-Tier Pedagogical Section Styles */
+        .tier-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 11px; border-radius: 999px;
+            font-size: 0.76rem; font-weight: 700; font-family: var(--font-heading);
+        }
+        .tier-badge.core { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .tier-badge.lecture { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .tier-badge.optional { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+
+        .core-labs-section { max-width: 1400px; margin: 1.5rem auto 2rem; padding: 0 1.5rem; }
+        .tier-header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.4rem; }
+        .tier-desc { color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.55; }
+        .core-labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 0.95rem;
+            margin-top: 1rem;
+        }
+        .core-lab-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-left: 4px solid #10b981;
+            border-radius: var(--radius-md);
+            padding: 1rem 1.15rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .core-lab-card:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.68); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+        .core-lab-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .core-lab-num { font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; color: #34d399; }
+        .core-lab-week { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 6px; }
+        .core-lab-title { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); line-height: 1.45; margin: 0; }
+        .core-lab-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .core-lab-actions a {
+            text-decoration: none; font-size: 0.78rem; font-weight: 600;
+            padding: 5px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px;
+            transition: filter 0.15s ease;
+        }
+        .core-lab-actions a:hover { filter: brightness(1.12); }
+        .act-sim { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff !important; }
+        .act-game { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.38); }
+
+        /* Weekly Plan Table */
+        .wk-plan { max-width: 1400px; margin: 1.5rem auto 2rem; padding: 0 1.5rem; }
+        .wk-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem; }
+        .wk-scroll { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-top: 0.85rem; }
+        .wk-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--bg-card); }
+        .wk-table th, .wk-table td { border-bottom: 1px solid var(--border-subtle); padding: 0.65rem 0.8rem; text-align: left; vertical-align: top; color: var(--text-primary); }
+        .wk-table th { background: rgba(56, 189, 248, 0.08); font-weight: 600; white-space: nowrap; }
+        .wk-no { font-family: var(--font-mono); white-space: nowrap; color: var(--accent-cyan); font-weight: 600; }
+        .wk-link {
+            display: inline-block; margin: 2px 4px 2px 0; padding: 3px 9px;
+            border-radius: 5px; border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent-cyan); text-decoration: none; font-size: 0.8rem;
+            transition: background 0.15s ease;
+        }
+        .wk-link:hover { background: rgba(56, 189, 248, 0.18); }
+        .wk-done-btn {
+            background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted);
+            padding: 3px 8px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-family: var(--font-ui);
+        }
+        .wk-done-btn.done { background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #34d399; font-weight: 600; }
+
+        /* Filter Tabs & Resource Grid */
+        .filter-bar {
+            max-width: 1400px; margin: 1.25rem auto 1rem; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+        }
+        .filter-nav { display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+            padding: 8px 15px; border-radius: var(--radius-sm); color: var(--text-secondary);
+            font-size: 0.88rem; font-family: var(--font-ui); cursor: pointer; white-space: nowrap; transition: all 0.2s;
+        }
+        .tab-btn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.18));
+            border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: 600;
+        }
+        .quick-filter {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm); padding: 8px 14px; color: var(--text-primary);
+            font-family: var(--font-ui); font-size: 0.9rem; min-width: 240px; outline: none;
+        }
+        .quick-filter:focus { border-color: var(--accent-cyan); }
+        .hub-container { max-width: 1400px; margin: 0 auto; padding: 0.5rem 1.5rem 4rem; }
+        .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.3rem; }
+        .res-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 1.45rem; display: flex; flex-direction: column; justify-content: space-between;
+            backdrop-filter: blur(12px); transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .res-card:hover { transform: translateY(-4px); border-color: var(--border-glow); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4); }
+        .res-card.accent-cyan { border-color: rgba(56, 189, 248, 0.45); }
+        .res-card.accent-emerald { border-color: rgba(16, 185, 129, 0.45); }
+        .res-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); }
+        .res-card.accent-amber { border-color: rgba(245, 158, 11, 0.45); }
+        .res-card.accent-blue { border-color: rgba(14, 165, 233, 0.48); }
+        .res-card.featured { background: linear-gradient(135deg, rgba(16, 24, 44, 0.94), rgba(7, 10, 18, 0.96)); }
+        .res-tag { font-size: 0.72rem; font-family: var(--font-heading); padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 0.7rem; }
+        .tag-lab { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .tag-book { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .tag-tqf { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .tag-ar { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .tag-media { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+        .res-title { font-size: 1.08rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.45rem; }
+        .res-desc { font-size: 0.89rem; color: var(--text-secondary); margin-bottom: 1.15rem; flex-grow: 1; line-height: 1.6; }
+        .res-footer { border-top: 1px solid var(--border-subtle); padding-top: 0.85rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+        .res-meta { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
+        .res-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+        .btn-purple { background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); color: #fff !important; border: none; }
+        .btn-amber { background: linear-gradient(135deg, var(--accent-amber), #ea580c); color: #07090e !important; border: none; font-weight: 600; }
+        .btn-blue { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff !important; border: none; }
+
+        .site-footer {
+            text-align: center; padding: 2.25rem 1.5rem;
+            border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.88rem;
+        }
+        .b5-showcase-card {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+            border-color: rgba(245, 158, 11, 0.5);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(11, 31, 58, 0.96));
+        }
+        [data-theme="light"] .b5-showcase-card {
+            background: linear-gradient(135deg, #ffffff, #fffbeb);
+        }
+        @media (max-width: 768px) {
+            .hub-banner { padding: 1.4rem; }
+            .hub-title { font-size: 1.68rem; }
+            .resource-grid { grid-template-columns: 1fr; }
+            .b5-showcase-card { grid-template-columns: 1fr; }
+            .b5-showcase-card > a { max-width: 170px; margin: 0 auto; }
+            .quick-filter { min-width: 0; width: 100%; }
+        }
+    </style>
+    <script src="core/js/cloud-sync.js?v=202705"></script>
 </head>
-<body class="mode-learner">
-
-  <!-- ==========================================
-       Top Navigation App Bar
-       ========================================== -->
-  <header class="app-header">
-    <div class="nav-container">
-      
-      <!-- Brand & Drawer Trigger -->
-      <div class="brand-section" onclick="window.appController.openDrawer()">
-        <div class="brand-logo-badge">🔬</div>
-        <div class="brand-text">
-          <h1>4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</h1>
-          <span>หลักสูตรครุศาสตรบัณฑิต (ค.บ.) • มหาวิทยาลัยราชภัฏรำไพพรรณี</span>
+<body>
+    <header class="lab-header">
+        <div class="lab-breadcrumb">
+            <span style="font-size: 1.35rem;">🧪</span>
+            <span class="current">INTERLAB 2027</span>
+            <span class="separator">/</span>
+            <span>4123932 INTERNATIONAL SCIENCE LAB ECOSYSTEM</span>
         </div>
-      </div>
-
-      <!-- Controls & Actions -->
-      <div class="nav-actions">
-        
-        <!-- Drawer Menu Button -->
-        <button class="btn-nav-action" onclick="window.appController.openDrawer()">
-          <span>📚</span>
-          <span>สารบัญ 15 สัปดาห์</span>
-        </button>
-
-        <!-- Portal Hub Button -->
-        <a href="portal.html" class="btn-nav-action" style="background: rgba(14, 165, 233, 0.16); color: #0284c7; font-weight: 700;">
-          <span>🏛️</span>
-          <span>หน้าหลัก Portal (3 เกม)</span>
-        </a>
-
-        <!-- Jump to 3D Lab Button -->
-        <a href="simulator_3d/index.html" class="btn-nav-action" style="background: linear-gradient(135deg, #059669, #0ea5e9); color: #ffffff; font-weight: 700; border: none;">
-          <span>🧪</span>
-          <span>3D Simulator เสมือนจริง</span>
-        </a>
-
-        <!-- Quick Prev / Next -->
-        <button class="btn-nav-action" onclick="window.appController.prevWeek()" title="สัปดาห์ก่อนหน้า">◀</button>
-        <button class="btn-nav-action" onclick="window.appController.nextWeek()" title="สัปดาห์ถัดไป">▶</button>
-
-        <!-- Dual-Role Educational Switcher -->
-        <div class="role-switcher">
-          <button class="role-btn active" data-role="learner" onclick="window.appState.setRole('learner')">
-            <span>👨‍🎓</span> ผู้เรียน
-          </button>
-          <button class="role-btn" data-role="teacher" onclick="window.appState.setRole('teacher')">
-            <span>👨‍🏫</span> ครูผู้สอน (Pedagogy)
-          </button>
-        </div>
-
-        <!-- Audio Synthesizer Toggle -->
-        <button class="sound-toggle-btn" id="sound-toggle-btn" onclick="window.appController.toggleSound()" title="เปิด/ปิดเสียงตอบสนอง">
-          🔊 เสียง
-        </button>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- ==========================================
-       Curriculum Drawer & Overlay
-       ========================================== -->
-  <div class="drawer-overlay" id="drawer-overlay" onclick="window.appController.closeDrawer()"></div>
-
-  <aside class="curriculum-drawer" id="curriculum-drawer">
-    <div class="drawer-header">
-      <div>
-        <h2>แผนการสอน 15 สัปดาห์</h2>
-        <p>ตาม มคอ.3 พ.ศ. 2567 (3 หน่วยกิต)</p>
-      </div>
-      <button class="btn-close-drawer" onclick="window.appController.closeDrawer()">✕</button>
-    </div>
-    <div class="drawer-body" id="drawer-week-list">
-      <!-- Injected dynamically by app.js -->
-    </div>
-  </aside>
-
-  <!-- ==========================================
-       Main Application Stage
-       ========================================== -->
-  <main class="container">
-    
-    <!-- Hero Header of Active Week -->
-    <section class="module-hero" id="module-hero">
-      <h1 id="hero-week-title">กำลังโหลดข้อมูลบทเรียน...</h1>
-      <p class="subtitle" id="hero-week-subtitle">กรุณารอสักครู่</p>
-      
-      <div class="hero-meta-grid">
-        <div class="hero-meta-item">
-          <span>🎯</span>
-          <span><strong>ผลลัพธ์การเรียนรู้:</strong> <span id="hero-week-clo">CLO 1</span></span>
-        </div>
-        <div class="hero-meta-item">
-          <span>⏱️</span>
-          <span><strong>เวลาเรียน:</strong> 4 ชม. (บรรยาย 2 / ปฏิบัติ 2)</span>
-        </div>
-        <div class="hero-meta-item">
-          <span>🏛️</span>
-          <span><strong>สถานที่:</strong> คณะครุศาสตร์ มรภ.รำไพพรรณี</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Teacher Pedagogical Banner (Visible in Teacher Mode) -->
-    <section class="teacher-banner" id="teacher-banner">
-      <div class="teacher-banner-header">
-        <span>👨‍🏫</span>
-        <span>แนวทางการจัดการเรียนรู้สำหรับครูวิทยาศาสตร์ (Pedagogical Scaffolding & Misconceptions)</span>
-      </div>
-      <div id="teacher-guide-content">
-        <!-- Injected dynamically -->
-      </div>
-    </section>
-
-    <!-- ==========================================
-         NextGen 3D Virtual Laboratory Suite
-         Interactive-3D-Lab-Builder Architecture
-         ========================================== -->
-    <section id="virtual-3d-lab-section" class="card" style="padding: 1.5rem; border: 2px solid rgba(14, 165, 233, 0.3); background: #0b1320; color: #fff;">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
-        <div>
-          <h2 style="color: #38bdf8; font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>🧪</span> ห้องปฏิบัติการเสมือนจริง 3 มิติ (3D Virtual Lab & WebAR Suite)
-          </h2>
-          <p id="mode-desc-text" style="font-size: 0.85rem; color: #94a3b8; margin: 0.25rem 0 0;">
-            โหมด 3D หมุนซูมตรวจเช็กอุปกรณ์ ตู้เก็บสารเคมีปลอดภัย และระบบดับเพลิงอิสระ
-          </p>
-        </div>
-        <div style="display: flex; gap: 0.5rem;">
-          <button class="btn-nav-action" onclick="window.lab3DSimulator.setCameraPreset('front')" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); font-size: 0.78rem;">หน้าตรง</button>
-          <button class="btn-nav-action" onclick="window.lab3DSimulator.setCameraPreset('top')" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); font-size: 0.78rem;">มุมบน</button>
-          <button class="btn-nav-action" onclick="window.lab3DSimulator.setCameraPreset('close')" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); font-size: 0.78rem;">โคลสอัพ</button>
-        </div>
-      </div>
-
-      <!-- 3D Viewport with Floating Glassmorphic HUD -->
-      <div class="lab-3d-viewport" id="lab-3d-viewport">
-        <canvas id="lab-3d-canvas" class="lab-3d-canvas"></canvas>
-
-        <!-- Top Floating Dock: 3 Unified Modes -->
-        <div class="hud-glass-panel hud-top-dock">
-          <button class="hud-dock-btn active" id="btn-mode-3d" onclick="window.lab3DSimulator.setMode('3d'); this.parentElement.querySelectorAll('.hud-dock-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
-            <span>🌐</span> 3D Virtual Lab
-          </button>
-          <button class="hud-dock-btn" id="btn-mode-ar" onclick="window.lab3DSimulator.setMode('ar'); this.parentElement.querySelectorAll('.hud-dock-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
-            <span>📖</span> AR สแกนตำรา
-          </button>
-          <button class="hud-dock-btn" id="btn-mode-gesture" onclick="window.lab3DSimulator.setMode('gesture'); this.parentElement.querySelectorAll('.hud-dock-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
-            <span>✋</span> AI ควบคุมมือ
-          </button>
-          <button class="hud-dock-btn" onclick="window.lab3DSimulator.toggleZenMode()" title="โหมดชมอุปกรณ์เต็มจอ">
-            <span>👁️</span> Zen Mode
-          </button>
-        </div>
-
-        <!-- Left Controls HUD Panel -->
-        <div class="hud-glass-panel hud-panel-left" id="hud-left-panel">
-          <div class="hud-panel-header">
-            <h3 class="hud-panel-title"><span>⚙️</span> แผงควบคุมแล็บ</h3>
-            <button class="btn-collapse-hud" onclick="window.lab3DSimulator.toggleLeftPanel()">◀</button>
-          </div>
-
-          <div class="hud-control-group">
-            <div class="hud-control-label">
-              <span>ความร้อนเปลวไฟบุนเซน</span>
-              <span id="label-heat-power">0%</span>
-            </div>
-            <input type="range" min="0" max="100" value="0" class="hud-slider" id="flame-slider" 
-                   oninput="window.lab3DSimulator.setHeatPower(this.value); document.getElementById('label-heat-power').textContent = this.value + '%';">
-          </div>
-
-          <div class="hud-control-group">
-            <div class="hud-control-label">
-              <span>ค่า pH สารละลาย</span>
-              <span id="label-ph-val">7.0</span>
-            </div>
-            <input type="range" min="1" max="14" step="0.5" value="7" class="hud-slider" id="ph-slider" 
-                   oninput="window.lab3DSimulator.setPH(this.value); document.getElementById('label-ph-val').textContent = this.value;">
-          </div>
-
-          <div style="margin-top: auto; padding-top: 1rem;">
-            <button class="btn btn-primary" style="width: 100%; padding: 0.5rem; font-size: 0.85rem;" onclick="window.lab3DSimulator.simulateHandGesture()">
-              <span>🤏</span> จำลองจีบนิ้ว AI (Pinch Drop)
+        <div class="header-tools">
+            <button class="cmd-k-trigger" onclick="openCommandPalette()">
+                <span>🔍 ค้นหาด่วน</span>
+                <span class="kbd-badge">⌘K</span>
             </button>
-          </div>
+            <a href="textbook/index.html" class="btn-tool" style="border-color:rgba(245,158,11,0.45); color:#fbbf24;">📚 ตำรา 9 บท</a>
+            <a href="labs_2d/index.html" class="btn-tool" style="border-color:rgba(16,185,129,0.5); color:#34d399;">🧪 2D Labs</a>
+            <a href="labs_3d_ar/index.html" class="btn-tool" style="border-color:rgba(168,85,247,0.5); color:#c084fc;">🧊 3D/AR Suite</a>
+            <a href="lms/index.html" class="btn-tool primary">🎓 LMS ออนไลน์</a>
+            <a href="admin/index.html" class="btn-tool" style="border-color:rgba(56,189,248,0.45); color:var(--accent-cyan);">⚙️ Admin CMS</a>
+            <button class="btn-tool" onclick="InterLabShell.toggleTheme()">🌓 สลับโหมด</button>
+            <button class="btn-tool" onclick="InterLabShell.toggleFullscreen()">⛶ เต็มจอ</button>
         </div>
+    </header>
 
-        <!-- Right Telemetry HUD Panel -->
-        <div class="hud-glass-panel hud-panel-right" id="hud-right-panel">
-          <div class="hud-panel-header">
-            <h3 class="hud-panel-title"><span>📊</span> มาตรวัด & ความปลอดภัย</h3>
-            <button class="btn-collapse-hud" onclick="window.lab3DSimulator.toggleRightPanel()">▶</button>
-          </div>
+    <section class="hub-hero">
+        <div class="hub-banner">
+            <div class="hero-grid">
+                <div>
+                    <div class="hub-badge">✨ RBRU ACADEMIC SUITE 2027 • 4123932 ภาค 2/2569 • ESPreL / GHS / LOTO • เกณฑ์ผ่าน 80%</div>
+                    <h1 class="hub-title">การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล และระบบนิเวศ 2D / 3D / AR / LMS</h1>
+                    <p class="hub-subtitle">
+                        ศูนย์กลางระบบนิเวศการเรียนรู้รายวิชา 4123932 3(2-2-5) หลักสูตรครุศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ทั่วไป ชั้นปีที่ 3 หมู่ 1 มหาวิทยาลัยราชภัฏรำไพพรรณี ครบวงจรทั้งตำรา 9 บท 2D Interactive Labs ห้องปฏิบัติการ 3D/AR PBR ระบบ LMS ออนไลน์ และ Admin CMS รายงาน มคอ.5 อัตโนมัติ
+                    </p>
+                    <div class="course-meta-bar">
+                        <span>👨‍🏫 <strong>ผู้สอน</strong> ผศ.ดร.ชีวะ ทัศนา (ผู้ประสานงาน ห้อง 9219) และ ผศ.ดร.วิญญู ภักดี (ห้อง 9411)</span>
+                        <span>🏛️ <strong>ห้องเรียน</strong> อาคาร 9 ห้อง 9210 • จันทร์ 08:30–11:30 &amp; 12:30–15:30</span>
+                        <span>🎯 <strong>เกณฑ์ผ่าน มคอ.3</strong> ร้อยละ 80 ขึ้นไป (นศ. 20 คน)</span>
+                    </div>
+                </div>
+                <!-- 3D Animated Vector Lab Emblem -->
+                <div class="hero-svg-box" aria-hidden="true">
+                    <svg viewBox="0 0 360 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="flaskLiquid" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#10b981" stop-opacity="0.9"/>
+                            </linearGradient>
+                            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="360" height="220" rx="12" fill="#060c1c"/>
+                        <circle cx="180" cy="110" r="95" fill="url(#coreGlow)"/>
+                        <g class="anim-orbit" opacity="0.55">
+                            <ellipse cx="180" cy="110" rx="125" ry="42" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 5" fill="none"/>
+                            <ellipse cx="180" cy="110" rx="125" ry="42" stroke="#10b981" stroke-width="1.4" fill="none" transform="rotate(60 180 110)"/>
+                            <ellipse cx="180" cy="110" rx="125" ry="42" stroke="#a855f7" stroke-width="1.4" fill="none" transform="rotate(-60 180 110)"/>
+                            <circle cx="305" cy="110" r="5" fill="#38bdf8"/>
+                            <circle cx="55" cy="110" r="5" fill="#34d399"/>
+                        </g>
+                        <g class="anim-float">
+                            <!-- Borosilicate Erlenmeyer Flask -->
+                            <path d="M162 46 L198 46 L198 86 L234 156 Q238 168 226 172 L134 172 Q122 168 126 156 L162 86 Z"
+                                  fill="rgba(186,230,253,0.12)" stroke="#7dd3fc" stroke-width="2.5"/>
+                            <path d="M144 128 L216 128 L231 157 Q234 166 225 168 L135 168 Q126 166 129 157 Z"
+                                  fill="url(#flaskLiquid)"/>
+                            <rect x="156" y="40" width="48" height="8" rx="4" fill="#bae6fd"/>
+                            <circle class="anim-bubble" cx="168" cy="146" r="5" fill="#e0f2fe"/>
+                            <circle class="anim-bubble" cx="192" cy="138" r="4" fill="#a7f3d0" style="animation-delay:0.7s"/>
+                            <circle class="anim-bubble" cx="180" cy="114" r="3.5" fill="#7dd3fc" style="animation-delay:1.3s"/>
+                        </g>
+                        <text x="180" y="202" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">ESPreL · GHS · NFPA 704 · PBR 3D LAB</text>
+                    </svg>
+                </div>
+            </div>
 
-          <div class="telemetry-row">
-            <span class="telemetry-label">อุณหภูมิสาร (Temp)</span>
-            <span class="telemetry-val" id="metric-temp">298 K (25 °C)</span>
-          </div>
+            <div class="stats-grid">
+                <div class="stat-item"><span class="stat-number">9 บท</span><span class="stat-label">ตำรา E-Book + คู่มือพกพา A4</span></div>
+                <div class="stat-item"><span class="stat-number">3 ระยะ</span><span class="stat-label">ชีวภาพ (1–7) · เคมี (8–12) · ไฟฟ้า (13–15)</span></div>
+                <div class="stat-item"><span class="stat-number">2D + 3D/AR</span><span class="stat-label">ห้องปฏิบัติการเสมือนจริงครบวงจร</span></div>
+                <div class="stat-item"><span class="stat-number">≥ 80%</span><span class="stat-label">เกณฑ์ผ่านผลสัมฤทธิ์ CLO 1–4</span></div>
+                <div class="stat-item"><span class="stat-number">20 นศ.</span><span class="stat-label">ระบบ LMS PIN &amp; Admin มคอ.5</span></div>
+            </div>
 
-          <div class="telemetry-row">
-            <span class="telemetry-label">ความเป็นกรด-ด่าง</span>
-            <span class="telemetry-val" id="metric-ph">7.0 (กลาง)</span>
-          </div>
+            <!-- Student Progress & Quick-Start Journey -->
+            <div class="progress-strip" aria-label="ความคืบหน้าการเรียนรู้">
+                <div class="progress-head">
+                    <span style="font-weight: 700; color: var(--text-primary);">📍 เส้นทางการเรียนรู้และสถานะปฏิบัติการ InterLab 2027</span>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span id="progressPercentLabel" style="font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 700;">0%</span>
+                        <select id="studentSelectHub" class="btn-tool" style="padding:4px 10px; font-size:0.8rem; max-width:260px;" onchange="onSelectStudentHub(this.value)" title="เลือกรายชื่อนักศึกษา 4123932-62 (20 คน)">
+                            <option value="">👤 เลือกรายชื่อ นศ. (20 คน)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; align-items:center; font-size:0.8rem;">
+                    <a href="textbook/index.html" class="btn-tool" style="padding:4px 10px; font-size:0.78rem; border-color:rgba(245,158,11,0.45); color:#fbbf24;">1️⃣ ศึกษาตำรา 9 บท</a>
+                    <span style="color:var(--text-muted);">→</span>
+                    <a href="labs_2d/index.html" class="btn-tool" style="padding:4px 10px; font-size:0.78rem; border-color:rgba(16,185,129,0.45); color:#34d399;">2️⃣ ฝึก 2D Labs &amp; ChemSafe</a>
+                    <span style="color:var(--text-muted);">→</span>
+                    <a href="labs_3d_ar/index.html" class="btn-tool" style="padding:4px 10px; font-size:0.78rem; border-color:rgba(168,85,247,0.45); color:#c084fc;">3️⃣ ปฏิบัติการ 3D/AR Suite</a>
+                    <span style="color:var(--text-muted);">→</span>
+                    <a href="lms/index.html" class="btn-tool primary" style="padding:4px 10px; font-size:0.78rem;">4️⃣ สอบ Pre/Post-Test &amp; ส่งงาน LMS</a>
+                    <span style="color:var(--text-muted);">→</span>
+                    <a href="admin/index.html" class="btn-tool" style="padding:4px 10px; font-size:0.78rem;">5️⃣ ตรวจงาน &amp; มคอ.5 Admin</a>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progressBarFill" style="width: 0%;"></div></div>
+                <div class="progress-pills">
+                    <span class="progress-pill" id="pillWeeks">สัปดาห์ที่เรียนแล้ว 0/15 สัปดาห์</span>
+                    <span class="progress-pill" id="pillGame" style="border-color:rgba(16,185,129,0.45); color:#6ee7b7;">สถิติเกม ChemSafe Guard ยังไม่เริ่มเล่น</span>
+                    <span class="progress-pill" id="pillStudent">ผู้เรียน โหมดผู้เยี่ยมชม</span>
+                </div>
+            </div>
 
-          <div class="telemetry-row">
-            <span class="telemetry-label">สถานะเปลวไฟ</span>
-            <span class="telemetry-val" id="metric-flame">ดับสนิท</span>
-          </div>
-
-          <div class="telemetry-row">
-            <span class="telemetry-label">ความเร็วลมตู้ดูดควัน</span>
-            <span class="telemetry-val" id="metric-airflow">0.50 m/s (ESPreL)</span>
-          </div>
-
-          <div id="station-alert-box" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; padding: 0.65rem; margin-top: 0.75rem; font-size: 0.78rem; color: #e2e8f0;">
-            ✅ <strong>พร้อมเริ่มปฏิบัติการ 3D:</strong> สอดคล้องตามมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL
-          </div>
+            <!-- Gen Z Gamified XP / Level / Streak & Bento Micro-Cards -->
+            <div class="genz-hud-card" aria-label="ระบบสะสม XP และเหรียญความปลอดภัย">
+                <div class="genz-hud-top">
+                    <div class="genz-level-group">
+                        <span class="genz-level-pill" id="hubLevelPill">⚡ Lv.1 Rookie Observer</span>
+                        <span class="genz-streak-pill" id="hubStreakPill">🔥 Streak 1 วัน</span>
+                    </div>
+                    <span class="genz-xp-meta" id="hubXpMeta">0 / 250 XP • ปลดล็อก 0/4 Badges</span>
+                </div>
+                <div class="progress-track" style="margin:0;"><div class="progress-fill" id="hubXpFill" style="width:0%;"></div></div>
+                <div class="genz-bento-grid">
+                    <a href="lms/index.html#quiz" class="bento-micro">
+                        <div class="bento-micro-head"><span>📝 ภารกิจสอบ LMS</span><span>CLO 1–4</span></div>
+                        <div class="bento-micro-val">Pre / Post-Test 15 ข้อ</div>
+                        <div class="bento-micro-sub">วัด Hake's Gain พร้อมเกณฑ์ผ่าน ≥ 80%</div>
+                    </a>
+                    <a href="textbook/index.html" class="bento-micro">
+                        <div class="bento-micro-head"><span>⚡ Flash-Check</span><span>+30 XP</span></div>
+                        <div class="bento-micro-val" id="bentoBookVal">ตำรา 9 บท &amp; ควิซ</div>
+                        <div class="bento-micro-sub">ท้าทายคำถามสั้นท้ายบท &amp; คู่มือพกพา</div>
+                    </a>
+                    <a href="chem_safety_game/index.html" class="bento-micro">
+                        <div class="bento-micro-head"><span>🛡️ Boss Challenge</span><span>+300 XP</span></div>
+                        <div class="bento-micro-val" id="bentoGameVal">ChemSafe Guard 4 ด่าน</div>
+                        <div class="bento-micro-sub">PPE Armor · GHS · คลังสาร · Code-Red</div>
+                    </a>
+                    <a href="labs_3d_ar/index.html" class="bento-micro">
+                        <div class="bento-micro-head"><span>🧊 3D/AR Suite</span><span>PBR + AI</span></div>
+                        <div class="bento-micro-val">3 สถานีปฏิบัติการ 3D</div>
+                        <div class="bento-micro-sub">BSC ชีวะ · Fume Hood · Laser LOTO</div>
+                    </a>
+                </div>
+                <div class="mastery-badges-row" id="hubBadgesRow"></div>
+            </div>
         </div>
-
-        <!-- Floating Edge Pills (When panels are collapsed) -->
-        <button class="floating-edge-pill left-pill" id="left-edge-pill" onclick="window.lab3DSimulator.toggleLeftPanel()">
-          ⚙️ แผงควบคุม ▶
-        </button>
-        <button class="floating-edge-pill right-pill" id="right-edge-pill" onclick="window.lab3DSimulator.toggleRightPanel()">
-          ◀ 📊 มาตรวัด
-        </button>
-      </div>
     </section>
 
-    <!-- Semantic Content Mount (Cards, Labs, Objectives) -->
-    <section id="week-content-mount">
-      <!-- Injected from data/weeks/week-XX.json -->
+    <!-- NEW 5-PILLAR INTERLAB 2027 ECOSYSTEM SUITE -->
+    <section class="eco-section" aria-label="ระบบหลัก InterLab 2027 ทั้ง 5 โมดูล">
+        <div class="tier-header-row">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="tier-badge core">🚀 INTERLAB 2027 UNIFIED PLATFORM • 5 CORE MODULES</span>
+                <h2 style="font-family:var(--font-heading); font-size:1.25rem; margin:0; color:var(--text-primary);">ระบบนิเวศการเรียนรู้ครบวงจรตาม มคอ.3 (ภาคเรียนที่ 2/2569)</h2>
+            </div>
+        </div>
+        <div class="eco-grid">
+            <article class="eco-card c-amber">
+                <div>
+                    <div class="eco-icon">📚</div>
+                    <h3 class="eco-title">ตำราและเอกสารคำสอน 9 บท</h3>
+                    <p class="eco-desc">ครบ 3 ระยะ มคอ.3 พร้อมแผนภาพ SVG ESPreL/GHS/NFPA/LOTO แบบฝึกหัดท้ายบท โหมดพิมพ์ A4 และคู่มือปฏิบัติการพกพา</p>
+                </div>
+                <div class="eco-actions">
+                    <a href="textbook/index.html" class="btn-tool btn-amber">เปิดตำรา</a>
+                    <a href="latex_textbook/InterLab2027_AssocProf_Textbook_B5.pdf" target="_blank" class="btn-tool primary">📥 PDF รศ. (B5)</a>
+                    <a href="textbook/lab-manual.html" class="btn-tool">คู่มือพกพา</a>
+                </div>
+            </article>
+
+            <article class="eco-card c-emerald">
+                <div>
+                    <div class="eco-icon">🧪</div>
+                    <h3 class="eco-title">2D Interactive Labs</h3>
+                    <p class="eco-desc">ห้องแล็บ 2 มิติ 60 FPS ครบ 3 ศาสตร์ กล้องจุลทรรศน์/BSL-2, MSDS/ไทเทรต/คัดแยกขยะ และไฟฟ้า LOTO/RCD/เลเซอร์</p>
+                </div>
+                <div class="eco-actions">
+                    <a href="labs_2d/index.html" class="btn-tool primary">ศูนย์ 2D Labs</a>
+                    <a href="labs_2d/bio_lab_2d.html" class="btn-tool">ชีวะ</a>
+                    <a href="labs_2d/chem_msds_2d.html" class="btn-tool">เคมี</a>
+                    <a href="labs_2d/physics_elec_2d.html" class="btn-tool">ไฟฟ้า</a>
+                </div>
+            </article>
+
+            <article class="eco-card c-purple">
+                <div>
+                    <div class="eco-icon">🧊</div>
+                    <h3 class="eco-title">3D/AR Virtual Lab Suite</h3>
+                    <p class="eco-desc">3 สถานี 3D PBR (BSC / Fume Hood / Laser LOTO) พร้อมโหมด AR สแกนหน้าหนังสือ และควบคุมด้วยมือ MediaPipe Hands</p>
+                </div>
+                <div class="eco-actions">
+                    <a href="labs_3d_ar/index.html" class="btn-tool btn-purple">เปิด 3D/AR Suite</a>
+                </div>
+            </article>
+
+            <article class="eco-card c-cyan">
+                <div>
+                    <div class="eco-icon">🎓</div>
+                    <h3 class="eco-title">ระบบเรียนรู้ออนไลน์ LMS &amp; AI Bot</h3>
+                    <p class="eco-desc">Login 20 นศ. + PIN 4 หลัก สอบ Pre/Post-Test ส่งงานประเมินผลด้วย AI อัตโนมัติ พร้อมผู้ช่วย <strong>Agent Bot</strong> ตอบคำถามทุกหน้า</p>
+                </div>
+                <div class="eco-actions">
+                    <a href="lms/index.html" class="btn-tool primary">เข้าสู่ระบบ LMS</a>
+                    <button type="button" class="btn-tool" onclick="window.InterLabAgentBot && window.InterLabAgentBot.open()">🤖 เปิด Agent Bot</button>
+                </div>
+            </article>
+
+            <article class="eco-card c-blue">
+                <div>
+                    <div class="eco-icon">⚙️</div>
+                    <h3 class="eco-title">Admin CMS &amp; AI งานวิจัย</h3>
+                    <p class="eco-desc">ระบบหลังบ้าน PHP/SQLite3 ตรวจใบงานด้วย AI อัตโนมัติ วิเคราะห์ t-test / Cohen's d และสร้างต้นฉบับรายงานวิจัย 5 บททันที</p>
+                </div>
+                <div class="eco-actions">
+                    <a href="admin/index.html" class="btn-tool btn-blue">เปิด Admin CMS</a>
+                    <a href="admin/index.html#tab-ai-research" class="btn-tool primary">📊 AI วิจัย &amp; ประเมินผล</a>
+                </div>
+            </article>
+        </div>
     </section>
 
-    <!-- Real-time Interactive Laboratory Tool Mount -->
-    <section id="lab-tools-mount-point">
-      <!-- Injected by lab-calculator.js -->
+    <!-- ASSOCIATE PROFESSOR (รศ.) B5 XELATEX TEXTBOOK DOWNLOAD SHOWCASE -->
+    <section class="eco-section" aria-label="เอกสารประกอบการสอนฉบับสมบูรณ์ ระดับรองศาสตราจารย์ (Academic B5 PDF)">
+        <div class="launchpad-card b5-showcase-card">
+            <a href="latex_textbook/figures/cover_front_1800x2700.png" target="_blank" title="คลิกเพื่อดูหน้าปกความละเอียดสูง 1800×2700 PNG" style="display:block; border-radius:10px; overflow:hidden; border:2px solid rgba(245,158,11,0.65); box-shadow:0 12px 28px rgba(0,0,0,0.5);">
+                <img src="latex_textbook/figures/cover_front_1800x2700.png" alt="หน้าปกเอกสารประกอบการสอน การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (4123932)" style="width:100%; height:auto; display:block;">
+            </a>
+            <div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:0.45rem;">
+                    <span class="tier-badge core" style="background:rgba(245,158,11,0.18); color:#fbbf24; border-color:rgba(245,158,11,0.5);">📘 XELATEX ACADEMIC B5 TEXTBOOK • ก.พ.อ. ระดับ "ดีมาก"</span>
+                    <span class="chip">10 บท + ภาคผนวก ก–ค • 151 หน้า B5</span>
+                    <span class="chip">45 งานวิจัย APA 7th (64% ปี 2020–2026)</span>
+                    <span class="chip">MakeIndex 286 คำค้น + ชัยพฤกษ์โมเดล</span>
+                </div>
+                <h2 style="font-family:var(--font-heading); font-size:1.25rem; margin:0 0 0.45rem; color:var(--text-primary);">เอกสารประกอบการสอน การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (รหัสวิชา 4123932)</h2>
+                <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin:0 0 0.9rem;">
+                    ตำราวิชาการฉบับเรียงพิมพ์ด้วย <strong>XeLaTeX มาตรฐาน Academic B5 (176 × 250 มม.)</strong> โดย <strong>ผศ.ดร.ชีวะ ทัศนา</strong> และ <strong>ผศ.ดร.วิญญู ภักดี</strong> ครบถ้วนทั้งสมการวิศวกรรมความปลอดภัย แผนภาพเวกเตอร์ TikZ ภาพประกอบ 2D/3D ตัวอย่างคำนวณ Worked Examples คู่มือ 10 ปฏิบัติการ ภาคผนวก ก–ค และเอกสารประกอบการประเมินผู้ทรงคุณวุฒิ 3 ท่าน
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <a href="latex_textbook/InterLab2027_AssocProf_Textbook_B5.pdf" target="_blank" class="btn-tool btn-amber">📥 ดาวน์โหลดตำรา PDF (B5 ฉบับสมบูรณ์)</a>
+                    <a href="latex_textbook/figures/cover_front_1800x2700.png" target="_blank" class="btn-tool primary">🖼️ ดาวน์โหลดหน้าปก 3D (1800×2700 PNG)</a>
+                    <a href="latex_textbook/PEER_REVIEW_EVALUATION_CRITERIA.md" target="_blank" class="btn-tool" style="border-color:rgba(16,185,129,0.5); color:#34d399;">📋 เกณฑ์ประเมินผู้ทรงคุณวุฒิ ก.พ.อ. (Peer Review)</a>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- Interactive Formative Diagnostic Quiz Mount -->
-    <section id="quiz-mount-point">
-      <!-- Injected by quiz-engine.js -->
+    <!-- ADAPTIVE HYBRID 2D+3D LAB STUDIO SHOWCASE (NEW) -->
+    <section class="eco-section" aria-label="Adaptive Hybrid 2D+3D Lab Studio">
+        <div class="launchpad-card" style="border-color:rgba(16,185,129,0.52); background:linear-gradient(135deg, rgba(8,25,38,0.96), rgba(11,17,34,0.98));">
+            <div class="launchpad-head">
+                <div>
+                    <span class="tier-badge core">◫ NEW • ADAPTIVE HYBRID 2D+3D LAB STUDIO (SPLIT / ZEN / FOCUS)</span>
+                    <h2 class="launchpad-title">ห้องปฏิบัติการไฮบริด 2D + 3D เชื่อมต่อแบบ Real-Time (4 โมดูลใหม่ตาม มคอ.3)</h2>
+                </div>
+                <a href="labs_hybrid/index.html" class="btn-tool primary">🚀 เปิด Hybrid Studio</a>
+            </div>
+            <p class="launchpad-desc">
+                รวมฉาก <strong>3D PBR</strong> (ซ้าย 60%) และแผงวิเคราะห์ <strong>2D HiDPI / กราฟ / Triage</strong> (ขวา 40%) บนหน้าเดียวกัน ซิงค์สถานะทันทีบน Desktop และสลับแท็บอัตโนมัติบนมือถือ พร้อมระบบ <strong>🛡️ Safety Shield / 🔥 Combo / ⚡ XP</strong> และบันทึกคะแนนเข้า LMS อัตโนมัติ
+            </p>
+            <div class="genz-bento-grid">
+                <a href="labs_hybrid/lab_labkit_builder.html" class="bento-micro">
+                    <div class="bento-micro-head"><span>🧰 สัปดาห์ 5–7 / 14</span><span>CLO3, CLO4</span></div>
+                    <div class="bento-micro-val">School Lab Kit Builder (ป.4–ม.3)</div>
+                    <div class="bento-micro-sub">ชัยพฤกษ์: PC 5P 1C + 5B • 5×5 Risk Matrix</div>
+                </a>
+                <a href="labs_hybrid/lab_fume_dilution.html" class="bento-micro">
+                    <div class="bento-micro-head"><span>💨 สัปดาห์ 8–10</span><span>CLO2, CLO4</span></div>
+                    <div class="bento-micro-val">Fume Hood ACH &amp; Acid Dilution</div>
+                    <div class="bento-micro-sub">ชัยพฤกษ์: KDA Model • C₁V₁=C₂V₂ &amp; AAA</div>
+                </a>
+                <a href="labs_hybrid/lab_spill_firstaid.html" class="bento-micro">
+                    <div class="bento-micro-head"><span>🚨 สัปดาห์ 11–12</span><span>CLO2, CLO4</span></div>
+                    <div class="bento-micro-val">Code-Red Spill, First-Aid &amp; UN</div>
+                    <div class="bento-micro-sub">ชัยพฤกษ์: PPP+P + KDA • 25s Boss Raid</div>
+                </a>
+                <a href="labs_hybrid/lab_iso17025_calib.html" class="bento-micro">
+                    <div class="bento-micro-head"><span>📏 สัปดาห์ 3–4 / 13–14</span><span>CLO1, 3, 4</span></div>
+                    <div class="bento-micro-val">ISO/IEC 17025 Calib &amp; Gas</div>
+                    <div class="bento-micro-sub">ชัยพฤกษ์: KDA + IK • R² &amp; Zero-Check</div>
+                </a>
+            </div>
+        </div>
     </section>
 
-  </main>
+    <!-- FEATURED LAUNCHPAD: UPGRADED 3D SIMULATOR + NEW CHEM SAFETY GAME -->
+    <section class="launchpad-section">
+        <article class="launchpad-card">
+            <div>
+                <div class="launchpad-head">
+                    <div>
+                        <span class="tier-badge lecture">🧊 UPGRADED v2.0 • PHOTOREALISTIC PBR STUDIO</span>
+                        <h2 class="launchpad-title">ห้องปฏิบัติการเสมือนจริง 3D Virtual Lab Simulator</h2>
+                    </div>
+                    <div class="launchpad-icon">🔬</div>
+                </div>
+                <p class="launchpad-desc">
+                    อัปเกรดความสมจริงด้วยระบบแสงสะท้อน <strong>RoomEnvironment IBL</strong>, พื้นอีพ็อกซีและโต๊ะเรซิน PBR, เครื่องแก้ว Borosilicate โปร่งแสงพร้อมสารละลายและฟองอากาศ, เตาบุนเสนเปลวไฟพลาสมา, เครื่องชั่งวิเคราะห์ดิจิทัล, ตู้ดูดควันพร้อมกระแสลม, สวิตช์สลับบรรยากาศแสง 3 โหมด (Cleanroom / Night / Code-Red) และรองรับ <strong>AR หนังสือ + AI Hand Tracking</strong>
+                </p>
+            </div>
+            <div class="launchpad-chips">
+                <span class="chip">RoomEnvironment IBL</span>
+                <span class="chip">PBR Textures &amp; Glassware</span>
+                <span class="chip">10 ปฏิบัติการ ESPreL</span>
+                <span class="chip">WASD + AR + AI Hands</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="01_web_platform_4123932/simulator_3d/index.html" class="btn-tool primary">🚀 เปิดห้องแล็บ 3D สมจริง</a>
+                <a href="01_web_platform_4123932/simulator_3d/boardgame_manual.html" target="_blank" class="btn-tool">🎲 คู่มือบอร์ดเกม 10 Lab</a>
+                <a href="01_web_platform_4123932/simulator_3d/teacher.html" class="btn-tool">🗂️ หน้าครูผู้สอน</a>
+            </div>
+        </article>
 
-  <!-- ==========================================
-       Footer
-       ========================================== -->
-  <footer class="app-footer">
-    <div class="container footer-content">
-      <p><strong>รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (International Science Laboratory Management)</strong></p>
-      <p>หลักสูตรครุศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ทั่วไป (4 ปี) • คณะครุศาสตร์ มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
-      <p style="font-size: 0.8rem; color: var(--text-light);">
-        สอดคล้องตามกรอบมาตรฐานคุณวุฒิระดับอุดมศึกษา (TQF/OBE) และเกณฑ์ความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย (ESPreL)
-      </p>
+        <article class="launchpad-card emerald">
+            <div>
+                <div class="launchpad-head">
+                    <div>
+                        <span class="tier-badge core">🛡️ NEW INTERACTIVE GAME • ESPreL &amp; GHS</span>
+                        <h2 class="launchpad-title">ChemSafe Guard 2027 เกมความปลอดภัยทางห้องปฏิบัติการเคมี</h2>
+                    </div>
+                    <div class="launchpad-icon">⚗️</div>
+                </div>
+                <p class="launchpad-desc">
+                    เกมจำลองสถานการณ์ความปลอดภัยเคมี 4 ด่านเข้มข้น สวมเกราะ <strong>PPE Armor</strong> ให้ตรงกับสารเคมี ถอดรหัสฉลาก <strong>GHS &amp; เพชรไฟ NFPA 704</strong> จัดเก็บสารเคมีแยกโซนห้ามอยู่ร่วมกัน (ป้องกัน HCN / ระเบิด) และระงับเหตุฉุกเฉิน <strong>Code-Red</strong> พร้อมฉากหลัง 3D WebGL เสียงสังเคราะห์ Web Audio และใบรับรองผลคะแนน
+                </p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 4px;">
+                <a href="chem_safety_game/index.html#stage1" title="ด่าน 1 PPE Armor"><img src="chem_safety_game/assets/stage1_ppe_lab.jpg" alt="ด่าน 1 PPE" style="width:100%;height:58px;object-fit:cover;border-radius:8px;border:1px solid rgba(16,185,129,0.4);display:block;"></a>
+                <a href="chem_safety_game/index.html#stage2" title="ด่าน 2 GHS & NFPA"><img src="chem_safety_game/assets/stage2_ghs_bottles.jpg" alt="ด่าน 2 GHS" style="width:100%;height:58px;object-fit:cover;border-radius:8px;border:1px solid rgba(16,185,129,0.4);display:block;"></a>
+                <a href="chem_safety_game/index.html#stage3" title="ด่าน 3 คลังสารห้ามปน"><img src="chem_safety_game/assets/stage3_chemical_vault.jpg" alt="ด่าน 3 คลังสารเคมี" style="width:100%;height:58px;object-fit:cover;border-radius:8px;border:1px solid rgba(16,185,129,0.4);display:block;"></a>
+                <a href="chem_safety_game/index.html#stage4" title="ด่าน 4 Code-Red"><img src="chem_safety_game/assets/stage4_emergency_lab.jpg" alt="ด่าน 4 ฉุกเฉิน" style="width:100%;height:58px;object-fit:cover;border-radius:8px;border:1px solid rgba(244,63,94,0.45);display:block;"></a>
+            </div>
+            <div class="launchpad-chips">
+                <span class="chip">ด่าน 1 PPE Armor</span>
+                <span class="chip">ด่าน 2 GHS &amp; NFPA 704</span>
+                <span class="chip">ด่าน 3 คลังสารห้ามปน</span>
+                <span class="chip">ด่าน 4 Code-Red</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="chem_safety_game/index.html" class="btn-tool" style="background:linear-gradient(135deg,#10b981,#059669); color:#03150e; font-weight:700; border:none;">🎮 เข้าสู่เกม ChemSafe Guard 2027</a>
+                <a href="chem_safety_game/index.html#stage2" class="btn-tool">☣️ ฝึกถอดรหัส GHS</a>
+                <a href="chem_safety_game/index.html#stage4" class="btn-tool">🚨 ฝึกเหตุฉุกเฉิน</a>
+            </div>
+        </article>
+    </section>
+
+    <!-- TIER 1: 10 CORE GRADED LABS -->
+    <section class="core-labs-section" id="requiredLabsSection">
+        <div class="tier-header-row">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="tier-badge core">🎯 ระดับที่ 1 • ปฏิบัติการหลักตาม มคอ.3 (LAB GUARDIAN 3D)</span>
+                <h2 style="font-family:var(--font-heading); font-size:1.3rem; margin:0; color:var(--text-primary);">10 ปฏิบัติการเสมือนจริงมาตรฐานความปลอดภัยสากล</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="01_web_platform_4123932/simulator_3d/index.html" class="btn-tool primary">🧊 เปิด 3D Simulator เต็มระบบ</a>
+                <a href="01_web_platform_4123932/simulator_3d/teacher.html" class="btn-tool">📊 แดชบอร์ดคะแนน CLO</a>
+            </div>
+        </div>
+        <p class="tier-desc">
+            คลิกเลือกปฏิบัติการแต่ละชุดเพื่อกระโดดตรงไปยังโมดูลใน 3D Virtual Lab Simulator พร้อมบันทึกคะแนนเข้าสู่ระบบและฝึกซ้อมควบคู่กับเกมความปลอดภัยเคมี
+        </p>
+        <div class="core-labs-grid" id="requiredLabsGrid">
+            <div style="color:var(--text-muted); padding:1rem;">กำลังโหลดรายการ 10 ปฏิบัติการ...</div>
+        </div>
+    </section>
+
+    <!-- TIER 2: 15-WEEK LECTURE & WEEKLY PLAN TABLE -->
+    <section class="wk-plan" id="weeklyPlan">
+        <div class="wk-header">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="tier-badge lecture">📖 ระดับที่ 2 • แผนการสอน 15 สัปดาห์ตาม มคอ.3</span>
+                <h2 style="font-family:var(--font-heading); font-size:1.3rem; margin:0;">🗓️ สารบัญบทเรียนรายสัปดาห์ (4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล)</h2>
+            </div>
+            <button class="btn-tool" id="toggleWeeklyBtn" onclick="toggleWeeklyPlan()">ซ่อน/แสดงตาราง</button>
+        </div>
+        <p class="tier-desc" style="margin-top:0.35rem;">
+            โครงสร้าง 3 ระยะตาม มคอ.3 (ภาค 2/2569) <strong>สัปดาห์ 1–7 ชีวภาพ</strong> (ผศ.ดร.วิญญู ภักดี) • <strong>สัปดาห์ 8–12 เคมี/MSDS</strong> (ผศ.ดร.ชีวะ ทัศนา) • <strong>สัปดาห์ 13–15 ไฟฟ้า/ฟิสิกส์/กฎหมาย</strong> (ผศ.ดร.ชีวะ ทัศนา) • เกณฑ์ผ่าน ≥ 80%
+        </p>
+        <div class="wk-scroll" id="weeklyScroll">
+            <table class="wk-table">
+                <thead>
+                    <tr>
+                        <th>สัปดาห์</th>
+                        <th>หัวข้อตาม มคอ.3</th>
+                        <th>กิจกรรมการเรียนการสอน</th>
+                        <th>บทเรียน HTML &amp; สื่อประกอบ</th>
+                        <th>สถานะ</th>
+                    </tr>
+                </thead>
+                <tbody id="weeklyTableBody">
+                    <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">กำลังโหลดแผนการสอน 15 สัปดาห์...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TIER 3: FILTERABLE RESOURCE & ARCHIVE HUB -->
+    <div style="max-width:1400px; margin: 1.75rem auto 0.5rem; padding: 0 1.5rem;">
+        <div class="tier-header-row">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="tier-badge optional">✨ ระดับที่ 3 • คลังทรัพยากร มคอ. ข้อสอบ และสื่อการสอนทั้งหมด</span>
+                <h2 style="font-family:var(--font-heading); font-size:1.25rem; margin:0; color:var(--text-primary);">คลังเอกสารหลักสูตร 4123932 ห้องแล็บจำลอง และสื่อประกอบการสอน</h2>
+            </div>
+        </div>
+        <p class="tier-desc">รวบรวมจากทุกแหล่งในเครื่องมาไว้ในศูนย์กลางเดียว ค้นหาได้ทันทีด้วยตัวกรองหรือกดปุ่ม ⌘K</p>
     </div>
-  </footer>
 
-  <!-- Core Modular Scripts -->
-  <script src="assets/js/audio-synth.js"></script>
-  <script src="assets/js/state.js"></script>
-  <script src="assets/js/quiz-engine.js"></script>
-  <script src="assets/js/lab-calculator.js"></script>
-  <script src="assets/js/lab-3d-simulator.js"></script>
-  <script src="assets/js/app.js"></script>
-  
-  <script>
-    // Initialize 3D Virtual Lab once DOM & Three.js are ready
-    window.addEventListener('load', () => {
-      if (window.lab3DSimulator) {
-        window.lab3DSimulator.init();
-      }
-    });
-  </script>
+    <div class="filter-bar">
+        <div class="filter-nav" id="filterNav">
+            <button class="tab-btn active" data-cat="all">🌟 ทั้งหมด</button>
+            <button class="tab-btn" data-cat="lab">🧪 3D Lab &amp; เกมเคมี</button>
+            <button class="tab-btn" data-cat="lesson">📖 สื่อการสอน &amp; PDF</button>
+            <button class="tab-btn" data-cat="tqf">📋 มคอ.3 / มคอ.5 &amp; หลักสูตร</button>
+            <button class="tab-btn" data-cat="exam">📝 ข้อสอบ &amp; รายชื่อ นศ.</button>
+            <button class="tab-btn" data-cat="media">🎨 ภาพและสื่อประกอบ</button>
+        </div>
+        <input type="search" id="quickFilterInput" class="quick-filter" placeholder="กรองการ์ดในหน้านี้..." autocomplete="off">
+    </div>
+
+    <main class="hub-container">
+        <div class="resource-grid" id="resourceGrid">
+            <div style="color:var(--text-muted); padding:2rem;">กำลังโหลดคลังทรัพยากรจาก data/catalog.json...</div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>InterLab 2027 Workspace (4123932 ภาคเรียนที่ 2/2569)</strong> • สาขาวิชาวิทยาศาสตร์ทั่วไป คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+        <p style="margin-top: 0.35rem; opacity: 0.8;">ผู้สอน ผศ.ดร.ชีวะ ทัศนา (ผู้ประสานงาน ห้อง 9219) และ ผศ.ดร.วิญญู ภักดี (ห้อง 9411) • อาคาร 9 ห้อง 9210 • เกณฑ์ผ่าน 80%</p>
+    </footer>
+
+    <script src="core/js/interlab-shell.js"></script>
+    <script>
+        InterLabShell.init();
+
+        let catalogData = null;
+        let activeCategory = 'all';
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function toggleWeeklyPlan() {
+            const el = document.getElementById('weeklyScroll');
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function getDoneWeeks() {
+            try { return new Set(JSON.parse(localStorage.getItem('interlab2027_done_weeks') || '[]')); }
+            catch { return new Set(); }
+        }
+
+        function toggleWeekDone(wk) {
+            InterLabShell.playClick(740);
+            const done = getDoneWeeks();
+            const key = String(wk);
+            if (done.has(key)) done.delete(key); else done.add(key);
+            localStorage.setItem('interlab2027_done_weeks', JSON.stringify([...done]));
+            updateProgressUI();
+            if (catalogData) renderWeeklyTable(catalogData.weeklyPlan || []);
+        }
+
+        function updateProgressUI() {
+            const totalWeeks = (catalogData && catalogData.weeklyPlan) ? catalogData.weeklyPlan.length : 15;
+            const done = getDoneWeeks().size;
+            const pct = Math.min(100, Math.round((done / totalWeeks) * 100));
+            document.getElementById('progressBarFill').style.width = pct + '%';
+            document.getElementById('progressPercentLabel').textContent = pct + '%';
+            document.getElementById('pillWeeks').textContent = `สัปดาห์ที่เรียนแล้ว ${done}/${totalWeeks} สัปดาห์`;
+
+            const sid = localStorage.getItem('interlab2027_student_id') || '';
+            const sname = localStorage.getItem('interlab2027_student_name') || '';
+            if (sid) {
+                document.getElementById('pillStudent').textContent = sname ? `ผู้เรียน ${sid} ${sname}` : `รหัส นศ. ${sid}`;
+                const sel = document.getElementById('studentSelectHub');
+                if (sel && sel.value !== sid) sel.value = sid;
+            }
+
+            try {
+                const best = JSON.parse(localStorage.getItem('interlab2027_chemsafe_best') || 'null');
+                if (best && typeof best.score === 'number') {
+                    document.getElementById('pillGame').textContent = `สถิติเกม ChemSafe Guard ${best.score} คะแนน (${best.rank || 'Pass'})`;
+                    const gv = document.getElementById('bentoGameVal');
+                    if (gv) gv.textContent = `Best: ${best.score} คะแนน`;
+                }
+            } catch (_) {}
+
+            if (typeof InterLabShell.getGamificationState === 'function') {
+                const g = InterLabShell.getGamificationState({ studentId: sid });
+                const lvEl = document.getElementById('hubLevelPill');
+                const stEl = document.getElementById('hubStreakPill');
+                const xmEl = document.getElementById('hubXpMeta');
+                const xfEl = document.getElementById('hubXpFill');
+                const bvEl = document.getElementById('bentoBookVal');
+                const brEl = document.getElementById('hubBadgesRow');
+                if (lvEl) lvEl.textContent = `⚡ Lv.${g.level} ${g.levelTitle}`;
+                if (stEl) stEl.textContent = `🔥 Streak ${g.streak} วัน`;
+                if (xmEl) xmEl.textContent = `${g.xp} / ${g.nextXp} XP • ปลดล็อก ${g.unlockedCount}/4 Badges`;
+                if (xfEl) xfEl.style.width = g.levelPct + '%';
+                if (bvEl && (g.bookQuizCorrect > 0 || g.bookFlashDone > 0)) {
+                    bvEl.textContent = `ควิซ ${g.bookQuizCorrect}/18 · Flash ${g.bookFlashDone}`;
+                }
+                if (brEl) {
+                    brEl.innerHTML = g.badges.map(b =>
+                        `<span class="mastery-badge ${b.unlocked ? 'unlocked' : ''}">${b.icon} ${escapeHtml(b.label)} ${b.unlocked ? '✓' : '🔒'}</span>`
+                    ).join('');
+                }
+            }
+        }
+
+        let studentRoster = [];
+        function onSelectStudentHub(sid) {
+            if (!sid) {
+                localStorage.removeItem('interlab2027_student_id');
+                localStorage.removeItem('interlab2027_student_name');
+                document.getElementById('pillStudent').textContent = 'ผู้เรียน โหมดผู้เยี่ยมชม';
+                return;
+            }
+            const found = studentRoster.find(s => s.student_id === sid);
+            localStorage.setItem('interlab2027_student_id', sid);
+            localStorage.setItem('interlab2027_student_name', found ? found.full_name : '');
+            InterLabShell.playClick(780);
+            updateProgressUI();
+        }
+
+        fetch('data/students.json')
+            .then(r => r.json())
+            .then(d => {
+                studentRoster = d.students || [];
+                const sel = document.getElementById('studentSelectHub');
+                if (sel) {
+                    studentRoster.forEach(s => {
+                        const opt = document.createElement('option');
+                        opt.value = s.student_id;
+                        opt.textContent = `${s.no <= 20 ? String(s.no).padStart(2,'0') + '. ' : ''}${s.student_id} ${s.full_name}`;
+                        sel.appendChild(opt);
+                    });
+                    const savedId = localStorage.getItem('interlab2027_student_id') || '';
+                    if (savedId) sel.value = savedId;
+                }
+                updateProgressUI();
+            })
+            .catch(() => {});
+
+        function renderCoreLabs(labs) {
+            const grid = document.getElementById('requiredLabsGrid');
+            grid.innerHTML = labs.map(lab => `
+                <div class="core-lab-card">
+                    <div>
+                        <div class="core-lab-head">
+                            <span class="core-lab-num">${escapeHtml(lab.num)} · ${escapeHtml(lab.clo)}</span>
+                            <span class="core-lab-week">${escapeHtml(lab.week)}</span>
+                        </div>
+                        <h3 class="core-lab-title" style="margin-top:6px;">${escapeHtml(lab.title)}</h3>
+                    </div>
+                    <div class="core-lab-actions">
+                        <a href="${encodeURI(lab.simUrl)}" class="act-sim">🧊 เข้าแล็บ 3D</a>
+                        <a href="${encodeURI(lab.gameUrl)}" class="act-game">🛡️ ฝึกภารกิจ</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderWeeklyTable(weeks) {
+            const tbody = document.getElementById('weeklyTableBody');
+            const doneSet = getDoneWeeks();
+            tbody.innerHTML = weeks.map(w => {
+                const isDone = doneSet.has(String(w.week));
+                const extras = (w.extraLinks || []).map(l =>
+                    `<a class="wk-link" href="${encodeURI(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`
+                ).join('');
+                return `
+                    <tr>
+                        <td class="wk-no">สัปดาห์ ${w.week}${w.phase ? `<div style="font-size:0.72rem; color:var(--text-muted); font-family:var(--font-ui); font-weight:500; margin-top:2px;">${escapeHtml(w.phase)}</div>` : ''}</td>
+                        <td><strong>${escapeHtml(w.topic)}</strong></td>
+                        <td style="color:var(--text-secondary);">${escapeHtml(w.activity)}</td>
+                        <td>
+                            <a class="wk-link" href="${encodeURI(w.lessonUrl)}" target="_blank" rel="noopener" style="border-color:rgba(16,185,129,0.5); color:#34d399;">📄 บทเรียนสัปดาห์ ${w.week}</a>
+                            ${extras}
+                        </td>
+                        <td style="white-space:nowrap;">
+                            <button class="wk-done-btn ${isDone ? 'done' : ''}" onclick="toggleWeekDone(${w.week})">
+                                ${isDone ? '✅ เรียนแล้ว' : '⬜ ทำเครื่องหมาย'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderResources() {
+            const grid = document.getElementById('resourceGrid');
+            if (!catalogData) return;
+            const q = (document.getElementById('quickFilterInput').value || '').trim().toLowerCase();
+            const items = (catalogData.resources || []).filter(item => {
+                if (activeCategory !== 'all' && item.cat !== activeCategory) return false;
+                if (!q) return true;
+                return `${item.title} ${item.desc} ${item.tag} ${item.meta}`.toLowerCase().includes(q);
+            });
+
+            if (!items.length) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2.5rem; color:var(--text-muted);">ไม่พบทรัพยากรที่ตรงกับเงื่อนไขการค้นหา</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => `
+                <article class="res-card accent-${escapeHtml(item.accent || 'cyan')} ${item.featured ? 'featured' : ''}">
+                    <div>
+                        <span class="res-tag ${escapeHtml(item.tagClass || 'tag-lab')}">${escapeHtml(item.tag)}</span>
+                        <h3 class="res-title">${escapeHtml(item.title)}</h3>
+                        <p class="res-desc">${escapeHtml(item.desc)}</p>
+                    </div>
+                    <div class="res-footer">
+                        <span class="res-meta">${escapeHtml(item.meta)}</span>
+                        <div class="res-actions">
+                            ${(item.actions || []).map(a => `
+                                <a href="${encodeURI(a.url)}" class="btn-tool ${escapeHtml(a.class || '')}" ${a.url.endsWith('.pdf') || a.url.endsWith('.png') || a.url.endsWith('.html') ? '' : ''}>${escapeHtml(a.label)}</a>
+                            `).join('')}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function buildPalette(data) {
+            const items = [
+                { icon: '📚', title: 'ตำราและเอกสารคำสอน 4123932 (9 บท)', subtitle: 'ครบ 3 ระยะ มคอ.3 พร้อมพิมพ์ A4', category: 'Textbook', badge: 'BOOK', url: 'textbook/index.html' },
+                { icon: '📒', title: 'คู่มือปฏิบัติการพกพา (Pocket Lab Manual)', subtitle: 'สำหรับ ป.4–ม.3 และ Science Lab Kit', category: 'Textbook', badge: 'MANUAL', url: 'textbook/lab-manual.html' },
+                { icon: '🧪', title: 'ศูนย์ปฏิบัติการ 2D Interactive Labs', subtitle: 'ชีวภาพ BSL-2 · เคมี MSDS · ไฟฟ้า LOTO', category: '2D Lab', badge: '2D LAB', url: 'labs_2d/index.html' },
+                { icon: '🧊', title: '3D & AR Virtual Lab Suite', subtitle: '3 สถานี PBR + WebAR + MediaPipe Hands', category: '3D/AR', badge: '3D/AR', url: 'labs_3d_ar/index.html' },
+                { icon: '◫', title: 'Adaptive Hybrid 2D+3D Lab Studio', subtitle: 'รวม 2D + 3D Real-Time 4 โมดูลใหม่ มคอ.3', category: 'Hybrid 2D+3D', badge: 'NEW HYBRID', url: 'labs_hybrid/index.html' },
+                { icon: '🧰', title: 'Hybrid: School Lab Kit Builder (ป.4–ม.3)', subtitle: 'สัปดาห์ 5–7 / 14 · PC 5P 1C + 5B · CLO3, CLO4', category: 'Hybrid 2D+3D', badge: 'HYBRID', url: 'labs_hybrid/lab_labkit_builder.html' },
+                { icon: '💨', title: 'Hybrid: Fume Hood ACH & Acid Dilution', subtitle: 'สัปดาห์ 8–10 · KDA · C1V1=C2V2 · CLO2, CLO4', category: 'Hybrid 2D+3D', badge: 'HYBRID', url: 'labs_hybrid/lab_fume_dilution.html' },
+                { icon: '🚨', title: 'Hybrid: Code-Red Spill, First-Aid & UN', subtitle: 'สัปดาห์ 11–12 · PPP+P + KDA · CLO2, CLO4', category: 'Hybrid 2D+3D', badge: 'HYBRID', url: 'labs_hybrid/lab_spill_firstaid.html' },
+                { icon: '📏', title: 'Hybrid: ISO/IEC 17025 Calib & Gas Cylinder', subtitle: 'สัปดาห์ 3–4 / 13–14 · KDA + IK · CLO1, 3, 4', category: 'Hybrid 2D+3D', badge: 'HYBRID', url: 'labs_hybrid/lab_iso17025_calib.html' },
+                { icon: '🎓', title: 'ระบบเรียนรู้ออนไลน์ LMS 4123932', subtitle: 'Login PIN · Pre/Post-Test 15 ข้อ · ส่งงาน · CLO Transcript', category: 'LMS', badge: 'LMS', url: 'lms/index.html' },
+                { icon: '⚙️', title: 'Admin & Instructor CMS', subtitle: 'ตรวจใบงาน คลังอุปกรณ์ และรายงาน มคอ.5 อัตโนมัติ', category: 'Admin', badge: 'ADMIN', url: 'admin/index.html' }
+            ];
+            (data.coreLabs || []).forEach(l => items.push({
+                icon: '🧊', title: `${l.num} ${l.title}`, subtitle: `${l.week} · ${l.clo}`, category: '3D Lab', badge: l.num, url: l.simUrl
+            }));
+            items.push({
+                icon: '🛡️', title: 'ChemSafe Guard 2027 เกมความปลอดภัยทางห้องปฏิบัติการเคมี', subtitle: '4 ด่าน PPE / GHS / คลังสารเคมี / Code-Red', category: 'Game', badge: 'NEW GAME', url: 'chem_safety_game/index.html'
+            });
+            (data.weeklyPlan || []).forEach(w => items.push({
+                icon: '📖', title: `สัปดาห์ ${w.week} ${w.topic}`, subtitle: w.activity, category: 'บทเรียน', badge: `W${w.week}`, url: w.lessonUrl, external: true
+            }));
+            (data.resources || []).forEach(r => items.push({
+                icon: '📁', title: r.title, subtitle: r.meta, category: r.cat, badge: r.tag, url: (r.actions && r.actions[0]) ? r.actions[0].url : '#'
+            }));
+            InterLabShell.registerPaletteItems(items);
+        }
+
+        document.querySelectorAll('#filterNav .tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                InterLabShell.playClick(640);
+                document.querySelectorAll('#filterNav .tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.cat;
+                renderResources();
+            });
+        });
+
+        document.getElementById('quickFilterInput').addEventListener('input', renderResources);
+
+        fetch('data/catalog.json')
+            .then(r => r.json())
+            .then(data => {
+                catalogData = data;
+                renderCoreLabs(data.coreLabs || []);
+                renderWeeklyTable(data.weeklyPlan || []);
+                renderResources();
+                buildPalette(data);
+                updateProgressUI();
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('resourceGrid').innerHTML = `<div style="color:#fb7185; padding:1.5rem;">ไม่สามารถโหลด data/catalog.json ได้ กรุณาเปิดผ่าน XAMPP (http://localhost/inter_lab2027/)</div>`;
+            });
+    </script>
 </body>
 </html>

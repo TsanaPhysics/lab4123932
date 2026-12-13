@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เอกสารอ่านเพิ่มเติม: ห้องปฏิบัติการชีวภาพ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fff7ed;
+            /* orange-50 */
+            color: #1f2937;
+        }
+    </style>
+</head>
+
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-10 max-w-4xl pt-12">
+        <!-- Navigation / Back Button -->
+        <a href="../courses/lab_management/index.php"
+            class="inline-flex items-center text-orange-600 hover:text-orange-800 mb-6 font-medium transition-colors">
+            <i class="fas fa-arrow-left mr-2"></i> กลับหน้าหลักรายวิชา การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล
+        </a>
+
+        <!-- Header Section -->
+        <div class="bg-white rounded-2xl shadow-lg border border-orange-100 overflow-hidden mb-8">
+            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200&q=80" alt="Biology Lab"
+                class="w-full h-64 object-cover">
+            <div class="p-8">
+                <span
+                    class="inline-block px-3 py-1 bg-orange-100 text-orange-800 text-sm font-bold rounded-full mb-3 border border-orange-200">สัปดาห์ที่
+                    1-5</span>
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">การจัดการห้องปฏิบัติการชีวภาพ (Biological
+                    Laboratory Management)</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    เรียนรู้หลักการจัดการอุปกรณ์ การบริหารพื้นที่
+                    และการดูแลความปลอดภัยเบื้องต้นในห้องปฏิบัติการทางชีววิทยาสาหรับโรงเรียนมัธยมศึกษา
+                </p>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="bg-white rounded-2xl shadow-md border border-orange-50 p-8 space-y-8">
+
+            <section>
+                <h2 class="text-2xl font-bold text-orange-700 mb-4 flex items-center border-b border-orange-100 pb-2">
+                    <i class="fas fa-microscope mr-3"></i> 1. มาตรฐานห้องปฏิบัติการทางชีววิทยา
+                </h2>
+                <div class="text-gray-700 leading-relaxed text-md space-y-4 font-light">
+                    <p>ห้องปฏิบัติการทางชีววิทยามีความแตกต่างจากเคมีและฟิสิกส์ตรงที่ต้องเกี่ยวข้องกับ "สิ่งมีชีวิต"
+                        ดังนั้นมาตรฐานการจัดการจึงมุ่งเน้นไปที่การควบคุมการปนเปื้อนทางชีวภาพ (Biohazard) เป็นหลัก:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div
+                            class="bg-white border border-gray-200 shadow-sm rounded-xl p-5 hover:shadow-md transition-shadow">
+                            <h3 class="text-lg font-bold text-orange-900 mb-2">เขตปลอดเชื้อ (Aseptic Zone)</h3>
+                            <p class="text-sm">การจัดเตรียมพื้นที่สำหรับการเพาะเลี้ยงเนื้อเยื่อหรือจุลินทรีย์
+                                ต้องแยกออกจากพื้นที่ทำกิจกรรมทั่วไปอย่างชัดเจน เพื่อป้องกันการปนเปื้อนข้ามพื้นที่</p>
+                        </div>
+                        <div
+                            class="bg-white border border-gray-200 shadow-sm rounded-xl p-5 hover:shadow-md transition-shadow">
+                            <h3 class="text-lg font-bold text-orange-900 mb-2">ระบบระบายอากาศ</h3>
+                            <p class="text-sm">ต้องมีตู้อบความดัน (Autoclave) และตู้เขี่ยเชื้อ (Laminar Flow Hood)
+                                ที่ได้รับการบำรุงรักษาอย่างสม่ำเสมอ เพื่อให้บุคลากรครูและนักเรียนปลอดภัย</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-orange-700 mb-4 flex items-center border-b border-orange-100 pb-2">
+                    <i class="fas fa-boxes mr-3"></i> 2. การจัดเก็บและการเบิกจ่ายอุปกรณ์
+                </h2>
+                <div class="text-gray-700 leading-relaxed text-md space-y-4 font-light flex flex-col md:flex-row gap-6">
+                    <div class="flex-grow">
+                        <p>อุปกรณ์ทางชีววิทยามักมีความละเอียดอ่อนและแตกหักง่าย เช่น กล้องจุลทรรศน์ สไลด์ถาวร
+                            หรือตัวอย่างดองต่างๆ ดังนั้นการจัดระบบคลัง (Inventory System) จึงมีความสำคัญมาก:</p>
+                        <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-600 mt-4">
+                            <ul class="list-disc list-inside space-y-2 text-sm text-orange-800">
+                                <li><strong>ระบบ FIFO (First-In, First-Out):</strong>
+                                    สำหรับสารเคมีหรืออาหารเลี้ยงเชื้อที่มีวันหมดอายุ ต้องนำของที่มาก่อนไปใช้ก่อน</li>
+                                <li><strong>การบำรุงรักษากล้องจุลทรรศน์:</strong> ตู้เก็บรักษาต้องมีการควบคุมความชื้น
+                                    (Desiccator) เพื่อป้องกันเชื้อราขึ้นที่เลนส์</li>
+                                <li><strong>ระบบการยืม-คืน:</strong> ต้องมีสมุดจดบันทึก
+                                    หรือโปรแกรมบันทึกการใช้งานเพื่อตรวจสอบสภาพเครื่องมือทุกครั้ง</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1582719471324-811cabc38f29?w=500&q=80"
+                        alt="Lab Equipment" class="w-full md:w-1/3 rounded-xl shadow-md object-cover">
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-orange-700 mb-4 flex items-center border-b border-orange-100 pb-2">
+                    <i class="fas fa-exclamation-triangle mr-3"></i> 3. ระดับความปลอดภัยทางชีวภาพ (Biosafety Levels -
+                    BSL)
+                </h2>
+                <div class="text-gray-700 leading-relaxed text-md space-y-4 font-light">
+                    <p>ระดับความปลอดภันทางชีวภาพ (BSL) แบ่งเป็น 4 ระดับ โดยในโรงเรียนมัธยมศึกษาหรือมหาวิทยาลัยเบื้องต้น
+                        จะเกี่ยวข้องกับ <strong>BSL-1</strong> และ <strong>BSL-2</strong> เป็นหลัก:</p>
+                    <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-600">
+                        <ul class="list-disc list-inside space-y-3">
+                            <li><strong class="text-orange-900">BSL-1:</strong>
+                                จุลินทรีย์ที่ไม่ก่อให้เกิดโรคในผู้ใหญ่ที่มีสุขภาพแข็งแรง เช่น <em>E. coli</em>
+                                บางสายพันธุ์ (ข้อปฏิบัติ: สวมเสื้อกาวน์ ล้างมือ ห้ามรับประทานอาหาร)</li>
+                            <li><strong class="text-orange-900">BSL-2:</strong> จุลินทรีย์ที่ก่อโรคระดับปานกลาง
+                                มีทางรักษาได้ เช่น <em>Staphylococcus aureus</em> (ข้อปฏิบัติเพิ่ม: สวมถุงมือ
+                                ใช้ตู้แผงกรองชีวภาพ จำกัดการเข้าออก)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 หลักสูตรครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ - เอกสารประกอบการสอนรายวิชา
+                การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

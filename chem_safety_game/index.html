@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemSafe Guard 2027 | เกมความปลอดภัยทางห้องปฏิบัติการเคมี (4123932)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <style>
+    body { overflow-x: hidden; position: relative; }
+    #bgCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.45;
+    }
+    .game-wrap {
+      position: relative; z-index: 2;
+      max-width: 1180px; margin: 1.25rem auto 4rem; padding: 0 1.25rem;
+    }
+    /* HUD Telemetry Bar */
+    .hud-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem; margin-bottom: 1.25rem;
+    }
+    .hud-stat {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 0.85rem 1rem;
+      backdrop-filter: blur(18px);
+    }
+    .hud-stat-label { font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .hud-stat-val { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--accent-cyan); margin-top: 2px; }
+    .hp-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 6px; }
+    .hp-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.3s ease, background 0.3s ease; }
+
+    /* Stage Stepper */
+    .stage-nav {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem; margin-bottom: 1.25rem;
+    }
+    @media (max-width: 780px) { .stage-nav { grid-template-columns: repeat(2, 1fr); } }
+    .stage-tab {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 0.55rem 0.7rem; cursor: pointer;
+      color: var(--text-secondary); font-family: var(--font-ui); text-align: left;
+      transition: all 0.2s; display: flex; align-items: center; gap: 0.65rem;
+    }
+    .stage-tab-thumb {
+      width: 52px; height: 38px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(56,189,248,0.35); flex-shrink: 0;
+    }
+    .stage-tab-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .stage-tab strong { font-family: var(--font-heading); font-size: 0.88rem; color: var(--text-primary); }
+    .stage-tab span { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage-tab.active { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); }
+    .stage-tab.cleared { border-color: #10b981; }
+    .stage-tab.cleared strong::after { content: " ✅"; }
+
+    /* Photorealistic Stage Scene Banner */
+    .stage-scene-banner {
+      position: relative; width: 100%; height: 215px; border-radius: var(--radius-md);
+      overflow: hidden; margin-bottom: 1.2rem; border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+    .stage-scene-banner img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s ease;
+    }
+    .stage-scene-banner:hover img { transform: scale(1.03); }
+    .stage-scene-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(2,6,23,0.08) 0%, rgba(2,6,23,0.78) 100%);
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 0.85rem 1.1rem; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .stage-scene-caption {
+      font-size: 0.84rem; color: #e2e8f0; font-weight: 500;
+      background: rgba(2, 6, 23, 0.68); backdrop-filter: blur(8px);
+      padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.35);
+    }
+    @media (max-width: 640px) { .stage-scene-banner { height: 155px; } }
+
+    /* Main Stage Card */
+    .stage-card {
+      background: var(--bg-card); border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      backdrop-filter: blur(22px); box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .stage-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;
+    }
+    .stage-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 700; font-family: var(--font-heading);
+      background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+    }
+    .stage-title { font-family: var(--font-heading); font-size: 1.55rem; margin: 0.35rem 0 0.25rem; color: var(--text-primary); }
+    .stage-sub { font-size: 0.94rem; color: var(--text-secondary); }
+
+    /* Mission Prompt Box */
+    .mission-box {
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.32);
+      border-left: 4px solid var(--accent-cyan); border-radius: var(--radius-md);
+      padding: 1rem 1.2rem; margin-bottom: 1.25rem;
+    }
+    .mission-box.danger {
+      background: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.45);
+      border-left-color: #f43f5e;
+    }
+
+    /* Stage 1: PPE Grid */
+    .ppe-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.85rem; margin: 1rem 0 1.25rem;
+    }
+    .ppe-item {
+      background: rgba(255,255,255,0.04); border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1rem 0.85rem; text-align: center;
+      cursor: pointer; transition: all 0.18s; user-select: none;
+    }
+    .ppe-item:hover { border-color: var(--accent-cyan); transform: translateY(-2px); }
+    .ppe-item.selected {
+      background: rgba(16, 185, 129, 0.16); border-color: #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+    }
+    .ppe-emoji { font-size: 2.2rem; display: block; margin-bottom: 0.4rem; }
+    .ppe-name { font-weight: 600; font-size: 0.92rem; color: var(--text-primary); }
+    .ppe-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Stage 2: GHS & NFPA */
+    .visual-stage {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 195px; margin-bottom: 1.25rem; padding: 1rem;
+      background: rgba(2, 6, 23, 0.55); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .options-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 680px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 0.95rem 1.1rem; text-align: left;
+      color: var(--text-primary); font-family: var(--font-ui); font-size: 0.95rem;
+      cursor: pointer; transition: all 0.18s; font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent-cyan); background: rgba(56,189,248,0.12); transform: translateY(-2px); }
+    .opt-btn.correct { background: rgba(16,185,129,0.22); border-color: #10b981; color: #a7f3d0; }
+    .opt-btn.wrong { background: rgba(244,63,94,0.22); border-color: #f43f5e; color: #fecdd3; }
+    [data-theme="light"] .opt-btn.correct { color: #065f46; }
+    [data-theme="light"] .opt-btn.wrong { color: #9f1239; }
+
+    /* Stage 3: Chemical Vault */
+    .bottles-tray {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1.25rem;
+      padding: 1rem; background: rgba(2, 6, 23, 0.45); border-radius: var(--radius-md);
+      border: 1px dashed var(--border-subtle); min-height: 82px;
+    }
+    .bottle-chip {
+      background: rgba(30, 41, 59, 0.9); border: 2px solid rgba(148,163,184,0.35);
+      border-radius: 12px; padding: 0.6rem 0.95rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; color: #f8fafc;
+      font-weight: 600; font-size: 0.9rem; transition: all 0.18s;
+    }
+    .bottle-chip:hover { border-color: var(--accent-cyan); transform: translateY(-2px); }
+    .bottle-chip.selected { border-color: #facc15; background: rgba(250,204,21,0.18); box-shadow: 0 0 16px rgba(250,204,21,0.35); }
+    .cabinets-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem;
+    }
+    @media (max-width: 860px) { .cabinets-grid { grid-template-columns: repeat(2, 1fr); } }
+    .cabinet-box {
+      border-radius: var(--radius-md); padding: 1rem; min-height: 175px;
+      cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 8px;
+      border: 2px solid transparent;
+    }
+    .cabinet-box:hover { transform: translateY(-3px); }
+    .cab-flammable { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.55); }
+    .cab-acid { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.55); }
+    .cab-base { background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.55); }
+    .cab-oxidizer { background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.55); }
+    .cab-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.98rem; color: var(--text-primary); }
+    .cab-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .cab-items { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .stored-pill {
+      font-size: 0.76rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #a7f3d0;
+    }
+    [data-theme="light"] .stored-pill { color: #065f46; }
+
+    /* Stage 4: Timer Bar */
+    .timer-bar-wrap { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 1rem; }
+    .timer-bar-fill { height: 100%; background: linear-gradient(90deg, #f43f5e, #f59e0b); transition: width 0.2s linear; }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: 1.1rem; padding: 0.95rem 1.15rem; border-radius: var(--radius-md);
+      font-size: 0.92rem; line-height: 1.6; display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #d1fae5; }
+    .feedback-box.err { background: rgba(244,63,94,0.16); border: 1px solid #f43f5e; color: #ffe4e6; }
+    [data-theme="light"] .feedback-box.ok { color: #065f46; }
+    [data-theme="light"] .feedback-box.err { color: #9f1239; }
+
+    .stage-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem; }
+
+    /* Certificate Modal / Summary */
+    .cert-card {
+      text-align: center; padding: 2rem; border: 2px solid #10b981;
+      border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(16,24,44,0.96), rgba(6,24,22,0.96));
+    }
+    .rank-badge {
+      display: inline-block; font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700;
+      padding: 0.5rem 1.5rem; border-radius: 16px; margin: 0.75rem 0;
+      background: linear-gradient(135deg, #38bdf8, #10b981); color: #03150e;
+    }
+    @media print {
+      header, .stage-nav, .hud-bar, #bgCanvas, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .cert-card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+    }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="lab-header">
+    <div class="lab-breadcrumb">
+      <span style="font-size:1.3rem;">🛡️</span>
+      <span class="current">CHEMSAFE GUARD 2027</span>
+      <span class="separator">/</span>
+      <span>เกมความปลอดภัยทางห้องปฏิบัติการเคมี (4123932)</span>
+    </div>
+    <div class="header-tools">
+      <select id="gameStudentSelect" class="btn-tool" style="max-width:230px;" onchange="onSelectGameStudent(this.value)" title="เลือกรายชื่อนักศึกษา 4123932-62 (20 คน)">
+        <option value="">👤 เลือกรายชื่อ นศ. (20 คน)</option>
+      </select>
+      <a href="../index.html" class="btn-tool">🏛️ กลับ InterLab 2027</a>
+      <a href="../01_web_platform_4123932/simulator_3d/index.html" class="btn-tool">🧊 เปิด 3D Virtual Lab</a>
+      <button id="btnSyncGameLMS" class="btn-tool primary" onclick="syncGameToLMS()">📤 ส่งคะแนน LMS</button>
+      <button id="btnSound" class="btn-tool" onclick="toggleSound()">🔊 เสียงเปิด</button>
+      <button class="btn-tool" onclick="toggleTheme()">🌓 โหมดสี</button>
+      <button class="btn-tool" onclick="resetGame()">🔄 เริ่มใหม่</button>
+    </div>
+  </header>
+
+  <main class="game-wrap">
+    <!-- Telemetry HUD -->
+    <section class="hud-bar">
+      <div class="hud-stat">
+        <div class="hud-stat-label"><span>❤️ Safety HP</span><span id="hpText">100 / 100</span></div>
+        <div class="hp-track"><div id="hpBar" class="hp-fill" style="width:100%"></div></div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-stat-label"><span>⚡ คะแนนสะสม (XP)</span><span id="streakText">Combo x1</span></div>
+        <div class="hud-stat-val" id="scoreVal">0</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-stat-label"><span>🎯 ความคืบหน้าภารกิจ</span><span>4 ด่าน</span></div>
+        <div class="hud-stat-val" id="clearedVal">0 / 4 ด่าน</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-stat-label"><span>🏆 สถิติสูงสุดในเครื่อง</span><span>ESPreL &amp; GHS</span></div>
+        <div class="hud-stat-val" id="bestVal" style="color:#34d399;">—</div>
+      </div>
+    </section>
+
+    <!-- 4-Stage Navigation -->
+    <nav class="stage-nav" id="stageNav">
+      <button class="stage-tab active" data-stage="1" onclick="goStage(1)">
+        <img class="stage-tab-thumb" src="assets/stage1_ppe_lab.jpg" alt="ด่าน 1 PPE Armor" />
+        <div class="stage-tab-meta">
+          <strong>ด่าน 1 PPE Armor</strong>
+          <span>เลือกชุดป้องกันให้ตรงกับสารเคมี</span>
+        </div>
+      </button>
+      <button class="stage-tab" data-stage="2" onclick="goStage(2)">
+        <img class="stage-tab-thumb" src="assets/stage2_ghs_bottles.jpg" alt="ด่าน 2 GHS & NFPA 704" />
+        <div class="stage-tab-meta">
+          <strong>ด่าน 2 GHS &amp; NFPA 704</strong>
+          <span>ถอดรหัสสัญลักษณ์และเพชรไฟ</span>
+        </div>
+      </button>
+      <button class="stage-tab" data-stage="3" onclick="goStage(3)">
+        <img class="stage-tab-thumb" src="assets/stage3_chemical_vault.jpg" alt="ด่าน 3 คลังสารห้ามปน" />
+        <div class="stage-tab-meta">
+          <strong>ด่าน 3 คลังสารห้ามปน</strong>
+          <span>จัดเก็บสารเคมีแยก 4 โซนปลอดภัย</span>
+        </div>
+      </button>
+      <button class="stage-tab" data-stage="4" onclick="goStage(4)">
+        <img class="stage-tab-thumb" src="assets/stage4_emergency_lab.jpg" alt="ด่าน 4 Code-Red" />
+        <div class="stage-tab-meta">
+          <strong>ด่าน 4 Code-Red</strong>
+          <span>ระงับเหตุฉุกเฉินเคมีจับเวลา</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- Dynamic Stage Container -->
+    <section class="stage-card" id="stageContainer"></section>
+  </main>
+
+  <script src="../labs_2d/labs_2d_common.js"></script>
+  <script>
+    // ===== 1. Procedural Web Audio Sound Engine (Synced with LabAudio) =====
+    let soundEnabled = localStorage.getItem('interlab2027_muted') !== '1';
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur = 0.1, type = 'sine', vol = 0.1) {
+      if (!soundEnabled) return;
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    }
+    const SFX = {
+      click: () => playTone(680, 0.04, 'triangle', 0.07),
+      ok: (streak = 1) => {
+        const base = 587 * Math.pow(1.1, Math.min(5, Math.max(0, streak - 1)));
+        playTone(base, 0.08, 'sine', 0.1);
+        setTimeout(() => playTone(base * 1.5, 0.14, 'sine', 0.11), 70);
+      },
+      err: () => { playTone(190, 0.16, 'sawtooth', 0.1); setTimeout(() => playTone(145, 0.22, 'sawtooth', 0.11), 120); },
+      clear: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.11), i * 90))
+    };
+
+    function syncSoundBtn() {
+      const b = document.getElementById('btnSound');
+      if (b) b.textContent = soundEnabled ? '🔊 เสียงเปิด' : '🔇 เสียงปิด';
+    }
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('interlab2027_muted', soundEnabled ? '0' : '1');
+      if (window.LabAudio && window.LabAudio.isMuted() === soundEnabled) {
+        window.LabAudio.toggleMute();
+      }
+      syncSoundBtn();
+      if (soundEnabled) SFX.click();
+    }
+    syncSoundBtn();
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('interlab2027_theme', next);
+    }
+    (function initTheme() {
+      const saved = localStorage.getItem('interlab2027_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+
+    // ===== 2. Animated 60 FPS Molecular Background Canvas =====
+    (function initBgCanvas() {
+      const c = document.getElementById('bgCanvas');
+      const ctx = c.getContext('2d');
+      let W, H;
+      const nodes = Array.from({ length: 34 }, () => ({
+        x: Math.random() * 1400, y: Math.random() * 900,
+        vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+        r: 2.5 + Math.random() * 2.5
+      }));
+      function resize() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      function tick() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > W) a.vx *= -1;
+          if (a.y < 0 || a.y > H) a.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(56,189,248,0.65)' : 'rgba(16,185,129,0.65)';
+          ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 150) {
+              ctx.strokeStyle = `rgba(56,189,248,${(1 - d / 150) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // ===== 3. Core Game State =====
+    const state = {
+      hp: 100,
+      score: 0,
+      streak: 1,
+      stage: 1,
+      cleared: new Set(),
+      stage1Idx: 0,
+      stage2Idx: 0,
+      stage3SelectedBottle: null,
+      stage3Placed: {},
+      stage4Idx: 0,
+      timerId: null
+    };
+
+    function updateHUD() {
+      document.getElementById('hpText').textContent = `${state.hp} / 100`;
+      const hpBar = document.getElementById('hpBar');
+      hpBar.style.width = `${state.hp}%`;
+      hpBar.style.background = state.hp > 50
+        ? 'linear-gradient(90deg, #10b981, #34d399)'
+        : state.hp > 25 ? 'linear-gradient(90deg, #f59e0b, #fbbf24)'
+        : 'linear-gradient(90deg, #ef4444, #f43f5e)';
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('streakText').textContent = `Combo x${state.streak}`;
+      document.getElementById('clearedVal').textContent = `${state.cleared.size} / 4 ด่าน`;
+
+      document.querySelectorAll('.stage-tab').forEach(btn => {
+        const s = Number(btn.dataset.stage);
+        btn.classList.toggle('active', s === state.stage);
+        btn.classList.toggle('cleared', state.cleared.has(s));
+      });
+
+      try {
+        const best = JSON.parse(localStorage.getItem('interlab2027_chemsafe_best') || 'null');
+        if (best) document.getElementById('bestVal').textContent = `${best.score} (${best.rank})`;
+      } catch (_) {}
+    }
+
+    function addScore(base) {
+      const gained = base * state.streak;
+      state.score += gained;
+      state.streak = Math.min(4, state.streak + 1);
+      updateHUD();
+      return gained;
+    }
+
+    function damageHP(amount) {
+      state.hp = Math.max(0, state.hp - amount);
+      state.streak = 1;
+      updateHUD();
+      if (state.hp === 0) {
+        const fb = document.getElementById('stageFeedback');
+        if (fb) {
+          fb.className = 'feedback-box show err';
+          fb.innerHTML += `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(244,63,94,0.4);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>🛡️ Safety HP หมดแล้ว!</strong>
+            <button type="button" class="btn-tool primary" onclick="reviveShield()">❤️ ฟื้นฟู Safety Shield (+60 HP)</button>
+          </div>`;
+        }
+      }
+    }
+
+    function reviveShield() {
+      state.hp = 60;
+      state.streak = 1;
+      SFX.ok(1);
+      updateHUD();
+      goStage(state.stage);
+    }
+
+    function computeNormalizedScore() {
+      const stagePts = (state.cleared.size / 4) * 60;
+      const hpPts = (state.hp / 100) * 20;
+      const xpPts = Math.min(20, (state.score / 2200) * 20);
+      return Math.min(100, Math.round(stagePts + hpPts + xpPts));
+    }
+
+    function computeRank() {
+      return state.score >= 2200 && state.hp >= 80 ? 'S+ Lab Safety Master'
+        : state.score >= 1500 ? 'A Certified Lab Guardian'
+        : state.score >= 900 ? 'B Safety Trainee'
+        : 'C Needs Retraining';
+    }
+
+    async function syncGameToLMS() {
+      const pct = computeNormalizedScore();
+      const rank = computeRank();
+      if (!window.LabLMS) return;
+      await window.LabLMS.submitScore({
+        module_id: 'chem_safety_game',
+        module_type: 'game',
+        title: 'ChemSafe Guard 2027 (4-Stage Chemical Safety Game)',
+        score: pct,
+        max_score: 100,
+        clo: 'CLO1,CLO2,CLO3',
+        payload: {
+          xp: state.score,
+          hp: state.hp,
+          rank,
+          cleared_stages: Array.from(state.cleared)
+        }
+      });
+    }
+
+    function clearStageTimer() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    }
+
+    // ===== STAGE 1 DATA: PPE ARMOR LOCKER =====
+    const PPE_CATALOG = [
+      { id: 'coat', emoji: '🥼', name: 'เสื้อกาวน์แล็บแขนยาว', hint: 'ป้องกันสารกระเด็นโดนผิวหนัง' },
+      { id: 'goggles', emoji: '🥽', name: 'แว่นตานิรภัยครอบตา', hint: 'Chemical Splash Goggles' },
+      { id: 'nitrile', emoji: '🧤', name: 'ถุงมือไนไตรล์ทนเคมี', hint: 'ป้องกันกรด/ตัวทำละลาย' },
+      { id: 'shoes', emoji: '🥾', name: 'รองเท้าหุ้มส้นมิดชิด', hint: 'ป้องกันสารหกใส่เท้า' },
+      { id: 'fumehood', emoji: '💨', name: 'ทำในตู้ดูดควัน (Fume Hood)', hint: 'ระบายไอระเหยพิษ/ไวไฟ' },
+      { id: 'cryo', emoji: '🧊', name: 'ถุงมือกันความเย็นจัด + Face Shield', hint: 'สำหรับไนโตรเจนเหลว' },
+      { id: 'contacts', emoji: '👁️', name: 'ใส่คอนแทคเลนส์', hint: 'กับดักอันตราย!' },
+      { id: 'sandals', emoji: '🩴', name: 'สวมรองเท้าแตะเปิดหัว', hint: 'กับดักอันตราย!' },
+      { id: 'coffee', emoji: '☕', name: 'นำแก้วกาแฟเข้าห้องแล็บ', hint: 'กับดักอันตราย!' }
+    ];
+    const PPE_MISSIONS = [
+      {
+        title: 'ภารกิจ 1.1 เจือจางกรดซัลฟิวริกเข้มข้น 98% (H₂SO₄)',
+        desc: 'ต้องเทกรดเข้มข้นลงในน้ำอย่างช้าๆ (Acid to Water) เพื่อป้องกันการกระเด็นและไอความร้อน เลือกอุปกรณ์ป้องกันที่จำเป็นทั้งหมด (ห้ามเลือกของต้องห้าม)',
+        required: ['coat', 'goggles', 'nitrile', 'shoes', 'fumehood'],
+        forbidden: ['contacts', 'sandals', 'coffee'],
+        explain: 'กรดซัลฟิวริกเข้มข้นมีฤทธิ์กัดกร่อนรุนแรงและคายความร้อนสูง ต้องสวมเสื้อกาวน์ แว่นครอบตา ถุงมือไนไตรล์ รองเท้าหุ้มส้น และทำงานในตู้ดูดควัน ห้ามใส่คอนแทคเลนส์เพราะไอกรดจะกักขังใต้เลนส์'
+      },
+      {
+        title: 'ภารกิจ 1.2 สกัดสารด้วยตัวทำละลายอินทรีย์ไวไฟ (Acetone & Hexane)',
+        desc: 'สารระเหยง่ายและติดไฟได้เร็ว เลือกอุปกรณ์ PPE และวิธีควบคุมไอระเหยที่ถูกต้อง',
+        required: ['coat', 'goggles', 'nitrile', 'shoes', 'fumehood'],
+        forbidden: ['contacts', 'sandals', 'coffee'],
+        explain: 'ตัวทำละลายอินทรีย์ระเหยง่ายและเป็นพิษต่อระบบทางเดินหายใจ ต้องทำในตู้ดูดควันเสมอ พร้อมสวม PPE ครบชุดและห้ามนำอาหาร/เครื่องดื่มเข้าห้องปฏิบัติการ'
+      },
+      {
+        title: 'ภารกิจ 1.3 เติมไนโตรเจนเหลวอุณหภูมิ -196 °C (Cryogenic Liquid)',
+        desc: 'สารเย็นจัดสามารถทำให้เนื้อเยื่อไหม้จากความเย็น (Cold Burn) และกระเด็นใส่ใบหน้าได้ เลือกอุปกรณ์ป้องกันให้ครบถ้วน',
+        required: ['coat', 'goggles', 'shoes', 'cryo'],
+        forbidden: ['contacts', 'sandals', 'coffee'],
+        explain: 'การจัดการไนโตรเจนเหลวต้องใช้ถุงมือกันความเย็นจัด (Cryogenic Gloves) และกระบังหน้า (Face Shield) ร่วมกับเสื้อกาวน์ แว่นนิรภัย และรองเท้าหุ้มส้น'
+      }
+    ];
+    let ppeSelected = new Set();
+
+    function renderStage1() {
+      clearStageTimer();
+      ppeSelected = new Set();
+      const m = PPE_MISSIONS[state.stage1Idx];
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="stage-head">
+          <div>
+            <span class="stage-badge">ด่าน 1 จาก 4 · CLO 2 PPE &amp; ESPreL</span>
+            <h2 class="stage-title">PPE Armor Locker เกราะป้องกันส่วนบุคคลก่อนเข้าแล็บ</h2>
+            <p class="stage-sub">เลือกอุปกรณ์ที่ถูกต้องตามลักษณะงานเคมี และหลีกเลี่ยงพฤติกรรมเสี่ยง</p>
+          </div>
+          <span class="stage-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:rgba(56,189,248,0.35);">ข้อที่ ${state.stage1Idx + 1} / ${PPE_MISSIONS.length}</span>
+        </div>
+        <div class="stage-scene-banner">
+          <img src="assets/stage1_ppe_lab.jpg" alt="สถานีเตรียมอุปกรณ์ป้องกันส่วนบุคคล PPE และตู้ดูดควัน" />
+          <div class="stage-scene-overlay">
+            <span class="stage-scene-caption">🥼 สถานีเตรียม PPE และตู้ดูดควันมาตรฐาน ESPreL</span>
+            <span class="stage-scene-caption">PHOTOREALISTIC LAB SCENE 01</span>
+          </div>
+        </div>
+        <div class="mission-box">
+          <strong>🧪 ${m.title}</strong>
+          <p style="margin-top:4px;color:var(--text-secondary);font-size:0.92rem;">${m.desc}</p>
+        </div>
+        <div class="ppe-grid">
+          ${PPE_CATALOG.map(it => `
+            <div class="ppe-item" id="ppe-${it.id}" onclick="togglePPE('${it.id}')">
+              <span class="ppe-emoji">${it.emoji}</span>
+              <div class="ppe-name">${it.name}</div>
+              <div class="ppe-hint">${it.hint}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div id="stageFeedback" class="feedback-box"></div>
+        <div class="stage-actions">
+          <span style="font-size:0.84rem;color:var(--text-muted);">คลิกเลือกอุปกรณ์ให้ครบแล้วกดตรวจชุด PPE</span>
+          <div style="display:flex;gap:8px;">
+            <button id="btnCheckPPE" class="btn-tool primary" onclick="checkPPE()">✅ ตรวจชุด PPE</button>
+            <button id="btnNextPPE" class="btn-tool" style="display:none;background:linear-gradient(135deg,#10b981,#059669);color:#03150e;font-weight:700;border:none;" onclick="nextStage1()">ไปข้อถัดไป →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePPE(id) {
+      SFX.click();
+      if (ppeSelected.has(id)) ppeSelected.delete(id); else ppeSelected.add(id);
+      document.getElementById(`ppe-${id}`).classList.toggle('selected', ppeSelected.has(id));
+    }
+
+    function checkPPE() {
+      const m = PPE_MISSIONS[state.stage1Idx];
+      const fb = document.getElementById('stageFeedback');
+      const hasForbidden = m.forbidden.filter(id => ppeSelected.has(id));
+      const missingReq = m.required.filter(id => !ppeSelected.has(id));
+      if (hasForbidden.length === 0 && missingReq.length === 0) {
+        const pts = addScore(120);
+        SFX.ok(state.streak);
+        fb.className = 'feedback-box show ok';
+        window.LabDebrief.render(fb, {
+          ok: true,
+          title: '✅ สวมชุด PPE ถูกต้องครบถ้วน!',
+          summary: m.title,
+          whyMatters: m.explain,
+          standardRef: 'ESPreL · PPE Armor',
+          pts,
+          streak: state.streak
+        });
+        document.getElementById('btnCheckPPE').style.display = 'none';
+        document.getElementById('btnNextPPE').style.display = 'inline-flex';
+      } else {
+        SFX.err();
+        const errs = [];
+        if (hasForbidden.length) errs.push(`เลือกสิ่งต้องห้ามในแล็บ (${hasForbidden.length} รายการ)`);
+        if (missingReq.length) errs.push(`ยังขาดอุปกรณ์จำเป็นอีก ${missingReq.length} รายการ`);
+        fb.className = 'feedback-box show err';
+        window.LabDebrief.render(fb, {
+          ok: false,
+          title: '⚠️ ยังไม่ปลอดภัย (-12 HP)',
+          summary: errs.join(' และ '),
+          whyMatters: 'ตรวจสอบแว่นครอบตา เสื้อกาวน์ ถุงมือที่เหมาะกับชนิดสาร รองเท้าหุ้มส้น และตู้ดูดควัน (ห้ามใส่คอนแทคเลนส์ รองเท้าแตะ หรือนำเครื่องดื่มเข้าห้องแล็บ)',
+          standardRef: 'ESPreL · CLO 2'
+        });
+        damageHP(12);
+      }
+    }
+
+    function nextStage1() {
+      if (state.stage1Idx < PPE_MISSIONS.length - 1) {
+        state.stage1Idx++;
+        renderStage1();
+      } else {
+        state.cleared.add(1);
+        SFX.clear();
+        goStage(2);
+      }
+    }
+
+    // ===== STAGE 2 DATA: GHS & NFPA 704 DECODER =====
+    function svgGHS(symbolText, subText) {
+      return `
+        <svg viewBox="0 0 220 180" width="220" height="180" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(110,85) rotate(45)">
+            <rect x="-54" y="-54" width="108" height="108" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="11"/>
+          </g>
+          <text x="110" y="102" text-anchor="middle" font-size="52">${symbolText}</text>
+          <text x="110" y="170" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">${subText}</text>
+        </svg>
+      `;
+    }
+    function svgGHSCorrosion(subText) {
+      return `
+        <svg viewBox="0 0 220 180" width="220" height="180" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(110,85) rotate(45)">
+            <rect x="-54" y="-54" width="108" height="108" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="11"/>
+          </g>
+          <!-- Tilted test tubes pouring corrosive drops onto metal bar & hand -->
+          <g fill="#0f172a" stroke="#0f172a" stroke-width="2" stroke-linecap="round">
+            <rect x="74" y="48" width="22" height="9" rx="3" transform="rotate(32 85 52)" />
+            <rect x="124" y="48" width="22" height="9" rx="3" transform="rotate(-32 135 52)" />
+            <circle cx="94" cy="74" r="2.8" />
+            <circle cx="126" cy="74" r="2.8" />
+            <rect x="70" y="96" width="34" height="10" rx="2" />
+            <path d="M116,102 L145,102 C148,102 148,108 145,108 L116,108 Z" />
+          </g>
+          <text x="110" y="170" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">${subText}</text>
+        </svg>
+      `;
+    }
+    function svgNFPA(blue, red, yellow, white) {
+      const wStrike = white === 'W' ? '<line x1="-14" y1="41" x2="14" y2="41" stroke="#0f172a" stroke-width="3"/>' : '';
+      return `
+        <svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(120,95)">
+            <polygon points="0,-78 39,-39 0,0 -39,-39" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="-39,-39 0,0 -39,39 -78,0" fill="#2563eb" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="39,-39 78,0 39,39 0,0" fill="#eab308" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="0,0 39,39 0,78 -39,39" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+            <text x="0" y="-30" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" font-family="JetBrains Mono">${red}</text>
+            <text x="-39" y="9" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" font-family="JetBrains Mono">${blue}</text>
+            <text x="39" y="9" text-anchor="middle" fill="#0f172a" font-size="26" font-weight="700" font-family="JetBrains Mono">${yellow}</text>
+            <text x="0" y="48" text-anchor="middle" fill="#0f172a" font-size="20" font-weight="700" font-family="JetBrains Mono">${white}</text>
+            ${wStrike}
+          </g>
+        </svg>
+      `;
+    }
+
+    const STAGE2_QS = [
+      {
+        visual: svgGHS('🔥', 'GHS02 PICTOGRAM'),
+        prompt: 'สัญลักษณ์ GHS กรอบสี่เหลี่ยมข้าวหลามตัดสีแดงนี้หมายถึงอันตรายประเภทใด',
+        options: ['สารไวไฟ (Flammables)', 'สารออกซิไดส์ (Oxidizers)', 'สารระเบิดได้ (Explosives)', 'ก๊าซภายใต้ความดัน'],
+        ans: 0,
+        explain: 'GHS02 (Flame) คือสารไวไฟ เช่น Ethanol, Acetone, Hexane ต้องเก็บห่างจากเปลวไฟ ประกายไฟ และสารออกซิไดส์'
+      },
+      {
+        visual: svgGHSCorrosion('GHS05 CORROSION'),
+        prompt: 'สารเคมีที่มีสัญลักษณ์ GHS05 (การกัดกร่อน) เช่น H₂SO₄ และ NaOH มีอันตรายหลักอย่างไร',
+        options: ['กัดกร่อนผิวหนัง ดวงตาอย่างรุนแรง และกัดกร่อนโลหะ', 'เป็นก๊าซเฉื่อยไม่ทำปฏิกิริยา', 'ทำให้เกิดรังสีแกมมา', 'ปลอดภัยสามารถเทลงท่อระบายน้ำได้ทันที'],
+        ans: 0,
+        explain: 'GHS05 (Corrosion) กัดกร่อนผิวหนัง ทำลายดวงตาถาวร และกัดกร่อนโลหะ ต้องสวม Splash Goggles และแยกตู้กรดกับเบสออกจากกัน'
+      },
+      {
+        visual: svgGHS('☠️', 'GHS06 ACUTE TOXICITY'),
+        prompt: 'หากพบฉลากหัวกะโหลกไขว้ (GHS06) บนขวดสารเคมี ควรปฏิบัติอย่างไร',
+        options: ['เป็นสารพิษเฉียบพลันถึงชีวิต ต้องชั่งและใช้งานในตู้ดูดควัน พร้อมล็อกตู้เก็บมิดชิด', 'ใช้มือเปล่าหยิบจับได้หากล้างมือภายหลัง', 'เก็บไว้บนชั้นวางทั่วไปใกล้ประตู', 'ดมกลิ่นโดยตรงเพื่อตรวจสอบชนิดสาร'],
+        ans: 0,
+        explain: 'GHS06 (Skull and Crossbones) หมายถึงความเป็นพิษเฉียบพลันสูงมาก (เช่น Cyanide, Methanol) ห้ามสูดดม สัมผัส หรือกลืนกินโดยเด็ดขาด'
+      },
+      {
+        visual: svgNFPA('3', '4', '2', 'W'),
+        prompt: 'จากเพชรไฟ NFPA 704 ด้านบน ตัวอักษร W (มีขีดฆ่า) ในช่องสีขาว และเลข 4 ในช่องสีแดง หมายความว่าอย่างไร',
+        options: ['ไวไฟสูงมาก (4) และทำปฏิกิริยารุนแรงกับน้ำ (ห้ามใช้น้ำดับไฟ)', 'ไม่ติดไฟและละลายน้ำได้ดี', 'อันตรายต่อสุขภาพต่ำและปลอดภัยในการดับด้วยน้ำ', 'เป็นสารกัมมันตรังสีระดับ 4'],
+        ans: 0,
+        explain: 'สีแดง = ความไวไฟ (4 สูงสุด จุดวาบไฟต่ำกว่า 23 °C) สีน้ำเงิน = สุขภาพ (3 สูงมาก) สีเหลือง = ความไม่เสถียร (2) และช่องสีขาว W = ห้ามใช้น้ำ (เช่น โลหะโซเดียม Na)'
+      },
+      {
+        visual: svgNFPA('2', '0', '1', 'OX'),
+        prompt: 'สารเคมีที่มีสัญลักษณ์ OX ในช่องสีขาวของ NFPA 704 (เช่น KMnO₄ หรือ H₂O₂ เข้มข้น) มีข้อควรระวังหลักคืออะไร',
+        options: ['เป็นสารออกซิไดส์ ห้ามเก็บใกล้สารไวไฟและสารอินทรีย์เพราะเร่งการลุกไหม้', 'เป็นสารดับเพลิงชนิดพิเศษ', 'ต้องเก็บแช่ในน้ำมันพืชเท่านั้น', 'สามารถเก็บรวมกับ Ethanol ได้'],
+        ans: 0,
+        explain: 'OX (Oxidizer) ให้ออกซิเจนเร่งการเผาไหม้อย่างรุนแรง ต้องแยกเก็บในตู้สารออกซิไดส์ ห่างจากสารไวไฟและตัวรีดิวซ์ทุกชนิด'
+      }
+    ];
+
+    function renderStage2() {
+      clearStageTimer();
+      const q = STAGE2_QS[state.stage2Idx];
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="stage-head">
+          <div>
+            <span class="stage-badge">ด่าน 2 จาก 4 · CLO 1 &amp; CLO 2 GHS / NFPA 704</span>
+            <h2 class="stage-title">GHS &amp; NFPA 704 Decoder ถอดรหัสฉลากสารเคมี</h2>
+            <p class="stage-sub">วิเคราะห์สัญลักษณ์อันตรายมาตรฐานสากลเพื่อสร้าง Combo คะแนนสูงสุด</p>
+          </div>
+          <span class="stage-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:rgba(56,189,248,0.35);">ข้อที่ ${state.stage2Idx + 1} / ${STAGE2_QS.length}</span>
+        </div>
+        <div class="stage-scene-banner">
+          <img src="assets/stage2_ghs_bottles.jpg" alt="ขวดสารเคมีและฉลากสัญลักษณ์อันตราย GHS" />
+          <div class="stage-scene-overlay">
+            <span class="stage-scene-caption">☣️ คลังขวดสารเคมีและระบบฉลากสากล GHS / NFPA 704</span>
+            <span class="stage-scene-caption">PHOTOREALISTIC LAB SCENE 02</span>
+          </div>
+        </div>
+        <div class="visual-stage">${q.visual}</div>
+        <div class="mission-box"><strong>❓ ${q.prompt}</strong></div>
+        <div class="options-grid" id="s2Options">
+          ${q.options.map((opt, idx) => `<button class="opt-btn" onclick="answerStage2(${idx}, this)">${idx + 1}. ${opt}</button>`).join('')}
+        </div>
+        <div id="stageFeedback" class="feedback-box"></div>
+        <div class="stage-actions">
+          <span style="font-size:0.84rem;color:var(--text-muted);">ตอบถูกต่อเนื่องเพื่อเพิ่มตัวคูณ Combo สูงสุด x4</span>
+          <button id="btnNextS2" class="btn-tool primary" style="display:none;" onclick="nextStage2()">ไปข้อถัดไป →</button>
+        </div>
+      `;
+    }
+
+    function answerStage2(idx, btn) {
+      const q = STAGE2_QS[state.stage2Idx];
+      const btns = document.querySelectorAll('#s2Options .opt-btn');
+      btns.forEach(b => b.disabled = true);
+      const fb = document.getElementById('stageFeedback');
+      if (idx === q.ans) {
+        btn.classList.add('correct');
+        const pts = addScore(100);
+        SFX.ok(state.streak);
+        fb.className = 'feedback-box show ok';
+        window.LabDebrief.render(fb, {
+          ok: true,
+          title: '✅ ถอดรหัสถูกต้อง!',
+          summary: q.options[q.ans],
+          whyMatters: q.explain,
+          standardRef: 'GHS / NFPA 704',
+          pts,
+          streak: state.streak
+        });
+      } else {
+        btn.classList.add('wrong');
+        btns[q.ans].classList.add('correct');
+        SFX.err();
+        fb.className = 'feedback-box show err';
+        window.LabDebrief.render(fb, {
+          ok: false,
+          title: '❌ ยังไม่ถูกต้อง (-12 HP)',
+          summary: `คำตอบที่ถูกต้อง: ${q.options[q.ans]}`,
+          whyMatters: q.explain,
+          standardRef: 'GHS / NFPA 704'
+        });
+        damageHP(12);
+      }
+      document.getElementById('btnNextS2').style.display = 'inline-flex';
+    }
+
+    function nextStage2() {
+      if (state.stage2Idx < STAGE2_QS.length - 1) {
+        state.stage2Idx++;
+        renderStage2();
+      } else {
+        state.cleared.add(2);
+        SFX.clear();
+        goStage(3);
+      }
+    }
+
+    // ===== STAGE 3 DATA: CHEMICAL INCOMPATIBILITY VAULT =====
+    const VAULT_BOTTLES = [
+      { id: 'h2so4', label: 'H₂SO₄ (กรดซัลฟิวริก)', zone: 'acid' },
+      { id: 'hcl', label: 'HCl (กรดไฮโดรคลอริก)', zone: 'acid' },
+      { id: 'naoh', label: 'NaOH (โซเดียมไฮดรอกไซด์)', zone: 'base' },
+      { id: 'nh4oh', label: 'NH₄OH (แอมโมเนีย)', zone: 'base' },
+      { id: 'ethanol', label: 'Ethanol 95% (เอทานอล)', zone: 'flammable' },
+      { id: 'acetone', label: 'Acetone (อะซิโตน)', zone: 'flammable' },
+      { id: 'kmno4', label: 'KMnO₄ (ด่างทับทิม)', zone: 'oxidizer' },
+      { id: 'h2o2', label: 'H₂O₂ 30% (ไฮโดรเจนเปอร์ออกไซด์)', zone: 'oxidizer' }
+    ];
+    const INCOMPAT_REASONS = {
+      'acid_base': 'อันตราย! กรดผสมกับเบสจะเกิดปฏิกิริยาสะเทินคายความร้อนรุนแรงจนเดือดกระเด็น และอาจเกิดควันพิษ (เช่น HCl + NH₄OH)',
+      'flammable_oxidizer': 'อันตรายร้ายแรง! สารไวไฟอยู่รวมกับสารออกซิไดส์ (KMnO₄ / H₂O₂) อาจลุกติดไฟหรือระเบิดได้เอง',
+      'acid_flammable': 'ไม่ปลอดภัย! กรดแก่หลายชนิดทำปฏิกิริยาคายความร้อนกับตัวทำละลายอินทรีย์ไวไฟ และไอกรดกัดกร่อนตู้เก็บสารไวไฟ',
+      'acid_oxidizer': 'อันตราย! กรดแก่รวมกับสารออกซิไดส์ (เช่น H₂SO₄ + KMnO₄) เกิดสารประกอบ Mn₂O₇ ที่ไวต่อการระเบิดสูงมาก',
+      'base_oxidizer': 'ไม่ปลอดภัย! ด่างเข้มข้นเร่งการสลายตัวของ H₂O₂ 30% อย่างรุนแรงจนเกิดความร้อนและความดันระเบิดภาชนะได้',
+      'base_flammable': 'ไม่ปลอดภัย! ต้องแยกเก็บด่างกัดกร่อนออกจากตู้สารไวไฟ (Flammable Cabinet) ตามมาตรฐาน ESPreL เพื่อป้องกันการรั่วปนเปื้อน',
+      'default': 'หมวดหมู่การจัดเก็บไม่ตรงตามมาตรฐาน ESPreL อาจเกิดปฏิกิริยาระหว่างสารที่เข้ากันไม่ได้'
+    };
+
+    function renderStage3() {
+      clearStageTimer();
+      const remaining = VAULT_BOTTLES.filter(b => !state.stage3Placed[b.id]);
+      const byZone = (z) => VAULT_BOTTLES.filter(b => state.stage3Placed[b.id] === z);
+
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="stage-head">
+          <div>
+            <span class="stage-badge">ด่าน 3 จาก 4 · CLO 3 Chemical Incompatibility</span>
+            <h2 class="stage-title">Incompatibility Vault คลังจัดเก็บสารเคมี 4 โซน</h2>
+            <p class="stage-sub">คลิกเลือกขวดสารเคมีด้านบน แล้วคลิกตู้จัดเก็บให้ถูกต้อง (เหลืออีก ${remaining.length} ขวด)</p>
+          </div>
+          <span class="stage-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:rgba(56,189,248,0.35);">${Object.keys(state.stage3Placed).length} / ${VAULT_BOTTLES.length} ขวด</span>
+        </div>
+        <div class="stage-scene-banner">
+          <img src="assets/stage3_chemical_vault.jpg" alt="ห้องจัดเก็บสารเคมีแยกตู้ 4 สีตามมาตรฐานสากล" />
+          <div class="stage-scene-overlay">
+            <span class="stage-scene-caption">🗄️ คลังจัดเก็บสารเคมี 4 ตู้นิรภัย (ไวไฟ · กรด · เบส · ออกซิไดส์)</span>
+            <span class="stage-scene-caption">PHOTOREALISTIC LAB SCENE 03</span>
+          </div>
+        </div>
+        <div class="bottles-tray" id="bottlesTray">
+          ${remaining.length ? remaining.map(b => `
+            <button class="bottle-chip ${state.stage3SelectedBottle === b.id ? 'selected' : ''}" onclick="selectBottle('${b.id}')">
+              🧪 ${b.label}
+            </button>
+          `).join('') : '<div style="color:#34d399;font-weight:700;padding:8px;">🎉 จัดเก็บสารเคมีครบทุกขวดอย่างปลอดภัยแล้ว!</div>'}
+        </div>
+        <div class="cabinets-grid">
+          <div class="cabinet-box cab-flammable" onclick="placeInCabinet('flammable')">
+            <div class="cab-title">🔥 ตู้สารไวไฟ</div>
+            <div class="cab-sub">Flammable Safety Cabinet</div>
+            <div class="cab-items">${byZone('flammable').map(b => `<span class="stored-pill">✓ ${b.label}</span>`).join('')}</div>
+          </div>
+          <div class="cabinet-box cab-acid" onclick="placeInCabinet('acid')">
+            <div class="cab-title">🟡 ตู้กรด (Acids)</div>
+            <div class="cab-sub">แยกจากเบสและไซยาไนด์</div>
+            <div class="cab-items">${byZone('acid').map(b => `<span class="stored-pill">✓ ${b.label}</span>`).join('')}</div>
+          </div>
+          <div class="cabinet-box cab-base" onclick="placeInCabinet('base')">
+            <div class="cab-title">🔵 ตู้เบส/ด่าง (Bases)</div>
+            <div class="cab-sub">แยกจากกรดเข้มข้น</div>
+            <div class="cab-items">${byZone('base').map(b => `<span class="stored-pill">✓ ${b.label}</span>`).join('')}</div>
+          </div>
+          <div class="cabinet-box cab-oxidizer" onclick="placeInCabinet('oxidizer')">
+            <div class="cab-title">🟣 ตู้สารออกซิไดส์</div>
+            <div class="cab-sub">แยกจากสารไวไฟเด็ดขาด</div>
+            <div class="cab-items">${byZone('oxidizer').map(b => `<span class="stored-pill">✓ ${b.label}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div id="stageFeedback" class="feedback-box"></div>
+        <div class="stage-actions">
+          <span style="font-size:0.84rem;color:var(--text-muted);">หลัก ESPreL ห้ามจัดเรียงสารเคมีตามลำดับตัวอักษร A–Z โดยไม่แยกกลุ่มอันตราย</span>
+          ${remaining.length === 0 ? `<button class="btn-tool primary" onclick="finishStage3()">เข้าสู่ด่านสุดท้าย Code-Red →</button>` : ''}
+        </div>
+      `;
+    }
+
+    function selectBottle(id) {
+      SFX.click();
+      state.stage3SelectedBottle = id;
+      renderStage3();
+    }
+
+    function placeInCabinet(zone) {
+      if (!state.stage3SelectedBottle) {
+        const fb = document.getElementById('stageFeedback');
+        fb.className = 'feedback-box show err';
+        fb.innerHTML = 'กรุณาคลิกเลือกขวดสารเคมีด้านบนก่อน แล้วจึงคลิกตู้จัดเก็บที่ต้องการ';
+        return;
+      }
+      const bottle = VAULT_BOTTLES.find(b => b.id === state.stage3SelectedBottle);
+      if (!bottle) return;
+
+      if (bottle.zone === zone) {
+        state.stage3Placed[bottle.id] = zone;
+        state.stage3SelectedBottle = null;
+        const pts = addScore(80);
+        SFX.ok(state.streak);
+        renderStage3();
+        const fb = document.getElementById('stageFeedback');
+        fb.className = 'feedback-box show ok';
+        window.LabDebrief.render(fb, {
+          ok: true,
+          title: '✅ จัดเก็บถูกต้อง!',
+          summary: `นำ ${bottle.label} เข้าตู้หมวดหมู่ที่ปลอดภัยแล้ว`,
+          whyMatters: 'การแยกกลุ่มสารเคมีตามความเข้ากันได้ (Chemical Compatibility Matrix) ช่วยป้องกันปฏิกิริยาคายความร้อน ก๊าซพิษ และการระเบิดเมื่อขวดแตกรั่ว',
+          standardRef: 'ESPreL · Chemical Storage',
+          pts,
+          streak: state.streak
+        });
+      } else {
+        SFX.err();
+        const key1 = `${bottle.zone}_${zone}`;
+        const key2 = `${zone}_${bottle.zone}`;
+        const reason = INCOMPAT_REASONS[key1] || INCOMPAT_REASONS[key2] || INCOMPAT_REASONS.default;
+        const fb = document.getElementById('stageFeedback');
+        fb.className = 'feedback-box show err';
+        window.LabDebrief.render(fb, {
+          ok: false,
+          title: '💥 เตือนปฏิกิริยาสารเข้ากันไม่ได้ (-10 HP)',
+          summary: `${bottle.label} ไม่ควรจัดเก็บในตู้นี้`,
+          whyMatters: reason,
+          standardRef: 'ESPreL Incompatibility'
+        });
+        damageHP(10);
+      }
+    }
+
+    function finishStage3() {
+      state.cleared.add(3);
+      SFX.clear();
+      goStage(4);
+    }
+
+    // ===== STAGE 4 DATA: CODE-RED EMERGENCY SIMULATOR =====
+    const STAGE4_CASES = [
+      {
+        title: 'สถานการณ์ 4.1 กรดไฮโดรคลอริก (HCl) กระเด็นเข้าตานักศึกษา!',
+        desc: 'นักศึกษาตะโกนด้วยความปวดแสบตาขณะเทกรดเข้มข้น คุณต้องตัดสินใจระงับเหตุภายใน 20 วินาที',
+        options: [
+          'รีบพาไปอ่างล้างตาฉุกเฉิน (Eyewash) เปิดน้ำสะอาดไหลผ่านอย่างน้อย 15 นาที โดยช่วยประคองให้ลืมตาและกลอกตาไปมา แล้วส่งแพทย์',
+          'นำสารละลายเบสอ่อน NaHCO₃ มาหยอดตาเพื่อสะเทินกรดทันที',
+          'ให้นักศึกษานั่งหลับตาแน่นๆ รอ 10 นาทีแล้วค่อยล้างด้วยสบู่',
+          'ใช้ผ้าแห้งเช็ดรอบดวงตาแรงๆ เพื่อซับกรดออก'
+        ],
+        ans: 0,
+        explain: 'ห้ามใช้สารเคมีอื่นมาสะเทินบนร่างกายเด็ดขาดเพราะจะเกิดความร้อนทำลายกระจกตา ต้องล้างด้วยน้ำสะอาดไหลผ่านต่อเนื่องอย่างน้อย 15 นาทีทันที'
+      },
+      {
+        title: 'สถานการณ์ 4.2 ไฟลุกไหม้บีกเกอร์ Ethanol บนโต๊ะปฏิบัติการ!',
+        desc: 'เปลวไฟสีฟ้า-ส้มกำลังลุกลามบนโต๊ะใกล้ขวดตัวทำละลาย ต้องเลือกวิธีดับเพลิงที่ถูกต้องทันที',
+        options: [
+          'ใช้ถังดับเพลิงชนิด CO₂ หรือผงเคมีแห้ง (Class B) ฉีดที่ฐานไฟตามหลัก PASS และปิดวาล์วแก๊ส',
+          'รีบตักน้ำจากอ่างล้างมือมาสาดใส่บีกเกอร์ทันที',
+          'เป่าลมแรงๆ ให้เปลวไฟดับและหยิบบีกเกอร์วิ่งออกไปนอกห้อง',
+          'เปิดพัดลมเพดานเบอร์แรงสุดเพื่อไล่ควัน'
+        ],
+        ans: 0,
+        explain: 'ไฟจากของเหลวไวไฟ (Class B) ห้ามใช้น้ำสาดเพราะจะทำให้ตัวทำละลายกระจายวงกว้าง ต้องใช้ถังดับเพลิง CO₂ หรือผงเคมีแห้ง (Pull-Aim-Squeeze-Sweep)'
+      },
+      {
+        title: 'สถานการณ์ 4.3 ขวดสารเคมีระเหยพิษแตกหกบนพื้นห้องแล็บ!',
+        desc: 'มีกลิ่นฉุนรุนแรงกระจายทั่วบริเวณทางเดิน ต้องควบคุมสถานการณ์ตามขั้นตอน ESPreL',
+        options: [
+          'แจ้งทุกคนให้ออกจากพื้นที่เสี่ยง เปิดระบบระบายอากาศ สวม PPE เหมาะสม และใช้ชุด Spill Kit วัสดุดูดซับกักขอบเขตจากด้านนอกเข้าด้านใน',
+          'ใช้กระดาษทิชชู่เช็ดด้วยมือเปล่าแล้วทิ้งลงถังขยะทั่วไป',
+          'เทน้ำเปล่าล้างลงท่อระบายน้ำให้หมดโดยเร็วที่สุด',
+          'ปิดประตูห้องทิ้งไว้โดยไม่แจ้งอาจารย์ผู้ควบคุม'
+        ],
+        ans: 0,
+        explain: 'การจัดการสารเคมีหกรั่วไหล (Spill Response) ต้องกันพื้นที่ แจ้งเตือน สวม PPE และใช้ Spill Kit วัสดุดูดซับที่เข้ากันได้ จากนั้นบรรจุเป็นของเสียอันตรายตามระบบ'
+      }
+    ];
+
+    function renderStage4() {
+      clearStageTimer();
+      const c = STAGE4_CASES[state.stage4Idx];
+      let timeLeft = 20;
+
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="stage-head">
+          <div>
+            <span class="stage-badge" style="background:rgba(244,63,94,0.18);color:#fb7185;border-color:rgba(244,63,94,0.45);">ด่าน 4 จาก 4 · CODE-RED BOSS RAID</span>
+            <h2 class="stage-title">Code-Red Chemical Emergency Simulator</h2>
+            <p class="stage-sub">ตัดสินใจระงับเหตุฉุกเฉินในห้องปฏิบัติการเคมีให้ถูกต้องก่อนหมดเวลา</p>
+          </div>
+          <span id="timerLabel" class="stage-badge" style="background:rgba(245,158,11,0.18);color:#fbbf24;border-color:rgba(245,158,11,0.45);">⏱️ เหลือ 20 วินาที</span>
+        </div>
+        <div class="stage-scene-banner" style="border-color:rgba(244,63,94,0.5);">
+          <img src="assets/stage4_emergency_lab.jpg" alt="สถานีระงับเหตุฉุกเฉิน อ่างล้างตา ถังดับเพลิง CO2 และชุด Spill Kit" />
+          <div class="stage-scene-overlay">
+            <span class="stage-scene-caption" style="border-color:rgba(244,63,94,0.55);color:#fecdd3;">🚨 สถานีระงับเหตุฉุกเฉิน Eyewash · ถังดับเพลิง CO₂ · Spill Kit</span>
+            <span class="stage-scene-caption" style="border-color:rgba(244,63,94,0.55);">CODE-RED SCENE 04</span>
+          </div>
+        </div>
+        <div class="timer-bar-wrap"><div id="timerFill" class="timer-bar-fill" style="width:100%"></div></div>
+        <div class="mission-box danger">
+          <strong>🚨 ${c.title}</strong>
+          <p style="margin-top:4px;color:var(--text-secondary);font-size:0.92rem;">${c.desc}</p>
+        </div>
+        <div class="options-grid" id="s4Options">
+          ${c.options.map((opt, idx) => `<button class="opt-btn" onclick="answerStage4(${idx}, this)">${idx + 1}. ${opt}</button>`).join('')}
+        </div>
+        <div id="stageFeedback" class="feedback-box"></div>
+        <div class="stage-actions">
+          <span style="font-size:0.84rem;color:var(--text-muted);">สถานการณ์ที่ ${state.stage4Idx + 1} / ${STAGE4_CASES.length}</span>
+          <button id="btnNextS4" class="btn-tool primary" style="display:none;" onclick="nextStage4()">${state.stage4Idx < STAGE4_CASES.length - 1 ? 'สถานการณ์ถัดไป →' : '🏆 ดูสรุปผลและรับใบรับรอง'}</button>
+        </div>
+      `;
+
+      state.timerId = setInterval(() => {
+        timeLeft -= 0.2;
+        const pct = Math.max(0, (timeLeft / 20) * 100);
+        const fill = document.getElementById('timerFill');
+        const lbl = document.getElementById('timerLabel');
+        if (fill) fill.style.width = `${pct}%`;
+        if (lbl) lbl.textContent = `⏱️ เหลือ ${Math.ceil(Math.max(0, timeLeft))} วินาที`;
+        if (timeLeft <= 0) {
+          clearStageTimer();
+          answerStage4(-1, null);
+        }
+      }, 200);
+    }
+
+    function answerStage4(idx, btn) {
+      clearStageTimer();
+      const c = STAGE4_CASES[state.stage4Idx];
+      const btns = document.querySelectorAll('#s4Options .opt-btn');
+      btns.forEach(b => b.disabled = true);
+      const fb = document.getElementById('stageFeedback');
+      if (idx === c.ans) {
+        if (btn) btn.classList.add('correct');
+        const pts = addScore(150);
+        SFX.ok(state.streak);
+        fb.className = 'feedback-box show ok';
+        window.LabDebrief.render(fb, {
+          ok: true,
+          title: '✅ ระงับเหตุฉุกเฉินสำเร็จ!',
+          summary: c.title,
+          whyMatters: c.explain,
+          standardRef: 'ESPreL Code-Red Protocol',
+          pts,
+          streak: state.streak
+        });
+      } else {
+        if (btn) btn.classList.add('wrong');
+        btns[c.ans].classList.add('correct');
+        SFX.err();
+        fb.className = 'feedback-box show err';
+        window.LabDebrief.render(fb, {
+          ok: false,
+          title: `🚨 ${idx === -1 ? 'หมดเวลา!' : 'การตัดสินใจเสี่ยงอันตราย!'} (-18 HP)`,
+          summary: `แนวทางที่ถูกต้อง: ${c.options[c.ans]}`,
+          whyMatters: c.explain,
+          standardRef: 'ESPreL Code-Red Protocol'
+        });
+        damageHP(18);
+      }
+      document.getElementById('btnNextS4').style.display = 'inline-flex';
+    }
+
+    function nextStage4() {
+      if (state.stage4Idx < STAGE4_CASES.length - 1) {
+        state.stage4Idx++;
+        renderStage4();
+      } else {
+        state.cleared.add(4);
+        SFX.clear();
+        renderSummary();
+      }
+    }
+
+    // ===== FINAL SUMMARY & CERTIFICATE =====
+    function renderSummary() {
+      clearStageTimer();
+      const rank = computeRank();
+      const pctScore = computeNormalizedScore();
+
+      // Save best score for InterLab 2027 Dashboard auto-sync
+      try {
+        const prev = JSON.parse(localStorage.getItem('interlab2027_chemsafe_best') || 'null');
+        if (!prev || state.score > prev.score) {
+          localStorage.setItem('interlab2027_chemsafe_best', JSON.stringify({
+            score: state.score, pct: pctScore, hp: state.hp, rank, updatedAt: new Date().toISOString()
+          }));
+        }
+      } catch (_) {}
+      if (window.LabLMS) {
+        window.LabLMS.saveLocalScore('chem_safety_game', {
+          title: 'ChemSafe Guard 2027 (4-Stage Chemical Safety Game)',
+          score: pctScore,
+          max_score: 100,
+          clo: 'CLO1,CLO2,CLO3'
+        });
+      }
+      updateHUD();
+
+      const sid = localStorage.getItem('interlab2027_student_id') || '';
+      const sname = localStorage.getItem('interlab2027_student_name') || '';
+      const displayStudent = sid ? `${sid} ${sname}`.trim() : 'ผู้เข้าฝึกปฏิบัติการรายวิชา 4123932';
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="cert-card">
+          <div style="font-size:0.9rem;color:#34d399;font-family:var(--font-heading);letter-spacing:0.06em;">INTERLAB 2027 · 4123932-62 RBRU CERTIFICATION</div>
+          <h2 style="font-family:var(--font-heading);font-size:1.85rem;margin:0.5rem 0;">🏆 ผ่านการฝึกปฏิบัติการความปลอดภัยห้องปฏิบัติการเคมี</h2>
+          <p style="color:var(--text-secondary);">นักศึกษา <strong>${displayStudent}</strong> • สาขาวิชาวิทยาศาสตร์ทั่วไป คณะครุศาสตร์</p>
+          <div class="rank-badge">${rank}</div>
+          <div style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem;font-family:var(--font-mono);">
+            <div>📊 คะแนน LMS <strong>${pctScore} / 100</strong></div>
+            <div>⚡ คะแนนรวม <strong>${state.score} XP</strong></div>
+            <div>❤️ Safety HP คงเหลือ <strong>${state.hp} / 100</strong></div>
+            <div>🎯 ผ่านครบ <strong>${state.cleared.size} / 4 ด่าน</strong></div>
+          </div>
+          <div class="no-print" style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+            <button class="btn-tool primary" onclick="syncGameToLMS()">📤 ส่งคะแนนเข้าสู่ระบบ LMS (${pctScore}/100)</button>
+            <button class="btn-tool" onclick="window.print()">🖨️ พิมพ์ใบรับรองคะแนน</button>
+            <button class="btn-tool" onclick="resetGame()">🔄 เล่นใหม่อีกครั้ง</button>
+            <a href="../01_web_platform_4123932/simulator_3d/index.html" class="btn-tool">🧊 เข้าห้องแล็บ 3D ต่อ</a>
+            <a href="../index.html" class="btn-tool">🏛️ กลับ InterLab 2027</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function goStage(num) {
+      state.stage = num;
+      updateHUD();
+      if (num === 1) renderStage1();
+      else if (num === 2) renderStage2();
+      else if (num === 3) renderStage3();
+      else if (num === 4) renderStage4();
+    }
+
+    function resetGame() {
+      clearStageTimer();
+      state.hp = 100;
+      state.score = 0;
+      state.streak = 1;
+      state.cleared = new Set();
+      state.stage1Idx = 0;
+      state.stage2Idx = 0;
+      state.stage3SelectedBottle = null;
+      state.stage3Placed = {};
+      state.stage4Idx = 0;
+      goStage(1);
+    }
+
+    // Load 20-Student Roster from InterLab 2027 data/students.json
+    let gameRoster = [];
+    function onSelectGameStudent(sid) {
+      if (!sid) {
+        localStorage.removeItem('interlab2027_student_id');
+        localStorage.removeItem('interlab2027_student_name');
+        return;
+      }
+      const st = gameRoster.find(s => s.student_id === sid);
+      localStorage.setItem('interlab2027_student_id', sid);
+      localStorage.setItem('interlab2027_student_name', st ? st.full_name : '');
+      SFX.click();
+    }
+    fetch('../data/students.json')
+      .then(r => r.json())
+      .then(d => {
+        gameRoster = d.students || [];
+        const sel = document.getElementById('gameStudentSelect');
+        if (sel) {
+          gameRoster.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.student_id;
+            opt.textContent = `${s.no <= 20 ? String(s.no).padStart(2,'0') + '. ' : ''}${s.student_id} ${s.full_name}`;
+            sel.appendChild(opt);
+          });
+          const cur = localStorage.getItem('interlab2027_student_id') || '';
+          if (cur) sel.value = cur;
+        }
+      })
+      .catch(() => {});
+
+    // Support #stage1..#stage4 hash links from InterLab 2027 Dashboard
+    const hashMatch = window.location.hash.match(/stage([1-4])/);
+    goStage(hashMatch ? Number(hashMatch[1]) : 1);
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

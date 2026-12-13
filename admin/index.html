@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin & Instructor CMS — InterLab 2027 (4123932)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../core/css/theme.css">
+    <style>
+        .cms-shell {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.5rem 1.75rem 3rem;
+        }
+
+        /* Login Gate */
+        .login-gate {
+            min-height: calc(100vh - 68px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.12), transparent 45%);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 2.25rem;
+        }
+        .login-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            margin-bottom: 1rem;
+        }
+        .login-card h1 {
+            font-family: var(--font-heading);
+            font-size: 1.55rem;
+            margin-bottom: 0.4rem;
+        }
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Elements */
+        .field-group {
+            margin-bottom: 1rem;
+        }
+        .field-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+        .field-input, .field-select, .field-textarea {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .field-input:focus, .field-select:focus, .field-textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+        .field-textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 1100px) {
+            .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .kpi-card {
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .kpi-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .kpi-value {
+            font-family: var(--font-heading);
+            font-size: 1.65rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        /* Tabs */
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            padding: 0.45rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+        .tab-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 0.6rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-control);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(59, 130, 246, 0.22));
+            border-color: var(--border-glow);
+            color: var(--accent-cyan);
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Toolbar & Tables */
+        .panel-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+        }
+        table.cms-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        table.cms-table th {
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+        table.cms-table td {
+            padding: 0.7rem 0.9rem;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+        table.cms-table tbody tr:hover {
+            background: var(--bg-control);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-rose    { background: rgba(244, 63, 94, 0.16);  color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+        .badge-amber   { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .badge-cyan    { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .badge-purple  { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
+        .badge-muted   { background: var(--bg-control); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+
+        [data-theme="light"] .badge-emerald { color: #047857; }
+        [data-theme="light"] .badge-rose    { color: #be123c; }
+        [data-theme="light"] .badge-amber   { color: #b45309; }
+        [data-theme="light"] .badge-cyan    { color: #0369a1; }
+        [data-theme="light"] .badge-purple  { color: #7e22ce; }
+
+        .mono {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: rgba(244, 63, 94, 0.45);
+            border-radius: 999px;
+            transition: 0.2s;
+        }
+        .switch-slider:before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .switch input:checked + .switch-slider {
+            background: var(--accent-emerald);
+        }
+        .switch input:checked + .switch-slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 560px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .modal-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            margin-top: 1.25rem;
+        }
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+        @media (max-width: 600px) {
+            .form-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 3000;
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--accent-cyan);
+            color: var(--text-primary);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            font-size: 0.9rem;
+            display: none;
+        }
+        .toast.show { display: block; }
+        .toast.error { border-color: var(--accent-rose); color: #fda4af; }
+
+        /* TQF5 Printable A4 Sheet */
+        .tqf5-sheet {
+            background: #ffffff;
+            color: #111827;
+            border-radius: var(--radius-md);
+            padding: 2.2rem 2.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            font-family: 'Sarabun', sans-serif;
+            line-height: 1.55;
+        }
+        .tqf5-header {
+            text-align: center;
+            border-bottom: 2px solid #111827;
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .tqf5-header h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: #0f172a;
+        }
+        .tqf5-header p {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+        .tqf5-section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 0.4rem 0.75rem;
+            border-left: 4px solid #0284c7;
+            margin: 1.25rem 0 0.7rem;
+        }
+        .tqf5-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.35rem 1.5rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+        .tqf5-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            margin-bottom: 1rem;
+        }
+        .tqf5-table th, .tqf5-table td {
+            border: 1px solid #94a3b8;
+            padding: 0.45rem 0.65rem;
+            text-align: left;
+        }
+        .tqf5-table th {
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .tqf5-stat-strip {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .tqf5-stat-box {
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 0.55rem;
+            text-align: center;
+            background: #f8fafc;
+        }
+        .tqf5-stat-box .lbl { font-size: 0.76rem; color: #475569; }
+        .tqf5-stat-box .val { font-size: 1.15rem; font-weight: 700; color: #0f172a; font-family: var(--font-mono); }
+        .tqf5-signatures {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            page-break-inside: avoid;
+        }
+        .sig-block {
+            text-align: center;
+            font-size: 0.92rem;
+        }
+        .sig-line {
+            margin: 2.2rem auto 0.4rem;
+            width: 240px;
+            border-bottom: 1px dotted #111827;
+        }
+
+        .ai-analytics-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 1rem;
+            align-items: stretch;
+        }
+        @media (max-width: 960px) {
+            .ai-analytics-grid { grid-template-columns: 1fr; }
+            .tqf5-stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .cms-shell { padding: 1rem 0.9rem 2.5rem; }
+            .tqf5-sheet { padding: 1.25rem 1rem; }
+            .tqf5-stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tqf5-meta-grid, .tqf5-signatures { grid-template-columns: 1fr; gap: 0.75rem; }
+        }
+
+        /* Print Media Rules (A4 Portrait) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+            }
+            .no-print, .lab-header, .kpi-grid, .tab-bar, .login-gate, .modal-backdrop, .toast,
+            #tab-students, #tab-assignments, #tab-inventory, #tab-settings {
+                display: none !important;
+            }
+            .cms-shell {
+                padding: 0 !important;
+                max-width: none !important;
+            }
+            #tab-tqf5.active {
+                display: block !important;
+            }
+            #tab-ai-research.active {
+                display: block !important;
+            }
+            body:not(.printing-research) #tab-ai-research {
+                display: none !important;
+            }
+            body.printing-research #tab-tqf5 {
+                display: none !important;
+            }
+            .tqf5-sheet {
+                box-shadow: none !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+    <!-- Universal Navigation Bar -->
+    <header class="lab-header no-print">
+        <div class="lab-breadcrumb">
+            <a href="../index.html">InterLab 2027</a>
+            <span class="separator">/</span>
+            <span class="current">Admin &amp; Instructor CMS (4123932)</span>
+        </div>
+        <div class="header-tools">
+            <a class="btn-tool" href="../index.html">หน้าหลัก</a>
+            <a class="btn-tool" href="../lms/index.html">พอร์ทัล LMS</a>
+            <button class="btn-tool" id="btnThemeToggle" type="button">สลับธีม</button>
+            <button class="btn-tool" id="btnRefreshAll" type="button" style="display:none;">รีเฟรชข้อมูล</button>
+            <button class="btn-tool" id="btnLogout" type="button" style="display:none; color:#fb7185;">ออกจากระบบ</button>
+        </div>
+    </header>
+
+    <!-- Login Gate -->
+    <section id="loginGate" class="login-gate">
+        <div class="glass-panel login-card">
+            <div class="login-badge">RBRU · 4123932 · 2/2569</div>
+            <h1>ระบบจัดการสำหรับอาจารย์ผู้สอน</h1>
+            <p>การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (อาคาร 9 ห้อง 9210)<br>ผศ.ดร.ชีวะ ทัศนา และ ผศ.ดร.วิญญู ภักดี</p>
+            <form id="loginForm">
+                <div class="field-group">
+                    <label class="field-label" for="adminKeyInput">รหัสผ่านผู้ดูแลระบบ (Admin Key)</label>
+                    <input class="field-input mono" id="adminKeyInput" type="password" placeholder="กรอกรหัสผ่าน Admin Key..." autocomplete="current-password" required>
+                </div>
+                <div id="loginError" style="color:#fb7185; font-size:0.85rem; margin-bottom:0.85rem; display:none;"></div>
+                <button class="btn-tool primary" type="submit" style="width:100%; justify-content:center; padding:0.75rem;">
+                    เข้าสู่ระบบ Admin CMS
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main CMS Dashboard -->
+    <main id="cmsMain" class="cms-shell" style="display:none;">
+        <!-- KPI Summary Strip -->
+        <section class="kpi-grid no-print">
+            <div class="glass-panel kpi-card">
+                <span class="kpi-label">นักศึกษาลงทะเบียน (SEC 1)</span>
+                <span class="kpi-value" id="kpiEnrolled" style="color:var(--accent-cyan);">20</span>
+                <span class="kpi-sub" id="kpiEvaluatedSub">มีผลคะแนนแล้ว 0 คน</span>
+            </div>
+            <div class="glass-panel kpi-card">
+                <span class="kpi-label">คะแนนเฉลี่ยรวม (Mean ± SD)</span>
+                <span class="kpi-value" id="kpiMean" style="color:var(--accent-purple);">0.0%</span>
+                <span class="kpi-sub" id="kpiSdSub">SD = 0.00</span>
+            </div>
+            <div class="glass-panel kpi-card">
+                <span class="kpi-label">อัตราผ่านเกณฑ์ มคอ.3 (≥ 80%)</span>
+                <span class="kpi-value" id="kpiPassRate" style="color:var(--accent-emerald);">0.0%</span>
+                <span class="kpi-sub" id="kpiPassCountSub">ผ่าน 0 / 20 คน</span>
+            </div>
+            <div class="glass-panel kpi-card">
+                <span class="kpi-label">ใบงาน/โครงงานรอตรวจ</span>
+                <span class="kpi-value" id="kpiPendingAsg" style="color:var(--accent-amber);">0</span>
+                <span class="kpi-sub" id="kpiTotalAsgSub">ส่งทั้งหมด 0 ชิ้นงาน</span>
+            </div>
+            <div class="glass-panel kpi-card">
+                <span class="kpi-label">คลังสารเคมี &amp; ครุภัณฑ์</span>
+                <span class="kpi-value" id="kpiInvTotal" style="color:var(--accent-cyan);">15</span>
+                <span class="kpi-sub" id="kpiInvAlertSub">ใกล้หมด/ซ่อมบำรุง 0 รายการ</span>
+            </div>
+        </section>
+
+        <!-- 6 Navigation Tabs -->
+        <nav class="tab-bar no-print" role="tablist">
+            <button class="tab-btn active" data-tab="tab-students" type="button">1. ภาพรวม 20 นักศึกษา &amp; คะแนนรวม</button>
+            <button class="tab-btn" data-tab="tab-assignments" type="button">2. ตรวจใบงาน / Lab Kit</button>
+            <button class="tab-btn" data-tab="tab-inventory" type="button">3. คลังสารเคมีและอุปกรณ์</button>
+            <button class="tab-btn" data-tab="tab-settings" type="button">4. เปิด-ปิดแล็บ &amp; กำหนดส่ง</button>
+            <button class="tab-btn" data-tab="tab-tqf5" type="button">5. รายงาน มคอ.5 (A4)</button>
+            <button class="tab-btn" data-tab="tab-ai-research" type="button" style="border-color:rgba(16,185,129,0.45); color:#34d399;">6. 🤖 AI วิเคราะห์ผล &amp; รายงานวิจัย</button>
+        </nav>
+
+        <!-- TAB 1: Students Overview -->
+        <section id="tab-students" class="tab-panel active glass-panel" style="padding:1.35rem;">
+            <div class="panel-toolbar">
+                <div class="toolbar-group">
+                    <input class="field-input" id="studentSearch" type="search" placeholder="ค้นหารหัสนักศึกษา หรือ ชื่อ-สกุล..." style="width:270px;">
+                    <select class="field-select" id="studentStatusFilter" style="width:190px;">
+                        <option value="all">ทั้งหมด (20 นักศึกษา)</option>
+                        <option value="pass">ผ่านเกณฑ์ (≥ 80%)</option>
+                        <option value="below">ยังไม่ถึงเกณฑ์ (&lt; 80%)</option>
+                        <option value="include_teacher">รวมบัญชีอาจารย์ (TEACHER01)</option>
+                    </select>
+                </div>
+                <div class="toolbar-group">
+                    <button class="btn-tool" id="btnTogglePins" type="button">แสดงรหัส PIN</button>
+                    <button class="btn-tool primary" id="btnExportCsv" type="button">ส่งออก CSV (Excel)</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="cms-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>รหัสนักศึกษา</th>
+                            <th>ชื่อ-นามสกุล</th>
+                            <th>CLO1</th>
+                            <th>CLO2</th>
+                            <th>CLO3</th>
+                            <th>CLO4</th>
+                            <th>คะแนนรวม (%)</th>
+                            <th>เกรด</th>
+                            <th>เกณฑ์ 80%</th>
+                            <th>PIN 4 หลัก</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 2: Assignments Grading -->
+        <section id="tab-assignments" class="tab-panel glass-panel" style="padding:1.35rem;">
+            <div class="panel-toolbar">
+                <div class="toolbar-group">
+                    <select class="field-select" id="asgStatusFilter" style="width:180px;">
+                        <option value="all">สถานะทั้งหมด</option>
+                        <option value="submitted">รอตรวจ (Submitted)</option>
+                        <option value="graded">ตรวจแล้ว (Graded)</option>
+                        <option value="revision">ขอให้แก้ไข (Revision)</option>
+                    </select>
+                    <input class="field-input" id="asgSearch" type="search" placeholder="ค้นหาชื่อนักศึกษา / ชื่อชิ้นงาน..." style="width:260px;">
+                </div>
+                <div class="toolbar-group">
+                    <span class="badge badge-cyan" id="asgCountBadge">0 ชิ้นงาน</span>
+                    <button class="btn-tool primary" id="btnAiBatchGrade" type="button">🤖 ให้ AI ตรวจงานที่ค้างอัตโนมัติ</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="cms-table">
+                    <thead>
+                        <tr>
+                            <th>สัปดาห์</th>
+                            <th>นักศึกษา</th>
+                            <th>ชื่อชิ้นงาน / โครงงาน Lab Kit</th>
+                            <th>รายละเอียด &amp; ลิงก์</th>
+                            <th>คะแนน (100)</th>
+                            <th>สถานะ</th>
+                            <th>ตรวจงาน</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assignmentsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 3: Inventory CRUD -->
+        <section id="tab-inventory" class="tab-panel glass-panel" style="padding:1.35rem;">
+            <div class="panel-toolbar">
+                <div class="toolbar-group">
+                    <input class="field-input" id="invSearch" type="search" placeholder="ค้นหารหัส / ชื่อสารเคมี / GHS / สถานที่..." style="width:270px;">
+                    <select class="field-select" id="invCatFilter" style="width:170px;">
+                        <option value="">ทุกหมวดหมู่</option>
+                        <option value="bio">ชีววิทยา (Bio)</option>
+                        <option value="chem">เคมี (Chem)</option>
+                        <option value="physics">ฟิสิกส์ (Physics)</option>
+                        <option value="safety">ความปลอดภัย (Safety)</option>
+                    </select>
+                    <select class="field-select" id="invStatusFilter" style="width:165px;">
+                        <option value="">ทุกสถานะ</option>
+                        <option value="normal">ปกติ (Normal)</option>
+                        <option value="low">ใกล้หมด (Low)</option>
+                        <option value="maintenance">ซ่อมบำรุง (Maint.)</option>
+                    </select>
+                </div>
+                <div class="toolbar-group">
+                    <button class="btn-tool primary" id="btnAddInventory" type="button">+ เพิ่มรายการคลังใหม่</button>
+                </div>
+            </div>
+            <div class="progress-pills" id="invSummaryPills" style="margin-bottom:1rem;"></div>
+            <div class="table-wrap">
+                <table class="cms-table">
+                    <thead>
+                        <tr>
+                            <th>รหัส</th>
+                            <th>ชื่อครุภัณฑ์ / สารเคมี</th>
+                            <th>หมวด</th>
+                            <th>สัญลักษณ์ GHS / อันตราย</th>
+                            <th>สถานที่จัดเก็บ</th>
+                            <th>จำนวน</th>
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 4: Lab Settings & Deadlines -->
+        <section id="tab-settings" class="tab-panel glass-panel" style="padding:1.35rem;">
+            <div class="panel-toolbar">
+                <div>
+                    <h2 style="font-family:var(--font-heading); font-size:1.15rem;">ตั้งค่าเปิด-ปิดกิจกรรมแล็บและกำหนดส่งงาน (Lab Deadlines)</h2>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">เมื่อปิดสวิตช์ ระบบ API จะระงับการส่งคะแนนของนักศึกษาสำหรับโมดูลนั้นทันที (บัญชีอาจารย์ยังทดสอบได้)</p>
+                </div>
+                <button class="btn-tool primary" id="btnAddLabSetting" type="button">+ เพิ่มโมดูลใหม่</button>
+            </div>
+            <div class="table-wrap">
+                <table class="cms-table">
+                    <thead>
+                        <tr>
+                            <th>Module ID</th>
+                            <th>ชื่อกิจกรรม / โมดูล</th>
+                            <th>เปิดรับส่ง</th>
+                            <th>กำหนดส่ง (Due Date)</th>
+                            <th>บันทึก</th>
+                        </tr>
+                    </thead>
+                    <tbody id="labSettingsTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- GitHub Pages Dual-Sync & Google Sheets / JSON Database Panel -->
+            <div style="margin-top:1.4rem; padding:1.15rem; border-radius:14px; border:1px solid rgba(56,189,248,0.35); background:rgba(15,23,42,0.55);">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                    <div>
+                        <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin:0; color:#38bdf8;">☁️ GitHub Pages Dual-Sync (Google Sheets + JSON Google Drive)</h3>
+                        <p id="cloudSyncStatusText" style="font-size:0.82rem; color:var(--text-muted); margin:0.2rem 0 0;">กำลังตรวจสอบสถานะการเชื่อมต่อ...</p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="btn-tool" id="btnCloudFlushQueue" type="button">🔄 ส่งคิวค้าง (Flush)</button>
+                        <button class="btn-tool" id="btnCloudDriveJson" type="button">☁️ อัปเดต JSON บน Drive</button>
+                        <button class="btn-tool primary" id="btnCloudExportJson" type="button">📥 ดาวน์โหลดฐานข้อมูล .JSON</button>
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <input type="url" id="cloudGasUrlInput" placeholder="วาง Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)" style="flex:1; min-width:260px; padding:0.55rem 0.75rem; border-radius:8px; border:1px solid var(--border-subtle); background:rgba(2,6,23,0.65); color:var(--text-primary); font-size:0.85rem;">
+                    <button class="btn-tool primary" id="btnCloudSaveUrl" type="button">บันทึก URL</button>
+                    <a href="../GITHUB_PAGES_DEPLOY_GUIDE.md" target="_blank" class="btn-tool">📖 คู่มือ Deploy GitHub Pages</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: TQF5 Printable A4 Report -->
+        <section id="tab-tqf5" class="tab-panel">
+            <div class="panel-toolbar no-print" style="margin-bottom:1rem;">
+                <div>
+                    <h2 style="font-family:var(--font-heading); font-size:1.2rem;">รายงานผลการดำเนินการของรายวิชา (มคอ.5) อัตโนมัติ</h2>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">ประมวลผลจากฐานข้อมูล SQLite จริง พร้อมจัดหน้าสำหรับพิมพ์กระดาษ A4 หรือบันทึกเป็น PDF</p>
+                </div>
+                <button class="btn-tool primary" id="btnPrintTqf5" type="button">พิมพ์รายงาน มคอ.5 (A4 / PDF)</button>
+            </div>
+
+            <article class="tqf5-sheet" id="tqf5ReportSheet">
+                <div class="tqf5-header">
+                    <h2>รายงานผลการดำเนินการของรายวิชา (มคอ.5)</h2>
+                    <p>มหาวิทยาลัยราชภัฏรำไพพรรณี · คณะครุศาสตร์ / คณะวิทยาศาสตร์และเทคโนโลยี · วิทยาเขตจันทบุรี</p>
+                </div>
+
+                <div class="tqf5-section-title">หมวดที่ 1 ข้อมูลทั่วไปของรายวิชา</div>
+                <div class="tqf5-meta-grid">
+                    <div><strong>รหัสและชื่อรายวิชา:</strong> 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</div>
+                    <div><strong>ชื่อภาษาอังกฤษ:</strong> Science Laboratory Management According to International Standardization</div>
+                    <div><strong>ภาคการศึกษา / ปีการศึกษา:</strong> ภาคเรียนที่ 2 / 2569 (SEC 1)</div>
+                    <div><strong>สถานที่จัดการเรียนการสอน:</strong> อาคาร 9 ห้อง 9210</div>
+                    <div><strong>อาจารย์ผู้รับผิดชอบรายวิชา:</strong> ผศ.ดร.ชีวะ ทัศนา และ ผศ.ดร.วิญญู ภักดี</div>
+                    <div><strong>เกณฑ์การประเมินผล (มคอ.3):</strong> ผ่านเกณฑ์ระดับคะแนนร้อยละ 80 ขึ้นไป</div>
+                </div>
+
+                <div class="tqf5-section-title">หมวดที่ 2 โครงสร้างการจัดการเรียนการสอน 3 ระยะตาม มคอ.3</div>
+                <table class="tqf5-table">
+                    <thead>
+                        <tr>
+                            <th style="width:12%;">ระยะที่</th>
+                            <th style="width:16%;">สัปดาห์ที่</th>
+                            <th>ขอบเขตเนื้อหาและปฏิบัติการหลัก</th>
+                            <th style="width:24%;">อาจารย์ผู้สอน</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ระยะที่ 1</td>
+                            <td>สัปดาห์ 1–7</td>
+                            <td>การจัดการห้องปฏิบัติการชีววิทยาและวิทยาศาสตร์พื้นฐาน (ระดับ ป.4–ม.3)</td>
+                            <td>ผศ.ดร.วิญญู ภักดี</td>
+                        </tr>
+                        <tr>
+                            <td>ระยะที่ 2</td>
+                            <td>สัปดาห์ 8–12</td>
+                            <td>การจัดการสารเคมี ความปลอดภัย ระบบ GHS/MSDS และการจัดการของเสียอันตราย</td>
+                            <td>ผศ.ดร.ชีวะ ทัศนา</td>
+                        </tr>
+                        <tr>
+                            <td>ระยะที่ 3</td>
+                            <td>สัปดาห์ 13–15</td>
+                            <td>ความปลอดภัยทางไฟฟ้า ฟิสิกส์ มาตรฐาน ISO/IEC 17025 และกฎหมายที่เกี่ยวข้อง</td>
+                            <td>ผศ.ดร.ชีวะ ทัศนา</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tqf5-section-title">หมวดที่ 3 สรุปผลสัมฤทธิ์ทางการเรียนและสถิติการกระจายเกรด</div>
+                <div class="tqf5-stat-strip" id="tqf5StatStrip"></div>
+
+                <table class="tqf5-table">
+                    <thead>
+                        <tr>
+                            <th>ระดับเกรด</th>
+                            <th>A (≥80)</th>
+                            <th>B+ (75–79)</th>
+                            <th>B (70–74)</th>
+                            <th>C+ (65–69)</th>
+                            <th>C (60–64)</th>
+                            <th>D+ (55–59)</th>
+                            <th>D (50–54)</th>
+                            <th>F (&lt;50)</th>
+                            <th>รวมประเมินแล้ว</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tqf5GradeRow"></tbody>
+                </table>
+
+                <div class="tqf5-section-title">หมวดที่ 4 ผลการบรรลุผลลัพธ์การเรียนรู้ระดับรายวิชา (CLO 1–4)</div>
+                <table class="tqf5-table">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;">รหัส CLO</th>
+                            <th>คำอธิบายผลลัพธ์การเรียนรู้ตาม มคอ.3</th>
+                            <th style="width:16%;">คะแนนเฉลี่ย (%)</th>
+                            <th style="width:18%;">ผลการประเมิน (เกณฑ์ 80%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tqf5CloRows"></tbody>
+                </table>
+
+                <div class="tqf5-section-title">หมวดที่ 5 ตารางสรุปคะแนนรายบุคคล (นักศึกษาลงทะเบียน 20 คน)</div>
+                <table class="tqf5-table">
+                    <thead>
+                        <tr>
+                            <th style="width:7%;">ที่</th>
+                            <th style="width:16%;">รหัสนักศึกษา</th>
+                            <th>ชื่อ-นามสกุล</th>
+                            <th style="width:14%;">คะแนนรวม (%)</th>
+                            <th style="width:10%;">เกรด</th>
+                            <th style="width:16%;">ผลเกณฑ์ 80%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tqf5StudentRows"></tbody>
+                </table>
+
+                <div class="tqf5-signatures">
+                    <div class="sig-block">
+                        <div class="sig-line"></div>
+                        <div>(ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา)</div>
+                        <div>อาจารย์ผู้รับผิดชอบรายวิชา / ผู้สอนระยะที่ 2–3</div>
+                        <div id="tqf5Date1" style="font-size:0.82rem; color:#475569; margin-top:0.25rem;"></div>
+                    </div>
+                    <div class="sig-block">
+                        <div class="sig-line"></div>
+                        <div>(ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี)</div>
+                        <div>อาจารย์ผู้รับผิดชอบรายวิชา / ผู้สอนระยะที่ 1</div>
+                        <div id="tqf5Date2" style="font-size:0.82rem; color:#475569; margin-top:0.25rem;"></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TAB 6: AI Learning Analytics & Automated Research Report Publisher -->
+        <section id="tab-ai-research" class="tab-panel">
+            <div class="glass-panel no-print" style="padding:1.35rem; margin-bottom:1.25rem;">
+                <div class="panel-toolbar" style="margin-bottom:1rem;">
+                    <div>
+                        <span class="badge badge-emerald">AUTONOMOUS AI ANALYTICS &amp; RESEARCH PUBLISHER</span>
+                        <h2 style="font-family:var(--font-heading); font-size:1.25rem; margin-top:4px;">ระบบวิเคราะห์ผลการเรียนรู้ด้วย AI และจัดทำรายงานวิจัยเผยแพร่อัตโนมัติ</h2>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">คำนวณ Paired t-test, Cohen's d, Hake's Gain, CLO 1–4, จัดกลุ่มสมรรถนะ 20 นักศึกษา และสังเคราะห์บทความวิจัย 5 บทตามสไตล์ ผศ.ดร.ชีวะ ทัศนา</p>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="btn-tool" id="btnAiRefresh" type="button">🔄 ประมวลผล AI ล่าสุด</button>
+                        <button class="btn-tool" id="btnAiDemoSeed" type="button" title="สร้างคะแนนทดสอบ 20 คนหากยังไม่มีข้อมูลจริงเพื่อดูตัวอย่างงานวิจัย">🧪 สร้างข้อมูลทดสอบ 20 นศ.</button>
+                        <button class="btn-tool primary" id="btnAiGeneratePaper" type="button">📑 สร้างรายงานวิจัยฉบับสมบูรณ์</button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid" style="margin-bottom:1rem;">
+                    <div class="glass-panel kpi-card">
+                        <span class="kpi-label">Pre → Post (Paired t-test)</span>
+                        <span class="kpi-value" id="aiKpiTStat" style="font-size:1.25rem; color:var(--accent-cyan);">—</span>
+                        <span class="kpi-sub" id="aiKpiPVal">p = —</span>
+                    </div>
+                    <div class="glass-panel kpi-card">
+                        <span class="kpi-label">ขนาดอิทธิพล (Cohen's d)</span>
+                        <span class="kpi-value" id="aiKpiCohensD" style="color:var(--accent-purple);">—</span>
+                        <span class="kpi-sub">เกณฑ์ ≥ 0.80 = ผลกระทบสูง</span>
+                    </div>
+                    <div class="glass-panel kpi-card">
+                        <span class="kpi-label">Hake's Normalized Gain ⟨g⟩</span>
+                        <span class="kpi-value" id="aiKpiHakeG" style="color:var(--accent-emerald);">—</span>
+                        <span class="kpi-sub" id="aiKpiHakeLvl">ระดับพัฒนาการ</span>
+                    </div>
+                    <div class="glass-panel kpi-card">
+                        <span class="kpi-label">กลุ่ม High Achiever (≥85%)</span>
+                        <span class="kpi-value" id="aiKpiHigh" style="color:#34d399;">0 คน</span>
+                        <span class="kpi-sub" id="aiKpiClusters">On-Track 0 · At-Risk 0</span>
+                    </div>
+                    <div class="glass-panel kpi-card">
+                        <span class="kpi-label">อัตราผ่านเกณฑ์ มคอ.3 (≥80%)</span>
+                        <span class="kpi-value" id="aiKpiPass" style="color:var(--accent-amber);">0.0%</span>
+                        <span class="kpi-sub" id="aiKpiEvalCount">ประเมินแล้ว 0 / 20 คน</span>
+                    </div>
+                </div>
+
+                <div class="ai-analytics-grid">
+                    <div class="glass-panel" style="padding:1rem;">
+                        <h3 style="font-family:var(--font-heading); font-size:0.98rem; margin-bottom:0.65rem;">📈 กราฟเปรียบเทียบผลสัมฤทธิ์ Pre/Post และ CLO 1–4 (เส้นเกณฑ์ 80%)</h3>
+                        <canvas id="aiAnalyticsChart" width="600" height="250" style="width:100%; height:240px; display:block;"></canvas>
+                    </div>
+                    <div class="glass-panel" style="padding:1rem; max-height:300px; overflow-y:auto;">
+                        <h3 style="font-family:var(--font-heading); font-size:0.98rem; margin-bottom:0.65rem;">🧠 วินิจฉัยสมรรถนะรายบุคคล (AI Clustering 20 คน)</h3>
+                        <div id="aiClusterList" style="font-size:0.83rem; display:flex; flex-direction:column; gap:6px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Toolbar & Printable Research Manuscript -->
+            <div class="panel-toolbar no-print" style="margin-bottom:0.85rem;">
+                <div>
+                    <h3 style="font-family:var(--font-heading); font-size:1.1rem;">📄 ต้นฉบับรายงานวิจัยพร้อมเผยแพร่ (Chewa Research Writing Style)</h3>
+                </div>
+                <div class="toolbar-group">
+                    <button class="btn-tool primary" id="btnPrintResearch" type="button">🖨️ พิมพ์ / PDF (A4)</button>
+                    <button class="btn-tool" id="btnExportWord" type="button">📄 ดาวน์โหลด Word (.doc)</button>
+                    <button class="btn-tool" id="btnExportTex" type="button">📑 ดาวน์โหลด LaTeX (.tex)</button>
+                    <button class="btn-tool" id="btnCopyMd" type="button">📋 คัดลอก Markdown</button>
+                </div>
+            </div>
+            <article class="tqf5-sheet" id="aiResearchSheet">
+                <div style="text-align:center; padding:2rem; color:#475569;">
+                    กำลังโหลดข้อมูลวิเคราะห์ AI... กดปุ่ม <strong>📑 สร้างรายงานวิจัยฉบับสมบูรณ์</strong> เพื่อสังเคราะห์บทความวิจัยฉบับล่าสุด
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Modal: Edit Student PIN -->
+    <div class="modal-backdrop" id="pinModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>แก้ไขรหัส PIN นักศึกษา</h3>
+                <button class="btn-tool" type="button" onclick="closeModal('pinModal')">ปิด</button>
+            </div>
+            <form id="pinForm">
+                <input type="hidden" id="pinStudentId">
+                <p id="pinStudentLabel" style="margin-bottom:1rem; color:var(--text-secondary);"></p>
+                <div class="field-group">
+                    <label class="field-label" for="pinNewValue">รหัส PIN ใหม่ (ตัวเลข 4 หลัก)</label>
+                    <input class="field-input mono" id="pinNewValue" type="text" maxlength="4" pattern="\d{4}" placeholder="เช่น 1001" required>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-tool" type="button" onclick="closeModal('pinModal')">ยกเลิก</button>
+                    <button class="btn-tool primary" type="submit">บันทึกรหัส PIN</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Grade Assignment -->
+    <div class="modal-backdrop" id="gradeModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>ตรวจให้คะแนนใบงาน / โครงงาน</h3>
+                <button class="btn-tool" type="button" onclick="closeModal('gradeModal')">ปิด</button>
+            </div>
+            <form id="gradeForm">
+                <input type="hidden" id="gradeAsgId">
+                <div id="gradeAsgMeta" style="margin-bottom:1rem; font-size:0.88rem; color:var(--text-secondary); padding:0.75rem; background:var(--bg-control); border-radius:var(--radius-sm);"></div>
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="gradeScore">คะแนนที่ได้ (เต็ม 100)</label>
+                        <input class="field-input mono" id="gradeScore" type="number" min="0" max="100" step="0.5" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="gradeStatus">สถานะการตรวจ</label>
+                        <select class="field-select" id="gradeStatus">
+                            <option value="graded">ตรวจแล้ว (Graded)</option>
+                            <option value="revision">ส่งกลับแก้ไข (Revision)</option>
+                            <option value="submitted">รอตรวจ (Submitted)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="gradeFeedback">ข้อเสนอแนะจากอาจารย์ผู้สอน (Feedback)</label>
+                    <textarea class="field-textarea" id="gradeFeedback" placeholder="ระบุข้อชื่นชมหรือจุดที่ควรปรับปรุงตามเกณฑ์ มคอ.3..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-tool" type="button" onclick="closeModal('gradeModal')">ยกเลิก</button>
+                    <button class="btn-tool primary" type="submit">บันทึกคะแนน</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Inventory Add/Edit -->
+    <div class="modal-backdrop" id="invModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="invModalTitle">เพิ่มรายการคลังอุปกรณ์ / สารเคมี</h3>
+                <button class="btn-tool" type="button" onclick="closeModal('invModal')">ปิด</button>
+            </div>
+            <form id="invForm">
+                <input type="hidden" id="invId">
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="invCode">รหัสครุภัณฑ์ / สารเคมี</label>
+                        <input class="field-input mono" id="invCode" type="text" placeholder="เช่น CHM-005" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="invCategory">หมวดหมู่</label>
+                        <select class="field-select" id="invCategory" required>
+                            <option value="bio">ชีววิทยา (bio)</option>
+                            <option value="chem">เคมี (chem)</option>
+                            <option value="physics">ฟิสิกส์ (physics)</option>
+                            <option value="safety">ความปลอดภัย (safety)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="invName">ชื่อรายการ</label>
+                    <input class="field-input" id="invName" type="text" placeholder="ชื่ออุปกรณ์หรือสารเคมี..." required>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="invHazard">สัญลักษณ์อันตราย GHS / ข้อควรระวัง</label>
+                    <input class="field-input" id="invHazard" type="text" placeholder="เช่น GHS05 กัดกร่อน หรือ ไม่มีสัญลักษณ์อันตราย">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="invLocation">สถานที่จัดเก็บ</label>
+                    <input class="field-input" id="invLocation" type="text" placeholder="เช่น ตู้เก็บกรด C1 (ห้อง 9210)" required>
+                </div>
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="invQty">จำนวน</label>
+                        <input class="field-input mono" id="invQty" type="number" min="0" step="0.1" value="1" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="invUnit">หน่วยนับ</label>
+                        <input class="field-input" id="invUnit" type="text" placeholder="เครื่อง / ขวด / ชุด" required>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="invStatus">สถานะปัจจุบัน</label>
+                    <select class="field-select" id="invStatus">
+                        <option value="normal">ปกติ (normal)</option>
+                        <option value="low">ใกล้หมด / ต้องเบิกเพิ่ม (low)</option>
+                        <option value="maintenance">ชำรุด / ซ่อมบำรุง (maintenance)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-tool" type="button" onclick="closeModal('invModal')">ยกเลิก</button>
+                    <button class="btn-tool primary" type="submit">บันทึกรายการ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Lab Setting -->
+    <div class="modal-backdrop" id="labModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>เพิ่มโมดูลกิจกรรม / กำหนดส่งใหม่</h3>
+                <button class="btn-tool" type="button" onclick="closeModal('labModal')">ปิด</button>
+            </div>
+            <form id="labForm">
+                <div class="field-group">
+                    <label class="field-label" for="newLabId">Module ID (ภาษาอังกฤษไม่มีเว้นวรรค)</label>
+                    <input class="field-input mono" id="newLabId" type="text" placeholder="เช่น lab_week14_iso" required>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="newLabTitle">ชื่อกิจกรรม</label>
+                    <input class="field-input" id="newLabTitle" type="text" placeholder="ชื่อกิจกรรมภาษาไทย..." required>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="newLabDue">กำหนดส่ง (Due Date)</label>
+                    <input class="field-input mono" id="newLabDue" type="text" placeholder="เช่น 2570-03-15">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-tool" type="button" onclick="closeModal('labModal')">ยกเลิก</button>
+                    <button class="btn-tool primary" type="submit">เพิ่มโมดูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const API_LMS = '../api/lms.php';
+            const API_INV = '../api/inventory.php';
+            const API_AI = '../api/ai_engine.php';
+            const STORAGE_KEY = 'interlab2027_admin_key';
+
+            let adminKey = sessionStorage.getItem(STORAGE_KEY) || '';
+            let overviewData = null;
+            let aiAnalyticsData = null;
+            let aiReportData = null;
+            let inventoryData = [];
+            let inventorySummary = null;
+            let showPins = false;
+
+            // Helpers
+            function esc(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function showToast(msg, isError) {
+                const el = document.getElementById('toast');
+                el.textContent = msg;
+                el.className = 'toast show' + (isError ? ' error' : '');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(function () {
+                    el.className = 'toast';
+                }, 3200);
+            }
+
+            window.closeModal = function (id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('open');
+            };
+
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('open');
+            }
+
+            async function apiGet(url) {
+                const res = await fetch(url, { cache: 'no-store' });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.error || ('HTTP ' + res.status));
+                }
+                return data;
+            }
+
+            async function apiPost(url, body) {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.error || ('HTTP ' + res.status));
+                }
+                return data;
+            }
+
+            // Theme toggle
+            const savedTheme = localStorage.getItem('interlab2027_theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.getElementById('btnThemeToggle').addEventListener('click', function () {
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                if (isLight) {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('interlab2027_theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('interlab2027_theme', 'light');
+                }
+            });
+
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+                    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+                    btn.classList.add('active');
+                    const target = document.getElementById(btn.getAttribute('data-tab'));
+                    if (target) target.classList.add('active');
+                    if (btn.getAttribute('data-tab') === 'tab-ai-research' && typeof aiReportData !== 'undefined' && !aiReportData && adminKey && typeof generateResearchPaper === 'function') {
+                        generateResearchPaper().catch(function () {});
+                    }
+                });
+            });
+
+            // Login & Logout
+            async function loadAllData() {
+                const [ov, inv] = await Promise.all([
+                    apiGet(API_LMS + '?action=admin_overview&admin_key=' + encodeURIComponent(adminKey)),
+                    apiGet(API_INV + '?action=list')
+                ]);
+                overviewData = ov;
+                inventoryData = inv.items || [];
+                inventorySummary = inv.summary || null;
+
+                renderKpis();
+                renderStudentsTable();
+                renderAssignmentsTable();
+                renderInventoryTable();
+                renderLabSettingsTable();
+                renderTqf5Report();
+                loadAiAnalytics().catch(function () {});
+            }
+
+            function enterDashboard() {
+                document.getElementById('loginGate').style.display = 'none';
+                document.getElementById('cmsMain').style.display = 'block';
+                document.getElementById('btnRefreshAll').style.display = 'inline-flex';
+                document.getElementById('btnLogout').style.display = 'inline-flex';
+            }
+
+            document.getElementById('loginForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const errEl = document.getElementById('loginError');
+                errEl.style.display = 'none';
+                const key = document.getElementById('adminKeyInput').value.trim();
+                if (!key) return;
+                try {
+                    adminKey = key;
+                    await loadAllData();
+                    sessionStorage.setItem(STORAGE_KEY, adminKey);
+                    enterDashboard();
+                    activateTabFromHash();
+                    showToast('เข้าสู่ระบบ Admin CMS สำเร็จ');
+                } catch (err) {
+                    adminKey = '';
+                    errEl.textContent = err.message || 'รหัสผ่านไม่ถูกต้อง';
+                    errEl.style.display = 'block';
+                }
+            });
+
+            document.getElementById('btnLogout').addEventListener('click', function () {
+                sessionStorage.removeItem(STORAGE_KEY);
+                adminKey = '';
+                location.reload();
+            });
+
+            document.getElementById('btnRefreshAll').addEventListener('click', async function () {
+                try {
+                    await loadAllData();
+                    showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            // KPI Rendering
+            function renderKpis() {
+                const t = overviewData.tqf5;
+                document.getElementById('kpiEnrolled').textContent = t.n_enrolled;
+                document.getElementById('kpiEvaluatedSub').textContent = 'มีผลคะแนนแล้ว ' + t.n_evaluated + ' คน';
+                document.getElementById('kpiMean').textContent = t.mean.toFixed(1) + '%';
+                document.getElementById('kpiSdSub').textContent = 'SD = ' + t.sd.toFixed(2) + ' (Min ' + t.min + ' / Max ' + t.max + ')';
+                document.getElementById('kpiPassRate').textContent = t.pass_rate.toFixed(1) + '%';
+                document.getElementById('kpiPassCountSub').textContent = 'ผ่านเกณฑ์ ' + t.passed_count + ' / ' + t.n_enrolled + ' คน';
+                document.getElementById('kpiPendingAsg').textContent = t.pending_assignments;
+                document.getElementById('kpiTotalAsgSub').textContent = 'ส่งทั้งหมด ' + (overviewData.assignments || []).length + ' ชิ้นงาน';
+
+                if (inventorySummary) {
+                    document.getElementById('kpiInvTotal').textContent = inventorySummary.total;
+                    const alerts = (inventorySummary.low || 0) + (inventorySummary.maintenance || 0);
+                    document.getElementById('kpiInvAlertSub').textContent = 'ใกล้หมด/ซ่อมบำรุง ' + alerts + ' รายการ';
+                }
+            }
+
+            // TAB 1: Students
+            function formatCloBadge(cloObj) {
+                if (!cloObj || cloObj.average === null) {
+                    return '<span class="badge badge-muted">-</span>';
+                }
+                const cls = cloObj.average >= 80 ? 'badge-emerald' : (cloObj.average >= 60 ? 'badge-amber' : 'badge-rose');
+                return '<span class="badge ' + cls + ' mono">' + cloObj.average.toFixed(0) + '%</span>';
+            }
+
+            function renderStudentsTable() {
+                const tbody = document.getElementById('studentsTableBody');
+                const q = document.getElementById('studentSearch').value.trim().toLowerCase();
+                const filter = document.getElementById('studentStatusFilter').value;
+
+                const list = (overviewData.students || []).filter(function (s) {
+                    if (filter !== 'include_teacher' && s.role === 'teacher') return false;
+                    if (filter === 'pass' && !s.metrics.passed) return false;
+                    if (filter === 'below' && s.metrics.passed) return false;
+                    if (q && !(s.student_id.toLowerCase().includes(q) || s.full_name.toLowerCase().includes(q))) return false;
+                    return true;
+                });
+
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:var(--text-muted); padding:2rem;">ไม่พบข้อมูลนักศึกษาตามเงื่อนไขที่ค้นหา</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map(function (s) {
+                    const m = s.metrics;
+                    const passBadge = m.has_activity
+                        ? (m.passed ? '<span class="badge badge-emerald">ผ่านเกณฑ์ ≥80%</span>' : '<span class="badge badge-rose">ยังไม่ผ่าน (&lt;80%)</span>')
+                        : '<span class="badge badge-muted">รอผลคะแนน</span>';
+                    const pinDisplay = showPins ? esc(s.pin) : '••••';
+                    return '<tr>' +
+                        '<td class="mono">' + esc(s.no) + '</td>' +
+                        '<td class="mono" style="font-weight:600; color:var(--accent-cyan);">' + esc(s.student_id) + '</td>' +
+                        '<td>' + esc(s.full_name) + (s.role === 'teacher' ? ' <span class="badge badge-purple">อาจารย์</span>' : '') + '</td>' +
+                        '<td>' + formatCloBadge(m.clo.CLO1) + '</td>' +
+                        '<td>' + formatCloBadge(m.clo.CLO2) + '</td>' +
+                        '<td>' + formatCloBadge(m.clo.CLO3) + '</td>' +
+                        '<td>' + formatCloBadge(m.clo.CLO4) + '</td>' +
+                        '<td class="mono" style="font-weight:700;">' + (m.has_activity ? m.total_score.toFixed(1) + '%' : '-') + '</td>' +
+                        '<td class="mono" style="font-weight:700;">' + esc(m.grade) + '</td>' +
+                        '<td>' + passBadge + '</td>' +
+                        '<td class="mono">' + pinDisplay + '</td>' +
+                        '<td><button class="btn-tool" type="button" data-edit-pin="' + esc(s.student_id) + '" data-name="' + esc(s.full_name) + '" data-pin="' + esc(s.pin) + '">แก้ PIN</button></td>' +
+                        '</tr>';
+                }).join('');
+
+                tbody.querySelectorAll('[data-edit-pin]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        document.getElementById('pinStudentId').value = btn.getAttribute('data-edit-pin');
+                        document.getElementById('pinStudentLabel').textContent = btn.getAttribute('data-edit-pin') + ' — ' + btn.getAttribute('data-name');
+                        document.getElementById('pinNewValue').value = btn.getAttribute('data-pin');
+                        openModal('pinModal');
+                    });
+                });
+            }
+
+            document.getElementById('studentSearch').addEventListener('input', renderStudentsTable);
+            document.getElementById('studentStatusFilter').addEventListener('change', renderStudentsTable);
+            document.getElementById('btnTogglePins').addEventListener('click', function () {
+                showPins = !showPins;
+                this.textContent = showPins ? 'ซ่อนรหัส PIN' : 'แสดงรหัส PIN';
+                renderStudentsTable();
+            });
+
+            document.getElementById('pinForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                try {
+                    await apiPost(API_LMS, {
+                        action: 'admin_save_pin',
+                        admin_key: adminKey,
+                        student_id: document.getElementById('pinStudentId').value,
+                        pin: document.getElementById('pinNewValue').value.trim()
+                    });
+                    closeModal('pinModal');
+                    await loadAllData();
+                    showToast('อัปเดตรหัส PIN เรียบร้อยแล้ว');
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            // CSV Export (UTF-8 BOM)
+            document.getElementById('btnExportCsv').addEventListener('click', function () {
+                if (!overviewData) return;
+                const headers = ['ลำดับ', 'รหัสนักศึกษา', 'ชื่อ-นามสกุล', 'สาขาวิชา', 'CLO1(%)', 'CLO2(%)', 'CLO3(%)', 'CLO4(%)', 'คะแนนรวม(%)', 'เกรด', 'ผ่านเกณฑ์ 80%'];
+                const rows = overviewData.students
+                    .filter(function (s) { return s.role === 'student'; })
+                    .map(function (s) {
+                        const m = s.metrics;
+                        return [
+                            s.no,
+                            s.student_id,
+                            s.full_name,
+                            s.major,
+                            m.clo.CLO1.average != null ? m.clo.CLO1.average : '',
+                            m.clo.CLO2.average != null ? m.clo.CLO2.average : '',
+                            m.clo.CLO3.average != null ? m.clo.CLO3.average : '',
+                            m.clo.CLO4.average != null ? m.clo.CLO4.average : '',
+                            m.has_activity ? m.total_score : '',
+                            m.grade,
+                            m.passed ? 'ผ่าน' : 'ยังไม่ผ่าน'
+                        ];
+                    });
+                const csv = '\uFEFF' + [headers].concat(rows).map(function (r) {
+                    return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+                }).join('\r\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'InterLab2027_4123932_Scores.csv';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('ส่งออกไฟล์ CSV สำเร็จ');
+            });
+
+            // TAB 2: Assignments
+            function renderAssignmentsTable() {
+                const tbody = document.getElementById('assignmentsTableBody');
+                const stFilter = document.getElementById('asgStatusFilter').value;
+                const q = document.getElementById('asgSearch').value.trim().toLowerCase();
+
+                const list = (overviewData.assignments || []).filter(function (a) {
+                    if (stFilter !== 'all' && a.status !== stFilter) return false;
+                    if (q) {
+                        const hay = (a.student_id + ' ' + (a.full_name || '') + ' ' + a.title + ' ' + (a.content || '')).toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                document.getElementById('asgCountBadge').textContent = list.length + ' ชิ้นงาน';
+
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:2rem;">ยังไม่มีชิ้นงานที่ส่งเข้ามาในระบบ</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map(function (a) {
+                    const stBadge = a.status === 'graded'
+                        ? '<span class="badge badge-emerald">ตรวจแล้ว</span>'
+                        : (a.status === 'revision' ? '<span class="badge badge-rose">ขอแก้ไข</span>' : '<span class="badge badge-amber">รอตรวจ</span>');
+                    const linkHtml = a.link
+                        ? '<div style="margin-top:0.25rem;"><a href="' + esc(a.link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan); font-size:0.82rem;">เปิดลิงก์แนบ ↗</a></div>'
+                        : '';
+                    const preview = (a.content || '').length > 90 ? a.content.slice(0, 90) + '…' : (a.content || '-');
+                    return '<tr>' +
+                        '<td class="mono">สัปดาห์ ' + esc(a.week) + '</td>' +
+                        '<td><div style="font-weight:600;">' + esc(a.full_name || a.student_id) + '</div><div class="mono" style="font-size:0.78rem; color:var(--text-muted);">' + esc(a.student_id) + '</div></td>' +
+                        '<td style="font-weight:600;">' + esc(a.title) + '</td>' +
+                        '<td style="max-width:300px; font-size:0.84rem; color:var(--text-secondary);">' + esc(preview) + linkHtml + '</td>' +
+                        '<td class="mono" style="font-weight:700;">' + (a.teacher_score != null ? Number(a.teacher_score).toFixed(1) : '-') + '</td>' +
+                        '<td>' + stBadge + '</td>' +
+                        '<td style="display:flex; gap:5px; flex-wrap:wrap;">' +
+                            '<button class="btn-tool" type="button" data-ai-grade-id="' + esc(a.id) + '" title="ให้ AI ตรวจให้คะแนนตาม Multi-Rubric">🤖 AI ตรวจ</button>' +
+                            '<button class="btn-tool primary" type="button" data-grade-id="' + esc(a.id) + '">ตรวจเอง</button>' +
+                        '</td>' +
+                        '</tr>';
+                }).join('');
+
+                tbody.querySelectorAll('[data-ai-grade-id]').forEach(function (btn) {
+                    btn.addEventListener('click', async function () {
+                        const id = Number(btn.getAttribute('data-ai-grade-id'));
+                        btn.disabled = true;
+                        btn.textContent = '⏳...';
+                        try {
+                            const res = await apiPost(API_AI, { action: 'ai_grade_assignment', admin_key: adminKey, assignment_id: id });
+                            await loadAllData();
+                            showToast('🤖 AI ประเมินคะแนนแล้ว: ' + res.evaluation.score + '/100 (' + res.evaluation.engine + ')');
+                        } catch (err) {
+                            showToast(err.message, true);
+                        } finally {
+                            btn.disabled = false;
+                            btn.textContent = '🤖 AI ตรวจ';
+                        }
+                    });
+                });
+
+                tbody.querySelectorAll('[data-grade-id]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const id = Number(btn.getAttribute('data-grade-id'));
+                        const asg = overviewData.assignments.find(function (x) { return Number(x.id) === id; });
+                        if (!asg) return;
+                        document.getElementById('gradeAsgId').value = asg.id;
+                        document.getElementById('gradeAsgMeta').innerHTML =
+                            '<strong>' + esc(asg.title) + '</strong> (สัปดาห์ ' + esc(asg.week) + ')<br>' +
+                            'ผู้ส่ง: ' + esc(asg.full_name || asg.student_id) + ' (' + esc(asg.student_id) + ')<br>' +
+                            '<div style="margin-top:0.4rem; white-space:pre-wrap;">' + esc(asg.content || '-') + '</div>' +
+                            (asg.link ? '<div style="margin-top:0.4rem;"><a href="' + esc(asg.link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">ลิงก์ชิ้นงาน: ' + esc(asg.link) + '</a></div>' : '');
+                        document.getElementById('gradeScore').value = asg.teacher_score != null ? asg.teacher_score : 85;
+                        document.getElementById('gradeStatus').value = asg.status === 'submitted' ? 'graded' : asg.status;
+                        document.getElementById('gradeFeedback').value = asg.teacher_feedback || '';
+                        openModal('gradeModal');
+                    });
+                });
+            }
+
+            document.getElementById('asgStatusFilter').addEventListener('change', renderAssignmentsTable);
+            document.getElementById('asgSearch').addEventListener('input', renderAssignmentsTable);
+
+            document.getElementById('gradeForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                try {
+                    await apiPost(API_LMS, {
+                        action: 'admin_grade_assignment',
+                        admin_key: adminKey,
+                        assignment_id: Number(document.getElementById('gradeAsgId').value),
+                        teacher_score: Number(document.getElementById('gradeScore').value),
+                        teacher_feedback: document.getElementById('gradeFeedback').value.trim(),
+                        status: document.getElementById('gradeStatus').value
+                    });
+                    closeModal('gradeModal');
+                    await loadAllData();
+                    showToast('บันทึกคะแนนและข้อเสนอแนะเรียบร้อยแล้ว');
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            // TAB 3: Inventory CRUD
+            const CAT_LABELS = {
+                bio: { text: 'ชีววิทยา', cls: 'badge-emerald' },
+                chem: { text: 'เคมี', cls: 'badge-amber' },
+                physics: { text: 'ฟิสิกส์', cls: 'badge-cyan' },
+                safety: { text: 'ความปลอดภัย', cls: 'badge-purple' }
+            };
+            const STATUS_LABELS = {
+                normal: { text: 'ปกติ', cls: 'badge-emerald' },
+                low: { text: 'ใกล้หมด', cls: 'badge-amber' },
+                maintenance: { text: 'ซ่อมบำรุง', cls: 'badge-rose' }
+            };
+
+            function renderInventoryTable() {
+                if (inventorySummary) {
+                    const bc = inventorySummary.by_category || {};
+                    document.getElementById('invSummaryPills').innerHTML =
+                        '<span class="progress-pill">ทั้งหมด: ' + inventorySummary.total + '</span>' +
+                        '<span class="progress-pill">ชีววิทยา: ' + (bc.bio || 0) + '</span>' +
+                        '<span class="progress-pill">เคมี: ' + (bc.chem || 0) + '</span>' +
+                        '<span class="progress-pill">ฟิสิกส์: ' + (bc.physics || 0) + '</span>' +
+                        '<span class="progress-pill">ความปลอดภัย: ' + (bc.safety || 0) + '</span>' +
+                        '<span class="progress-pill">ใกล้หมด: ' + (inventorySummary.low || 0) + '</span>' +
+                        '<span class="progress-pill">ซ่อมบำรุง: ' + (inventorySummary.maintenance || 0) + '</span>';
+                }
+
+                const q = document.getElementById('invSearch').value.trim().toLowerCase();
+                const cat = document.getElementById('invCatFilter').value;
+                const st = document.getElementById('invStatusFilter').value;
+
+                const list = inventoryData.filter(function (item) {
+                    if (cat && item.category !== cat) return false;
+                    if (st && item.status !== st) return false;
+                    if (q) {
+                        const hay = (item.code + ' ' + item.name + ' ' + item.hazard_ghs + ' ' + item.location).toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                const tbody = document.getElementById('inventoryTableBody');
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">ไม่พบรายการในคลัง</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map(function (item) {
+                    const c = CAT_LABELS[item.category] || { text: item.category, cls: 'badge-muted' };
+                    const s = STATUS_LABELS[item.status] || { text: item.status, cls: 'badge-muted' };
+                    return '<tr>' +
+                        '<td class="mono" style="font-weight:600; color:var(--accent-cyan);">' + esc(item.code) + '</td>' +
+                        '<td style="font-weight:600;">' + esc(item.name) + '</td>' +
+                        '<td><span class="badge ' + c.cls + '">' + c.text + '</span></td>' +
+                        '<td style="font-size:0.83rem; color:var(--text-secondary);">' + esc(item.hazard_ghs) + '</td>' +
+                        '<td style="font-size:0.84rem;">' + esc(item.location) + '</td>' +
+                        '<td class="mono">' + esc(item.quantity) + ' ' + esc(item.unit) + '</td>' +
+                        '<td><span class="badge ' + s.cls + '">' + s.text + '</span></td>' +
+                        '<td style="white-space:nowrap;">' +
+                            '<button class="btn-tool" type="button" data-inv-edit="' + esc(item.id) + '">แก้ไข</button> ' +
+                            '<button class="btn-tool" type="button" style="color:#fb7185;" data-inv-del="' + esc(item.id) + '" data-inv-code="' + esc(item.code) + '">ลบ</button>' +
+                        '</td>' +
+                        '</tr>';
+                }).join('');
+
+                tbody.querySelectorAll('[data-inv-edit]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const id = Number(btn.getAttribute('data-inv-edit'));
+                        const item = inventoryData.find(function (x) { return Number(x.id) === id; });
+                        if (!item) return;
+                        document.getElementById('invModalTitle').textContent = 'แก้ไขรายการคลัง: ' + item.code;
+                        document.getElementById('invId').value = item.id;
+                        document.getElementById('invCode').value = item.code;
+                        document.getElementById('invCategory').value = item.category;
+                        document.getElementById('invName').value = item.name;
+                        document.getElementById('invHazard').value = item.hazard_ghs;
+                        document.getElementById('invLocation').value = item.location;
+                        document.getElementById('invQty').value = item.quantity;
+                        document.getElementById('invUnit').value = item.unit;
+                        document.getElementById('invStatus').value = item.status;
+                        openModal('invModal');
+                    });
+                });
+
+                tbody.querySelectorAll('[data-inv-del]').forEach(function (btn) {
+                    btn.addEventListener('click', async function () {
+                        const id = Number(btn.getAttribute('data-inv-del'));
+                        const code = btn.getAttribute('data-inv-code');
+                        if (!confirm('ยืนยันการลบรายการ ' + code + ' ออกจากคลัง?')) return;
+                        try {
+                            await apiPost(API_INV, { action: 'delete', admin_key: adminKey, id: id });
+                            await loadAllData();
+                            showToast('ลบรายการ ' + code + ' เรียบร้อยแล้ว');
+                        } catch (err) {
+                            showToast(err.message, true);
+                        }
+                    });
+                });
+            }
+
+            document.getElementById('invSearch').addEventListener('input', renderInventoryTable);
+            document.getElementById('invCatFilter').addEventListener('change', renderInventoryTable);
+            document.getElementById('invStatusFilter').addEventListener('change', renderInventoryTable);
+
+            document.getElementById('btnAddInventory').addEventListener('click', function () {
+                document.getElementById('invModalTitle').textContent = 'เพิ่มรายการคลังอุปกรณ์ / สารเคมีใหม่';
+                document.getElementById('invForm').reset();
+                document.getElementById('invId').value = '';
+                document.getElementById('invLocation').value = 'ห้อง 9210';
+                openModal('invModal');
+            });
+
+            document.getElementById('invForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                try {
+                    await apiPost(API_INV, {
+                        action: 'save',
+                        admin_key: adminKey,
+                        id: document.getElementById('invId').value ? Number(document.getElementById('invId').value) : 0,
+                        code: document.getElementById('invCode').value.trim(),
+                        category: document.getElementById('invCategory').value,
+                        name: document.getElementById('invName').value.trim(),
+                        hazard_ghs: document.getElementById('invHazard').value.trim(),
+                        location: document.getElementById('invLocation').value.trim(),
+                        quantity: Number(document.getElementById('invQty').value),
+                        unit: document.getElementById('invUnit').value.trim(),
+                        status: document.getElementById('invStatus').value
+                    });
+                    closeModal('invModal');
+                    await loadAllData();
+                    showToast('บันทึกรายการคลังเรียบร้อยแล้ว');
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            // TAB 4: Lab Settings
+            const HYBRID_MODULE_META = {
+                lab_fume_dilution: { label: '◫ Hybrid 2D+3D · สัปดาห์ 8–10', clo: 'CLO2,CLO4' },
+                lab_spill_firstaid: { label: '◫ Hybrid 2D+3D · สัปดาห์ 11–12', clo: 'CLO2,CLO4' },
+                lab_labkit_builder: { label: '◫ Hybrid 2D+3D · สัปดาห์ 5–7/14', clo: 'CLO3,CLO4' },
+                lab_iso17025_calib: { label: '◫ Hybrid 2D+3D · สัปดาห์ 3–4/13–14', clo: 'CLO1,CLO3,CLO4' }
+            };
+
+            function renderLabSettingsTable() {
+                const tbody = document.getElementById('labSettingsTableBody');
+                const settings = overviewData.lab_settings || [];
+                tbody.innerHTML = settings.map(function (ls, idx) {
+                    const hm = HYBRID_MODULE_META[ls.module_id];
+                    const hmBadge = hm ? '<div style="margin-top:4px; display:flex; gap:4px; flex-wrap:wrap;"><span class="badge badge-emerald">' + esc(hm.label) + '</span><span class="badge badge-cyan mono">' + esc(hm.clo) + '</span></div>' : '';
+                    return '<tr>' +
+                        '<td><div class="mono" style="color:var(--accent-cyan); font-weight:600;">' + esc(ls.module_id) + '</div>' + hmBadge + '</td>' +
+                        '<td><input class="field-input" id="ls-title-' + idx + '" value="' + esc(ls.title) + '"></td>' +
+                        '<td>' +
+                            '<label class="switch">' +
+                                '<input type="checkbox" id="ls-open-' + idx + '"' + (ls.is_open ? ' checked' : '') + '>' +
+                                '<span class="switch-slider"></span>' +
+                            '</label>' +
+                        '</td>' +
+                        '<td><input class="field-input mono" id="ls-due-' + idx + '" value="' + esc(ls.due_date || '') + '" placeholder="YYYY-MM-DD" style="width:165px;"></td>' +
+                        '<td><button class="btn-tool primary" type="button" data-save-ls="' + idx + '" data-mod-id="' + esc(ls.module_id) + '">บันทึก</button></td>' +
+                        '</tr>';
+                }).join('');
+
+                tbody.querySelectorAll('[data-save-ls]').forEach(function (btn) {
+                    btn.addEventListener('click', async function () {
+                        const idx = btn.getAttribute('data-save-ls');
+                        const modId = btn.getAttribute('data-mod-id');
+                        try {
+                            await apiPost(API_LMS, {
+                                action: 'admin_save_lab_setting',
+                                admin_key: adminKey,
+                                module_id: modId,
+                                title: document.getElementById('ls-title-' + idx).value.trim(),
+                                is_open: document.getElementById('ls-open-' + idx).checked ? 1 : 0,
+                                due_date: document.getElementById('ls-due-' + idx).value.trim()
+                            });
+                            await loadAllData();
+                            showToast('บันทึกการตั้งค่า ' + modId + ' เรียบร้อยแล้ว');
+                        } catch (err) {
+                            showToast(err.message, true);
+                        }
+                    });
+                });
+            }
+
+            document.getElementById('btnAddLabSetting').addEventListener('click', function () {
+                document.getElementById('labForm').reset();
+                openModal('labModal');
+            });
+
+            document.getElementById('labForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                try {
+                    await apiPost(API_LMS, {
+                        action: 'admin_save_lab_setting',
+                        admin_key: adminKey,
+                        module_id: document.getElementById('newLabId').value.trim(),
+                        title: document.getElementById('newLabTitle').value.trim(),
+                        is_open: 1,
+                        due_date: document.getElementById('newLabDue').value.trim()
+                    });
+                    closeModal('labModal');
+                    await loadAllData();
+                    showToast('เพิ่มโมดูลกิจกรรมใหม่เรียบร้อยแล้ว');
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            // TAB 5: TQF5 Printable A4 Report
+            function renderTqf5Report() {
+                const t = overviewData.tqf5;
+                const course = overviewData.course;
+                const gd = t.grade_distribution || {};
+
+                document.getElementById('tqf5StatStrip').innerHTML =
+                    '<div class="tqf5-stat-box"><div class="lbl">ลงทะเบียน (N)</div><div class="val">' + t.n_enrolled + '</div></div>' +
+                    '<div class="tqf5-stat-box"><div class="lbl">ประเมินแล้ว</div><div class="val">' + t.n_evaluated + '</div></div>' +
+                    '<div class="tqf5-stat-box"><div class="lbl">ค่าเฉลี่ย (Mean)</div><div class="val">' + t.mean.toFixed(2) + '%</div></div>' +
+                    '<div class="tqf5-stat-box"><div class="lbl">ส่วนเบี่ยงเบน (SD)</div><div class="val">' + t.sd.toFixed(2) + '</div></div>' +
+                    '<div class="tqf5-stat-box"><div class="lbl">ผ่านเกณฑ์ (≥80%)</div><div class="val">' + t.passed_count + ' คน</div></div>' +
+                    '<div class="tqf5-stat-box"><div class="lbl">ร้อยละการผ่าน</div><div class="val">' + t.pass_rate.toFixed(1) + '%</div></div>';
+
+                const grades = ['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F'];
+                document.getElementById('tqf5GradeRow').innerHTML =
+                    '<tr><td><strong>จำนวน (คน)</strong></td>' +
+                    grades.map(function (g) { return '<td class="mono" style="text-align:center;">' + (gd[g] || 0) + '</td>'; }).join('') +
+                    '<td class="mono" style="text-align:center; font-weight:700;">' + t.n_evaluated + '</td></tr>' +
+                    '<tr><td><strong>ร้อยละ (%)</strong></td>' +
+                    grades.map(function (g) {
+                        const pct = t.n_evaluated > 0 ? (((gd[g] || 0) / t.n_evaluated) * 100).toFixed(1) : '0.0';
+                        return '<td class="mono" style="text-align:center;">' + pct + '%</td>';
+                    }).join('') +
+                    '<td class="mono" style="text-align:center;">100.0%</td></tr>';
+
+                const clos = (course && course.clos) ? course.clos : {};
+                document.getElementById('tqf5CloRows').innerHTML = ['CLO1', 'CLO2', 'CLO3', 'CLO4'].map(function (k) {
+                    const avg = (t.clo_averages && t.clo_averages[k] != null) ? Number(t.clo_averages[k]) : 0;
+                    const statusText = avg >= 80 ? 'บรรลุเป้าหมาย (≥80%)' : (avg > 0 ? 'ต่ำกว่าเกณฑ์ (<80%)' : 'รอข้อมูลประเมิน');
+                    return '<tr>' +
+                        '<td class="mono" style="font-weight:700;">' + k + '</td>' +
+                        '<td>' + esc(clos[k] || k) + '</td>' +
+                        '<td class="mono" style="text-align:center; font-weight:700;">' + avg.toFixed(2) + '%</td>' +
+                        '<td>' + statusText + '</td>' +
+                        '</tr>';
+                }).join('');
+
+                const enrolledStudents = (overviewData.students || []).filter(function (s) { return s.role === 'student'; });
+                document.getElementById('tqf5StudentRows').innerHTML = enrolledStudents.map(function (s) {
+                    const m = s.metrics;
+                    return '<tr>' +
+                        '<td class="mono" style="text-align:center;">' + esc(s.no) + '</td>' +
+                        '<td class="mono">' + esc(s.student_id) + '</td>' +
+                        '<td>' + esc(s.full_name) + '</td>' +
+                        '<td class="mono" style="text-align:center;">' + (m.has_activity ? m.total_score.toFixed(2) : '-') + '</td>' +
+                        '<td class="mono" style="text-align:center; font-weight:700;">' + esc(m.grade) + '</td>' +
+                        '<td style="text-align:center;">' + (m.has_activity ? (m.passed ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์') : 'รอประเมิน') + '</td>' +
+                        '</tr>';
+                }).join('');
+
+                const todayStr = 'วันที่ออกรายงาน: ' + new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('tqf5Date1').textContent = todayStr;
+                document.getElementById('tqf5Date2').textContent = todayStr;
+            }
+
+            document.getElementById('btnPrintTqf5').addEventListener('click', function () {
+                document.body.classList.remove('printing-research');
+                window.print();
+            });
+
+            // TAB 6: AI Analytics & Publishable Research Generator
+            async function loadAiAnalytics() {
+                const res = await apiGet(API_AI + '?action=ai_analytics&admin_key=' + encodeURIComponent(adminKey));
+                aiAnalyticsData = res.analytics;
+                renderAiAnalytics(aiAnalyticsData);
+            }
+
+            function renderAiAnalytics(an) {
+                if (!an) return;
+                const pt = an.paired_t_test || {};
+                const pText = pt.n_pairs >= 2 ? (pt.p_value < 0.001 ? 'p < .001***' : 'p = ' + pt.p_value) : 'รอข้อมูล Pre/Post ≥ 2 คู่';
+                document.getElementById('aiKpiTStat').textContent = pt.n_pairs >= 2 ? ('t(' + pt.df + ') = ' + pt.t_stat) : 'รอข้อมูลคู่';
+                document.getElementById('aiKpiPVal').textContent = pText;
+                document.getElementById('aiKpiCohensD').textContent = pt.n_pairs >= 2 ? Number(pt.cohens_d).toFixed(2) : '—';
+                document.getElementById('aiKpiHakeG').textContent = pt.n_pairs >= 1 ? Number(an.hake_gain.mean).toFixed(2) : '—';
+                document.getElementById('aiKpiHakeLvl').textContent = an.hake_gain.level || 'ระดับพัฒนาการ';
+                const cl = an.clusters || {};
+                document.getElementById('aiKpiHigh').textContent = (cl.high_achiever || 0) + ' คน';
+                document.getElementById('aiKpiClusters').textContent = 'On-Track ' + (cl.on_track || 0) + ' · At-Risk ' + (cl.at_risk || 0) + ' · ยังไม่เริ่ม ' + (cl.inactive || 0);
+                document.getElementById('aiKpiPass').textContent = Number(an.pass_rate_evaluated || 0).toFixed(1) + '%';
+                document.getElementById('aiKpiEvalCount').textContent = 'ผ่าน ' + an.passed_count + ' / ประเมินแล้ว ' + an.n_evaluated + ' คน';
+
+                // Draw Canvas Bar Chart (Pre, Post, CLO1..4)
+                const canvas = document.getElementById('aiAnalyticsChart');
+                if (canvas && canvas.getContext) {
+                    const ctx = canvas.getContext('2d');
+                    const W = canvas.width, H = canvas.height;
+                    ctx.clearRect(0, 0, W, H);
+                    const labels = ['Pre-Test', 'Post-Test', 'CLO 1', 'CLO 2', 'CLO 3', 'CLO 4'];
+                    const values = [
+                        an.pretest_stats.mean || 0,
+                        an.posttest_stats.mean || 0,
+                        an.clo_stats.CLO1.mean || 0,
+                        an.clo_stats.CLO2.mean || 0,
+                        an.clo_stats.CLO3.mean || 0,
+                        an.clo_stats.CLO4.mean || 0
+                    ];
+                    const colors = ['#94a3b8', '#38bdf8', '#10b981', '#22d3ee', '#a855f7', '#f59e0b'];
+                    const padL = 42, padB = 34, padT = 22, chartH = H - padB - padT, chartW = W - padL - 20;
+
+                    // 80% pass line
+                    const y80 = padT + chartH * (1 - 0.80);
+                    ctx.strokeStyle = 'rgba(244, 63, 94, 0.75)';
+                    ctx.setLineDash([6, 4]);
+                    ctx.beginPath(); ctx.moveTo(padL, y80); ctx.lineTo(W - 15, y80); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#fb7185'; ctx.font = '11px monospace';
+                    ctx.fillText('เกณฑ์ 80%', W - 75, y80 - 5);
+
+                    const bw = (chartW / labels.length) * 0.56;
+                    const gap = chartW / labels.length;
+                    labels.forEach(function (lbl, i) {
+                        const v = Math.min(100, Math.max(0, values[i]));
+                        const bh = (v / 100) * chartH;
+                        const x = padL + i * gap + (gap - bw) / 2;
+                        const y = padT + chartH - bh;
+                        ctx.fillStyle = colors[i];
+                        ctx.fillRect(x, y, bw, bh);
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.font = 'bold 12px monospace';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(v.toFixed(1) + '%', x + bw / 2, y - 5);
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.font = '12px Sarabun, sans-serif';
+                        ctx.fillText(lbl, x + bw / 2, H - 12);
+                    });
+                }
+
+                // Render AI Student Cluster Diagnostics + Hybrid Module Breakdown
+                const listEl = document.getElementById('aiClusterList');
+                const modStats = an.module_stats || {};
+                const hybridIds = ['lab_fume_dilution', 'lab_spill_firstaid', 'lab_labkit_builder', 'lab_iso17025_calib'];
+                const hybridBadges = hybridIds.map(function (mid) {
+                    const ms = modStats[mid];
+                    const hm = HYBRID_MODULE_META[mid] || { label: mid, clo: '' };
+                    const avgStr = (ms && ms.n > 0) ? (Number(ms.mean).toFixed(1) + '% (n=' + ms.n + ')') : 'รอข้อมูล';
+                    return '<span class="badge badge-cyan" style="font-size:0.75rem;">' + esc(mid) + ': ' + esc(avgStr) + '</span>';
+                }).join(' ');
+                const hybridSummaryHtml = '<div style="padding:7px 9px; border-radius:8px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); margin-bottom:4px;">' +
+                    '<div style="font-weight:700; font-size:0.8rem; color:#34d399; margin-bottom:4px;">◫ ผลคะแนน Hybrid 2D+3D Labs (4 โมดูลใหม่)</div>' +
+                    '<div style="display:flex; flex-wrap:wrap; gap:4px;">' + hybridBadges + '</div>' +
+                    '</div>';
+
+                listEl.innerHTML = hybridSummaryHtml + (an.student_profiles || []).map(function (sp) {
+                    const bClass = sp.tier === 'high_achiever' ? 'badge-emerald' : (sp.tier === 'on_track' ? 'badge-cyan' : (sp.tier === 'at_risk' ? 'badge-rose' : 'badge-amber'));
+                    return '<div style="padding:6px 8px; border-radius:8px; background:var(--bg-control); border:1px solid var(--border-subtle);">' +
+                        '<div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">' +
+                            '<strong>' + esc(sp.no) + '. ' + esc(sp.full_name) + '</strong>' +
+                            '<span class="badge ' + bClass + '">' + esc(sp.tier_label) + ' (' + sp.total_score + '%)</span>' +
+                        '</div>' +
+                        '<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">💡 ' + esc(sp.ai_advice) + '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            function renderMarkdownToArticleHtml(md) {
+                const lines = String(md || '').split('\n');
+                let html = '';
+                let inTable = false;
+                lines.forEach(function (line) {
+                    const t = line.trim();
+                    if (t.startsWith('|') && t.endsWith('|')) {
+                        if (/^\|[\s:\-\|]+\|$/.test(t)) return;
+                        const cells = t.slice(1, -1).split('|').map(function (c) { return c.trim(); });
+                        if (!inTable) {
+                            html += '<table class="tqf5-table" style="margin:0.8rem 0;"><thead><tr>' + cells.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+                            inTable = true;
+                        } else {
+                            html += '<tr>' + cells.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+                        }
+                        return;
+                    }
+                    if (inTable) { html += '</tbody></table>'; inTable = false; }
+                    if (t === '---') { html += '<hr style="margin:1rem 0; border-color:#cbd5e1;">'; return; }
+                    if (t.startsWith('# ')) { html += '<h2 style="font-size:1.3rem;color:#0f172a;margin:0.5rem 0;">' + esc(t.slice(2)) + '</h2>'; return; }
+                    if (t.startsWith('## ')) { html += '<div class="tqf5-section-title">' + esc(t.slice(3)) + '</div>'; return; }
+                    if (t.startsWith('### ')) { html += '<h4 style="font-size:1rem;color:#0284c7;margin:0.8rem 0 0.35rem;">' + esc(t.slice(4)) + '</h4>'; return; }
+                    if (t.startsWith('- ') || /^\d+\.\s/.test(t)) {
+                        html += '<div style="margin:0.25rem 0 0.25rem 1.2rem;">' + esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</div>';
+                        return;
+                    }
+                    if (t !== '') {
+                        html += '<p style="margin:0.45rem 0; text-align:justify;">' + esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>') + '</p>';
+                    }
+                });
+                if (inTable) html += '</tbody></table>';
+                return html;
+            }
+
+            async function generateResearchPaper() {
+                const res = await apiGet(API_AI + '?action=ai_research_report&admin_key=' + encodeURIComponent(adminKey));
+                aiReportData = res.report;
+                aiAnalyticsData = aiReportData.analytics;
+                renderAiAnalytics(aiAnalyticsData);
+                document.getElementById('aiResearchSheet').innerHTML = renderMarkdownToArticleHtml(aiReportData.markdown);
+            }
+
+            document.getElementById('btnAiBatchGrade').addEventListener('click', async function () {
+                try {
+                    const res = await apiPost(API_AI, { action: 'ai_batch_grade', admin_key: adminKey });
+                    await loadAllData();
+                    showToast(res.message || 'AI ตรวจงานครบแล้ว');
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            document.getElementById('btnAiRefresh').addEventListener('click', function () {
+                loadAiAnalytics().then(function () { showToast('อัปเดตผลวิเคราะห์ AI แล้ว'); }).catch(function (e) { showToast(e.message, true); });
+            });
+
+            document.getElementById('btnAiDemoSeed').addEventListener('click', async function () {
+                try {
+                    const res = await apiPost(API_AI, { action: 'ai_seed_demo_cohort', admin_key: adminKey });
+                    await loadAllData();
+                    await generateResearchPaper();
+                    showToast(res.message);
+                } catch (err) {
+                    showToast(err.message, true);
+                }
+            });
+
+            document.getElementById('btnAiGeneratePaper').addEventListener('click', function () {
+                generateResearchPaper().then(function () { showToast('สร้างต้นฉบับรายงานวิจัย 5 บทเรียบร้อยแล้ว'); }).catch(function (e) { showToast(e.message, true); });
+            });
+
+            document.getElementById('btnPrintResearch').addEventListener('click', function () {
+                document.body.classList.add('printing-research');
+                window.print();
+                setTimeout(function () { document.body.classList.remove('printing-research'); }, 500);
+            });
+
+            document.getElementById('btnExportWord').addEventListener('click', function () {
+                if (!aiReportData) return showToast('กรุณากดสร้างรายงานวิจัยก่อน', true);
+                const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:TH SarabunPSK,Sarabun,sans-serif;font-size:15pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:6px;}</style></head><body>' + document.getElementById('aiResearchSheet').innerHTML + '</body></html>';
+                const blob = new Blob(['\ufeff' + docHtml], { type: 'application/msword' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'InterLab2027_4123932_AI_Research_Report.doc';
+                a.click();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            });
+
+            document.getElementById('btnExportTex').addEventListener('click', function () {
+                if (!aiReportData) return showToast('กรุณากดสร้างรายงานวิจัยก่อน', true);
+                const tex = '% Auto-Generated Research Manuscript (Chewa Research Writing Style)\n\\documentclass[12pt,a4paper]{article}\n\\usepackage{fontspec,polyglossia,amsmath,booktabs}\n\\setdefaultlanguage{thai}\n\\setotherlanguage{english}\n\\setmainfont{Sarabun}\n\\begin{document}\n\\title{' + aiReportData.title_th + '}\n\\author{ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา และ ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี}\n\\maketitle\n\\begin{verbatim}\n' + aiReportData.markdown + '\n\\end{verbatim}\n\\end{document}\n';
+                const blob = new Blob([tex], { type: 'application/x-tex;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'InterLab2027_4123932_Research.tex';
+                a.click();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            });
+
+            document.getElementById('btnCopyMd').addEventListener('click', function () {
+                if (!aiReportData) return showToast('กรุณากดสร้างรายงานวิจัยก่อน', true);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(aiReportData.markdown)
+                        .then(function () { showToast('คัดลอกต้นฉบับ Markdown แล้ว'); })
+                        .catch(function () { showToast('เบราว์เซอร์ไม่อนุญาตคัดลอกอัตโนมัติ', true); });
+                } else {
+                    showToast('เบราว์เซอร์ไม่รองรับ Clipboard API', true);
+                }
+            });
+
+            window.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    ['pinModal', 'gradeModal', 'invModal', 'labModal'].forEach(function (id) {
+                        window.closeModal(id);
+                    });
+                }
+            });
+            window.addEventListener('hashchange', activateTabFromHash);
+
+            function activateTabFromHash() {
+                const h = (window.location.hash || '').replace('#', '');
+                if (!h) return;
+                const btn = document.querySelector('.tab-btn[data-tab="' + h + '"]');
+                if (btn) btn.click();
+            }
+
+            // GitHub Pages Dual-Sync Panel Handlers
+            function refreshCloudSyncUi() {
+                if (!window.InterLabCloudSync) return;
+                window.InterLabCloudSync.ensureInit().then(function () {
+                    const st = window.InterLabCloudSync.getStatus();
+                    const el = document.getElementById('cloudSyncStatusText');
+                    const inp = document.getElementById('cloudGasUrlInput');
+                    if (inp && st.gas_url && !inp.value) inp.value = st.gas_url;
+                    if (el) {
+                        const modeLabel = st.mode === 'cloud_github_pages' ? 'โหมด GitHub Pages (Cloud JSON)' : 'โหมด XAMPP/PHP Dual-Sync';
+                        const gasLabel = st.gas_configured ? 'เชื่อมต่อ Google Sheets แล้ว' : 'ยังไม่ตั้งค่า GAS URL (ใช้ Local JSON)';
+                        el.textContent = modeLabel + ' • ' + gasLabel + ' • คิวรอส่ง ' + st.pending_queue + ' รายการ • คะแนนในเครื่อง ' + st.local_scores + ' รายการ';
+                    }
+                });
+            }
+            const btnSaveGas = document.getElementById('btnCloudSaveUrl');
+            if (btnSaveGas) {
+                btnSaveGas.addEventListener('click', function () {
+                    if (!window.InterLabCloudSync) return;
+                    const v = (document.getElementById('cloudGasUrlInput').value || '').trim();
+                    window.InterLabCloudSync.setGasUrl(v);
+                    refreshCloudSyncUi();
+                    showToast(v ? 'บันทึก Google Apps Script URL แล้ว (พร้อมซิงค์)' : 'ล้าง URL แล้ว (ใช้ค่าใน cloud-config.json)');
+                });
+            }
+            const btnFlushQ = document.getElementById('btnCloudFlushQueue');
+            if (btnFlushQ) {
+                btnFlushQ.addEventListener('click', function () {
+                    if (!window.InterLabCloudSync) return;
+                    window.InterLabCloudSync.flushQueue().then(function (r) {
+                        refreshCloudSyncUi();
+                        showToast('ซิงค์คิวเสร็จสิ้น: สำเร็จ ' + r.flushed + ' รายการ (ค้าง ' + r.remaining + ')');
+                    });
+                });
+            }
+            const btnExportJson = document.getElementById('btnCloudExportJson');
+            if (btnExportJson) {
+                btnExportJson.addEventListener('click', function () {
+                    if (!window.InterLabCloudSync) return;
+                    window.InterLabCloudSync.exportJsonBackup(adminKey).then(function () {
+                        showToast('ดาวน์โหลดไฟล์ฐานข้อมูล .JSON เรียบร้อยแล้ว');
+                    });
+                });
+            }
+            const btnDriveJson = document.getElementById('btnCloudDriveJson');
+            if (btnDriveJson) {
+                btnDriveJson.addEventListener('click', function () {
+                    if (!window.InterLabCloudSync) return;
+                    window.InterLabCloudSync.syncDriveSnapshot(adminKey).then(function (r) {
+                        if (r && r.ok) showToast('อัปเดตไฟล์ JSON บน Google Drive เรียบร้อยแล้ว');
+                        else showToast((r && r.error) || 'ไม่สามารถซิงค์ Google Drive ได้ กรุณาตรวจสอบ GAS URL', true);
+                    }).catch(function () { showToast('เชื่อมต่อ Google Apps Script ไม่สำเร็จ', true); });
+                });
+            }
+            refreshCloudSyncUi();
+
+            // Auto-login if sessionStorage already holds key
+            if (adminKey) {
+                loadAllData().then(function () {
+                    enterDashboard();
+                    activateTabFromHash();
+                }).catch(function () {
+                    sessionStorage.removeItem(STORAGE_KEY);
+                    adminKey = '';
+                });
+            } else {
+                activateTabFromHash();
+            }
+        })();
+    </script>
+    <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.DS_Store
+*.pdf
+*.zip
+legacy_backup/
+deepseek_html_*.html

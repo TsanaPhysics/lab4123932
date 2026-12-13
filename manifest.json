@@ -1,0 +1,9 @@
+{
+  "name": "InterLab 2027 — International Science Laboratory Management Hub",
+  "short_name": "InterLab 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "description": "ระบบนิเวศการเรียนรู้รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล พร้อมห้องแล็บ 3D PBR และเกมความปลอดภัยทางเคมี"
+}

@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Lab 2D: กล้องจุลทรรศน์ & BSL-2 — InterLab 2027 (4123932)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../core/css/theme.css" />
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse 75% 50% at 15% 15%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(56, 189, 248, 0.10), transparent 60%),
+        var(--bg-void);
+    }
+
+    .page-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+
+    .top-banner {
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .top-banner h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      color: var(--accent-emerald);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      font-family: var(--font-mono);
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.18));
+      border-color: var(--accent-emerald);
+      color: var(--text-primary);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* Microscope Layout */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr 310px;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .scope-grid { grid-template-columns: 1fr; }
+    }
+
+    .viewport-card {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .eyepiece-wrap {
+      position: relative;
+      width: min(460px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.85),
+        0 0 0 2px rgba(56, 189, 248, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.6);
+      background: #020617;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .eyepiece-wrap:active { cursor: grabbing; }
+
+    #scopeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .reticle-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, transparent 58%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .obj-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .obj-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .obj-btn .band {
+      width: 10px;
+      height: 18px;
+      border-radius: 3px;
+    }
+
+    .obj-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .alert-box {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-top: 0.6rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-secondary);
+    }
+
+    .alert-box.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+
+    .alert-box.danger {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+    }
+
+    .alert-box.ok {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+    [data-theme="light"] .alert-box.warn { color: #92400e; }
+    [data-theme="light"] .alert-box.danger { color: #9f1239; }
+    [data-theme="light"] .alert-box.ok { color: #065f46; }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #a7f3d0;
+    }
+
+    /* BSL-2 Sorting Game */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+
+    .card-stage {
+      padding: 1.6rem;
+      text-align: center;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .item-emoji {
+      font-size: 3.6rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .item-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--text-primary);
+    }
+
+    .item-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 420px;
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .bins-grid { grid-template-columns: 1fr; }
+    }
+
+    .bin-btn {
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .bin-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .bin-btn .bin-head {
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bin-btn .bin-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .feedback-log {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      min-height: 76px;
+    }
+  </style>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <nav class="lab-breadcrumb">
+      <a href="../index.html">🏠 InterLab 2027</a>
+      <span class="separator">/</span>
+      <a href="index.html">🧪 2D Labs</a>
+      <span class="separator">/</span>
+      <span class="current">🔬 Bio Lab 2D (สัปดาห์ 1–7)</span>
+    </nav>
+    <div class="header-tools">
+      <a href="index.html" class="btn-tool">← ศูนย์แล็บ 2D</a>
+      <a href="../lms/index.html" class="btn-tool">🎓 LMS</a>
+      <button id="btnSound" class="btn-tool" type="button">🔊 เสียง</button>
+      <button class="btn-tool" type="button" onclick="window.InterLabShell?.toggleTheme()">🌓 ธีม</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="glass-panel top-banner">
+      <div>
+        <h1>🔬 ปฏิบัติการชีวภาพ 2D: กล้องจุลทรรศน์ & ความปลอดภัย BSL-2</h1>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">
+          ระยะที่ 1 (สัปดาห์ 1–7) · ผู้สอน: <strong>ผศ.ดร.วิญญู ภักดี</strong> · รหัสวิชา 4123932 · CLO 1, 2, 3
+        </p>
+      </div>
+      <div class="score-hud">
+        <div class="score-box" title="เกราะความปลอดภัยห้องปฏิบัติการ">
+          🛡️ Shield: <strong id="hudShield" style="color:var(--accent-emerald);">100%</strong>
+        </div>
+        <div class="score-box" title="ตัวคูณคอมโบและคะแนนประสบการณ์">
+          🔥 <strong id="hudCombo" style="color:var(--accent-amber);">x1</strong> · <strong id="hudXp" style="color:var(--accent-purple);">0</strong> XP
+        </div>
+        <div class="score-box">
+          🔬 กล้องจุลทรรศน์: <strong id="hudScopePts" style="color:var(--accent-emerald);">0</strong>/50
+        </div>
+        <div class="score-box">
+          🧬 เกม BSL-2: <strong id="hudGamePts" style="color:var(--accent-cyan);">0</strong>/50
+        </div>
+        <div class="score-box" style="border-color:var(--border-glow);">
+          รวม: <strong id="hudTotalPts" style="color:var(--accent-amber);">0</strong>/100
+        </div>
+        <button id="btnSyncLMS" class="btn-tool primary" type="button">📤 ส่งคะแนนเข้าสู่ระบบ LMS</button>
+      </div>
+    </section>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="scopeTab" type="button">🔬 ส่วนที่ 1: Compound Microscope Focuser (50 คะแนน)</button>
+      <button class="tab-btn" data-tab="bslTab" type="button">☣️ ส่วนที่ 2: เกมจำแนกอุปกรณ์ชีวภาพ & BSL-2 (50 คะแนน)</button>
+    </div>
+
+    <!-- TAB 1: MICROSCOPE -->
+    <section id="scopeTab" class="tab-section active">
+      <div class="scope-grid">
+        <!-- Left Controls -->
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">🎛️ แผงควบคุมกล้องจุลทรรศน์</div>
+
+          <div class="control-group">
+            <label class="control-label"><span>🧫 เลือกสไลด์ตัวอย่าง (Specimen)</span></label>
+            <select id="specimenSelect" style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-family:var(--font-ui);font-size:0.9rem;">
+              <option value="paramecium">1. Paramecium caudatum (พารามีเซียมมีชีวิต)</option>
+              <option value="onion">2. Allium cepa (เซลล์รากหอม — Mitosis)</option>
+              <option value="bacteria">3. Gram-Stained Bacteria (แนะนำ 100x Oil)</option>
+              <option value="blood">4. Human Blood Smear (เม็ดเลือดแดง-ขาว)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>🔭 เลนส์ใกล้วัตถุ (Objective Lens)</span>
+              <span class="control-value" id="totalMagVal">40x</span>
+            </div>
+            <div class="obj-btn-grid">
+              <button class="obj-btn active" data-obj="4" type="button"><span>4x Scan</span><span class="band" style="background:#ef4444;"></span></button>
+              <button class="obj-btn" data-obj="10" type="button"><span>10x Low</span><span class="band" style="background:#eab308;"></span></button>
+              <button class="obj-btn" data-obj="40" type="button"><span>40x High</span><span class="band" style="background:#3b82f6;"></span></button>
+              <button class="obj-btn" data-obj="100" type="button"><span>100x Oil</span><span class="band" style="background:#f8fafc;"></span></button>
+            </div>
+            <button id="btnOilToggle" class="btn-tool" type="button" style="width:100%;justify-content:center;">
+              💧 หยด Immersion Oil: <strong id="oilStateText" style="color:var(--text-muted);">ยังไม่หยด</strong>
+            </button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>⚙️ ปุ่มปรับภาพหยาบ (Coarse Focus)</span>
+              <span class="control-value" id="coarseVal">50</span>
+            </div>
+            <input id="coarseSlider" class="science-slider" type="range" min="0" max="100" step="1" value="50" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>🎯 ปุ่มปรับภาพละเอียด (Fine Focus)</span>
+              <span class="control-value" id="fineVal">50</span>
+            </div>
+            <input id="fineSlider" class="science-slider" type="range" min="0" max="100" step="0.5" value="50" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>💡 ไดอะแฟรมแสง (Iris Diaphragm)</span>
+              <span class="control-value" id="lightVal">70%</span>
+            </div>
+            <input id="lightSlider" class="science-slider" type="range" min="15" max="100" step="1" value="70" />
+          </div>
+
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-label">
+              <span>🧭 เลื่อนแท่นวางสไลด์ (Stage X / Y)</span>
+              <span class="control-value" id="stageVal">0, 0</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <input id="stageX" class="science-slider" type="range" min="-120" max="120" value="0" />
+              <input id="stageY" class="science-slider" type="range" min="-120" max="120" value="0" />
+            </div>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;">คลิกลากบนวงกลมเลนส์เพื่อเลื่อนสไลด์ได้โดยตรง</p>
+          </div>
+        </div>
+
+        <!-- Center Eyepiece Viewport -->
+        <div class="glass-panel viewport-card">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <span style="font-family:var(--font-heading);font-size:1rem;">👁️ มุมมองเลนส์ใกล้ตา (Eyepiece 10x)</span>
+            <span id="sharpnessBadge" style="font-family:var(--font-mono);font-size:0.86rem;padding:4px 10px;border-radius:8px;background:var(--bg-control);color:var(--accent-cyan);">
+              ความคมชัด: 0%
+            </span>
+          </div>
+
+          <div class="eyepiece-wrap" id="eyepieceWrap">
+            <canvas id="scopeCanvas" width="520" height="520"></canvas>
+            <div class="reticle-overlay"></div>
+          </div>
+
+          <div style="width:100%;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+            <button id="btnCapture" class="btn-tool primary" type="button">📸 บันทึกภาพโฟกัสสำเร็จ (≥ 88%)</button>
+            <button id="btnResetScope" class="btn-tool" type="button">🔄 รีเซ็ตสไลด์</button>
+          </div>
+
+          <div id="scopeAlert" class="alert-box" style="width:100%;">
+            💡 เริ่มต้นที่เลนส์ 4x หรือ 10x ปรับปุ่มหยาบก่อน จากนั้นจึงเปลี่ยนเป็น 40x/100x แล้วใช้เฉพาะปุ่มละเอียดเพื่อป้องกันสไลด์แตก
+          </div>
+        </div>
+
+        <!-- Right Mission & Guide Panel -->
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">📋 ภารกิจโฟกัส (50 คะแนน)</div>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.8rem;">
+            ปรับโฟกัสให้คมชัด ≥ 88% และแสงเหมาะสม (50–85%) แล้วกดบันทึกภาพให้ครบทั้ง 4 ภารกิจ:
+          </p>
+
+          <div class="mission-item" id="mParamecium">
+            <span>1. Paramecium (10x / 40x)</span>
+            <span>+12</span>
+          </div>
+          <div class="mission-item" id="mOnion">
+            <span>2. เซลล์รากหอม (40x)</span>
+            <span>+12</span>
+          </div>
+          <div class="mission-item" id="mBlood">
+            <span>3. เม็ดเลือดมนุษย์ (40x)</span>
+            <span>+12</span>
+          </div>
+          <div class="mission-item" id="mBacteria">
+            <span>4. แบคทีเรีย (100x + Oil)</span>
+            <span>+14</span>
+          </div>
+
+          <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border-subtle);">
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:var(--accent-cyan);margin-bottom:0.5rem;">
+              🛡️ กฎความปลอดภัยกล้องจุลทรรศน์
+            </div>
+            <ul style="font-size:0.82rem;color:var(--text-secondary);padding-left:1.1rem;display:flex;flex-direction:column;gap:0.4rem;">
+              <li>ห้ามใช้ปุ่มปรับภาพหยาบ (Coarse Focus) เมื่ออยู่ที่เลนส์ 40x หรือ 100x เพราะเลนส์อาจกระแทกสไลด์แตก</li>
+              <li>เลนส์ 100x Oil Immersion ต้องหยดน้ำมัน Immersion Oil เพื่อลดการหักเหของแสง (n ≈ 1.515)</li>
+              <li>หลังใช้งาน 100x ต้องเช็ดเลนส์ด้วยกระดาษเช็ดเลนส์ (Lens Paper) เท่านั้น</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BSL-2 & BIO EQUIPMENT SORTING GAME -->
+    <section id="bslTab" class="tab-section">
+      <div class="game-layout">
+        <div class="glass-panel card-stage">
+          <div style="width:100%;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.82rem;color:var(--text-muted);">
+            <span id="gameProgressLabel">รายการที่ 1 / 10</span>
+            <span id="gameStreakLabel">🔥 ต่อเนื่อง: 0</span>
+          </div>
+          <div class="item-emoji" id="cardEmoji">🧫</div>
+          <div class="item-title" id="cardTitle">กำลังโหลด...</div>
+          <p class="item-desc" id="cardDesc"></p>
+          <div id="gameCompleteActions" style="display:none;margin-top:0.8rem;gap:0.6rem;">
+            <button id="btnRestartGame" class="btn-tool primary" type="button">🔄 เล่นใหม่อีกครั้ง</button>
+          </div>
+        </div>
+
+        <div class="glass-panel lab-panel">
+          <div class="panel-title">🗂️ เลือกหมวดหมู่อุปกรณ์ / ถังคัดแยก BSL-2 ที่ถูกต้อง</div>
+          <div class="bins-grid">
+            <button class="bin-btn" data-bin="sterile" type="button" style="border-left:4px solid var(--accent-cyan);">
+              <span class="bin-head">🛡️ 1. ฆ่าเชื้อ & ตู้ชีวนิรภัย</span>
+              <span class="bin-sub">Sterilization & Containment (Autoclave, BSC Class II, UV)</span>
+            </button>
+            <button class="bin-btn" data-bin="measure" type="button" style="border-left:4px solid var(--accent-emerald);">
+              <span class="bin-head">🧪 2. ตวงวัด เตรียมอาหาร & ปั่นเหวี่ยง</span>
+              <span class="bin-sub">Measurement, Culture & Centrifuge Equipment</span>
+            </button>
+            <button class="bin-btn" data-bin="biohazard" type="button" style="border-left:4px solid var(--accent-rose);">
+              <span class="bin-head">☣️ 3. ถุงขยะติดเชื้อสีแดง (BSL-2)</span>
+              <span class="bin-sub">Biohazard Waste — ต้องผ่าน Autoclave 121°C ก่อนทิ้ง</span>
+            </button>
+            <button class="bin-btn" data-bin="sharps" type="button" style="border-left:4px solid var(--accent-amber);">
+              <span class="bin-head">⚠️ 4. กล่องทิ้งของมีคม (Sharps Box)</span>
+              <span class="bin-sub">เข็มฉีดยา ใบมีดผ่าตัด สไลด์/กระจกปิดสไลด์แตก</span>
+            </button>
+          </div>
+
+          <div id="gameFeedback" class="feedback-log">
+            คลิกเลือกหมวดหมู่ที่ถูกต้องสำหรับรายการด้านซ้าย (ข้อละ 5 คะแนน · รวม 50 คะแนน)
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../core/js/interlab-shell.js"></script>
+  <script src="labs_2d_common.js"></script>
+  <script>
+    // =========================================================================
+    // STATE & SCORE MANAGEMENT
+    // =========================================================================
+    const state = {
+      specimen: 'paramecium',
+      objective: 4,
+      oilApplied: false,
+      coarse: 50,
+      fine: 50,
+      light: 70,
+      stageX: 0,
+      stageY: 0,
+      missions: { paramecium: false, onion: false, blood: false, bacteria: false },
+      scopeScore: 0,
+      gameScore: 0,
+      shield: 100,
+      combo: 1,
+      xp: 0,
+      lastCoarseWarnAt: 0,
+      t: 0
+    };
+
+    // Target optimal focus per specimen & objective
+    const focusTargets = {
+      paramecium: { 4: [42, 50], 10: [58, 52], 40: [64, 62], 100: [68, 70] },
+      onion:      { 4: [36, 48], 10: [52, 55], 40: [60, 44], 100: [65, 58] },
+      bacteria:   { 4: [45, 50], 10: [62, 48], 40: [72, 66], 100: [76, 54] },
+      blood:      { 4: [38, 52], 10: [54, 46], 40: [66, 58], 100: [70, 42] }
+    };
+
+    function updateHUD() {
+      state.scopeScore =
+        (state.missions.paramecium ? 12 : 0) +
+        (state.missions.onion ? 12 : 0) +
+        (state.missions.blood ? 12 : 0) +
+        (state.missions.bacteria ? 14 : 0);
+      const total = Math.min(100, state.scopeScore + state.gameScore);
+      document.getElementById('hudScopePts').textContent = state.scopeScore;
+      document.getElementById('hudGamePts').textContent = state.gameScore;
+      document.getElementById('hudTotalPts').textContent = total;
+      const shEl = document.getElementById('hudShield');
+      if (shEl) {
+        shEl.textContent = `${state.shield}%`;
+        shEl.style.color = state.shield > 50 ? 'var(--accent-emerald)' : state.shield > 25 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+      }
+      const cbEl = document.getElementById('hudCombo');
+      if (cbEl) cbEl.textContent = `x${state.combo}`;
+      const xpEl = document.getElementById('hudXp');
+      if (xpEl) xpEl.textContent = state.xp;
+      LabLMS.saveLocalScore('lab2d_bio', {
+        title: 'Bio Lab 2D: Microscope & BSL-2',
+        score: total,
+        max_score: 100,
+        clo: 'CLO1,CLO2,CLO3'
+      });
+    }
+
+    function addXp(base) {
+      const gained = base * state.combo;
+      state.xp += gained;
+      state.combo = Math.min(4, state.combo + 1);
+      LabAudio.combo(state.combo);
+      updateHUD();
+      return gained;
+    }
+
+    function damageShield(amt) {
+      state.shield = Math.max(0, state.shield - amt);
+      state.combo = 1;
+      LabAudio.shieldBreak();
+      updateHUD();
+    }
+
+    function setScopeAlert(msg, type = '') {
+      const box = document.getElementById('scopeAlert');
+      box.className = 'alert-box ' + type;
+      box.innerHTML = msg;
+    }
+
+    function computeSharpness() {
+      const [tC, tF] = focusTargets[state.specimen][state.objective];
+      const diffC = Math.abs(state.coarse - tC);
+      const diffF = Math.abs(state.fine - tF);
+      // Higher magnification has narrower depth of field
+      const weightC = state.objective >= 40 ? 2.8 : 1.8;
+      const weightF = state.objective >= 40 ? 0.65 : 0.25;
+      let err = diffC * weightC + diffF * weightF;
+      if (state.objective === 100 && !state.oilApplied) {
+        err += 58; // severe refraction blur without immersion oil
+      }
+      if (state.objective !== 100 && state.oilApplied && state.objective === 40) {
+        err += 35; // oil smears 40x dry objective!
+      }
+      return Math.max(0, Math.min(100, Math.round(100 - err)));
+    }
+
+    // =========================================================================
+    // 60 FPS PROCEDURAL MICROSCOPE CANVAS RENDERER
+    // =========================================================================
+    const SCOPE_SIZE = 520;
+    const canvas = document.getElementById('scopeCanvas');
+    const ctx = LabCanvas.setupHiDPI(canvas, SCOPE_SIZE, SCOPE_SIZE);
+
+    // Pre-generate specimen particles
+    const paramecia = Array.from({ length: 7 }, (_, i) => ({
+      x: (i - 3) * 48 + Math.sin(i * 2) * 30,
+      y: Math.cos(i * 1.7) * 90,
+      angle: i * 0.9,
+      speed: 0.45 + (i % 3) * 0.22,
+      size: 26 + (i % 3) * 6
+    }));
+
+    const bacteriaDots = Array.from({ length: 42 }, (_, i) => ({
+      x: Math.sin(i * 12.9898) * 140,
+      y: Math.cos(i * 78.233) * 140,
+      type: i % 2 === 0 ? 'cocci' : 'bacilli',
+      rot: (i * 0.7) % Math.PI
+    }));
+
+    const bloodCells = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.sin(i * 9.3) * 150,
+      y: Math.cos(i * 14.7) * 150,
+      wbc: i % 9 === 0,
+      r: i % 9 === 0 ? 18 : 11
+    }));
+
+    function drawParamecium(scale, t) {
+      paramecia.forEach((p) => {
+        p.x += Math.cos(p.angle) * p.speed * 0.6;
+        p.y += Math.sin(p.angle) * p.speed * 0.6;
+        p.angle += Math.sin(t * 0.8 + p.size) * 0.012;
+        if (p.x > 190) p.x = -190;
+        if (p.x < -190) p.x = 190;
+        if (p.y > 190) p.y = -190;
+        if (p.y < -190) p.y = 190;
+
+        ctx.save();
+        ctx.translate(p.x * scale, p.y * scale);
+        ctx.rotate(p.angle);
+        const rx = p.size * scale * 0.55;
+        const ry = p.size * scale * 0.22;
+
+        // Cilia halo
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+        ctx.lineWidth = Math.max(1, 0.8 * scale);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx + 2.5 * scale, ry + 2.5 * scale, 0, 0, Math.PI * 2);
+        ctx.setLineDash([2 * scale, 2 * scale]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Body
+        ctx.fillStyle = 'rgba(110, 231, 183, 0.58)';
+        ctx.strokeStyle = 'rgba(6, 95, 70, 0.85)';
+        ctx.lineWidth = Math.max(1.2, 1.1 * scale);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Macronucleus & contractile vacuole
+        ctx.fillStyle = 'rgba(4, 120, 87, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(-rx * 0.15, 0, rx * 0.24, ry * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pulse = 0.7 + 0.3 * Math.sin(t * 4 + p.size);
+        ctx.fillStyle = 'rgba(236, 253, 245, 0.85)';
+        ctx.beginPath();
+        ctx.arc(rx * 0.48, 0, ry * 0.28 * pulse, 0, Math.PI * 2);
+        ctx.arc(-rx * 0.52, 0, ry * 0.24 * (1.4 - pulse * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawOnionCells(scale) {
+      const cellW = 44 * scale;
+      const cellH = 22 * scale;
+      for (let row = -6; row <= 6; row++) {
+        for (let col = -5; col <= 5; col++) {
+          const ox = col * cellW + (row % 2 === 0 ? 0 : cellW * 0.5);
+          const oy = row * cellH;
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.35)';
+          ctx.strokeStyle = 'rgba(146, 64, 14, 0.75)';
+          ctx.lineWidth = Math.max(1.2, 1.3 * scale);
+          ctx.strokeRect(ox - cellW / 2, oy - cellH / 2, cellW, cellH);
+          ctx.fillRect(ox - cellW / 2 + 1, oy - cellH / 2 + 1, cellW - 2, cellH - 2);
+
+          // Nucleus (some in mitosis metaphase/anaphase)
+          const idx = Math.abs(row * 7 + col * 3);
+          ctx.fillStyle = 'rgba(124, 45, 18, 0.8)';
+          if (idx % 5 === 0) {
+            // Metaphase chromosomes
+            ctx.fillRect(ox - 2 * scale, oy - 6 * scale, 4 * scale, 12 * scale);
+          } else {
+            ctx.beginPath();
+            ctx.arc(ox + ((idx % 3) - 1) * 4 * scale, oy, 4.2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function drawBacteria(scale) {
+      bacteriaDots.forEach((b) => {
+        ctx.save();
+        ctx.translate(b.x * scale * 0.75, b.y * scale * 0.75);
+        ctx.rotate(b.rot);
+        if (b.type === 'cocci') {
+          // Gram-positive purple cocci clusters
+          ctx.fillStyle = 'rgba(109, 40, 217, 0.88)';
+          for (let k = 0; k < 3; k++) {
+            ctx.beginPath();
+            ctx.arc((k - 1) * 2.3 * scale, (k % 2) * 1.8 * scale, 1.6 * scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          // Gram-negative pink/red bacilli rods
+          ctx.fillStyle = 'rgba(225, 29, 72, 0.85)';
+          ctx.beginPath();
+          ctx.roundRect(-4 * scale, -1.3 * scale, 8 * scale, 2.6 * scale, 1.3 * scale);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    function drawBlood(scale) {
+      bloodCells.forEach((c) => {
+        const x = c.x * scale * 0.85;
+        const y = c.y * scale * 0.85;
+        const r = c.r * scale * 0.6;
+        if (c.wbc) {
+          // Neutrophil WBC with purple multi-lobed nucleus
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.7)';
+          ctx.lineWidth = Math.max(1, 0.9 * scale);
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(107, 33, 168, 0.85)';
+          ctx.beginPath();
+          ctx.arc(x - r * 0.3, y - r * 0.15, r * 0.32, 0, Math.PI * 2);
+          ctx.arc(x + r * 0.28, y - r * 0.2, r * 0.3, 0, Math.PI * 2);
+          ctx.arc(x + r * 0.05, y + r * 0.32, r * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Biconcave RBC
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.78)';
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(254, 202, 202, 0.55)';
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      // Platelets (Thrombocytes) ~2-3 um
+      ctx.fillStyle = 'rgba(139, 92, 246, 0.72)';
+      for (let i = 0; i < 12; i++) {
+        const px = Math.sin(i * 19.1) * 125 * scale;
+        const py = Math.cos(i * 27.3) * 125 * scale;
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(1.2, 1.8 * scale), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function renderLoop() {
+      state.t += 0.016;
+      const sharpness = computeSharpness();
+      const blurPx = ((100 - sharpness) / 100) * 14;
+      const brightness = 0.25 + (state.light / 100) * 1.15;
+
+      const w = SCOPE_SIZE;
+      const h = SCOPE_SIZE;
+      ctx.clearRect(0, 0, w, h);
+
+      // Illuminated field background
+      const bgLum = Math.round(Math.min(255, 195 * brightness));
+      const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, w / 2);
+      bgGrad.addColorStop(0, `rgb(${bgLum}, ${Math.min(255, bgLum + 10)}, ${Math.min(255, bgLum + 14)})`);
+      bgGrad.addColorStop(1, `rgb(${Math.round(bgLum * 0.55)}, ${Math.round(bgLum * 0.62)}, ${Math.round(bgLum * 0.68)})`);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Draw specimen with live blur
+      ctx.save();
+      ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+      const magScale = { 4: 0.55, 10: 1.05, 40: 2.1, 100: 3.4 }[state.objective];
+      ctx.translate(w / 2 + state.stageX * magScale * 0.8, h / 2 + state.stageY * magScale * 0.8);
+
+      if (state.specimen === 'paramecium') drawParamecium(magScale, state.t);
+      else if (state.specimen === 'onion') drawOnionCells(magScale);
+      else if (state.specimen === 'bacteria') drawBacteria(magScale);
+      else if (state.specimen === 'blood') drawBlood(magScale);
+
+      ctx.restore();
+
+      // Pointer / Micrometer reticle line + calibrated scale bar
+      ctx.save();
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(w / 2, h / 2);
+      ctx.lineTo(w - 25, h / 2);
+      ctx.stroke();
+
+      const scaleLabel = { 4: '200 µm', 10: '100 µm', 40: '25 µm', 100: '10 µm' }[state.objective];
+      const barPx = 56;
+      const bx = w / 2 - barPx / 2;
+      const by = h - 46;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.beginPath();
+      ctx.roundRect(bx - 14, by - 18, barPx + 28, 30, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + barPx, by);
+      ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${scaleLabel} · ${state.objective * 10}x`, w / 2, by - 5);
+      ctx.restore();
+
+      const badge = document.getElementById('sharpnessBadge');
+      badge.textContent = `ความคมชัด: ${sharpness}%`;
+      badge.style.color = sharpness >= 88 ? 'var(--accent-emerald)' : sharpness >= 60 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    // =========================================================================
+    // MICROSCOPE CONTROLS EVENTS
+    // =========================================================================
+    document.getElementById('specimenSelect').addEventListener('change', (e) => {
+      state.specimen = e.target.value;
+      LabAudio.click();
+      setScopeAlert(`🧫 เปลี่ยนสไลด์เป็น <b>${e.target.options[e.target.selectedIndex].text}</b> แล้ว ลองปรับโฟกัสให้คมชัด ≥ 88%`, '');
+    });
+
+    document.querySelectorAll('.obj-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const obj = Number(btn.dataset.obj);
+        state.objective = obj;
+        document.querySelectorAll('.obj-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('totalMagVal').textContent = `${obj * 10}x`;
+        LabAudio.switchFlip(true);
+
+        if (obj === 100 && !state.oilApplied) {
+          LabAudio.alarm();
+          setScopeAlert('⚠️ <b>เลนส์ 100x Oil Immersion:</b> ภาพมัวเพราะยังไม่ได้หยด Immersion Oil! กรุณากดปุ่ม "หยด Immersion Oil"', 'warn');
+        } else if (obj === 40 && state.oilApplied) {
+          LabAudio.alarm();
+          setScopeAlert('🚨 <b>คำเตือนความปลอดภัยเลนส์:</b> ห้ามหมุนเลนส์แห้ง 40x ลงบนน้ำมัน Immersion Oil! กรุณาเช็ดน้ำมันออกก่อน', 'danger');
+        } else {
+          setScopeAlert(`🔭 เปลี่ยนเป็นเลนส์ใกล้วัตถุ <b>${obj}x</b> (กำลังขยายรวม ${obj * 10}x)`, '');
+        }
+      });
+    });
+
+    document.getElementById('btnOilToggle').addEventListener('click', () => {
+      state.oilApplied = !state.oilApplied;
+      const txt = document.getElementById('oilStateText');
+      txt.textContent = state.oilApplied ? 'หยดน้ำมันแล้ว (n=1.515)' : 'ยังไม่หยด';
+      txt.style.color = state.oilApplied ? 'var(--accent-emerald)' : 'var(--text-muted)';
+      LabAudio.drop();
+      if (state.oilApplied && state.objective === 100) {
+        setScopeAlert('✅ หยด Immersion Oil สำเร็จ! ตอนนี้ใช้ปุ่มปรับภาพละเอียด (Fine Focus) เพื่อให้คมชัดสูงสุด', 'ok');
+      }
+    });
+
+    document.getElementById('coarseSlider').addEventListener('input', (e) => {
+      state.coarse = Number(e.target.value);
+      document.getElementById('coarseVal').textContent = state.coarse;
+      LabAudio.focusTick(340 + state.coarse * 2);
+      if (state.objective >= 40) {
+        const now = Date.now();
+        if (now - state.lastCoarseWarnAt > 2500) {
+          state.lastCoarseWarnAt = now;
+          damageShield(8);
+          LabDebrief.render(document.getElementById('scopeAlert'), {
+            ok: false,
+            title: '⚠️ ระวังสไลด์แตก! (-8% Shield)',
+            summary: `ที่กำลังขยาย ${state.objective}x ควรใช้ปุ่มปรับภาพละเอียด (Fine Focus) เท่านั้น`,
+            whyMatters: 'เลนส์ 40x และ 100x มีระยะทำงาน (Working Distance) สั้นมากเพียง 0.65 mm และ 0.13 mm การหมุนปุ่มหยาบอาจดันเลนส์กระแทกกระจกปิดสไลด์แตกและทำลายหน้าเลนส์ได้',
+            standardRef: 'BSL-2 Optics Safety'
+          });
+        }
+      }
+    });
+
+    document.getElementById('fineSlider').addEventListener('input', (e) => {
+      state.fine = Number(e.target.value);
+      document.getElementById('fineVal').textContent = state.fine;
+      LabAudio.focusTick(540 + state.fine * 2);
+    });
+
+    document.getElementById('lightSlider').addEventListener('input', (e) => {
+      state.light = Number(e.target.value);
+      document.getElementById('lightVal').textContent = `${state.light}%`;
+    });
+
+    function syncStageText() {
+      document.getElementById('stageVal').textContent = `${state.stageX}, ${state.stageY}`;
+    }
+
+    document.getElementById('stageX').addEventListener('input', (e) => {
+      state.stageX = Number(e.target.value);
+      syncStageText();
+    });
+    document.getElementById('stageY').addEventListener('input', (e) => {
+      state.stageY = Number(e.target.value);
+      syncStageText();
+    });
+
+    // Click-drag / touch pan on eyepiece
+    let dragging = false, lastX = 0, lastY = 0;
+    const eyeWrap = document.getElementById('eyepieceWrap');
+    eyeWrap.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointercancel', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      state.stageX = Math.max(-120, Math.min(120, Math.round(state.stageX + (e.clientX - lastX) * 0.5)));
+      state.stageY = Math.max(-120, Math.min(120, Math.round(state.stageY + (e.clientY - lastY) * 0.5)));
+      lastX = e.clientX; lastY = e.clientY;
+      document.getElementById('stageX').value = state.stageX;
+      document.getElementById('stageY').value = state.stageY;
+      syncStageText();
+    });
+
+    document.getElementById('btnCapture').addEventListener('click', () => {
+      const sharp = computeSharpness();
+      if (sharp < 88) {
+        LabAudio.wrong();
+        setScopeAlert(`❌ ความคมชัดปัจจุบัน ${sharp}% ยังต่ำกว่า 88% กรุณาปรับ Coarse/Fine Focus ให้คมชัดก่อนบันทึก`, 'danger');
+        return;
+      }
+      if (state.light < 45 || state.light > 90) {
+        LabAudio.wrong();
+        setScopeAlert(`⚠️ แสงไดอะแฟรม (${state.light}%) ควรมากกว่า 45% และไม่เกิน 90% เพื่อความคมชัดและถนอมสายตา`, 'warn');
+        return;
+      }
+      const alertBox = document.getElementById('scopeAlert');
+      if (state.specimen === 'paramecium' && (state.objective === 10 || state.objective === 40)) {
+        const firstTime = !state.missions.paramecium;
+        state.missions.paramecium = true;
+        document.getElementById('mParamecium').classList.add('done');
+        const xp = firstTime ? addXp(100) : 0;
+        LabDebrief.render(alertBox, {
+          ok: true,
+          title: '✅ บันทึกภาพ Paramecium สำเร็จ! (+12 คะแนน)',
+          summary: 'เห็นซีเลีย Macronucleus และ Contractile Vacuole ทั้ง 2 ตำแหน่งชัดเจน',
+          whyMatters: 'Contractile Vacuole ทำหน้าที่ปั๊มน้ำส่วนเกินออกจากเซลล์เพื่อรักษาสมดุลออสโมซิสในน้ำจืด ส่วนการเริ่มหาตัวอย่างที่ 10x ช่วยให้ได้ขอบเขตภาพกว้างก่อนขยาย',
+          standardRef: 'CLO 1 · Microscopy',
+          pts: xp,
+          streak: state.combo
+        });
+      } else if (state.specimen === 'onion' && state.objective === 40) {
+        const firstTime = !state.missions.onion;
+        state.missions.onion = true;
+        document.getElementById('mOnion').classList.add('done');
+        const xp = firstTime ? addXp(100) : 0;
+        LabDebrief.render(alertBox, {
+          ok: true,
+          title: '✅ บันทึกภาพเซลล์รากหอม (400x) สำเร็จ! (+12 คะแนน)',
+          summary: 'สังเกตผนังเซลล์พืชและระยะการแบ่งเซลล์แบบ Mitosis ได้ชัดเจน',
+          whyMatters: 'ปลายรากหอม (Meristem) มีอัตราการแบ่งเซลล์สูง จึงเป็นตัวอย่างมาตรฐานในการศึกษาโครโมโซมระยะ Metaphase และ Anaphase ด้วยกำลังขยายรวม 400x',
+          standardRef: 'CLO 1 · Cell Biology',
+          pts: xp,
+          streak: state.combo
+        });
+      } else if (state.specimen === 'blood' && state.objective === 40) {
+        const firstTime = !state.missions.blood;
+        state.missions.blood = true;
+        document.getElementById('mBlood').classList.add('done');
+        const xp = firstTime ? addXp(100) : 0;
+        LabDebrief.render(alertBox, {
+          ok: true,
+          title: '✅ บันทึกภาพเม็ดเลือดมนุษย์ (400x) สำเร็จ! (+12 คะแนน)',
+          summary: 'แยกเม็ดเลือดแดง (ไม่มีนิวเคลียส), เม็ดเลือดขาว (นิวเคลียสหลายพู) และเกล็ดเลือดได้',
+          whyMatters: 'ตัวอย่างเลือดมนุษย์จัดเป็นสารชีวภาพเสี่ยงติดเชื้อ (Bloodborne Pathogens) ต้องสวมถุงมือไนไตรล์และทิ้งสไลด์ในกล่อง Sharps Container หลังใช้ตามมาตรฐาน BSL-2',
+          standardRef: 'BSL-2 Bloodborne',
+          pts: xp,
+          streak: state.combo
+        });
+      } else if (state.specimen === 'bacteria' && state.objective === 100 && state.oilApplied) {
+        const firstTime = !state.missions.bacteria;
+        state.missions.bacteria = true;
+        document.getElementById('mBacteria').classList.add('done');
+        const xp = firstTime ? addXp(140) : 0;
+        LabAudio.success();
+        LabDebrief.render(alertBox, {
+          ok: true,
+          title: '✅ บันทึกภาพแบคทีเรีย 1000x Oil Immersion สำเร็จ! (+14 คะแนน)',
+          summary: 'แยก Gram-positive cocci (สีม่วง) และ Gram-negative bacilli (สีชมพู) ได้คมชัด',
+          whyMatters: 'Immersion Oil มีดัชนีหักเห n ≈ 1.515 ใกล้เคียงแก้วสไลด์ (1.52) ช่วยลดการหักเหสูญเสียแสงที่กำลังขยาย 1000x และต้องเช็ดออกด้วย Lens Paper ทันทีหลังใช้งาน',
+          standardRef: 'Optical Physics · n=1.515',
+          pts: xp,
+          streak: state.combo
+        });
+      } else {
+        damageShield(5);
+        setScopeAlert('⚠️ ภาพคมชัดแล้ว แต่กำลังขยายยังไม่ตรงเงื่อนไขภารกิจ (ดูรายการด้านขวา เช่น รากหอม/เม็ดเลือดต้อง 40x, แบคทีเรียต้อง 100x + Oil)', 'warn');
+        return;
+      }
+      updateHUD();
+    });
+
+    document.getElementById('btnResetScope').addEventListener('click', () => {
+      LabAudio.click();
+      state.coarse = 50; state.fine = 50; state.stageX = 0; state.stageY = 0;
+      document.getElementById('coarseSlider').value = 50;
+      document.getElementById('fineSlider').value = 50;
+      document.getElementById('stageX').value = 0;
+      document.getElementById('stageY').value = 0;
+      document.getElementById('coarseVal').textContent = '50';
+      document.getElementById('fineVal').textContent = '50';
+      syncStageText();
+    });
+
+    // =========================================================================
+    // PART 2: BIO EQUIPMENT & BSL-2 SAFETY SORTING GAME
+    // =========================================================================
+    const bslItems = [
+      { emoji: '♨️', title: 'เครื่องนึ่งฆ่าเชื้อไอน้ำ (Autoclave)', desc: 'ใช้ไอน้ำอิ่มตัวความดัน 15 psi อุณหภูมิ 121°C นาน 15–20 นาที เพื่อทำลายสปอร์แบคทีเรีย', bin: 'sterile', explain: 'Autoclave เป็นเครื่องมือทำให้ปราศจากเชื้อ (Sterilization) มาตรฐานของห้องปฏิบัติการจุลชีววิทยา' },
+      { emoji: '🧫', title: 'จานเพาะเชื้อที่มีโคโลนี E. coli (BSL-2)', desc: 'Petri dish พลาสติกที่ใช้เพาะเลี้ยงแบคทีเรียเสร็จสิ้นแล้วและต้องการกำจัด', bin: 'biohazard', explain: 'จานเพาะเชื้อจุลินทรีย์ต้องทิ้งในถุงขยะติดเชื้อสีแดงและนำไป Autoclave ที่ 121°C ก่อนกำจัด' },
+      { emoji: '💉', title: 'เข็มฉีดยาและใบมีดผ่าตัดใช้แล้ว', desc: 'อุปกรณ์โลหะปลายแหลมที่สัมผัสเลือดหรือตัวอย่างชีวภาพ', bin: 'sharps', explain: 'ของมีคมทุกชนิดต้องทิ้งในกล่องทิ้งของมีคม (Sharps Container) ผนังแข็งป้องกันการทิ่มทะลุ ห้ามสวมปลอกเข็มคืน' },
+      { emoji: '🌬️', title: 'ตู้ชีวนิรภัย (Biosafety Cabinet Class II)', desc: 'ใช้ระบบกรอง HEPA Filter ป้องกันละอองลอย (Aerosol) ทั้งต่อผู้ปฏิบัติงานและสิ่งแวดล้อม', bin: 'sterile', explain: 'BSC Class II เป็นอุปกรณ์กักกันชีวภาพ (Primary Containment) ที่จำเป็นสำหรับงาน BSL-2' },
+      { emoji: '🔬', title: 'ไมโครปิเปตต์ (Micropipette P1000)', desc: 'ใช้ดูด-จ่ายสารละลายปริมาตร 100–1000 µL ด้วยความแม่นยำสูง (ต้องสอบเทียบเป็นประจำ)', bin: 'measure', explain: 'Micropipette จัดอยู่ในกลุ่มอุปกรณ์ตวงวัดปริมาตรจุลภาค (Measurement Equipment)' },
+      { emoji: '🩸', title: 'สไลด์และกระจกปิดสไลด์ที่แตกหัก', desc: 'แผ่นแก้วบางที่มีคมจากการใช้งานส่องกล้องจุลทรรศน์', bin: 'sharps', explain: 'กระจกสไลด์แตกมีความคมสูง สามารถบาดทะลุถุงพลาสติกได้ ต้องทิ้งในกล่อง Sharps Container เท่านั้น' },
+      { emoji: '🌀', title: 'เครื่องปั่นเหวี่ยง (Microcentrifuge)', desc: 'ต้องจัดวางหลอดทดลองให้อยู่ตรงข้ามกันและมีน้ำหนักสมดุล (Balanced) เสมอก่อนเดินเครื่อง', bin: 'measure', explain: 'เครื่องปั่นเหวี่ยงเป็นอุปกรณ์เตรียมตัวอย่างและแยกส่วนประกอบทางชีวภาพ' },
+      { emoji: '🧤', title: 'ถุงมือไนไตรล์ปนเปื้อนเลือด/เชื้อโรค', desc: 'ถุงมือที่ใช้จับหลอดเพาะเชื้อและตัวอย่างชีวภาพในระดับ BSL-2', bin: 'biohazard', explain: 'ถุงมือและกระดาษทิชชูที่ปนเปื้อนเชื้อชีวภาพต้องทิ้งในถุงขยะติดเชื้อสีแดง (Biohazard)' },
+      { emoji: '🔦', title: 'หลอดรังสีอัลตราไวโอเลต (UV-C 254 nm)', desc: 'เปิดลดการปนเปื้อนพื้นผิวภายในตู้ปลอดเชื้อก่อน-หลังใช้งาน (มีสวิตช์ Interlock ปิดอัตโนมัติเมื่อเปิดกระจก)', bin: 'sterile', explain: 'UV-C 254 nm ใช้เสริมการลดเชื้อบนพื้นผิว (Surface Decontamination) เท่านั้น ไม่สามารถทะลุเงาหรือทดแทนการนึ่ง Autoclave ได้ และห้ามมองตรงขณะเปิดใช้งาน' },
+      { emoji: '🌡️', title: 'ตู้บ่มเพาะเชื้อ (Incubator 37°C)', desc: 'ควบคุมอุณหภูมิคงที่สำหรับเลี้ยงแบคทีเรียและเซลล์ตัวอย่าง', bin: 'measure', explain: 'Incubator เป็นอุปกรณ์สำหรับเพาะเลี้ยงจุลินทรีย์ (Culture Equipment)' }
+    ];
+
+    let gameIdx = 0;
+    let gameCorrect = 0;
+    let gameStreak = 0;
+    let gameFinished = false;
+
+    function renderGameCard() {
+      if (gameIdx >= bslItems.length) {
+        gameFinished = true;
+        document.getElementById('cardEmoji').textContent = gameCorrect >= 8 ? '🏆' : '📋';
+        document.getElementById('cardTitle').textContent = `สรุปผลเกม BSL-2: ${gameCorrect}/${bslItems.length} ข้อ (${gameCorrect * 5}/50 คะแนน)`;
+        document.getElementById('cardDesc').textContent = gameCorrect >= 8
+          ? 'ยอดเยี่ยม! คุณผ่านเกณฑ์มาตรฐานความปลอดภัยชีวภาพ (≥ 80%) สามารถกดส่งคะแนนเข้าสู่ LMS ได้เลย'
+          : 'ลองทบทวนหลักการ BSL-2 และเล่นใหม่อีกครั้งเพื่อทำคะแนนให้ถึงเกณฑ์ 80%';
+        document.getElementById('gameCompleteActions').style.display = 'flex';
+        LabAudio.success();
+        return;
+      }
+      const item = bslItems[gameIdx];
+      document.getElementById('gameProgressLabel').textContent = `รายการที่ ${gameIdx + 1} / ${bslItems.length}`;
+      document.getElementById('gameStreakLabel').textContent = `🔥 ต่อเนื่อง: ${gameStreak}`;
+      document.getElementById('cardEmoji').textContent = item.emoji;
+      document.getElementById('cardTitle').textContent = item.title;
+      document.getElementById('cardDesc').textContent = item.desc;
+      document.getElementById('gameCompleteActions').style.display = 'none';
+    }
+
+    document.querySelectorAll('.bin-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (gameFinished) return;
+        const chosen = btn.dataset.bin;
+        const item = bslItems[gameIdx];
+        const fb = document.getElementById('gameFeedback');
+
+        if (chosen === item.bin) {
+          gameCorrect++;
+          gameStreak++;
+          const xp = addXp(60);
+          LabDebrief.render(fb, {
+            ok: true,
+            title: '✅ ถูกต้อง! (+5 คะแนน)',
+            summary: item.title,
+            whyMatters: item.explain,
+            standardRef: 'BSL-2 / WHO Biosafety',
+            pts: xp,
+            streak: state.combo
+          });
+        } else {
+          gameStreak = 0;
+          damageShield(10);
+          LabDebrief.render(fb, {
+            ok: false,
+            title: '❌ ยังไม่ถูกต้อง (-10% Shield)',
+            summary: item.title,
+            whyMatters: item.explain,
+            standardRef: 'BSL-2 / WHO Biosafety'
+          });
+        }
+
+        state.gameScore = Math.max(state.gameScore, gameCorrect * 5);
+        updateHUD();
+        gameIdx++;
+        renderGameCard();
+      });
+    });
+
+    document.getElementById('btnRestartGame').addEventListener('click', () => {
+      LabAudio.click();
+      gameIdx = 0; gameCorrect = 0; gameStreak = 0; gameFinished = false;
+      document.getElementById('gameFeedback').innerHTML = 'เริ่มรอบใหม่! เลือกหมวดหมู่ที่ถูกต้องสำหรับแต่ละรายการ';
+      document.getElementById('gameFeedback').style.borderColor = 'var(--border-subtle)';
+      renderGameCard();
+    });
+
+    // =========================================================================
+    // TABS, AUDIO, LMS SYNC
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        LabAudio.click();
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-section').forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const btnSound = document.getElementById('btnSound');
+    const syncSoundLabel = () => { btnSound.textContent = LabAudio.isMuted() ? '🔇 ปิดเสียง' : '🔊 เสียง'; };
+    btnSound.addEventListener('click', () => { LabAudio.toggleMute(); syncSoundLabel(); });
+
+    document.getElementById('btnSyncLMS').addEventListener('click', () => {
+      const total = Math.min(100, state.scopeScore + state.gameScore);
+      LabLMS.submitScore({
+        module_id: 'lab2d_bio',
+        title: 'Bio Lab 2D: Microscope & BSL-2 Safety',
+        score: total,
+        max_score: 100,
+        clo: 'CLO1,CLO2,CLO3',
+        payload: { scopeScore: state.scopeScore, gameScore: state.gameScore, missions: state.missions }
+      });
+    });
+
+    LabLMS.initShell();
+    syncSoundLabel();
+    renderGameCard();
+    renderLoop();
+  </script>
+</body>
+</html>

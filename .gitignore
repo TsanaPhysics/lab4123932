@@ -1,5 +1,35 @@
+# OS & Editor
 .DS_Store
-*.pdf
-*.zip
-legacy_backup/
-deepseek_html_*.html
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.swarmlab/
+
+# Local SQLite databases (keep seed_public.json & cloud-config.json)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.db
+01_web_platform_4123932/simulator_3d/data/*.sqlite*
+
+# LaTeX intermediate build artifacts (keep final PDF & .tex sources)
+latex_textbook/*.aux
+latex_textbook/*.log
+latex_textbook/*.toc
+latex_textbook/*.lof
+latex_textbook/*.lot
+latex_textbook/*.idx
+latex_textbook/*.ilg
+latex_textbook/*.ind
+latex_textbook/*.out
+latex_textbook/*.fls
+latex_textbook/*.fdb_latexmk
+latex_textbook/*.synctex.gz
+latex_textbook/*.xdv
+
+# Node / Python caches
+node_modules/
+__pycache__/
+*.pyc

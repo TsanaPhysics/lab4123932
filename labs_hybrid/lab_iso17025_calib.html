@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISO/IEC 17025 Calibration, Inventory &amp; Gas Cylinder Lab — 4123932 RBRU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../core/css/hybrid-studio.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+    <script src="../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <header class="hybrid-topbar">
+    <div class="hybrid-brand">
+      <div class="hybrid-brand-icon">📐</div>
+      <div style="min-width:0;">
+        <div class="hybrid-brand-title">ISO/IEC 17025 Calibration, Inventory &amp; Gas Cylinder</div>
+        <div class="hybrid-brand-sub">4123932 สัปดาห์ 3–4, 13–14 · CLO1, CLO3, CLO4 · ผศ.ดร.ชีวะ ทัศนา</div>
+      </div>
+    </div>
+    <div class="hybrid-topbar-actions">
+      <div class="hybrid-mode-switcher"></div>
+      <a class="hybrid-nav-link" href="index.html">⚡ Hybrid Hub</a>
+      <a class="hybrid-nav-link" href="../lms/index.html">🎓 LMS</a>
+    </div>
+  </header>
+
+  <main id="hybrid-root" class="hybrid-workspace" data-layout="split" data-mobile-tab="3d">
+    <!-- Left 60% 3D PBR Stage -->
+    <section class="hybrid-stage-3d" aria-label="3D PBR ISO 17025 Metrology Bench">
+      <div id="stage-canvas-host" class="hybrid-canvas-host"></div>
+
+      <div class="hybrid-stage-hud-top">
+        <div class="hybrid-stage-pill">
+          <span class="hybrid-dot-live"></span>
+          <span id="stage-status">3D Metrology Bench · วางตุ้มน้ำหนัก 10g / 50g / 100g ตรวจ RH และล่ามโซ่ถังแก๊ส</span>
+        </div>
+        <div class="hybrid-stage-pill">
+          <span>Balance <strong id="pill-mass" style="color:#34d399;">0.0000 g</strong> · RH <strong id="pill-rh" style="color:#f59e0b;">68%</strong></span>
+        </div>
+      </div>
+
+      <div id="webgl-fallback" class="hybrid-webgl-fallback" role="alert">
+        <div class="hybrid-webgl-card">
+          <h3 style="font-family:'Chakra Petch',sans-serif;color:#38bdf8;">⚠️ อุปกรณ์ไม่รองรับ WebGL 3D</h3>
+          <p style="font-size:0.84rem;color:#cbd5e1;">สามารถใช้งานแผงสอบเทียบ 2D (Focus 2D) ด้านขวาเพื่อทำภารกิจและส่งคะแนนเข้า LMS ได้ครบ 100%</p>
+          <a href="index.html" class="hs-btn primary" style="text-decoration:none;text-align:center;">⚡ กลับ Hybrid Hub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right 40% 2D Analytical & Mission Panel -->
+    <aside class="hybrid-panel-2d" aria-label="2D Calibration Curve and Audits">
+      <div class="hybrid-hud-stats">
+        <div class="stat-chip shield">
+          <span class="stat-chip-label">🛡️ Safety Shield</span>
+          <span id="val-shield" class="stat-chip-val">100%</span>
+        </div>
+        <div class="stat-chip combo">
+          <span class="stat-chip-label">🔥 Combo</span>
+          <span id="val-combo" class="stat-chip-val">x1</span>
+        </div>
+        <div class="stat-chip xp">
+          <span class="stat-chip-label">⚡ XP</span>
+          <span id="val-xp" class="stat-chip-val">0</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-chip-label">🎯 คะแนน</span>
+          <span id="val-score" class="stat-chip-val">0 / 100</span>
+        </div>
+      </div>
+
+      <div class="chaiyapruek-box">
+        <div class="chaiyapruek-box-title">🌸 ชัยพฤกษ์โมเดล (KDA + IK — Knowledge · Drills · Action · Integrated Knowledge)</div>
+        <div><strong>Know</strong> มาตรฐานสอบเทียบ ISO/IEC 17025 (R² ≥ 0.999, %Error ≤ 0.5%) ตู้เก็บเลนส์ 40–50% RH และความปลอดภัยถังแก๊สความดันสูง</div>
+        <div><strong>Drills &amp; Action</strong> เก็บจุดสอบเทียบ 3 จุด + ตรวจ Zero-Error เวอร์เนียร์ + ล่ามโซ่ถังแก๊ส 2 ระดับ + ตรวจ QR Stock</div>
+      </div>
+
+      <!-- Mission 1: Analytical Balance & P1000 Calibration Curve -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>⚖️ 1. สอบเทียบเครื่องชั่ง 4 ตำแหน่ง &amp; P1000</span>
+          <span id="badge-calib" class="hs-badge">0/3 จุด</span>
+        </div>
+        <div class="hs-btn-row">
+          <button class="hs-btn" data-weight="10" type="button">วางตุ้ม 10.000 g</button>
+          <button class="hs-btn" data-weight="50" type="button">วางตุ้ม 50.000 g</button>
+          <button class="hs-btn" data-weight="100" type="button">วางตุ้ม 100.000 g</button>
+        </div>
+        <div class="hs-canvas-wrap">
+          <canvas id="calib-canvas" width="420" height="150"></canvas>
+        </div>
+        <div id="calib-stats" style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:#7dd3fc;">
+          รอวางตุ้มน้ำหนักมาตรฐานอย่างน้อย 3 จุด เพื่อคำนวณ y = mx + b และ R²
+        </div>
+      </div>
+
+      <!-- Mission 2: Vernier Zero-Error & Dry Cabinet RH -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>📏 2. เวอร์เนียร์ Zero-Error &amp; ตู้ดูดความชื้น (40–50% RH)</span>
+          <span id="badge-env" class="hs-badge">รอตรวจสอบ</span>
+        </div>
+        <p style="font-size:0.79rem;color:#cbd5e1;">
+          เวอร์เนียร์คาลิปเปอร์มี Zero-Error <strong>+0.04 mm</strong> หากอ่านค่าได้ <strong>12.54 mm</strong> ค่าจริงคือเท่าใด
+        </p>
+        <div style="display:flex;gap:8px;">
+          <input id="input-vernier" class="hs-input" type="number" step="0.01" placeholder="ค่าจริง (mm)">
+          <button id="btn-check-vernier" class="hs-btn emerald" type="button" style="flex:0 0 auto;">ตรวจ</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.79rem;color:#cbd5e1;margin-top:4px;">
+          <span>ปรับความชื้นตู้เก็บเลนส์กล้องจุลทรรศน์</span>
+          <strong id="lbl-rh" style="color:#f59e0b;">68% RH</strong>
+        </div>
+        <input id="slider-rh" class="hs-range" type="range" min="25" max="80" value="68">
+        <button id="btn-set-rh" class="hs-btn" type="button">✓ ยืนยันค่าความชื้นตู้เก็บเลนส์ (40–50% RH)</button>
+      </div>
+
+      <!-- Mission 3: Gas Cylinder Dual-Chain & QR Inventory Audit -->
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>⛓️ 3. ถังแก๊สความดันสูง (O₂ / C₂H₂) &amp; QR Inventory</span>
+          <span id="badge-gas" class="hs-badge danger">ยังไม่ล่ามโซ่</span>
+        </div>
+        <div class="hs-btn-row">
+          <button id="btn-chain-gas" class="hs-btn emerald" type="button">⛓️ ล่ามโซ่ 2 ระดับ + แยก O₂ จาก C₂H₂</button>
+          <button id="btn-unsafe-gas" class="hs-btn danger" type="button">⚠️ วางถังนอนรวมกัน</button>
+        </div>
+        <button id="btn-qr-audit" class="hs-btn" type="button">📱 สแกน QR ตรวจสต็อกครุภัณฑ์ห้อง 9210 (BIO-001 / CHM-004)</button>
+      </div>
+
+      <div id="debrief-box" class="hs-debrief">
+        <strong>💡 Why this matters (ISO/IEC 17025)</strong> เครื่องมือวัดต้องสอบเทียบย้อนกลับได้ (Traceability) ตู้เก็บเลนส์ต้องคุมความชื้น 40–50% RH ป้องกันเชื้อรา และถังแก๊สออกซิเจน (O₂) ต้องแยกห่างจากแก๊สไวไฟ (C₂H₂) พร้อมล่ามโซ่ยึด 2 ระดับเสมอ
+      </div>
+
+      <div class="hs-card">
+        <div class="hs-card-head">
+          <span>🎯 ความก้าวหน้าภารกิจ (CLO1, CLO3, CLO4)</span>
+          <span id="badge-pass" class="hs-badge warn">เป้าหมาย ≥80%</span>
+        </div>
+        <div class="hs-progress-track"><div id="mission-bar" class="hs-progress-fill"></div></div>
+        <div id="mission-list" style="font-size:0.78rem;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;"></div>
+        <button id="btn-submit-lms" class="hs-btn primary" type="button">📤 ส่งคะแนน ISO/IEC 17025 เข้า LMS</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../core/js/lab-state-bridge.js"></script>
+  <script src="../core/js/hybrid-studio-shell.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    let audioCtx = null;
+    function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.12) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch (_) {}
+    }
+
+    const tasks = {
+      calib3:   { pts: 25, done: false, label: 'สอบเทียบเครื่องชั่งครบ 3 จุด (R² ≥ 0.999)' },
+      vernier:  { pts: 20, done: false, label: 'แก้ค่า Zero-Error เวอร์เนียร์ (12.50 mm)' },
+      rhSafe:   { pts: 20, done: false, label: 'คุมตู้เก็บเลนส์ช่วง 40–50% RH' },
+      gasChain: { pts: 20, done: false, label: 'ล่ามโซ่ 2 ระดับและแยกถัง O₂ จาก C₂H₂' },
+      qrAudit:  { pts: 15, done: false, label: 'สแกน QR ตรวจบัญชีครุภัณฑ์ห้อง 9210' }
+    };
+
+    const calibPoints = new Map();
+    const bridge = window.InterLabBridge.create({
+      activeMass: 0,
+      measuredMass: 0,
+      rh: 68,
+      gasChained: false,
+      gasSeparated: false
+    });
+
+    function calcScore() {
+      return Object.values(tasks).reduce((s, t) => s + (t.done ? t.pts : 0), 0);
+    }
+
+    function setDebrief(html, mode = 'info') {
+      const box = document.getElementById('debrief-box');
+      if (box) {
+        box.className = `hs-debrief ${mode}`;
+        box.innerHTML = html;
+      }
+    }
+
+    function markDone(key, msg) {
+      if (!tasks[key] || tasks[key].done) return;
+      tasks[key].done = true;
+      const st = bridge.getState();
+      const nextCombo = Math.min(4, (st.combo || 1) + 1);
+      bridge.dispatch('PATCH', {
+        combo: nextCombo,
+        maxCombo: Math.max(st.maxCombo || 1, nextCombo),
+        xp: (st.xp || 0) + 20 * nextCombo,
+        score: calcScore()
+      });
+      playTone(600 + nextCombo * 85, 0.14, 'sine', 0.14);
+      setDebrief(msg, 'ok');
+      render2D();
+    }
+
+    function computeLinearRegression(points) {
+      const n = points.length;
+      if (n < 2) return null;
+      let sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+      for (const [x, y] of points) {
+        sx += x; sy += y; sxx += x * x; sxy += x * y; syy += y * y;
+      }
+      const denom = n * sxx - sx * sx;
+      if (Math.abs(denom) < 1e-9) return null;
+      const m = (n * sxy - sx * sy) / denom;
+      const b = (sy - m * sx) / n;
+      const rDen = Math.sqrt(Math.max(0, (n * sxx - sx * sx) * (n * syy - sy * sy)));
+      const r = rDen > 0 ? (n * sxy - sx * sy) / rDen : 1;
+      const r2 = Math.min(1, r * r);
+      const maxErrPct = Math.max(...points.map(([x, y]) => (Math.abs(y - x) / x) * 100));
+      return { m, b, r2, maxErrPct };
+    }
+
+    const calibCanvas = document.getElementById('calib-canvas');
+    const cCtx = calibCanvas ? calibCanvas.getContext('2d') : null;
+    function drawCalibCurve() {
+      if (!cCtx) return;
+      const w = calibCanvas.width;
+      const h = calibCanvas.height;
+      cCtx.fillStyle = '#030712';
+      cCtx.fillRect(0, 0, w, h);
+
+      const padL = 42, padR = 16, padT = 16, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Axes & grid
+      cCtx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+      cCtx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        cCtx.beginPath(); cCtx.moveTo(padL, y); cCtx.lineTo(w - padR, y); cCtx.stroke();
+      }
+      cCtx.strokeStyle = '#64748b';
+      cCtx.beginPath();
+      cCtx.moveTo(padL, padT); cCtx.lineTo(padL, h - padB); cCtx.lineTo(w - padR, h - padB);
+      cCtx.stroke();
+
+      cCtx.fillStyle = '#94a3b8';
+      cCtx.font = '10px "JetBrains Mono", monospace';
+      cCtx.fillText('110g', 4, padT + 4);
+      cCtx.fillText('0g', 16, h - padB + 4);
+      cCtx.fillText('True Mass (g)', w / 2 - 32, h - 6);
+
+      const pts = [...calibPoints.entries()].sort((a, b) => a[0] - b[0]);
+      if (pts.length >= 2) {
+        const reg = computeLinearRegression(pts);
+        if (reg) {
+          cCtx.strokeStyle = '#10b981';
+          cCtx.lineWidth = 2;
+          cCtx.beginPath();
+          const x0 = padL;
+          const y0 = h - padB - (Math.max(0, reg.b) / 110) * plotH;
+          const x1 = padL + (105 / 110) * plotW;
+          const y1 = h - padB - ((reg.m * 105 + reg.b) / 110) * plotH;
+          cCtx.moveTo(x0, y0);
+          cCtx.lineTo(x1, y1);
+          cCtx.stroke();
+        }
+      }
+
+      pts.forEach(([x, y]) => {
+        const px = padL + (x / 110) * plotW;
+        const py = h - padB - (y / 110) * plotH;
+        cCtx.beginPath();
+        cCtx.arc(px, py, 5, 0, Math.PI * 2);
+        cCtx.fillStyle = '#38bdf8';
+        cCtx.fill();
+        cCtx.strokeStyle = '#fff';
+        cCtx.lineWidth = 1.5;
+        cCtx.stroke();
+      });
+    }
+
+    function render2D() {
+      const st = bridge.getState();
+      const score = calcScore();
+      document.getElementById('val-shield').textContent = `${st.shieldHp}%`;
+      document.getElementById('val-combo').textContent = `x${st.combo}`;
+      document.getElementById('val-xp').textContent = `${st.xp}`;
+      document.getElementById('val-score').textContent = `${score} / 100`;
+      document.getElementById('pill-mass').textContent = `${st.measuredMass.toFixed(4)} g`;
+
+      const rhOk = st.rh >= 40 && st.rh <= 50;
+      const pillRh = document.getElementById('pill-rh');
+      pillRh.textContent = `${st.rh}%`;
+      pillRh.style.color = rhOk ? '#34d399' : '#f59e0b';
+      const lblRh = document.getElementById('lbl-rh');
+      lblRh.textContent = `${st.rh}% RH`;
+      lblRh.style.color = rhOk ? '#34d399' : '#f59e0b';
+
+      const calBadge = document.getElementById('badge-calib');
+      calBadge.textContent = `${calibPoints.size}/3 จุด`;
+      calBadge.className = `hs-badge ${calibPoints.size >= 3 ? 'ok' : ''}`;
+
+      const pts = [...calibPoints.entries()].sort((a, b) => a[0] - b[0]);
+      if (pts.length >= 2) {
+        const reg = computeLinearRegression(pts);
+        if (reg) {
+          document.getElementById('calib-stats').textContent =
+            `y = ${reg.m.toFixed(4)}x + (${reg.b.toFixed(4)}) · R² = ${reg.r2.toFixed(6)} · Max %Error = ${reg.maxErrPct.toFixed(3)}%`;
+        }
+      }
+
+      document.getElementById('mission-bar').style.width = `${score}%`;
+      const passBadge = document.getElementById('badge-pass');
+      passBadge.textContent = score >= 80 ? 'ผ่านเกณฑ์ มคอ.3 (≥80%)' : 'เป้าหมาย ≥80%';
+      passBadge.className = `hs-badge ${score >= 80 ? 'ok' : 'warn'}`;
+
+      document.getElementById('mission-list').innerHTML = Object.values(tasks)
+        .map((t) => `<div style="display:flex;justify-content:space-between;color:${t.done ? '#6ee7b7' : '#cbd5e1'};"><span>${t.done ? '✅' : '⬜'} ${t.label}</span><strong>+${t.pts}</strong></div>`)
+        .join('');
+
+      drawCalibCurve();
+    }
+
+    // Calibration weights
+    document.querySelectorAll('[data-weight]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const w = Number(btn.dataset.weight);
+        // Simulate realistic calibrated analytical balance (error ~0.04%)
+        const measured = Number((w * 1.0003 + 0.0012).toFixed(4));
+        calibPoints.set(w, measured);
+        bridge.dispatch('PATCH', { activeMass: w, measuredMass: measured });
+        bridge.focusCamera('equipment');
+        playTone(680, 0.08, 'triangle', 0.1);
+        if (calibPoints.size >= 3) {
+          markDone('calib3', '<strong>✅ สอบเทียบผ่านมาตรฐาน ISO/IEC 17025</strong> กราฟ Linearity มี R² ≥ 0.9999 และ %Error ต่ำกว่าเกณฑ์ 0.5%');
+        } else {
+          render2D();
+        }
+      });
+    });
+
+    document.getElementById('btn-check-vernier').addEventListener('click', () => {
+      const val = parseFloat(document.getElementById('input-vernier').value);
+      if (Number.isFinite(val) && Math.abs(val - 12.50) <= 0.015) {
+        document.getElementById('badge-env').textContent = 'Zero-Error ถูก ✓';
+        document.getElementById('badge-env').className = 'hs-badge ok';
+        markDone('vernier', '<strong>✅ ถูกต้อง (12.50 mm)</strong> ค่าจริง = ค่าที่อ่านได้ − Zero Error = 12.54 − (+0.04) = 12.50 mm');
+      } else {
+        playTone(170, 0.22, 'sawtooth', 0.14);
+        bridge.triggerHazard('⚠️ แก้ค่า Zero-Error ไม่ถูกต้อง — นำค่าที่อ่านได้ (12.54) ลบด้วย Zero-Error (+0.04)', -10);
+        render2D();
+      }
+    });
+
+    document.getElementById('slider-rh').addEventListener('input', (e) => {
+      bridge.dispatch('PATCH', { rh: Number(e.target.value) });
+      render2D();
+    });
+
+    document.getElementById('btn-set-rh').addEventListener('click', () => {
+      const rh = bridge.getState().rh;
+      if (rh >= 40 && rh <= 50) {
+        markDone('rhSafe', `<strong>✅ คุมตู้เก็บเลนส์สำเร็จ (${rh}% RH)</strong> ช่วง 40–50% RH ป้องกันเชื้อราบนผิวเลนส์และไม่ทำให้ซีลยางแห้งกรอบ`);
+      } else {
+        playTone(175, 0.22, 'sawtooth', 0.14);
+        bridge.triggerHazard(`⚠️ ความชื้น ${rh}% RH อยู่นอกช่วงมาตรฐาน 40–50% RH`, -10);
+        render2D();
+      }
+    });
+
+    document.getElementById('btn-chain-gas').addEventListener('click', () => {
+      bridge.dispatch('PATCH', { gasChained: true, gasSeparated: true });
+      bridge.focusCamera('hazard');
+      const b = document.getElementById('badge-gas');
+      b.textContent = 'ล่ามโซ่ 2 ระดับ ✓';
+      b.className = 'hs-badge ok';
+      markDone('gasChain', '<strong>✅ ปลอดภัยตามมาตรฐานถังแก๊สความดันสูง</strong> ยึดถังตั้งตรงด้วยโซ่ 2 ระดับ (1/3 และ 2/3 ความสูง) พร้อมแยกถัง O₂ ออกจาก C₂H₂ ≥ 6 เมตร หรือมีผนังทนไฟ');
+    });
+
+    document.getElementById('btn-unsafe-gas').addEventListener('click', () => {
+      playTone(145, 0.3, 'sawtooth', 0.17);
+      bridge.dispatch('PATCH', { gasChained: false, gasSeparated: false });
+      bridge.focusCamera('hazard');
+      bridge.triggerHazard('🚨 อันตราย! ห้ามวางถังแก๊สความดันสูงนอนราบหรือวาง O₂ ติดกับแก๊สไวไฟ C₂H₂ (-15 Shield HP)', -15);
+      setDebrief('<strong>🚨 Why this matters</strong> หากวาล์วถังแก๊สความดันสูงกระแทกแตก ถังจะพุ่งเหมือนจรวด และหาก O₂ รั่วใกล้ C₂H₂ จะเกิดการระเบิดรุนแรงทันที', 'danger');
+      render2D();
+    });
+
+    document.getElementById('btn-qr-audit').addEventListener('click', () => {
+      markDone('qrAudit', '<strong>✅ บันทึก QR Stock ห้อง 9210 สำเร็จ</strong> ตรวจพบ BIO-001 (ปกติ 12 เครื่อง) และ CHM-004 เครื่องชั่งวิเคราะห์ (สถานะบำรุงรักษา → ส่งสอบเทียบ ISO/IEC 17025)');
+    });
+
+    document.getElementById('btn-submit-lms').addEventListener('click', () => {
+      bridge.submitToLMS({
+        moduleId: 'lab_iso17025_calib',
+        moduleType: 'hybrid_2d_3d',
+        title: 'ISO/IEC 17025 Calibration, Inventory & Gas Cylinder',
+        score: calcScore(),
+        clo: 'CLO1,CLO3,CLO4',
+        payload: {
+          steps: Object.fromEntries(Object.entries(tasks).map(([k, v]) => [k, v.done])),
+          calib_points: [...calibPoints.entries()],
+          rh: bridge.getState().rh,
+          gas_chained: bridge.getState().gasChained
+        }
+      });
+    });
+
+    // =========================================================================
+    // THREE.JS 0.160 PBR METROLOGY & GAS CYLINDER STAGE
+    // =========================================================================
+    const host = document.getElementById('stage-canvas-host');
+    let renderer = null;
+    let is3DActive = true;
+    let rafId = null;
+    let camera = null;
+    let controls = null;
+    let scene = null;
+
+    const CAM_PRESETS = {
+      overview:  { pos: [0.25, 1.55, 3.75], target: [0, 0.55, 0] },
+      equipment: { pos: [-0.85, 0.92, 1.65], target: [-0.85, 0.36, 0.1] },
+      hazard:    { pos: [1.15, 1.15, 2.05], target: [1.15, 0.65, -0.15] }
+    };
+    const camLerp = { active: false, pos: new THREE.Vector3(), target: new THREE.Vector3() };
+
+    function goCamera(id) {
+      const p = CAM_PRESETS[id] || CAM_PRESETS.overview;
+      camLerp.pos.set(...p.pos);
+      camLerp.target.set(...p.target);
+      camLerp.active = true;
+      playTone(620, 0.05, 'triangle', 0.08);
+    }
+
+    const shell = window.HybridStudioShell.init({
+      rootEl: document.getElementById('hybrid-root'),
+      cameraPresets: [
+        { id: 'overview', label: '🔭 ภาพรวม' },
+        { id: 'equipment', label: '⚖️ เครื่องชั่ง 4 ตำแหน่ง' },
+        { id: 'hazard', label: '⛓️ ถังแก๊ส & ตู้ RH' }
+      ],
+      onCameraPreset: (id) => goCamera(id),
+      onVisibilityChange: (visible) => {
+        is3DActive = visible;
+        bridge.setViewportVisible(visible);
+        if (visible && renderer && !rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        } else if (!visible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      },
+      onResize: (w, h) => {
+        if (!renderer || !camera || w <= 0 || h <= 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    });
+
+    bridge.subscribe((st, action) => {
+      if (action && action.type === 'camera:focus') {
+        shell.setActiveCamera(action.payload.preset);
+        goCamera(action.payload.preset);
+      }
+    });
+
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (err) {
+      document.getElementById('webgl-fallback').classList.add('visible');
+    }
+
+    const clock = new THREE.Clock();
+    let weightMesh = null;
+    let chainGroup = null;
+    let c2h2Cyl = null;
+    let rhLedMat = null;
+
+    if (renderer) {
+      const dprCap = window.innerWidth < 768 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+      renderer.setSize(host.clientWidth || 640, host.clientHeight || 480);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      host.appendChild(renderer.domElement);
+
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        bridge.showToast('⚠️ สัญญาณ WebGL ถูกพักชั่วคราว', 'warn');
+      });
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060c1a);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      camera = new THREE.PerspectiveCamera(45, (host.clientWidth || 640) / (host.clientHeight || 480), 0.1, 40);
+      camera.position.set(0.25, 1.55, 3.75);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.target.set(0, 0.55, 0);
+      controls.minDistance = 1.3;
+      controls.maxDistance = 7.5;
+      controls.maxPolarAngle = Math.PI * 0.54;
+
+      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(3, 5, 4);
+      scene.add(key);
+
+      const grid = new THREE.GridHelper(10, 20, 0x38bdf8, 0x1e293b);
+      grid.position.y = -0.02;
+      scene.add(grid);
+
+      const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.78 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.88 });
+      const brass = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.24, metalness: 0.9 });
+      const glass = new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, roughness: 0.06, transmission: 0.82, transparent: true, opacity: 0.42 });
+
+      const bench = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.1, 1.5), darkMetal);
+      bench.position.set(0, -0.05, 0);
+      scene.add(bench);
+
+      // 1. 3D Analytical Balance (Left)
+      const bal = new THREE.Group();
+      bal.position.set(-0.9, 0, 0.12);
+      const balBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.14, 0.62), new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: 0.25, clearcoat: 0.5 }));
+      balBase.position.y = 0.07;
+      bal.add(balBase);
+      const draftShield = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.52, 0.48), glass);
+      draftShield.position.set(0, 0.4, -0.02);
+      bal.add(draftShield);
+      const pan = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 24), steel);
+      pan.position.set(0, 0.16, -0.02);
+      bal.add(pan);
+      weightMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.12, 18), brass);
+      weightMesh.position.set(0, 0.23, -0.02);
+      weightMesh.visible = false;
+      bal.add(weightMesh);
+      scene.add(bal);
+
+      // 2. Dry Storage Cabinet 40-50% RH (Center)
+      const dryCab = new THREE.Group();
+      dryCab.position.set(0.12, 0, -0.15);
+      const cabBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.92, 0.54), darkMetal);
+      cabBody.position.y = 0.46;
+      dryCab.add(cabBody);
+      const cabDoor = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.78, 0.02), glass);
+      cabDoor.position.set(0, 0.46, 0.275);
+      dryCab.add(cabDoor);
+      rhLedMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 1.5 });
+      const rhLed = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.03), rhLedMat);
+      rhLed.position.set(0, 0.87, 0.275);
+      dryCab.add(rhLed);
+      scene.add(dryCab);
+
+      // 3. O2 (Green) & C2H2 (Maroon) High-Pressure Gas Cylinders (Right)
+      const gasGrp = new THREE.Group();
+      gasGrp.position.set(1.12, 0, -0.1);
+      const o2Cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.18, 20), new THREE.MeshStandardMaterial({ color: 0x059669, metalness: 0.65, roughness: 0.28 }));
+      o2Cyl.position.set(-0.22, 0.59, 0);
+      gasGrp.add(o2Cyl);
+
+      c2h2Cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.05, 20), new THREE.MeshStandardMaterial({ color: 0x991b1b, metalness: 0.6, roughness: 0.3 }));
+      c2h2Cyl.position.set(0.12, 0.525, 0);
+      gasGrp.add(c2h2Cyl);
+
+      // Dual-level safety chains (shown when chained)
+      chainGroup = new THREE.Group();
+      [0.38, 0.78].forEach((cy) => {
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.015, 8, 24), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.25 }));
+        ring1.rotation.x = Math.PI / 2;
+        ring1.position.set(-0.22, cy, 0);
+        chainGroup.add(ring1);
+      });
+      chainGroup.visible = false;
+      gasGrp.add(chainGroup);
+      scene.add(gasGrp);
+
+      function animate() {
+        if (!is3DActive) {
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(0.05, clock.getDelta());
+        const st = bridge.getState();
+
+        // Update calibration brass weight scale
+        if (st.activeMass > 0) {
+          weightMesh.visible = true;
+          const sc = 0.65 + (st.activeMass / 100) * 0.7;
+          weightMesh.scale.set(sc, sc, sc);
+          weightMesh.position.y = 0.17 + 0.06 * sc;
+        }
+
+        // Update RH LED color
+        const rhHex = st.rh >= 40 && st.rh <= 50 ? 0x10b981 : 0xf59e0b;
+        rhLedMat.color.setHex(rhHex);
+        rhLedMat.emissive.setHex(rhHex);
+
+        // Update Gas Cylinder chaining & separation
+        chainGroup.visible = st.gasChained;
+        const targetC2H2X = st.gasSeparated ? 0.56 : 0.12;
+        c2h2Cyl.position.x += (targetC2H2X - c2h2Cyl.position.x) * Math.min(1, dt * 6);
+
+        if (camLerp.active) {
+          camera.position.lerp(camLerp.pos, Math.min(1, dt * 5.5));
+          controls.target.lerp(camLerp.target, Math.min(1, dt * 5.5));
+          if (camera.position.distanceTo(camLerp.pos) < 0.04) camLerp.active = false;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      rafId = requestAnimationFrame(animate);
+    }
+
+    render2D();
+  </script>
+  <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

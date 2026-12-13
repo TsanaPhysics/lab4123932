@@ -1,0 +1,131 @@
+% ============================================================================
+% main.tex
+% Master XeLaTeX Entry Point — Academic B5 Associate Professor Textbook
+% Course: 4123932 International Science Laboratory Management (InterLab 2027)
+% ============================================================================
+\documentclass[11pt, twoside, openany]{book}
+\usepackage{interlab_style}
+
+\begin{document}
+
+% -------------------- FRONT MATTER --------------------
+\frontmatter
+\input{frontmatter.tex}
+
+% -------------------- MAIN MATTER (10 CHAPTERS) --------------------
+\mainmatter
+\input{chapters/ch01.tex}
+\input{chapters/ch02.tex}
+\input{chapters/ch03.tex}
+\input{chapters/ch04.tex}
+\input{chapters/ch05.tex}
+\input{chapters/ch06.tex}
+\input{chapters/ch07.tex}
+\input{chapters/ch08.tex}
+\input{chapters/ch09.tex}
+\input{chapters/ch10.tex}
+
+% -------------------- APPENDICES (ภาคผนวก ก-ค) --------------------
+\input{appendices.tex}
+
+% -------------------- BACK MATTER --------------------
+\backmatter
+\input{glossary.tex}
+\input{references_apa7.tex}
+
+\clearpage
+\printindex
+
+% ==================== BACK COVER (ปกหลัง) ====================
+\clearpage
+\thispagestyle{empty}
+\begingroup
+\XeTeXlinebreakskip = 0pt
+\begin{tikzpicture}[remember picture, overlay]
+  % Full-bleed Studio Ghibli Back Cover Artwork + Sleek Translucent Navy Scrim
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \IfFileExists{figures/cover_back_art.jpg}{%
+      \node[anchor=center, inner sep=0pt] at (current page.center) {%
+        \includegraphics[width=\paperwidth, height=\paperheight, keepaspectratio=false]{figures/cover_back_art.jpg}%
+      };%
+    }{%
+      \fill[sfNavy] (current page.south west) rectangle (current page.north east);%
+    }
+  \end{scope}
+  \fill[sfNavy!95!black, opacity=0.78] (current page.south west) rectangle (current page.north east);
+
+  % Subtle geometric accents
+  \fill[sfTeal!90!black, opacity=0.35]
+    (current page.north west) -- ([yshift=-4.2cm]current page.north west)
+    -- ([yshift=-2.6cm]current page.north east) -- (current page.north east) -- cycle;
+  \draw[sfAmber!90, line width=2pt]
+    ([xshift=1.8cm, yshift=-3.6cm]current page.north west) --
+    ([xshift=-1.8cm, yshift=-3.6cm]current page.north east);
+
+  % Top Header
+  \node[anchor=north west, xshift=1.8cm, yshift=-1.5cm, align=left,
+        text=sfAmber!80!yellow, font=\bfseries\fontsize{10}{13}\selectfont]
+    at (current page.north west)
+    {RBRU INTERNATIONAL SCIENCE LAB SERIES • 4123932};
+  \node[anchor=north west, xshift=1.8cm, yshift=-2.15cm, align=left,
+        text=white, font=\bfseries\fontsize{16}{21}\selectfont]
+    at (current page.north west)
+    {การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล};
+
+  % Course Summary Card
+  \node[anchor=north, yshift=-4.3cm, text width=13.8cm, align=justify,
+        text=white!92, font=\fontsize{10.2}{15.5}\selectfont]
+    at (current page.north) {%
+      \textbf{\color{sfAmber!60!white}เกี่ยวกับเอกสารประกอบการสอนเล่มนี้}\\[4pt]
+      เอกสารประกอบการสอนรายวิชา \textbf{4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (International Science Laboratory Management)} พัฒนาขึ้นตามมาตรฐานการจัดการศึกษาที่มุ่งเน้นผลลัพธ์การเรียนรู้ (OBE) และเกณฑ์คุณภาพระดับ ``ดีมาก'' (ก.พ.อ.) ครอบคลุม 10 บทเรียนสำคัญตั้งแต่โครงสร้างมาตรฐาน ESPreL 7 องค์ประกอบ, ISO/IEC 17025, ชีวนิรภัย BSL-2 และตู้ BSC Class II, การอ่านฉลาก GHS/SDS และเพชรไฟ NFPA 704, วิศวกรรมการระบายอากาศในตู้ดูดควัน, การจัดการของเสียอันตราย, ความปลอดภัยไฟฟ้า RCD/LOTO, เลเซอร์-วัสดุนาโน, กฎหมายและการประเมินความเสี่ยง ตลอดจนคู่มือปฏิบัติการทดลองมาตรฐาน 10 ปฏิบัติการ เชื่อมต่อโดยตรงกับระบบ \textbf{InterLab 2027 3D/AR Virtual Lab}%
+    };
+
+  % Highlights Box
+  \node[anchor=north, yshift=-10.8cm, fill=sfTeal!35!sfNavy, draw=sfTeal!80,
+        rounded corners=6pt, inner sep=12pt, text width=13.2cm, align=left,
+        text=white!95, font=\fontsize{9.6}{14.5}\selectfont]
+    at (current page.north) {%
+      \textbf{\color{sfAmber!80!yellow}จุดเด่นสำคัญของระบบนิเวศการเรียนรู้ InterLab 2027}\\[3pt]
+      $\bullet$ \textbf{Quantitative Safety Modeling:} สมการวิศวกรรมความปลอดภัย $F_0$, $d = 0.61\lambda/\text{NA}$, $C(t) = C_0 e^{-\text{ACH}\cdot t}$, $I_f = V/R_{\text{body}}$ และ $R = L \times S$\\
+      $\bullet$ \textbf{Research Integration:} สังเคราะห์งานวิจัยตีพิมพ์ระดับสากล (2020--2026) และผลงานวิจัยของผู้เขียน\\
+      $\bullet$ \textbf{3D/AR Virtual Lab:} ฝึกปฏิบัติการเสมือนจริงแบบ Zero-Risk บนเบราว์เซอร์และสมาร์ทโฟน\\
+      $\bullet$ \textbf{Editorial Rigor:} รูปเล่ม Academic B5 พร้อมอภิธานศัพท์สองภาษา บรรณานุกรม APA 7th และดัชนีคำค้น
+    };
+
+  % Co-Authors Info
+  \node[anchor=south west, xshift=1.8cm, yshift=4.2cm, text width=9.8cm, align=left,
+        text=white!90, font=\fontsize{8.5}{13}\selectfont]
+    at (current page.south west) {%
+      \textbf{\color{sfAmber!80!yellow}คณะผู้เขียน}\\[2pt]
+      \textbf{ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา}\\
+      สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี\\[4pt]
+      \textbf{ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี}\\
+      สาขาวิชาจุลชีววิทยา คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี
+    };
+
+  % Digital Hub / Real Scannable Vector QR Code Box
+  \node[anchor=south east, xshift=-1.8cm, yshift=3.8cm, fill=white,
+        rounded corners=5pt, inner sep=7pt, text width=3.6cm, align=center,
+        text=sfNavy, font=\bfseries\fontsize{8}{10.5}\selectfont]
+    at (current page.south east) {%
+      InterLab 2027 Hub\\[4pt]
+      \qrcode[height=2.15cm]{https://rbru.ac.th/inter_lab2027}\\[4pt]
+      {\fontsize{6.8}{9}\selectfont\normalfont\color{sfSlate}
+      สแกนเพื่อเข้าสู่ 3D/AR Virtual Lab}\\
+      {\fontsize{6.8}{9}\selectfont\ttfamily rbru.ac.th/inter\_lab2027}
+    };
+
+  % Bottom ISBN / Publisher Footer
+  \draw[white!30, line width=0.6pt]
+    ([xshift=1.8cm, yshift=2.8cm]current page.south west) --
+    ([xshift=-1.8cm, yshift=2.8cm]current page.south east);
+  \node[anchor=south, yshift=1.25cm, align=center,
+        text=white!80, font=\fontsize{8.8}{12.5}\selectfont]
+    at (current page.south)
+    {คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จังหวัดจันทบุรี\\
+    ISBN 978-616-399-XXX-X (e-book : PDF) • พิมพ์ครั้งที่ 1 พ.ศ. 2569};
+\end{tikzpicture}
+\endgroup
+\null
+\end{document}

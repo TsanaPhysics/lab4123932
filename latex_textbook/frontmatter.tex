@@ -1,0 +1,255 @@
+% ============================================================================
+% frontmatter.tex
+% Full-Bleed JCT-Cover (path fading), Title Page, National Library CIP/ISBN,
+% Preface (คำนำ), TOC, LOF, LOT
+% ============================================================================
+
+% ==================== 1. FULL-BLEED JCT-COVER FRONT COVER ====================
+\thispagestyle{empty}
+\begingroup
+\XeTeXlinebreakskip = 0pt
+\definecolor{chaiyaPink}{HTML}{F472B6}
+\definecolor{chaiyaPetal}{HTML}{FBCFE8}
+\begin{tikzpicture}[remember picture, overlay]
+  % Background Artwork (full-bleed clip)
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \IfFileExists{figures/cover_art_coauthors.jpg}{%
+      \node[anchor=center, inner sep=0pt] at (current page.center) {%
+        \includegraphics[width=\paperwidth, height=\paperheight, keepaspectratio=false]{figures/cover_art_coauthors.jpg}%
+      };%
+    }{%
+      \fill[sfNavy] (current page.south west) rectangle (current page.north east);%
+    }
+  \end{scope}
+
+  % Smooth transparent gradient scrims (STRICT: path fading=south / north)
+  \fill[sfNavy!95!black, opacity=0.84, path fading=south]
+    (current page.north west) rectangle ([yshift=-8.6cm]current page.north east);
+  \fill[sfNavy!95!black, opacity=0.88, path fading=north]
+    (current page.south west) rectangle ([yshift=5.6cm]current page.south east);
+
+  % Top Academic Series Pill (Compact)
+  \node[anchor=north, yshift=-0.85cm, fill=sfTeal!95!black, draw=sfAmber!90, line width=1pt,
+        rounded corners=10pt, inner xsep=12pt, inner ysep=4pt,
+        text=white, font=\bfseries\fontsize{8.8}{11}\selectfont]
+    at (current page.north)
+    {รายวิชา 4123932 • มหาวิทยาลัยราชภัฏรำไพพรรณี};
+
+  % Prominent Large Thai Main Title on TOP (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-1.86cm, xshift=1.6pt, align=center,
+        text=black!90, font=\bfseries\fontsize{25}{31}\selectfont]
+    at (current page.north)
+    {เอกสารคำสอน\\การจัดการห้องปฏิบัติการ\\วิทยาศาสตร์สากล};
+  \node[anchor=north, yshift=-1.80cm, align=center,
+        text=white, font=\bfseries\fontsize{25}{31}\selectfont]
+    at (current page.north)
+    {เอกสารคำสอน\\การจัดการห้องปฏิบัติการ\\วิทยาศาสตร์สากล};
+
+  % Gold Divider Line BELOW Thai Title
+  \draw[sfAmber!95!yellow, line width=2.2pt]
+    ([xshift=-5.2cm, yshift=-5.60cm]current page.north) --
+    ([xshift=5.2cm, yshift=-5.60cm]current page.north);
+
+  % Smaller English Subtitle BELOW Gold Divider (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-5.92cm, xshift=1.1pt, align=center,
+        text=black!90, font=\bfseries\fontsize{12.5}{16}\selectfont]
+    at (current page.north)
+    {International Science Laboratory Management};
+  \node[anchor=north, yshift=-5.87cm, align=center,
+        text=cyan!12!white, font=\bfseries\fontsize{12.5}{16}\selectfont]
+    at (current page.north)
+    {International Science Laboratory Management};
+
+  % Chaiyaphruek Model Emblem & Pill Badge (Strictly inside top uncluttered zone)
+  \node[anchor=north, yshift=-6.72cm,
+        fill=sfNavy!92!black, fill opacity=0.84, text opacity=1,
+        draw=chaiyaPink, line width=1.0pt,
+        rounded corners=11pt, inner xsep=11pt, inner ysep=4.2pt,
+        text=white, font=\bfseries\fontsize{8.4}{10.5}\selectfont]
+    (chaiyapill) at (current page.north)
+    {\hspace{16pt}\textcolor{sfAmber!35!yellow!45!white}{บูรณาการการเรียนรู้ตามชัยพฤกษ์โมเดล}\hspace{4pt}\textcolor{white!75}{•}\hspace{4pt}\textcolor{white}{RBRU Chaiyaphruek Model}};
+
+  % 5-petal pink-gold Chaiyaphruek blossom (ดอกชัยพฤกษ์) on left of pill
+  \begin{scope}[shift={([xshift=13pt]chaiyapill.west)}, scale=0.145]
+    \foreach \a in {90,162,234,306,378} {
+      \fill[rotate=\a, chaiyaPink] (0,0.85) ellipse (0.44 and 0.74);
+      \fill[rotate=\a, chaiyaPetal, opacity=0.8] (0,0.72) ellipse (0.22 and 0.42);
+    }
+    \fill[sfAmber!95!yellow] (0,0) circle (0.36);
+    \fill[white, opacity=0.9] (0,0) circle (0.14);
+  \end{scope}
+
+  % Subtitle / Standards Strip
+  \node[anchor=south, yshift=3.70cm, xshift=0.8pt, align=center,
+        text=black!85, font=\bfseries\fontsize{9.6}{13}\selectfont]
+    at (current page.south)
+    {มาตรฐานความปลอดภัย ESPreL • GHS/SDS • BSL-2 • Electrical LOTO • 3D/AR Virtual Lab};
+  \node[anchor=south, yshift=3.73cm, align=center,
+        text=sfAmber!35!yellow!45!white, font=\bfseries\fontsize{9.6}{13}\selectfont]
+    at (current page.south)
+    {มาตรฐานความปลอดภัย ESPreL • GHS/SDS • BSL-2 • Electrical LOTO • 3D/AR Virtual Lab};
+
+  % Co-Author Bottom Metadata (2 clean lines, Dual-Layer Shadow)
+  \node[anchor=south, yshift=2.08cm, xshift=1pt, align=center,
+        text=black!90, font=\bfseries\fontsize{13}{17.5}\selectfont]
+    at (current page.south)
+    {ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา\\ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี};
+  \node[anchor=south, yshift=2.13cm, align=center,
+        text=white, font=\bfseries\fontsize{13}{17.5}\selectfont]
+    at (current page.south)
+    {ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา\\ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี};
+
+  % Institution & Year
+  \node[anchor=south, yshift=0.68cm, align=center,
+        text=white!95, font=\fontsize{9.4}{13}\selectfont]
+    at (current page.south)
+    {สาขาวิชาฟิสิกส์ และ สาขาวิชาจุลชีววิทยา\\คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี • พ.ศ. 2569};
+\end{tikzpicture}
+\endgroup
+\null
+\clearpage
+
+% ==================== 2. INNER TITLE PAGE (หน้าปกใน) ====================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.8cm}
+{\displayfont\bfseries\fontsize{11}{16.5}\selectfont\color{sfTeal}
+เอกสารคำสอนระดับอุดมศึกษา (รหัสวิชา 4123932)\\
+ตามกรอบมาตรฐานคุณวุฒิระดับอุดมศึกษาแห่งชาติ (มคอ. 3)\\
+\mbox{ภาคเรียนที่ 2 ปีการศึกษา 2569}}
+
+\vspace{1.8cm}
+{\displayfont\bfseries\fontsize{20}{28}\selectfont\color{sfNavy}
+การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล}
+
+\vspace{0.5cm}
+{\displayfont\bfseries\fontsize{13.5}{18}\selectfont\color{sfSlate}
+International Science Laboratory Management}
+
+\vspace{0.8cm}
+{\color{sfTeal}\rule{0.55\textwidth}{1.5pt}}
+
+\vspace{0.8cm}
+{\displayfont\fontsize{10.8}{17}\selectfont\color{sfSlate}
+บูรณาการมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL,\\
+\mbox{ISO/IEC 17025}, \mbox{ISO 45001}, ระบบ GHS/SDS, ชีวนิรภัย BSL-2,\\
+ความปลอดภัยไฟฟ้า LOTO, \mbox{เลเซอร์-นาโนเทคโนโลยี}, ชัยพฤกษ์โมเดล\\
+และห้องปฏิบัติการเสมือนจริง 3D/AR (InterLab 2027)}
+
+\vfill
+
+{\displayfont\bfseries\fontsize{13}{19}\selectfont\color{sfNavy}
+ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา\\
+ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี}
+
+\vspace{1.2cm}
+{\displayfont\fontsize{10.5}{15}\selectfont\color{sfSlate}
+คณะวิทยาศาสตร์และเทคโนโลยี\\
+มหาวิทยาลัยราชภัฏรำไพพรรณี จังหวัดจันทบุรี\\
+พ.ศ. 2569}
+\vspace*{0.8cm}
+\end{center}
+\clearpage
+
+% ==================== 3. COPYRIGHT & NATIONAL LIBRARY CIP / ISBN ====================
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{center}
+{\displayfont\bfseries\large ข้อมูลทางบรรณานุกรมของสำนักหอสมุดแห่งชาติ}\\
+{\displayfont\bfseries\small National Library of Thailand Cataloging in Publication Data}
+\end{center}
+
+\vspace{0.25cm}
+\begin{tcolorbox}[
+    colback=white, colframe=black, boxrule=0.8pt, arc=0pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt
+]
+\small
+ชีวะ ทัศนา.\\
+\hspace*{1.5em}\textbf{การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล} = International science laboratory management / ชีวะ ทัศนา และ วิญญู ภักดี. -- พิมพ์ครั้งที่ 1. -- จันทบุรี : คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี, 2569.\\
+\hspace*{1.5em}\pageref*{LastPage} หน้า : ภาพประกอบ (บางภาพเป็นสี), แผนภูมิ, ตาราง ; 25 ซม. (มาตรฐาน Academic B5)
+
+\vspace{0.25cm}
+\hspace*{1.5em}1. ห้องปฏิบัติการวิทยาศาสตร์ -- การจัดการ. 2. ความปลอดภัยในห้องปฏิบัติการ. 3. การจัดการสารเคมีอันตราย. 4. ชีวนิรภัย. I. วิญญู ภักดี, ผู้แต่งร่วม. II. ชื่อเรื่อง. III. ชื่อเรื่องภาษาอังกฤษ.
+
+\vspace{0.3cm}
+\noindent\textbf{Q183} \hfill \textbf{507.8}\\
+\textbf{ISBN 978-616-399-XXX-X (e-book : PDF)}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+{\footnotesize
+\noindent\textbf{ลิขสิทธิ์} \textcopyright\ พ.ศ. 2569 ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา และผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี\\
+คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี 41 หมู่ 5 ถนนรักศักดิ์ชมูล ตำบลท่าช้าง อำเภอเมือง จังหวัดจันทบุรี 22000\\
+สงวนลิขสิทธิ์ตามพระราชบัญญัติลิขสิทธิ์ ไม่อนุญาตให้คัดลอก ทำซ้ำ หรือดัดแปลงส่วนหนึ่งส่วนใดเพื่อการค้าโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร ทั้งนี้ อนุญาตให้ใช้เพื่อการศึกษาและอ้างอิงทางวิชาการได้โดยระบุแหล่งที่มา\\
+\textbf{รูปแบบการผลิต} เรียงพิมพ์ด้วยระบบ XeLaTeX มาตรฐาน Academic B5 (176 $\times$ 250 มิลลิเมตร) ภายใต้ระบบนิเวศดิจิทัล InterLab 2027
+}
+\clearpage
+
+% ==================== 4. คำนำ (PREFACE) ====================
+\chapter*{คำนำ}
+\addcontentsline{toc}{chapter}{คำนำ}
+\markboth{คำนำ}{คำนำ}
+
+เอกสารประกอบการสอนเรื่อง \textbf{``การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (International Science Laboratory Management)''} เล่มนี้ จัดทำขึ้นเพื่อใช้ประกอบการเรียนการสอนในรายวิชา \textbf{4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล} ตามหลักสูตรครุศาสตรบัณฑิตและวิทยาศาสตรบัณฑิต คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี (มคอ. 3 ภาคเรียนที่ 2 ปีการศึกษา 2569) โดยมุ่งยกระดับมาตรฐานทางวิชาการให้สอดคล้องกับเกณฑ์คุณภาพระดับ ``ดีมาก'' (Very Good) ของคณะกรรมการข้าราชการพลเรือนในสถาบันอุดมศึกษา (ก.พ.อ.) สำหรับการพัฒนาสู่ตำแหน่งทางวิชาการระดับรองศาสตราจารย์
+
+เนื้อหาภายในเล่มได้รับการออกแบบตามแนวคิดการจัดการศึกษาที่มุ่งเน้นผลลัพธ์การเรียนรู้ (Outcome-Based Education: OBE) และบูรณาการมาตรฐานความปลอดภัยห้องปฏิบัติการระดับสากลอย่างรอบด้าน ได้แก่ มาตรฐานการยกระดับความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย (ESPreL 7 องค์ประกอบ), ระบบคุณภาพห้องปฏิบัติการทดสอบ ISO/IEC 17025, ระบบการจัดการอาชีวอนามัยและความปลอดภัย ISO 45001, ระบบการจำแนกประเภทและการติดฉลากสารเคมีที่เป็นระบบเดียวกันทั่วโลก (UN GHS Rev.10) ร่วมกับเอกสารข้อมูลความปลอดภัยเคมีภัณฑ์ (SDS 16 หัวข้อ) และเพชรไฟ NFPA 704, มาตรฐานความปลอดภัยทางชีวภาพระดับ BSL-1 ถึง BSL-4 และตู้ชีวนิรภัย (Biosafety Cabinet), ระบบความปลอดภัยทางไฟฟ้า เครื่องตัดไฟรั่ว (RCD) และมาตรการตัดแยกพลังงาน (Lockout/Tagout: LOTO), ความปลอดภัยเลเซอร์และวัสดุนาโน ตลอดจนกฎหมายที่เกี่ยวข้องกับการจัดการห้องปฏิบัติการและการประเมินความเสี่ยงในสถานศึกษา
+
+ความโดดเด่นเชิงวิชาการของเอกสารเล่มนี้ คือการผสานความลึกซึ้งเชิงปริมาณด้วยแบบจำลองทางคณิตศาสตร์และสมการวิศวกรรมความปลอดภัย (อาทิ สมการการนึ่งฆ่าเชื้อ $F_0$, กำลังแยกแยะเชิงแสงของกล้องจุลทรรศน์, อัตราแลกเปลี่ยนอากาศ ACH และการสลายตัวของไอสารเคมี, เส้นโค้งการสะเทินกรด-เบส, กระแสไฟฟ้ารั่วผ่านร่างกายมนุษย์ และเมทริกซ์ความเสี่ยง $R = L \times S$) ควบคู่กับตัวอย่างการคำนวณอย่างละเอียด (Worked Examples), แผนภาพเวกเตอร์ TikZ, การสังเคราะห์ผลงานวิจัยที่ได้รับการตีพิมพ์ในวารสารวิชาการระดับชาติและนานาชาติของผู้เขียน, แบบฝึกหัดท้ายบท 3 ลำดับชั้นตามอนุกรมวิธานของบลูม (Bloom's Taxonomy) และการเชื่อมต่อโดยตรงกับห้องปฏิบัติการเสมือนจริง 3 มิติ และความเป็นจริงเสริม \textbf{InterLab 2027 (3D/AR Virtual Lab)} ทั้ง 10 ปฏิบัติการ
+
+คณะผู้เขียนขอขอบพระคุณผู้ทรงคุณวุฒิ คณาจารย์ บุคลากรห้องปฏิบัติการ และนักศึกษาคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี ที่มีส่วนร่วมในการทดสอบและให้ข้อเสนอแนะอันทรงคุณค่า หวังเป็นอย่างยิ่งว่าเอกสารประกอบการสอนเล่มนี้จะเป็นประโยชน์อย่างยิ่งต่อนักศึกษา ครูวิทยาศาสตร์ ผู้ปฏิบัติงานในห้องปฏิบัติการ และผู้สนใจในการสร้างวัฒนธรรมความปลอดภัยทางวิทยาศาสตร์อย่างยั่งยืน
+
+\vspace{1.0cm}
+\begin{flushright}
+ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา\\
+ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี\\
+คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี\\
+พ.ศ. 2569
+\end{flushright}
+\clearpage
+
+% ==================== 4.5 กรอบการจัดการเรียนรู้ตามชัยพฤกษ์โมเดล ====================
+\chapter*{กรอบการจัดการเรียนรู้ตามชัยพฤกษ์โมเดล มรภ.รำไพพรรณี}
+\addcontentsline{toc}{chapter}{กรอบการจัดการเรียนรู้ตามชัยพฤกษ์โมเดล มรภ.รำไพพรรณี}
+\markboth{กรอบการจัดการเรียนรู้ตามชัยพฤกษ์โมเดล}{กรอบการจัดการเรียนรู้ตามชัยพฤกษ์โมเดล}
+
+เพื่อยกระดับสมรรถนะนักศึกษาครุศาสตรบัณฑิตและวิทยาศาสตรบัณฑิตในรายวิชา \textbf{4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล} หน่วยกิต \textbf{3(2-2-5)} (บรรยาย 2 ชั่วโมง ปฏิบัติ 2 ชั่วโมง ศึกษาด้วยตนเอง 5 ชั่วโมงต่อสัปดาห์) ให้บรรลุผลลัพธ์การเรียนรู้ตาม มคอ. 3 และเกณฑ์มาตรฐานความปลอดภัยห้องปฏิบัติการ (ESPreL $\ge 80\%$) เอกสารประกอบการสอนเล่มนี้ได้บูรณาการนวัตกรรมการจัดการเรียนรู้เชิงรุก \textbf{``ชัยพฤกษ์โมเดล'' (RBRU Chaiyaphruek Model)}\index{ชัยพฤกษ์โมเดล}\index{Chaiyaphruek Model} ของมหาวิทยาลัยราชภัฏรำไพพรรณี ครบทั้ง 8 รูปแบบย่อย (4 รูปแบบภาคบรรยาย และ 4 รูปแบบภาคปฏิบัติ) ลงในโครงสร้างเนื้อหาและกิจกรรมการเรียนรู้ท้ายบททุกบท (ตารางที่ 0.1)
+
+\begin{table}[H]
+\centering
+\caption*{ตารางที่ 0.1 การบูรณาการชัยพฤกษ์โมเดลทั้ง 8 รูปแบบในรายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล}
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{กลุ่ม} & \textbf{รูปแบบการสอน} & \textbf{กลไกการเรียนรู้และการประยุกต์ใน InterLab 2027} & \textbf{บทเรียนที่เชื่อมโยง} \\
+\midrule
+\multirow{4}{*}{\textbf{บรรยาย}}
+  & 1. Infinity Knowledge (IK) Model & ต่อยอดองค์ความรู้มาตรฐานสากล (ESPreL, ISO/IEC 17025, UN GHS) จากวรรณกรรมวิจัยร่วมสมัย (2020--2026) & บทที่ 1, บทที่ 4 \\
+  & 2. แคะ คิด ค้น คาย ครบ Model & แกะกรณีศึกษาอุบัติเหตุห้องแล็บ วิเคราะห์สาเหตุ สืบค้นหลักฐาน นำเสนอ และสังเคราะห์มาตรการป้องกันครบวงจร & บทที่ 5, บทที่ 6 \\
+  & 3. สุย Model & อภิปรายแลกเปลี่ยนเรียนรู้แบบสื่อสารสองทางด้านจริยธรรมวิชาชีพ กฎหมายวัตถุอันตราย และการประเมินความเสี่ยง & บทที่ 9 \\
+  & 4. 5B Model (Bright--Beauty) & ขับเคลื่อนโครงงานออกแบบห้องแล็บและชุดกล่องการทดลอง (Lab Kit) ด้วยวงจร PDCA สู่โรงเรียนเครือข่ายจันทบุรี & บทที่ 3, บทที่ 9 \\
+\midrule
+\multirow{4}{*}{\textbf{ปฏิบัติ}}
+  & 5. PPP+P และการสื่อสารสองทาง & ฝึกปฏิบัติความปลอดภัยที่มีลำดับขั้นเคร่งครัด (BSL-2, Autoclave, การเจือจางกรด, LOTO) พร้อมป้อนกลับทันที & บทที่ 2, บทที่ 4, บทที่ 7 \\
+  & 6. KDA Model (Know--Drills--Action) & \textbf{Know} ศึกษาสมการและหลักการ $\rightarrow$ \textbf{Drills} ฝึกซ้อมไร้ความเสี่ยงใน 2D/3D/AR Virtual Lab $\rightarrow$ \textbf{Action} ปฏิบัติจริง & บทที่ 2, บทที่ 5, บทที่ 7, บทที่ 8, บทที่ 10 \\
+  & 7. PC Model (5P 1C) & เตรียมพร้อม--เสนอแผน--วางแผน--ปฏิบัติ--นำเสนอ (5P) ผสานการโค้ชชิ่งต่อเนื่อง (1C) ในการผลิตชุด Lab Kit และตรวจประเมิน & บทที่ 3, บทที่ 10 \\
+  & 8. Share Identity Model & สร้างอัตลักษณ์ครูวิทยาศาสตร์นักจัดการความปลอดภัยผ่านการทำงานเป็นทีมและประเมินร่วมกัน (Peer Review) & บทที่ 1, บทที่ 6, บทที่ 10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{chaiyapruekbox}[แนวทางการใช้เอกสารประกอบการสอนร่วมกับวงจร KDA และ 3D/AR Virtual Lab]
+ผู้สอนและผู้เรียนควรดำเนินกิจกรรมตามวงจร \textbf{KDA Model}\index{KDA Model} และ \textbf{PC Model (5P 1C)}\index{PC Model (5P 1C)} ควบคู่กันในแต่ละสัปดาห์ ได้แก่ (1) \textbf{ขั้น Know} ศึกษาทฤษฎี สมการ และตัวอย่างคำนวณ (Worked Examples) จากตำราเล่มนี้ (2) \textbf{ขั้น Drills} ฝึกทักษะปฏิบัติการซ้ำในห้องปฏิบัติการเสมือนจริง \textbf{InterLab 2027 (2D/3D/AR)} จนได้คะแนนประเมินความปลอดภัย $\ge 80\%$ และ (3) \textbf{ขั้น Action} ลงมือปฏิบัติจริงในห้องปฏิบัติการอาคาร 9 ศูนย์วิทยาศาสตร์ มรภ.รำไพพรรณี ภายใต้การโค้ชชิ่งและการสะท้อนผลร่วมกัน
+\end{chaiyapruekbox}
+\clearpage
+
+% ==================== 5. TOC, LOF, LOT ====================
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage

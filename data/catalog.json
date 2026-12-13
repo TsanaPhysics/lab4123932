@@ -1,0 +1,520 @@
+{
+  "course": {
+    "code": "4123932",
+    "nameTh": "การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล",
+    "nameEn": "Science Laboratory Management According to International Standardization",
+    "credits": "3(2-2-5)",
+    "semester": "2/2569",
+    "section": "ชั้นปีที่ 3 หมู่เรียน 1 (20 คน)",
+    "room": "อาคาร 9 ห้อง 9210",
+    "schedule": "จันทร์ 08:30–11:30 และ 12:30–15:30",
+    "passCriterion": 80,
+    "program": "หลักสูตรครุศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ทั่วไป คณะวิทยาศาสตร์และเทคโนโลยี",
+    "institution": "มหาวิทยาลัยราชภัฏรำไพพรรณี",
+    "instructors": [
+      {
+        "name": "ผศ.ดร.ชีวะ ทัศนา",
+        "role": "ผู้ประสานงานรายวิชา (สัปดาห์ 8–15 เคมี/MSDS/ไฟฟ้า/ฟิสิกส์/กฎหมาย)",
+        "room": "ห้อง 9219",
+        "email": "chewa.t@rbru.ac.th",
+        "phone": "093-7422654"
+      },
+      {
+        "name": "อ.ดร.วิญญู ภักดี",
+        "role": "อาจารย์ผู้สอนร่วม (สัปดาห์ 1–7 ชีวภาพและปฏิบัติการ ป.4–ม.3)",
+        "room": "ห้อง 9411",
+        "phone": "089-9397190"
+      }
+    ],
+    "phases": [
+      { "phase": 1, "weeks": "สัปดาห์ 1–7", "title": "ห้องปฏิบัติการชีวภาพและความปลอดภัยชีวภาพ (ESPreL / BSL-2 / ป.4–ม.3)", "instructor": "อ.ดร.วิญญู ภักดี" },
+      { "phase": 2, "weeks": "สัปดาห์ 8–12", "title": "ห้องปฏิบัติการเคมี สารเคมี และมาตรฐาน MSDS / GHS / NFPA 704", "instructor": "ผศ.ดร.ชีวะ ทัศนา" },
+      { "phase": 3, "weeks": "สัปดาห์ 13–15", "title": "ห้องปฏิบัติการไฟฟ้า ฟิสิกส์ยุคใหม่ (LOTO/เลเซอร์) และกฎหมายความปลอดภัย", "instructor": "ผศ.ดร.ชีวะ ทัศนา" }
+    ],
+    "version": "2027.2"
+  },
+  "coreLabs": [
+    {
+      "id": "m1",
+      "num": "Lab 01",
+      "week": "สัปดาห์ 2",
+      "title": "ESPreL 3D Safety Audit — ตรวจประเมิน 8 จุดเสี่ยงห้องปฏิบัติการ",
+      "clo": "CLO 1",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m1",
+      "gameUrl": "chem_safety_game/index.html#stage1"
+    },
+    {
+      "id": "m2",
+      "num": "Lab 02",
+      "week": "สัปดาห์ 8–9",
+      "title": "GHS & SDS Decoder — ถอดรหัสฉลากสารเคมีและเลือกเกราะ PPE",
+      "clo": "CLO 2",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m2",
+      "gameUrl": "labs_2d/chem_msds_2d.html"
+    },
+    {
+      "id": "m3",
+      "num": "Lab 03",
+      "week": "สัปดาห์ 10",
+      "title": "Incompatibility Vault — จัดคลังสารเคมี 4 โซนแยกสารเข้ากันไม่ได้",
+      "clo": "CLO 3",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m3",
+      "gameUrl": "chem_safety_game/index.html#stage3"
+    },
+    {
+      "id": "m4",
+      "num": "Lab 04",
+      "week": "สัปดาห์ 11",
+      "title": "Zero-Leak Waste Station — คัดแยกของเสียอันตราย 5 ถังตามมาตรฐาน",
+      "clo": "CLO 3",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m4",
+      "gameUrl": "labs_2d/chem_msds_2d.html"
+    },
+    {
+      "id": "m5_bio",
+      "num": "Lab 05",
+      "week": "สัปดาห์ 3–5",
+      "title": "Bio-Lab Tactics — การจัดการกล้องจุลทรรศน์ อุปกรณ์ผ่าตัด และสไลด์",
+      "clo": "CLO 3",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m5_bio",
+      "gameUrl": "labs_2d/bio_lab_2d.html"
+    },
+    {
+      "id": "m6_micro",
+      "num": "Lab 06",
+      "week": "สัปดาห์ 6–7",
+      "title": "BSL-2 Containment — ตู้ชีวนิรภัย BSC และการฆ่าเชื้อด้วย Autoclave",
+      "clo": "CLO 1",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m6_micro",
+      "gameUrl": "labs_3d_ar/index.html"
+    },
+    {
+      "id": "m7_phys_elec",
+      "num": "Lab 07",
+      "week": "สัปดาห์ 13",
+      "title": "High-Volt Grid — ความปลอดภัยไฟฟ้าแรงสูงและระบบล็อก LOTO",
+      "clo": "CLO 2",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m7_phys_elec",
+      "gameUrl": "labs_2d/physics_elec_2d.html"
+    },
+    {
+      "id": "m8_phys_laser",
+      "num": "Lab 08",
+      "week": "สัปดาห์ 14",
+      "title": "Laser & Mechanics — ความปลอดภัยเลเซอร์และถังแก๊สความดันสูง",
+      "clo": "CLO 2",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m8_phys_laser",
+      "gameUrl": "labs_3d_ar/index.html"
+    },
+    {
+      "id": "m5",
+      "num": "Lab 09",
+      "week": "สัปดาห์ 6–7",
+      "title": "Classroom Architect — ออกแบบและจัดอุปกรณ์ห้องแล็บ ป.4–ป.6 และ ม.1–ม.3",
+      "clo": "CLO 4",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m5",
+      "gameUrl": "textbook/lab-manual.html"
+    },
+    {
+      "id": "m6",
+      "num": "Lab 10",
+      "week": "สัปดาห์ 12",
+      "title": "CODE RED Boss Raid — ปฏิบัติการระงับเหตุฉุกเฉินสารเคมี 4 โซน",
+      "clo": "CLO 4",
+      "simUrl": "01_web_platform_4123932/simulator_3d/index.html?mod=m6",
+      "gameUrl": "chem_safety_game/index.html#stage4"
+    }
+  ],
+  "weeklyPlan": [
+    {
+      "week": 1,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "ปฐมนิเทศรายวิชา และบทนำสู่การจัดการห้องปฏิบัติการวิทยาศาสตร์ชีวภาพสากล",
+      "activity": "ทำ Pre-Test 15 ข้อใน LMS วิเคราะห์มาตรฐานห้องปฏิบัติการ ESPreL และ BSL-2",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_d8a304.html",
+      "extraLinks": [
+        { "label": "📚 ตำราบทที่ 1", "url": "textbook/index.html" },
+        { "label": "📝 Pre-Test LMS", "url": "lms/index.html" }
+      ]
+    },
+    {
+      "week": 2,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "ความปลอดภัยทางชีวภาพ มาตรฐาน ESPreL 7 องค์ประกอบ และตู้ชีวนิรภัย BSL-2",
+      "activity": "ตรวจจุดเสี่ยง 8 จุดใน 3D Lab และจำลองตู้ชีวนิรภัย BSC / Autoclave",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_f55e8a.html",
+      "extraLinks": [
+        { "label": "🧊 3D Lab 01 ESPreL", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m1" },
+        { "label": "🔬 2D Bio Lab", "url": "labs_2d/bio_lab_2d.html" }
+      ]
+    },
+    {
+      "week": 3,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "การแยกประเภท บำรุงรักษา และจัดเก็บอุปกรณ์ทางชีวภาพและกล้องจุลทรรศน์",
+      "activity": "ฝึกโฟกัสกล้องจุลทรรศน์ 4x–100x Oil Immersion และคัดแยกอุปกรณ์ชีวภาพ",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_4236e7.html",
+      "extraLinks": [
+        { "label": "🔬 2D Bio Microscope", "url": "labs_2d/bio_lab_2d.html" },
+        { "label": "🧊 3D/AR BSC Station", "url": "labs_3d_ar/index.html" }
+      ]
+    },
+    {
+      "week": 4,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "การจัดเก็บตัวอย่างทางชีวภาพ เครื่องมือผ่าตัด และการจัดการขยะติดเชื้อ",
+      "activity": "ฝึกขั้นตอนฆ่าเชื้อ Autoclave 121 °C 15 psi และการคัดแยกขยะชีวภาพ",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_2a278c.html",
+      "extraLinks": [
+        { "label": "📚 ตำราบทที่ 2", "url": "textbook/index.html" },
+        { "label": "🧊 Sim 3D Bio", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m5_bio" }
+      ]
+    },
+    {
+      "week": 5,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "การจัดเตรียมปฏิบัติการวิทยาศาสตร์ชีวภาพสำหรับระดับประถมศึกษา (ป.4–ป.6)",
+      "activity": "ออกแบบใบงานและเลือกอุปกรณ์ชีวภาพที่ปลอดภัยตามหลักสูตรแกนกลาง ป.4–ป.6",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_1dce4b.html",
+      "extraLinks": [
+        { "label": "📒 คู่มือปฏิบัติการพกพา", "url": "textbook/lab-manual.html" },
+        { "label": "📤 ส่งงานใน LMS", "url": "lms/index.html" }
+      ]
+    },
+    {
+      "week": 6,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "การจัดเตรียมปฏิบัติการวิทยาศาสตร์ชีวภาพสำหรับระดับมัธยมศึกษาตอนต้น (ม.1–ม.3)",
+      "activity": "วางแผนชุดปฏิบัติการชีวภาพ ม.1–ม.3 และฝึกควบคุมตู้ชีวนิรภัย BSL-2",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_ed3364.html",
+      "extraLinks": [
+        { "label": "🧊 3D Lab 05–06", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m6_micro" },
+        { "label": "📖 สื่อสัปดาห์ 6–8", "url": "02_legacy_course_web/jc-web2026_materials/lab_mgt_week6-8.html" }
+      ]
+    },
+    {
+      "week": 7,
+      "phase": "ระยะที่ 1 ชีวภาพ (อ.ดร.วิญญู ภักดี)",
+      "topic": "นำเสนอและประเมินผลแผนปฏิบัติการชีวภาพ ป.4–ม.3 และสรุประยะที่ 1",
+      "activity": "ส่งแผนการสอน/ทดลองชีวภาพ ป.4–ม.3 ผ่านศูนย์ส่งงาน LMS และประเมินผลภาคปฏิบัติ",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_0e4285.html",
+      "extraLinks": [
+        { "label": "📤 ส่งแผนชีวภาพ LMS", "url": "lms/index.html" },
+        { "label": "📚 ตำราบทที่ 3", "url": "textbook/index.html" }
+      ]
+    },
+    {
+      "week": 8,
+      "phase": "ระยะที่ 2 เคมี/MSDS (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "เอกสารข้อมูลความปลอดภัยสารเคมี (MSDS / SDS 16 หัวข้อ) และ PPE Armor",
+      "activity": "ฝึกวิเคราะห์ SDS 16 หัวข้อใน 2D Chem Lab และผ่านด่านที่ 1 ChemSafe Guard",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_cf782b.html",
+      "extraLinks": [
+        { "label": "⚗️ 2D Chem & MSDS", "url": "labs_2d/chem_msds_2d.html" },
+        { "label": "🛡️ เกมด่าน 1 PPE", "url": "chem_safety_game/index.html#stage1" }
+      ]
+    },
+    {
+      "week": 9,
+      "phase": "ระยะที่ 2 เคมี/MSDS (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "สัญลักษณ์และระดับอันตรายสารเคมีตามระบบ GHS 9 สัญลักษณ์ และ NFPA 704",
+      "activity": "ฝึกถอดรหัส GHS และเพชรไฟ NFPA 704 พร้อมจำลองการไทเทรตในตู้ดูดควัน 3D/AR",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_4fd426.html",
+      "extraLinks": [
+        { "label": "🛡️ เกมด่าน 2 GHS/NFPA", "url": "chem_safety_game/index.html#stage2" },
+        { "label": "🧊 3D/AR Fume Hood", "url": "labs_3d_ar/index.html" }
+      ]
+    },
+    {
+      "week": 10,
+      "phase": "ระยะที่ 2 เคมี/MSDS (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "การแยกเก็บสารเคมีเข้ากันไม่ได้ (Chemical Incompatibility) และการขนย้ายสารเคมี",
+      "activity": "จัดคลังสารเคมี 4 โซนมาตรฐานป้องกันก๊าซ HCN และปฏิกิริยารุนแรง",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_094789.html",
+      "extraLinks": [
+        { "label": "🧊 3D Lab 03 Vault", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m3" },
+        { "label": "🛡️ เกมด่าน 3 คลังสารเคมี", "url": "chem_safety_game/index.html#stage3" }
+      ]
+    },
+    {
+      "week": 11,
+      "phase": "ระยะที่ 2 เคมี/MSDS (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "การจัดการของเสียอันตราย 5 ประเภท กฎ Acid-to-Water และการปฐมพยาบาลเบื้องต้น",
+      "activity": "ฝึกเจือจางกรดและคัดแยกของเสีย 5 ถังใน 2D Chem Lab และ 3D Waste Station",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_21973c.html",
+      "extraLinks": [
+        { "label": "⚗️ 2D Waste & Dilution", "url": "labs_2d/chem_msds_2d.html" },
+        { "label": "🧊 3D Lab 04 Waste", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m4" }
+      ]
+    },
+    {
+      "week": 12,
+      "phase": "ระยะที่ 2 เคมี/MSDS (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "มาตรฐานห้องปฏิบัติการเคมีสากล การประเมินความเสี่ยง และเหตุฉุกเฉิน Code-Red",
+      "activity": "จำลองเหตุฉุกเฉิน Code-Red 4 โซน และส่งคู่มือปฏิบัติการฉบับพกพาใน LMS",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_e3b1c8.html",
+      "extraLinks": [
+        { "label": "🛡️ เกมด่าน 4 Code-Red", "url": "chem_safety_game/index.html#stage4" },
+        { "label": "🧊 3D Lab 10 Boss Raid", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m6" }
+      ]
+    },
+    {
+      "week": 13,
+      "phase": "ระยะที่ 3 ไฟฟ้า/ฟิสิกส์/กฎหมาย (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "การจัดการห้องปฏิบัติการไฟฟ้าและฟิสิกส์ยุคใหม่ ระบบ LOTO และอุปกรณ์ตัดไฟ RCD",
+      "activity": "ฝึกตัดวงจร ล็อก LOTO และวิเคราะห์กระแสรั่วไหลใน 2D Physics Elec Lab",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_86db87.html",
+      "extraLinks": [
+        { "label": "⚡ 2D Physics & LOTO", "url": "labs_2d/physics_elec_2d.html" },
+        { "label": "🧊 3D Lab 07 High-Volt", "url": "01_web_platform_4123932/simulator_3d/index.html?mod=m7_phys_elec" }
+      ]
+    },
+    {
+      "week": 14,
+      "phase": "ระยะที่ 3 ไฟฟ้า/ฟิสิกส์/กฎหมาย (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "ความปลอดภัยเลเซอร์ Class 1–4 ถังแก๊สความดันสูง คลังอุปกรณ์ฟิสิกส์ และโครงงาน Science Lab Kit",
+      "activity": "ปฏิบัติการ 3D/AR Laser Bench และส่งโครงงานชุดกล่อง Science Lab Kit ใน LMS",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_34a2ac.html",
+      "extraLinks": [
+        { "label": "🧊 3D/AR Laser Bench", "url": "labs_3d_ar/index.html" },
+        { "label": "📤 ส่งโครงงาน Lab Kit", "url": "lms/index.html" }
+      ]
+    },
+    {
+      "week": 15,
+      "phase": "ระยะที่ 3 ไฟฟ้า/ฟิสิกส์/กฎหมาย (ผศ.ดร.ชีวะ ทัศนา)",
+      "topic": "มาตรฐานห้องแล็บโรงเรียนสากล พ.ร.บ.วัตถุอันตราย พ.ศ. 2535 และ Post-Test",
+      "activity": "ส่งรายงานบัญชีอุปกรณ์ (Inventory) ทำ Post-Test 15 ข้อ และตรวจสอบผล CLO เกณฑ์ ≥ 80%",
+      "lessonUrl": "01_web_platform_4123932/deepseek_html_20261027_a991b5.html",
+      "extraLinks": [
+        { "label": "📝 Post-Test & Transcript", "url": "lms/index.html" },
+        { "label": "⚙️ รายงาน มคอ.5 Admin", "url": "admin/index.html" }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-textbook",
+      "cat": "lesson",
+      "accent": "amber",
+      "featured": true,
+      "tag": "NEW • INTERACTIVE TEXTBOOK 9 CHAPTERS",
+      "tagClass": "tag-book",
+      "title": "ตำราและเอกสารคำสอน 4123932 (9 บทครบ 3 ระยะ มคอ.3) + คู่มือปฏิบัติการพกพา",
+      "desc": "เอกสารคำสอนสไตล์ Modern Academic พร้อมแผนภาพ SVG มาตรฐาน ESPreL/GHS/NFPA 704/LOTO กรณีศึกษา แบบฝึกหัดท้ายบท โหมดพิมพ์ A4 PDF และคู่มือปฏิบัติการพกพาสำหรับ ป.4–ม.3",
+      "meta": "9 Chapters • Printable A4 • Pocket Manual",
+      "actions": [
+        { "label": "📚 เปิดตำรา 9 บท", "url": "textbook/index.html", "class": "btn-amber" },
+        { "label": "📒 คู่มือปฏิบัติการพกพา", "url": "textbook/lab-manual.html", "class": "" }
+      ]
+    },
+    {
+      "id": "res-labs-2d",
+      "cat": "lab",
+      "accent": "emerald",
+      "featured": true,
+      "tag": "NEW • 2D INTERACTIVE LABS (60 FPS)",
+      "tagClass": "tag-tqf",
+      "title": "ศูนย์ปฏิบัติการเสมือนจริง 2D Interactive Labs (ชีวภาพ • เคมี MSDS • ไฟฟ้า LOTO)",
+      "desc": "ชุดห้องแล็บ 2 มิติโต้ตอบทันที ครอบคลุมกล้องจุลทรรศน์และ BSL-2, ตารางตรวจ SDS 16 หัวข้อ/ไทเทรต/คัดแยกขยะ 5 ถัง และเบรกเกอร์ LOTO/RCD/เลเซอร์ พร้อมส่งคะแนนเข้า LMS อัตโนมัติ",
+      "meta": "3 Interactive Labs • Web Audio • LMS Sync",
+      "actions": [
+        { "label": "🧪 ศูนย์รวม 2D Labs", "url": "labs_2d/index.html", "class": "primary" },
+        { "label": "🔬 ชีวภาพ", "url": "labs_2d/bio_lab_2d.html", "class": "" },
+        { "label": "⚗️ เคมี", "url": "labs_2d/chem_msds_2d.html", "class": "" },
+        { "label": "⚡ ไฟฟ้า", "url": "labs_2d/physics_elec_2d.html", "class": "" }
+      ]
+    },
+    {
+      "id": "res-labs-3d-ar",
+      "cat": "lab",
+      "accent": "purple",
+      "featured": true,
+      "tag": "NEW • 3D PBR + WEBAR + AI HAND TRACKING",
+      "tagClass": "tag-ar",
+      "title": "3D & AR Virtual Lab Suite — 3 สถานีปฏิบัติการ PBR และควบคุมด้วยมือไร้สัมผัส",
+      "desc": "รองรับ 3 โหมดการใช้งาน (3D PBR 360° / AR สแกนหน้าหนังสือ / MediaPipe Hands) ครบทั้ง 3 สถานีตาม มคอ.3 ได้แก่ Bio-Microscopy & BSC, Chemistry Fume Hood & Titration และ Laser Optics & LOTO",
+      "meta": "Three.js 0.160 PBR • WebAR • MediaPipe Hands",
+      "actions": [
+        { "label": "🧊 เปิด 3D/AR Suite", "url": "labs_3d_ar/index.html", "class": "btn-purple" }
+      ]
+    },
+    {
+      "id": "res-lms-portal",
+      "cat": "exam",
+      "accent": "cyan",
+      "featured": true,
+      "tag": "NEW • OBE / LMS STUDENT PORTAL",
+      "tagClass": "tag-lab",
+      "title": "ระบบเรียนรู้ออนไลน์ LMS 4123932 — Pre/Post-Test 15 ข้อ ส่งชิ้นงาน & CLO Transcript",
+      "desc": "เข้าสู่ระบบด้วยรายชื่อ นศ. 20 คน + PIN 4 หลัก เส้นทางการเรียน 3 ระยะตาม มคอ.3 ข้อสอบ Pre/Post-Test พร้อมคำนวณ Hake's Gain ศูนย์ส่งโครงงาน Science Lab Kit และรายงานผลสัมฤทธิ์เทียบเกณฑ์ผ่าน 80%",
+      "meta": "20 Students PIN • Hake's Gain • CLO 1–4",
+      "actions": [
+        { "label": "🎓 เข้าสู่ระบบ LMS", "url": "lms/index.html", "class": "primary" }
+      ]
+    },
+    {
+      "id": "res-admin-cms",
+      "cat": "tqf",
+      "accent": "blue",
+      "featured": true,
+      "tag": "NEW • ADMIN CMS & AUTO TQF5",
+      "tagClass": "tag-tqf",
+      "title": "ระบบหลังบ้าน Admin & Instructor CMS — ตรวจงาน คลังอุปกรณ์ และรายงาน มคอ.5",
+      "desc": "แดชบอร์ดอาจารย์ผู้สอนเชื่อมฐานข้อมูล SQLite3 ตรวจให้คะแนนและ Feedback ชิ้นงาน จัดการคลังสารเคมี/อุปกรณ์ Bio-Chem-Physics เปิด-ปิดกำหนดส่งแล็บ และออกรายงาน มคอ.5 พร้อมพิมพ์ A4 อัตโนมัติ",
+      "meta": "PHP + SQLite3 • Inventory CRUD • TQF5 A4",
+      "actions": [
+        { "label": "⚙️ เปิด Admin CMS", "url": "admin/index.html", "class": "btn-blue" }
+      ]
+    },
+    {
+      "id": "res-sim3d",
+      "cat": "lab",
+      "accent": "cyan",
+      "featured": true,
+      "tag": "3D PBR VIRTUAL LAB • 10 MODULES",
+      "tagClass": "tag-lab",
+      "title": "3D Virtual Lab Simulator v2.0 (Photorealistic PBR Studio)",
+      "desc": "ห้องปฏิบัติการวิทยาศาสตร์ 3 มิติสมจริงด้วย RoomEnvironment IBL, พื้นอีพ็อกซี PBR, เครื่องแก้ว Borosilicate, ตู้ดูดควัน, คลังสารเคมี 4 โซน, ตัวละครเดิน WASD, โหมด AR หนังสือ และ AI Hand Tracking ครบ 10 ปฏิบัติการ",
+      "meta": "Three.js PBR • MediaPipe Hands • 10 Modules",
+      "actions": [
+        { "label": "🚀 เข้าห้องแล็บ 3D", "url": "01_web_platform_4123932/simulator_3d/index.html", "class": "primary" },
+        { "label": "🗂️ หน้าครูผู้สอน", "url": "01_web_platform_4123932/simulator_3d/teacher.html", "class": "" }
+      ]
+    },
+    {
+      "id": "res-chemsafe-game",
+      "cat": "lab",
+      "accent": "emerald",
+      "featured": true,
+      "tag": "CHEMISTRY SAFETY GAME • 4 STAGES",
+      "tagClass": "tag-tqf",
+      "title": "ChemSafe Guard 2027 — เกมความปลอดภัยทางห้องปฏิบัติการเคมี",
+      "desc": "เกมฝึกทักษะความปลอดภัยเคมี 4 ด่านเข้มข้น (PPE Armor Locker, ถอดรหัส GHS & NFPA 704, คลังสารเคมีห้ามอยู่ร่วมกัน, ระงับเหตุฉุกเฉิน Code-Red) พร้อมเสียงสังเคราะห์ Web Audio ระบบคอมโบ HP และใบรับรองคะแนน",
+      "meta": "4 ด่าน • ESPreL & GHS • Web Audio SFX",
+      "actions": [
+        { "label": "🎮 เล่นเกมความปลอดภัยเคมี", "url": "chem_safety_game/index.html", "class": "primary" }
+      ]
+    },
+    {
+      "id": "res-boardgame",
+      "cat": "lab",
+      "accent": "purple",
+      "featured": false,
+      "tag": "GAMIFICATION & BOARDGAME",
+      "tagClass": "tag-ar",
+      "title": "คู่มือบอร์ดเกม LAB GUARDIAN 3D (10 ปฏิบัติการ)",
+      "desc": "การ์ดภารกิจ กติกาการเล่นแบบกลุ่ม การ์ดวิกฤต Plot Twist และแผนผัง 4 โซนสำหรับจัดกิจกรรม Active Learning ในชั้นเรียน",
+      "meta": "Gen Z Board Game • 10 Missions",
+      "actions": [
+        { "label": "🎲 เปิดคู่มือบอร์ดเกม", "url": "01_web_platform_4123932/simulator_3d/boardgame_manual.html", "class": "btn-purple" }
+      ]
+    },
+    {
+      "id": "res-portal-orig",
+      "cat": "lesson",
+      "accent": "blue",
+      "featured": false,
+      "tag": "COURSE PORTAL 4123932",
+      "tagClass": "tag-lab",
+      "title": "เว็บรายวิชาต้นฉบับ 4123932 และ Portal กลางเดิม",
+      "desc": "เข้าถึงหน้า Index และ Portal เดิมของรายวิชา 4123932 พร้อมเอกสารคำอธิบายรายวิชาและแผนการพัฒนาฉบับสมบูรณ์",
+      "meta": "HTML5 • Legacy & Original Hub",
+      "actions": [
+        { "label": "🌐 Portal เดิม", "url": "01_web_platform_4123932/portal.html", "class": "btn-blue" },
+        { "label": "📄 Index เดิม", "url": "01_web_platform_4123932/index.html", "class": "" }
+      ]
+    },
+    {
+      "id": "res-interlab-pdf",
+      "cat": "lesson",
+      "accent": "amber",
+      "featured": false,
+      "tag": "E-BOOK & PDF COURSEWARE",
+      "tagClass": "tag-book",
+      "title": "เอกสารประกอบการสอน InterLab (inter_lab.pdf) และสื่อสัปดาห์ 1–15",
+      "desc": "เอกสาร PDF ฉบับเต็ม (1.7 MB) พร้อมสื่อ HTML สรุปรายสัปดาห์ชุด 1–5, 6–8, 9–10 และ 11–15 สำหรับทบทวนและดาวน์โหลด",
+      "meta": "PDF + 4 HTML Bundles",
+      "actions": [
+        { "label": "📕 เปิด inter_lab.pdf", "url": "02_legacy_course_web/jirapat_web2026_lab_management/inter_lab.pdf", "class": "btn-amber" },
+        { "label": "📖 สัปดาห์ 1–5", "url": "02_legacy_course_web/jc-web2026_materials/lab_mgt_week1-5.html", "class": "" }
+      ]
+    },
+    {
+      "id": "res-tqf-2569",
+      "cat": "tqf",
+      "accent": "emerald",
+      "featured": false,
+      "tag": "TQF3 • 2569/2 LATEST",
+      "tagClass": "tag-tqf",
+      "title": "มคอ.3 การจัดการห้องเรียนวิทยาศาสตร์สากล (ปีการศึกษา 2569 ภาคเรียนที่ 2)",
+      "desc": "รายละเอียดรายวิชาฉบับล่าสุด พร้อมแผนการสอน 15 สัปดาห์ CLOs 1–4 และเกณฑ์การประเมินผล 80% ตามมาตรฐาน มรภ.รำไพพรรณี",
+      "meta": "DOCX • 2569/2",
+      "actions": [
+        { "label": "📥 ดาวน์โหลด มคอ.3 (2569/2)", "url": "03_tqf_curriculum/2569_2_TQF3/มคอ 3 การจัดการห้องเรียนวิทยาศาสตร์สากล.docx", "class": "primary" }
+      ]
+    },
+    {
+      "id": "res-tqf-2568",
+      "cat": "tqf",
+      "accent": "emerald",
+      "featured": false,
+      "tag": "TQF3 / TQF5 & VERIFICATION",
+      "tagClass": "tag-tqf",
+      "title": "ชุดเอกสาร มคอ.3 มคอ.5 และแบบทวนสอบผลสัมฤทธิ์ (ปี 2568)",
+      "desc": "ครบชุดทั้ง มคอ.3 (DOCX/PDF), มคอ.5 รายงานผลการดำเนินการรายวิชา, เอกสาร ReExam 2568/1 และฟอร์มทวนสอบ 2568",
+      "meta": "PDF + DOCX + DOC",
+      "actions": [
+        { "label": "📄 มคอ.3 (PDF)", "url": "03_tqf_curriculum/2568_2_TQF3_TQF5/มคอ 3 ห้องเรียนวิทย์สากล.pdf", "class": "" },
+        { "label": "📊 มคอ.5 (DOCX)", "url": "03_tqf_curriculum/2568_2_TQF3_TQF5/มคอ 5 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล.docx", "class": "" },
+        { "label": "✅ ฟอร์มทวนสอบ", "url": "03_tqf_curriculum/verification_2568/ฟอร์มทวนสอบ 2568 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล.doc", "class": "" }
+      ]
+    },
+    {
+      "id": "res-curriculum-pdf",
+      "cat": "tqf",
+      "accent": "amber",
+      "featured": false,
+      "tag": "CURRICULUM BOOKS",
+      "tagClass": "tag-book",
+      "title": "เล่มหลักสูตร ค.บ.วิทยาศาสตร์ทั่วไป (2569) และ ค.บ.ฟิสิกส์ (2567)",
+      "desc": "เอกสารอ้างอิงโครงสร้างหลักสูตรและคำอธิบายรายวิชา 4123932 ฉบับสมบูรณ์จากคณะครุศาสตร์/วิทยาศาสตร์",
+      "meta": "2 PDF Volumes • 13 MB",
+      "actions": [
+        { "label": "📘 หลักสูตรวิทย์ทั่วไป", "url": "01_web_platform_4123932/เล่มหลักสูตร ค.บ.วิทยาศาสตร์ทั่วไป (30 ก.ย. 2569).pdf", "class": "" },
+        { "label": "📗 หลักสูตรฟิสิกส์ 67", "url": "01_web_platform_4123932/เล่มหลักสูตร คบ ฟิสิกส์ 67 ส่งครุสภา.pdf", "class": "" }
+      ]
+    },
+    {
+      "id": "res-exam-classlist",
+      "cat": "exam",
+      "accent": "amber",
+      "featured": false,
+      "tag": "EXAMS & ROSTER",
+      "tagClass": "tag-book",
+      "title": "ข้อสอบปลายภาค 2568 และรายชื่อนักศึกษา 4123932 (2569/2)",
+      "desc": "ไฟล์ข้อสอบปลายภาครายวิชาการจัดการห้องปฏิบัติการวิทยาศาสตร์สากล 2568 และทะเบียนรายชื่อนักศึกษารหัส 4123932-62 หมู่ 1",
+      "meta": "DOCX + PDF • Official Docs",
+      "actions": [
+        { "label": "📝 ข้อสอบปลายภาค", "url": "04_exams_and_classlist/ข้อสอบปลายภาค การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล  2568.docx", "class": "btn-amber" },
+        { "label": "👥 รายชื่อ นศ. 2569/2", "url": "04_exams_and_classlist/classlist2569_2_4123932_62_1.pdf", "class": "" }
+      ]
+    },
+    {
+      "id": "res-media-gallery",
+      "cat": "media",
+      "accent": "purple",
+      "featured": false,
+      "tag": "MEDIA & VISUAL ASSETS",
+      "tagClass": "tag-media",
+      "title": "คลังภาพปก อินโฟกราฟิก และภาพห้องเรียนวิทย์ Sci-Fi WebAR",
+      "desc": "รวบรวมภาพปกวิชา, ภาพประกอบ inter_lab1.jpg, inter_lab2.png, ไอคอนเวกเตอร์ lab_management.svg และภาพ Sci-Fi WebAR AI",
+      "meta": "6 High-Res Visual Assets • 9.4 MB",
+      "actions": [
+        { "label": "🖼️ ภาพ Sci-Fi WebAR", "url": "05_media_and_assets/ห้องเรียนวิทย์_Sci-Fi_WebAR_AI.png", "class": "" },
+        { "label": "🎨 ปกรายวิชา", "url": "05_media_and_assets/lab_management_cover_ct2027.png", "class": "" },
+        { "label": "📑 INVENTORY.md", "url": "INVENTORY.md", "class": "" }
+      ]
+    }
+  ]
+}

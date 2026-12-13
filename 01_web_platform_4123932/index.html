@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (4123932) - สื่อการเรียนรู้ออนไลน์ ค.บ. มรภ.รำไพพรรณี</title>
+  
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/interactive.css">
+  <link rel="stylesheet" href="assets/css/interactive-3d.css">
+
+  <!-- Three.js & OrbitControls for 3D Virtual Lab -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body class="mode-learner">
+
+  <!-- ==========================================
+       Top Navigation App Bar
+       ========================================== -->
+  <header class="app-header">
+    <div class="nav-container">
+      
+      <!-- Brand & Drawer Trigger -->
+      <div class="brand-section" onclick="window.appController.openDrawer()">
+        <div class="brand-logo-badge">🔬</div>
+        <div class="brand-text">
+          <h1>4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</h1>
+          <span>หลักสูตรครุศาสตรบัณฑิต (ค.บ.) • มหาวิทยาลัยราชภัฏรำไพพรรณี</span>
+        </div>
+      </div>
+
+      <!-- Controls & Actions -->
+      <div class="nav-actions">
+        
+        <!-- Drawer Menu Button -->
+        <button class="btn-nav-action" onclick="window.appController.openDrawer()">
+          <span>📚</span>
+          <span>สารบัญ 15 สัปดาห์</span>
+        </button>
+
+        <!-- Portal Hub Button -->
+        <a href="portal.html" class="btn-nav-action" style="background: rgba(14, 165, 233, 0.16); color: #0284c7; font-weight: 700;">
+          <span>🏛️</span>
+          <span>หน้าหลัก Portal (3 เกม)</span>
+        </a>
+
+        <!-- Jump to 3D Lab Button -->
+        <a href="simulator_3d/index.html" class="btn-nav-action" style="background: linear-gradient(135deg, #059669, #0ea5e9); color: #ffffff; font-weight: 700; border: none;">
+          <span>🧪</span>
+          <span>3D Simulator เสมือนจริง</span>
+        </a>
+
+        <!-- Quick Prev / Next -->
+        <button class="btn-nav-action" onclick="window.appController.prevWeek()" title="สัปดาห์ก่อนหน้า">◀</button>
+        <button class="btn-nav-action" onclick="window.appController.nextWeek()" title="สัปดาห์ถัดไป">▶</button>
+
+        <!-- Dual-Role Educational Switcher -->
+        <div class="role-switcher">
+          <button class="role-btn active" data-role="learner" onclick="window.appState.setRole('learner')">
+            <span>👨‍🎓</span> ผู้เรียน
+          </button>
+          <button class="role-btn" data-role="teacher" onclick="window.appState.setRole('teacher')">
+            <span>👨‍🏫</span> ครูผู้สอน (Pedagogy)
+          </button>
+        </div>
+
+        <!-- Audio Synthesizer Toggle -->
+        <button class="sound-toggle-btn" id="sound-toggle-btn" onclick="window.appController.toggleSound()" title="เปิด/ปิดเสียงตอบสนอง">
+          🔊 เสียง
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       Curriculum Drawer & Overlay
+       ========================================== -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="window.appController.closeDrawer()"></div>
+
+  <aside class="curriculum-drawer" id="curriculum-drawer">
+    <div class="drawer-header">
+      <div>
+        <h2>แผนการสอน 15 สัปดาห์</h2>
+        <p>ตาม มคอ.3 พ.ศ. 2567 (3 หน่วยกิต)</p>
+      </div>
+      <button class="btn-close-drawer" onclick="window.appController.closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-week-list">
+      <!-- Injected dynamically by app.js -->
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       Main Application Stage
+       ========================================== -->
+  <main class="container">
+    
+    <!-- Hero Header of Active Week -->
+    <section class="module-hero" id="module-hero">
+      <h1 id="hero-week-title">กำลังโหลดข้อมูลบทเรียน...</h1>
+      <p class="subtitle" id="hero-week-subtitle">กรุณารอสักครู่</p>
+      
+      <div class="hero-meta-grid">
+        <div class="hero-meta-item">
+          <span>🎯</span>
+          <span><strong>ผลลัพธ์การเรียนรู้:</strong> <span id="hero-week-clo">CLO 1</span></span>
+        </div>
+        <div class="hero-meta-item">
+          <span>⏱️</span>
+          <span><strong>เวลาเรียน:</strong> 4 ชม. (บรรยาย 2 / ปฏิบัติ 2)</span>
+        </div>
+        <div class="hero-meta-item">
+          <span>🏛️</span>
+          <span><strong>สถานที่:</strong> คณะครุศาสตร์ มรภ.รำไพพรรณี</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher Pedagogical Banner (Visible in Teacher Mode) -->
+    <section class="teacher-banner" id="teacher-banner">
+      <div class="teacher-banner-header">
+        <span>👨‍🏫</span>
+        <span>แนวทางการจัดการเรียนรู้สำหรับครูวิทยาศาสตร์ (Pedagogical Scaffolding & Misconceptions)</span>
+      </div>
+      <div id="teacher-guide-content">
+        <!-- Injected dynamically -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         NextGen 3D Virtual Laboratory Suite
+         Interactive-3D-Lab-Builder Architecture
+         ========================================== -->
+    <section id="virtual-3d-lab-section" class="card" style="padding: 1.5rem; border: 2px solid rgba(14, 165, 233, 0.3); background: #0b1320; color: #fff;">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+        <div>
+          <h2 style="color: #38bdf8; font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🧪</span> ห้องปฏิบัติการเสมือนจริง 3 มิติ (3D Virtual Lab & WebAR Suite)
+          </h2>
+          <p id="mode-desc-text" style="font-size: 0.85rem; color: #94a3b8; margin: 0.25rem 0 0;">
+            โหมด 3D หมุนซูมตรวจเช็กอุปกรณ์ ตู้เก็บสารเคมีปลอดภัย และระบบดับเพลิงอิสระ
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn-nav-action" onclick="window.lab3DSimulator.setCameraPreset('front')" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); font-size: 0.78rem;">หน้าตรง</button>
+          <button class="btn-nav-action" onclick="window.lab3DSimulator.setCameraPreset('top')" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); font-size: 0.78rem;">มุมบน</button>
+          <button class="btn-nav-action" onclick="window.lab3DSimulator.setCameraPreset('close')" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); font-size: 0.78rem;">โคลสอัพ</button>
+        </div>
+      </div>
+
+      <!-- 3D Viewport with Floating Glassmorphic HUD -->
+      <div class="lab-3d-viewport" id="lab-3d-viewport">
+        <canvas id="lab-3d-canvas" class="lab-3d-canvas"></canvas>
+
+        <!-- Top Floating Dock: 3 Unified Modes -->
+        <div class="hud-glass-panel hud-top-dock">
+          <button class="hud-dock-btn active" id="btn-mode-3d" onclick="window.lab3DSimulator.setMode('3d'); this.parentElement.querySelectorAll('.hud-dock-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
+            <span>🌐</span> 3D Virtual Lab
+          </button>
+          <button class="hud-dock-btn" id="btn-mode-ar" onclick="window.lab3DSimulator.setMode('ar'); this.parentElement.querySelectorAll('.hud-dock-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
+            <span>📖</span> AR สแกนตำรา
+          </button>
+          <button class="hud-dock-btn" id="btn-mode-gesture" onclick="window.lab3DSimulator.setMode('gesture'); this.parentElement.querySelectorAll('.hud-dock-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
+            <span>✋</span> AI ควบคุมมือ
+          </button>
+          <button class="hud-dock-btn" onclick="window.lab3DSimulator.toggleZenMode()" title="โหมดชมอุปกรณ์เต็มจอ">
+            <span>👁️</span> Zen Mode
+          </button>
+        </div>
+
+        <!-- Left Controls HUD Panel -->
+        <div class="hud-glass-panel hud-panel-left" id="hud-left-panel">
+          <div class="hud-panel-header">
+            <h3 class="hud-panel-title"><span>⚙️</span> แผงควบคุมแล็บ</h3>
+            <button class="btn-collapse-hud" onclick="window.lab3DSimulator.toggleLeftPanel()">◀</button>
+          </div>
+
+          <div class="hud-control-group">
+            <div class="hud-control-label">
+              <span>ความร้อนเปลวไฟบุนเซน</span>
+              <span id="label-heat-power">0%</span>
+            </div>
+            <input type="range" min="0" max="100" value="0" class="hud-slider" id="flame-slider" 
+                   oninput="window.lab3DSimulator.setHeatPower(this.value); document.getElementById('label-heat-power').textContent = this.value + '%';">
+          </div>
+
+          <div class="hud-control-group">
+            <div class="hud-control-label">
+              <span>ค่า pH สารละลาย</span>
+              <span id="label-ph-val">7.0</span>
+            </div>
+            <input type="range" min="1" max="14" step="0.5" value="7" class="hud-slider" id="ph-slider" 
+                   oninput="window.lab3DSimulator.setPH(this.value); document.getElementById('label-ph-val').textContent = this.value;">
+          </div>
+
+          <div style="margin-top: auto; padding-top: 1rem;">
+            <button class="btn btn-primary" style="width: 100%; padding: 0.5rem; font-size: 0.85rem;" onclick="window.lab3DSimulator.simulateHandGesture()">
+              <span>🤏</span> จำลองจีบนิ้ว AI (Pinch Drop)
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Telemetry HUD Panel -->
+        <div class="hud-glass-panel hud-panel-right" id="hud-right-panel">
+          <div class="hud-panel-header">
+            <h3 class="hud-panel-title"><span>📊</span> มาตรวัด & ความปลอดภัย</h3>
+            <button class="btn-collapse-hud" onclick="window.lab3DSimulator.toggleRightPanel()">▶</button>
+          </div>
+
+          <div class="telemetry-row">
+            <span class="telemetry-label">อุณหภูมิสาร (Temp)</span>
+            <span class="telemetry-val" id="metric-temp">298 K (25 °C)</span>
+          </div>
+
+          <div class="telemetry-row">
+            <span class="telemetry-label">ความเป็นกรด-ด่าง</span>
+            <span class="telemetry-val" id="metric-ph">7.0 (กลาง)</span>
+          </div>
+
+          <div class="telemetry-row">
+            <span class="telemetry-label">สถานะเปลวไฟ</span>
+            <span class="telemetry-val" id="metric-flame">ดับสนิท</span>
+          </div>
+
+          <div class="telemetry-row">
+            <span class="telemetry-label">ความเร็วลมตู้ดูดควัน</span>
+            <span class="telemetry-val" id="metric-airflow">0.50 m/s (ESPreL)</span>
+          </div>
+
+          <div id="station-alert-box" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; padding: 0.65rem; margin-top: 0.75rem; font-size: 0.78rem; color: #e2e8f0;">
+            ✅ <strong>พร้อมเริ่มปฏิบัติการ 3D:</strong> สอดคล้องตามมาตรฐานความปลอดภัยห้องปฏิบัติการ ESPreL
+          </div>
+        </div>
+
+        <!-- Floating Edge Pills (When panels are collapsed) -->
+        <button class="floating-edge-pill left-pill" id="left-edge-pill" onclick="window.lab3DSimulator.toggleLeftPanel()">
+          ⚙️ แผงควบคุม ▶
+        </button>
+        <button class="floating-edge-pill right-pill" id="right-edge-pill" onclick="window.lab3DSimulator.toggleRightPanel()">
+          ◀ 📊 มาตรวัด
+        </button>
+      </div>
+    </section>
+
+    <!-- Semantic Content Mount (Cards, Labs, Objectives) -->
+    <section id="week-content-mount">
+      <!-- Injected from data/weeks/week-XX.json -->
+    </section>
+
+    <!-- Real-time Interactive Laboratory Tool Mount -->
+    <section id="lab-tools-mount-point">
+      <!-- Injected by lab-calculator.js -->
+    </section>
+
+    <!-- Interactive Formative Diagnostic Quiz Mount -->
+    <section id="quiz-mount-point">
+      <!-- Injected by quiz-engine.js -->
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       Footer
+       ========================================== -->
+  <footer class="app-footer">
+    <div class="container footer-content">
+      <p><strong>รายวิชา 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (International Science Laboratory Management)</strong></p>
+      <p>หลักสูตรครุศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์ทั่วไป (4 ปี) • คณะครุศาสตร์ มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+      <p style="font-size: 0.8rem; color: var(--text-light);">
+        สอดคล้องตามกรอบมาตรฐานคุณวุฒิระดับอุดมศึกษา (TQF/OBE) และเกณฑ์ความปลอดภัยห้องปฏิบัติการวิจัยในประเทศไทย (ESPreL)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Core Modular Scripts -->
+  <script src="assets/js/audio-synth.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/quiz-engine.js"></script>
+  <script src="assets/js/lab-calculator.js"></script>
+  <script src="assets/js/lab-3d-simulator.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    // Initialize 3D Virtual Lab once DOM & Three.js are ready
+    window.addEventListener('load', () => {
+      if (window.lab3DSimulator) {
+        window.lab3DSimulator.init();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+{
+    "course": {
+        "course_code": "4123932",
+        "course_code_full": "4123932-62",
+        "course_name_th": "การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล",
+        "course_name_en": "Science Laboratory Management According to International Standardization",
+        "semester": "2\/2569",
+        "section": "SEC 1",
+        "campus": "จันทบุรี",
+        "room": "อาคาร 9 ห้อง 9210",
+        "enrolled": 20,
+        "pass_criterion": 80,
+        "instructors": [
+            "ผศ.ดร.ชีวะ ทัศนา",
+            "ผศ.ดร.วิญญู ภักดี"
+        ],
+        "phases": [
+            {
+                "phase": 1,
+                "weeks": "1–7",
+                "topic": "การจัดการห้องปฏิบัติการชีววิทยาและวิทยาศาสตร์พื้นฐาน (ป.4–ม.3)",
+                "instructor": "ผศ.ดร.วิญญู ภักดี"
+            },
+            {
+                "phase": 2,
+                "weeks": "8–12",
+                "topic": "การจัดการสารเคมี ความปลอดภัย ระบบ GHS\/MSDS และการจัดการของเสีย",
+                "instructor": "ผศ.ดร.ชีวะ ทัศนา"
+            },
+            {
+                "phase": 3,
+                "weeks": "13–15",
+                "topic": "ความปลอดภัยทางไฟฟ้า ฟิสิกส์ มาตรฐาน ISO\/IEC 17025 และกฎหมายที่เกี่ยวข้อง",
+                "instructor": "ผศ.ดร.ชีวะ ทัศนา"
+            }
+        ],
+        "clos": {
+            "CLO1": "อธิบายหลักการจัดการห้องปฏิบัติการวิทยาศาสตร์ตามมาตรฐานสากล (ESPReL \/ ISO\/IEC 17025) และกฎหมายความปลอดภัย",
+            "CLO2": "วิเคราะห์ความเสี่ยง อ่านฉลาก GHS\/MSDS และวางแผนป้องกันอุบัติภัยทางชีวภาพ เคมี และไฟฟ้า",
+            "CLO3": "ออกแบบและจัดทำคู่มือปฏิบัติการพกพา ชุดกล่องปฏิบัติการ (Science Lab Kit) และระบบบัญชีสารเคมี-ครุภัณฑ์",
+            "CLO4": "ประยุกต์ใช้เทคโนโลยีดิจิทัลและการจำลองเสมือนในการจัดการเรียนรู้และฝึกทักษะความปลอดภัยในห้องปฏิบัติการ"
+        }
+    },
+    "students": [
+        {
+            "student_id": "6714611001",
+            "no": 1,
+            "full_name": "นางสาวขวัญใจ นาคทอง",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611002",
+            "no": 2,
+            "full_name": "นางสาวธัญลักษณ์ ดีรักษา",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611003",
+            "no": 3,
+            "full_name": "นางสาวธิญาดา กันภัย",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611004",
+            "no": 4,
+            "full_name": "นางสาวนัฐทริกา อินทร์อ่ำ",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611005",
+            "no": 5,
+            "full_name": "นางสาวเพียงขวัญ พรมวงค์ษา",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611006",
+            "no": 6,
+            "full_name": "นางสาวภคพร แป้นงาม",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611007",
+            "no": 7,
+            "full_name": "นางสาววรรณกร อุทัยวัน",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611009",
+            "no": 8,
+            "full_name": "นายสิริวัฒน์ บ้านเนิน",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611011",
+            "no": 9,
+            "full_name": "นางสาวธนัชชา ธรรมเสถียร",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611013",
+            "no": 10,
+            "full_name": "นางสาวอัญชัญ ฤกษ์ศรี",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611014",
+            "no": 11,
+            "full_name": "นางสาวเพชรารัตน์ เขียวรัตน์",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611015",
+            "no": 12,
+            "full_name": "นางสาววทันยา กลมทุกสิ่ง",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611016",
+            "no": 13,
+            "full_name": "นางสาววันวิสา บัวทอง",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611017",
+            "no": 14,
+            "full_name": "นางสาวขัตติยา หวังช่วยกลาง",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611019",
+            "no": 15,
+            "full_name": "นางสาววัลฤดี บุญน่วม",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611020",
+            "no": 16,
+            "full_name": "นายวาริศ สุริวงค์",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611021",
+            "no": 17,
+            "full_name": "นางสาวภัครภรณ์ ผ้าขาว",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611023",
+            "no": 18,
+            "full_name": "นางสาวปารวี จำปาทอง",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611028",
+            "no": 19,
+            "full_name": "นายทวีขวัญ อุ่นพา",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "6714611029",
+            "no": 20,
+            "full_name": "นางสาวศศิภา พลพรม",
+            "faculty": "ครุศาสตร์",
+            "major": "วิทยาศาสตร์ทั่วไป",
+            "section": "SEC 1",
+            "role": "student"
+        },
+        {
+            "student_id": "TEACHER01",
+            "no": 21,
+            "full_name": "อาจารย์ผู้สอน (ทดสอบระบบ)",
+            "faculty": "ครุศาสตร์",
+            "major": "ฟิสิกส์\/วิทยาศาสตร์ทั่วไป",
+            "section": "อาจารย์\/ทดสอบ",
+            "role": "teacher"
+        }
+    ],
+    "lab_settings": [
+        {
+            "module_id": "pretest",
+            "title": "แบบทดสอบก่อนเรียน (Pre-Test 15 ข้อ CLO 1–4)",
+            "is_open": 1,
+            "due_date": "2569-11-30"
+        },
+        {
+            "module_id": "posttest",
+            "title": "แบบทดสอบหลังเรียน (Post-Test 15 ข้อ CLO 1–4)",
+            "is_open": 1,
+            "due_date": "2570-03-15"
+        },
+        {
+            "module_id": "bio_lab_p4m3",
+            "title": "ระยะที่ 1: ปฏิบัติการชีววิทยา ป.4–ม.3 (สัปดาห์ 1–7)",
+            "is_open": 1,
+            "due_date": "2570-01-15"
+        },
+        {
+            "module_id": "chem_safety_game",
+            "title": "ระยะที่ 2: เกมจำลองความปลอดภัยเคมี & MSDS (สัปดาห์ 8–12)",
+            "is_open": 1,
+            "due_date": "2570-02-20"
+        },
+        {
+            "module_id": "lab_2d_suite",
+            "title": "ระยะที่ 2: ห้องปฏิบัติการ 2D Interactive Labs (GHS \/ PPE \/ Spill)",
+            "is_open": 1,
+            "due_date": "2570-02-25"
+        },
+        {
+            "module_id": "lab_3d_ar_suite",
+            "title": "ระยะที่ 3: ห้องปฏิบัติการเสมือน 3D\/AR Virtual Lab (สัปดาห์ 13–15)",
+            "is_open": 1,
+            "due_date": "2570-03-10"
+        },
+        {
+            "module_id": "elec_safety_lab",
+            "title": "ระยะที่ 3: ความปลอดภัยทางไฟฟ้า กฎหมาย และมาตรฐาน ISO\/IEC 17025",
+            "is_open": 1,
+            "due_date": "2570-03-12"
+        },
+        {
+            "module_id": "assignment_lab_manual",
+            "title": "ชิ้นงาน: คู่มือปฏิบัติการพกพา (Pocket Lab Manual)",
+            "is_open": 1,
+            "due_date": "2570-02-28"
+        },
+        {
+            "module_id": "assignment_lab_kit",
+            "title": "โครงงาน: ชุดกล่องปฏิบัติการ Science Lab Kit",
+            "is_open": 1,
+            "due_date": "2570-03-10"
+        },
+        {
+            "module_id": "assignment_inventory",
+            "title": "รายงาน: บัญชีสารเคมีและครุภัณฑ์ห้องปฏิบัติการ (Inventory)",
+            "is_open": 1,
+            "due_date": "2570-03-12"
+        },
+        {
+            "module_id": "lab_fume_dilution",
+            "title": "Hybrid Fume Hood Airflow (ACH) & Acid Dilution Studio",
+            "is_open": 1,
+            "due_date": "2570-02-22"
+        },
+        {
+            "module_id": "lab_spill_firstaid",
+            "title": "Code-Red Spill, First-Aid & UN Transport Triage",
+            "is_open": 1,
+            "due_date": "2570-02-27"
+        },
+        {
+            "module_id": "lab_labkit_builder",
+            "title": "School Science Lab Kit & Microscale Builder (ป.4–ม.3)",
+            "is_open": 1,
+            "due_date": "2570-01-25"
+        },
+        {
+            "module_id": "lab_iso17025_calib",
+            "title": "ISO\/IEC 17025 Calibration, Inventory & Gas Cylinder",
+            "is_open": 1,
+            "due_date": "2570-03-10"
+        }
+    ],
+    "lab_inventory": [
+        {
+            "id": 1,
+            "code": "BIO-001",
+            "name": "กล้องจุลทรรศน์แบบใช้แสงเลนส์ประกอบ (Compound Light Microscope)",
+            "category": "bio",
+            "hazard_ghs": "ไม่มีสัญลักษณ์อันตราย",
+            "location": "ตู้กระจกชีววิทยา A1 (ห้อง 9210)",
+            "quantity": 12,
+            "unit": "เครื่อง",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 2,
+            "code": "BIO-002",
+            "name": "ชุดสไลด์ถาวรเซลล์พืชและเซลล์สัตว์ (ระดับ ป.4–ม.3)",
+            "category": "bio",
+            "hazard_ghs": "ไม่มีสัญลักษณ์อันตราย",
+            "location": "ชั้นวางสไลด์ A2 (ห้อง 9210)",
+            "quantity": 20,
+            "unit": "กล่อง",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 3,
+            "code": "BIO-003",
+            "name": "สารละลายไอโอดีน (Lugol's Iodine Solution 1%)",
+            "category": "bio",
+            "hazard_ghs": "GHS07 ระคายเคือง",
+            "location": "ตู้สารเคมีชีวภาพ A3 (ห้อง 9210)",
+            "quantity": 8,
+            "unit": "ขวด (100 mL)",
+            "status": "low",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 4,
+            "code": "BIO-004",
+            "name": "ชุดเครื่องมือผ่าตัดชีววิทยาสเตนเลส (Dissection Kit)",
+            "category": "bio",
+            "hazard_ghs": "อันตรายจากของมีคม",
+            "location": "ตู้อุปกรณ์ชีววิทยา A4 (ห้อง 9210)",
+            "quantity": 15,
+            "unit": "ชุด",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 5,
+            "code": "CHM-001",
+            "name": "กรดไฮโดรคลอริกเข้มข้น (HCl 37% AR Grade)",
+            "category": "chem",
+            "hazard_ghs": "GHS05 กัดกร่อน, GHS07 ระคายเคือง",
+            "location": "ตู้เก็บกรด-ด่าง C1 (ห้องเตรียมสาร)",
+            "quantity": 4,
+            "unit": "ขวด (2.5 L)",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 6,
+            "code": "CHM-002",
+            "name": "โซเดียมไฮดรอกไซด์เม็ด (NaOH Pellets 98%)",
+            "category": "chem",
+            "hazard_ghs": "GHS05 กัดกร่อนรุนแรง",
+            "location": "ตู้เก็บด่าง C2 (ห้องเตรียมสาร)",
+            "quantity": 3,
+            "unit": "กระปุก (1 kg)",
+            "status": "low",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 7,
+            "code": "CHM-003",
+            "name": "เอทานอล 95% (Ethanol 95% Lab Grade)",
+            "category": "chem",
+            "hazard_ghs": "GHS02 ไวไฟสูง",
+            "location": "ตู้เก็บสารไวไฟสีเหลือง C3",
+            "quantity": 6,
+            "unit": "แกลลอน (5 L)",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 8,
+            "code": "CHM-004",
+            "name": "เครื่องชั่งดิจิทัลความละเอียด 0.01 g (Analytical Balance)",
+            "category": "chem",
+            "hazard_ghs": "ไม่มีสัญลักษณ์อันตราย",
+            "location": "โต๊ะเครื่องชั่ง C4 (ห้อง 9210)",
+            "quantity": 6,
+            "unit": "เครื่อง",
+            "status": "maintenance",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 9,
+            "code": "PHY-001",
+            "name": "มัลติมิเตอร์ดิจิทัล True-RMS (Digital Multimeter)",
+            "category": "physics",
+            "hazard_ghs": "อันตรายจากไฟฟ้าแรงต่ำ",
+            "location": "ตู้เครื่องมือไฟฟ้า P1 (ห้อง 9210)",
+            "quantity": 12,
+            "unit": "เครื่อง",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 10,
+            "code": "PHY-002",
+            "name": "แหล่งจ่ายไฟกระแสตรงปรับค่าได้ (DC Power Supply 0–30V)",
+            "category": "physics",
+            "hazard_ghs": "อันตรายจากไฟฟ้า\/ความร้อน",
+            "location": "ตู้เครื่องมือไฟฟ้า P2 (ห้อง 9210)",
+            "quantity": 8,
+            "unit": "เครื่อง",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 11,
+            "code": "PHY-003",
+            "name": "ชุดทดลองกฎของโอห์มและวงจรไฟฟ้าอนุกรม-ขนาน",
+            "category": "physics",
+            "hazard_ghs": "ไม่มีสัญลักษณ์อันตราย",
+            "location": "ชั้นวางอุปกรณ์ฟิสิกส์ P3 (ห้อง 9210)",
+            "quantity": 10,
+            "unit": "ชุด",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 12,
+            "code": "PHY-004",
+            "name": "เวอร์เนียร์คาลิปเปอร์และไมโครมิเตอร์ความละเอียดสูง",
+            "category": "physics",
+            "hazard_ghs": "ไม่มีสัญลักษณ์อันตราย",
+            "location": "ลิ้นชักเครื่องมือวัด P4 (ห้อง 9210)",
+            "quantity": 15,
+            "unit": "ชุด",
+            "status": "low",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 13,
+            "code": "SAF-001",
+            "name": "ถังดับเพลิงชนิดคาร์บอนไดออกไซด์ (CO2 10 lb)",
+            "category": "safety",
+            "hazard_ghs": "GHS04 ก๊าซภายใต้ความดัน",
+            "location": "ประตูทางออกหลัก ห้อง 9210",
+            "quantity": 2,
+            "unit": "ถัง",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 14,
+            "code": "SAF-002",
+            "name": "ชุดล้างตาฉุกเฉินและฝักบัวล้างตัว (Eyewash & Safety Shower)",
+            "category": "safety",
+            "hazard_ghs": "อุปกรณ์ความปลอดภัยฉุกเฉิน",
+            "location": "โซนเปียก มุมห้อง 9210 (S1)",
+            "quantity": 1,
+            "unit": "ชุด",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        },
+        {
+            "id": 15,
+            "code": "SAF-003",
+            "name": "ชุดป้องกันส่วนบุคคล PPE (แว่นตานิรภัย + ถุงมือไนไตรล์ + เสื้อกาวน์)",
+            "category": "safety",
+            "hazard_ghs": "อุปกรณ์ PPE มาตรฐาน",
+            "location": "ตู้ PPE หน้าห้อง 9210 (S2)",
+            "quantity": 24,
+            "unit": "ชุด",
+            "status": "normal",
+            "updated_at": "2026-12-06 22:31:05"
+        }
+    ]
+}

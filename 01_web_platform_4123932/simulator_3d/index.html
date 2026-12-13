@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Virtual Lab Simulator — 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/sim-hud.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+    <script src="../../core/js/cloud-sync.js?v=202705"></script>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- WebGL Unavailable Fallback -->
+  <div id="sim-webgl-fallback" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel" style="max-width:440px;padding:22px;text-align:center;">
+      <h3 style="color:#38bdf8;margin-bottom:8px;">⚠️ อุปกรณ์นี้ยังไม่เปิดใช้งาน WebGL 3D</h3>
+      <p style="font-size:13.5px;color:#cbd5e1;margin-bottom:14px;">กรุณาเปิด Hardware Acceleration ในเบราว์เซอร์ หรือใช้งานห้องปฏิบัติการ 2D Interactive แทนได้ทันที</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <a href="../../labs_2d/index.html" class="hud-btn accent">🧪 ห้องแล็บ 2D</a>
+        <a href="../../index.html" class="hud-btn">🏛️ กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Gen Z Mission HUD + Quick Camera Presets (Top-Center) -->
+  <section id="sim-mission-hud" class="sim-mission-hud glass-panel" aria-label="Mission Progress & Quick Camera">
+    <div class="sim-mission-top">
+      <span id="sim-mission-badge" class="sim-mission-badge">🚀 LAB 01 · ESPreL 3D Audit</span>
+      <span id="sim-mission-pct" class="sim-mission-pct">0%</span>
+    </div>
+    <div class="progress-track sm"><div id="sim-mission-bar" class="progress-fill" style="width:0%"></div></div>
+    <div id="sim-mission-prompt" class="sim-mission-prompt">⚡ Micro-Challenge: คลิกหมุดสีแดงที่กำลังกะพริบในห้อง 3 มิติ เพื่อประเมินความเสี่ยง ESPreL!</div>
+    <div class="sim-quick-cams">
+      <button class="quick-cam-btn active" data-quick-cam="overview">🏠 ภาพรวม</button>
+      <button class="quick-cam-btn" data-quick-cam="bench">🔬 อุปกรณ์</button>
+      <button class="quick-cam-btn" data-quick-cam="emergency">⚠️ จุดเสี่ยง</button>
+    </div>
+  </section>
+
+  <!-- Mode 2: AR Book Marker & Synthetic Textbook Backdrop -->
+  <div id="ar-backdrop" class="ar-backdrop hidden">
+    <video id="ar-webcam" autoplay playsinline muted></video>
+    <div class="ar-book-sim">
+      <div class="ar-book-page">
+        <span class="ar-tag">AR TEXTBOOK MARKER · 4123932-62</span>
+        <h3>คู่มือปฏิบัติการการจัดการห้องปฏิบัติการวิทยาศาสตร์สากล</h3>
+        <p>โหมด AR จำลองหน้าหนังสือ — โมเดลห้องแล็บ 3 มิติลอยเหนือหน้าเอกสาร</p>
+        <button id="btn-ar-cam" class="hud-btn accent" style="margin-top:8px;">📷 เปิดกล้องสแกนหน้าหนังสือจริง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode 3: Touchless AI Hand Tracking PIP (MediaPipe Hands) -->
+  <div id="hand-pip" class="hand-pip glass-panel hidden">
+    <div class="hand-pip-head">
+      <span>✋ AI Hand Tracking</span>
+      <button id="btn-auto-gesture" class="hud-btn accent" style="padding:3px 8px;font-size:11px;">🤖 ทดสอบ Gesture อัตโนมัติ</button>
+    </div>
+    <div class="hand-pip-stage">
+      <video id="hand-video" autoplay playsinline muted></video>
+      <canvas id="hand-canvas" width="240" height="160"></canvas>
+    </div>
+    <div id="hand-status" class="hand-status">พร้อมตรวจจับมือ 21 จุด</div>
+  </div>
+
+  <!-- 3D Hover Tooltip -->
+  <div id="hover-tooltip" class="hover-tooltip hidden"></div>
+
+  <!-- Alert Banner (Emergency / Reaction Feedback) -->
+  <div id="alert-toast" class="alert-toast hidden"></div>
+
+  <!-- Proximity Interaction Prompt (When character walks near station/object) -->
+  <div id="proximity-prompt" class="proximity-prompt hidden"></div>
+
+  <!-- On-Screen Character & Scene Controller Widget (Bottom-Left) -->
+  <div id="char-pad" class="char-pad glass-panel">
+    <div class="char-pad-head">
+      <span id="scene-state-badge" class="scene-badge">โหมดสแกนจุดเสี่ยง ESPreL</span>
+    </div>
+    <div class="char-row" style="margin-bottom:5px;">
+      <button class="avatar-role-btn avatar-gender-btn active" data-role="scientist" title="ตัวละครนักวิทยาศาสตร์">🔬 นักวิทย์</button>
+      <button class="avatar-role-btn avatar-gender-btn" data-role="univ_student" title="ตัวละครนักศึกษา">🎓 นักศึกษา</button>
+      <button class="avatar-role-btn avatar-gender-btn" data-role="school_student" title="ตัวละครนักเรียน">🎒 นักเรียน</button>
+    </div>
+    <div class="char-row">
+      <button class="avatar-gender-btn" data-gender="male" title="เลือกเพศชาย">👨‍🔬 ชาย</button>
+      <button class="avatar-gender-btn active" data-gender="female" title="เลือกเพศหญิง">👩‍🔬 หญิง</button>
+      <button id="btn-cam-follow" class="avatar-gender-btn" title="สลับกล้องติดตามตัวละคร (ปุ่ม C)">🎥 กล้องอิสระ</button>
+    </div>
+    <div class="dpad-grid">
+      <span></span>
+      <button id="dpad-up" class="dpad-btn" title="เดินหน้า (W / ↑)">▲</button>
+      <span></span>
+      <button id="dpad-left" class="dpad-btn" title="เดินซ้าย (A / ←)">◄</button>
+      <button id="dpad-act" class="dpad-btn act" title="โต้ตอบวัตถุใกล้ตัว (E / Space)">⚡ E</button>
+      <button id="dpad-right" class="dpad-btn" title="เดินขวา (D / →)">►</button>
+      <span></span>
+      <button id="dpad-down" class="dpad-btn" title="ถอยหลัง (S / ↓)">▼</button>
+      <span></span>
+    </div>
+    <div class="scene-prop-row">
+      <button class="prop-btn" data-scene-prop="sash" title="เปิด-ปิดกระจกตู้ดูดควัน">💨 Sash</button>
+      <button class="prop-btn" data-scene-prop="eyewash" title="เปิด-ปิดน้ำอ่างล้างตา">💦 ล้างตา</button>
+      <button class="prop-btn" data-scene-prop="fire" title="จำลองไฟไหม้เคมี">🔥 ไฟจำลอง</button>
+      <button class="prop-btn" data-scene-prop="siren" title="เปิด-ปิดไซเรนฉุกเฉิน">🚨 ไซเรน</button>
+    </div>
+    <div class="char-hint">กด <strong>WASD / ลูกศร</strong> หรือ <strong>คลิกพื้น</strong> เพื่อเดิน · <strong>E</strong> โต้ตอบ</div>
+  </div>
+
+  <!-- Top Navigation HUD -->
+  <header id="top-hud" class="top-hud glass-panel">
+    <div class="hud-brand">
+      <div class="brand-icon">🧪</div>
+      <div class="brand-meta">
+        <h1>3D Virtual Lab Simulator</h1>
+        <span>4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล • มรภ.รำไพพรรณี</span>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <!-- 3 Unified Display & Interaction Modes (/interactive-3d-lab-builder) -->
+      <div class="mode-switcher" title="สลับโหมด 3D / AR / AI Hand Tracking">
+        <button class="mode-pill active" data-mode="3d">🧊 3D</button>
+        <button class="mode-pill" data-mode="ar">📱 AR หนังสือ</button>
+        <button class="mode-pill" data-mode="hand">✋ AI มือ</button>
+      </div>
+
+      <!-- CS2027 Student Roster Selector & DB Submit -->
+      <button id="btn-student-profile" class="hud-btn" title="เลือกรายชื่อนักศึกษา 4123932-62">👤 เลือกรายชื่อนักศึกษา</button>
+      <button id="btn-submit-db" class="hud-btn accent" title="ส่งคะแนนปฏิบัติการเข้าฐานข้อมูล">📤 ส่งงาน</button>
+
+      <div class="role-toggle" title="สลับโหมดผู้เรียน / ครูผู้สอน">
+        <button id="btn-role-student" class="role-pill active" data-role="student">👨‍🎓 นักศึกษา</button>
+        <button id="btn-role-teacher" class="role-pill" data-role="teacher">👨‍🏫 ครู</button>
+      </div>
+
+      <button id="btn-pbr-light" class="hud-btn accent" title="สลับโหมดแสงสมจริง PBR (Studio / Night / Code-Red)">💡 PBR: Studio</button>
+      <button id="btn-sound" class="hud-btn" title="เปิด/ปิดเสียงสังเคราะห์">🔊</button>
+      <button id="btn-report" class="hud-btn" title="ดูรายงานผลการประเมิน CLO">📋 รายงาน</button>
+      <a href="../../index.html" class="hud-btn" title="กลับหน้า InterLab 2027 Dashboard">🏛️ InterLab 2027</a>
+      <a href="../../chem_safety_game/index.html" class="hud-btn accent" title="เปิดเกมความปลอดภัยทางห้องปฏิบัติการเคมี ChemSafe Guard 2027">🛡️ เกมเคมี</a>
+      <a href="boardgame_manual.html" target="_blank" class="hud-btn" title="เปิดคู่มือและการ์ดบอร์ดเกม Gen Z 10 ปฏิบัติการ">🎲 บอร์ดเกม 10 Lab</a>
+      <a href="teacher.html" class="hud-btn" title="หน้าตรวจงานและทะเบียนนักศึกษา 20 คน">🗂️ ตรวจงาน</a>
+      <button id="btn-zen" class="hud-btn" title="ย่อ/ขยายแถบ HUD ทั้งหมด (ปุ่ม H)">👁️ Zen</button>
+    </div>
+  </header>
+
+  <!-- Floating Edge Pills (Visible when panels are collapsed) -->
+  <button id="pill-left" class="edge-pill edge-pill-left hidden" title="เปิดแผงภารกิจ">⚙️ ภารกิจ 10 โมดูล ▶</button>
+  <button id="pill-right" class="edge-pill edge-pill-right hidden" title="เปิดแผงประเมินผล">◀ 📊 สถานะ & CLO</button>
+
+  <!-- Left Collapsible Sidebar: 6 Course Modules & Interactive Controls -->
+  <aside id="left-panel" class="side-panel left-panel glass-panel">
+    <div class="panel-header">
+      <h2>🎲 10 ปฏิบัติการ (LAB GUARDIAN 3D)</h2>
+      <button id="collapse-left" class="icon-btn" title="พับแผงซ้าย">◀</button>
+    </div>
+
+    <!-- Gen Z Board Game Safety HP & Plot Twist Bar -->
+    <div class="task-box" style="padding:8px 10px;">
+      <div class="metric-row" style="margin-bottom:4px;">
+        <span>❤️ Safety HP</span>
+        <strong id="hp-value" class="metric-val emerald">100 / 100</strong>
+      </div>
+      <div class="progress-track sm"><div id="hp-bar" class="progress-fill" style="width:100%"></div></div>
+      <button id="btn-plot-twist" class="action-btn danger" style="margin-top:7px;padding:6px 9px;font-size:12px;">🃏 สุ่มการ์ดวิกฤต (Plot Twist!)</button>
+    </div>
+
+    <nav class="module-nav" id="module-nav">
+      <button class="mod-btn active" data-module="m1">
+        <span class="mod-badge">01</span>
+        <div class="mod-text"><strong>ESPreL 3D Safety Audit</strong><small>ภาพรวม · ตรวจ 8 จุดเสี่ยง</small></div>
+        <span class="mod-status" id="status-m1">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m2">
+        <span class="mod-badge">02</span>
+        <div class="mod-text"><strong>GHS &amp; SDS Decoder</strong><small>เคมี · ฉลากและเกราะ PPE</small></div>
+        <span class="mod-status" id="status-m2">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m3">
+        <span class="mod-badge">03</span>
+        <div class="mod-text"><strong>Incompatibility Vault</strong><small>เคมี · จัดคลังสาร 4 โซน</small></div>
+        <span class="mod-status" id="status-m3">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m4">
+        <span class="mod-badge">04</span>
+        <div class="mod-text"><strong>Zero-Leak Waste Station</strong><small>เคมี · คัดแยกของเสีย 5 ถัง</small></div>
+        <span class="mod-status" id="status-m4">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m5_bio">
+        <span class="mod-badge">05</span>
+        <div class="mod-text"><strong>Bio-Lab Tactics</strong><small>ชีววิทยา · กล้อง/ผ่าตัด/สไลด์</small></div>
+        <span class="mod-status" id="status-m5_bio">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m6_micro">
+        <span class="mod-badge">06</span>
+        <div class="mod-text"><strong>BSL-2 Containment</strong><small>จุลชีววิทยา · BSC/Autoclave</small></div>
+        <span class="mod-status" id="status-m6_micro">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m7_phys_elec">
+        <span class="mod-badge">07</span>
+        <div class="mod-text"><strong>High-Volt Grid</strong><small>ฟิสิกส์ · ไฟฟ้าแรงสูง &amp; LOTO</small></div>
+        <span class="mod-status" id="status-m7_phys_elec">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m8_phys_laser">
+        <span class="mod-badge">08</span>
+        <div class="mod-text"><strong>Laser &amp; Mechanics</strong><small>ฟิสิกส์ · เลเซอร์ &amp; ถังแก๊ส</small></div>
+        <span class="mod-status" id="status-m8_phys_laser">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m5">
+        <span class="mod-badge">09</span>
+        <div class="mod-text"><strong>Classroom Architect</strong><small>ห้องเรียน · จัดอุปกรณ์ ป.6/ม.ต้น</small></div>
+        <span class="mod-status" id="status-m5">0%</span>
+      </button>
+      <button class="mod-btn" data-module="m6">
+        <span class="mod-badge">10</span>
+        <div class="mod-text"><strong>CODE RED Boss Raid</strong><small>ฉุกเฉิน · ระงับเหตุ 4 โซน</small></div>
+        <span class="mod-status" id="status-m6">0%</span>
+      </button>
+    </nav>
+
+    <div class="panel-divider"></div>
+
+    <!-- Dynamic Module Workspace / Task Controls -->
+    <div id="module-controls" class="module-controls">
+      <!-- Populated dynamically by active module -->
+    </div>
+  </aside>
+
+  <!-- Right Collapsible Sidebar: Safety Telemetry, CLO Progress & Teacher Hint -->
+  <aside id="right-panel" class="side-panel right-panel glass-panel">
+    <div class="panel-header">
+      <button id="collapse-right" class="icon-btn" title="พับแผงขวา">▶</button>
+      <h2>📊 สถานะความปลอดภัย &amp; CLO</h2>
+    </div>
+
+    <div class="telemetry-card">
+      <div class="metric-row">
+        <span>คะแนนความปลอดภัยรวม</span>
+        <strong id="metric-score" class="metric-val emerald">0 / 100</strong>
+      </div>
+      <div class="progress-track">
+        <div id="metric-score-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="metric-row">
+        <span>ระดับมาตรฐานห้องแล็บ</span>
+        <strong id="metric-grade" class="metric-val cyan">รอการประเมิน</strong>
+      </div>
+      <div class="metric-row">
+        <span>ภารกิจที่สำเร็จ</span>
+        <strong id="metric-done" class="metric-val">0 / 10 ปฏิบัติการ</strong>
+      </div>
+    </div>
+
+    <!-- Teacher Mode Pedagogy Box -->
+    <div id="teacher-guide-box" class="teacher-box hidden">
+      <h4>👨‍🏫 คู่มือครูผู้สอน (Pedagogy &amp; Answer Key)</h4>
+      <div id="teacher-guide-content"></div>
+    </div>
+
+    <!-- CLO Mastery List -->
+    <div class="clo-section">
+      <h3>🎯 ผลลัพธ์การเรียนรู้ (CLOs)</h3>
+      <div class="clo-list" id="clo-list">
+        <div class="clo-item" data-clo="CLO1">
+          <div class="clo-head"><span>CLO 1 มาตรฐาน GHS/SDS/ESPreL</span><span class="clo-pct" id="clo-pct-1">0%</span></div>
+          <div class="progress-track sm"><div class="progress-fill" id="clo-bar-1" style="width:0%"></div></div>
+        </div>
+        <div class="clo-item" data-clo="CLO2">
+          <div class="clo-head"><span>CLO 2 จัดเก็บสาร/ของเสีย/ฉุกเฉิน</span><span class="clo-pct" id="clo-pct-2">0%</span></div>
+          <div class="progress-track sm"><div class="progress-fill" id="clo-bar-2" style="width:0%"></div></div>
+        </div>
+        <div class="clo-item" data-clo="CLO3">
+          <div class="clo-head"><span>CLO 3 จัดเตรียมแล็บประถม-ม.ต้น</span><span class="clo-pct" id="clo-pct-3">0%</span></div>
+          <div class="progress-track sm"><div class="progress-fill" id="clo-bar-3" style="width:0%"></div></div>
+        </div>
+        <div class="clo-item" data-clo="CLO4">
+          <div class="clo-head"><span>CLO 4 ประเมินความเสี่ยง &amp; เผชิญเหตุ</span><span class="clo-pct" id="clo-pct-4">0%</span></div>
+          <div class="progress-track sm"><div class="progress-fill" id="clo-bar-4" style="width:0%"></div></div>
+        </div>
+        <div class="clo-item" data-clo="CLO5">
+          <div class="clo-head"><span>CLO 5 บูรณาการแล็บสากลสู่ STEM</span><span class="clo-pct" id="clo-pct-5">0%</span></div>
+          <div class="progress-track sm"><div class="progress-fill" id="clo-bar-5" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="log-section">
+      <h3>📝 บันทึกการปฏิบัติการ (Lab Log)</h3>
+      <ul id="lab-log" class="lab-log">
+        <li>ยินดีต้อนรับสู่ห้องปฏิบัติการวิทยาศาสตร์ 3 มิติ — คลิกวัตถุในฉากหรือเลือกโมดูลทางซ้ายเพื่อเริ่มต้น</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Bottom Camera Station Dock -->
+  <footer id="camera-dock" class="camera-dock glass-panel">
+    <button class="cam-btn active" data-cam="overview">🏠 ภาพรวมห้อง</button>
+    <button class="cam-btn" data-cam="bench">🔬 โต๊ะปฏิบัติการ</button>
+    <button class="cam-btn" data-cam="fumehood">💨 ตู้ดูดควัน</button>
+    <button class="cam-btn" data-cam="cabinets">🗄️ ตู้เก็บสารเคมี</button>
+    <button class="cam-btn" data-cam="waste">♻️ ของเสีย</button>
+    <button class="cam-btn" data-cam="bio">🦠 ชีวะ/จุลชีวะ</button>
+    <button class="cam-btn" data-cam="physics">⚡ ฟิสิกส์</button>
+    <button class="cam-btn" data-cam="emergency">🚨 ฉุกเฉิน</button>
+  </footer>
+
+  <!-- Modal: SDS Viewer / Risk Matrix / Final Report -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">รายละเอียด</h3>
+        <button id="modal-close" class="icon-btn">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+    <script type="module" src="js/main.js?v=202705"></script>
+    <script src="../../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+% ============================================================================
+% interlab_style.sty
+% RBRU Associate Professor (รศ.) Standard Academic B5 XeLaTeX Style
+% Course: 4123932 International Science Laboratory Management (InterLab 2027)
+% Authors: Asst. Prof. Dr. Chewa Thassana & Asst. Prof. Dr. Winyu Phakdee
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{interlab_style}[2026/12/07 RBRU Academic B5 Style for InterLab 2027]
+
+% ---------- 1. Page Geometry (Standard Academic B5: 176 x 250 mm) ----------
+\RequirePackage[
+    paperwidth=176mm,
+    paperheight=250mm,
+    top=24mm,
+    bottom=24mm,
+    inner=25mm,
+    outer=20mm,
+    headsep=8mm,
+    footskip=12mm
+]{geometry}
+\setlength{\headheight}{26pt}
+
+% ---------- 2. Core Math, Tables, Graphics & Utilities ----------
+\RequirePackage{amsmath, amssymb, mathtools}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage[table, dvipsnames, svgnames, x11names]{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{etoolbox}
+\RequirePackage{indentfirst}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{listings}
+\RequirePackage{url}
+\RequirePackage{lastpage}
+\RequirePackage{qrcode}
+
+% ---------- 3. Academic & JCT-Cover Color Palette ----------
+% Primary InterLab / Smart Science Palette
+\definecolor{sfNavy}{HTML}{0B1F3A}
+\definecolor{sfTeal}{HTML}{0F766E}
+\definecolor{sfAmber}{HTML}{D97706}
+\definecolor{amberGold}{HTML}{D97706}
+\definecolor{sfEmerald}{HTML}{059669}
+\definecolor{sfSlate}{HTML}{334155}
+\definecolor{primaryColor}{HTML}{0B1F3A}
+
+% RBRU Textbook Tcolorbox Palette (Backward-compatible with all skill boxes)
+\definecolor{agriGreen}{HTML}{0F766E}
+\definecolor{agriGrayBox}{HTML}{F0FDFA}
+\definecolor{agriBrown}{HTML}{92400E}
+\definecolor{agriGrayLine}{HTML}{CBD5E1}
+\definecolor{agriRed}{HTML}{B91C1C}
+\definecolor{mbCyan}{HTML}{0284C7}
+\definecolor{mbGreen}{HTML}{15803D}
+\definecolor{mbLightGreen}{HTML}{DCFCE7}
+
+% ---------- 4. Thai Typography & Polyglossia (XeLaTeX) ----------
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+
+\setmainfont{Sarabun}[
+    Scale=1.0,
+    Ligatures=TeX
+]
+\newfontfamily\thaifont{Sarabun}[
+    Script=Thai,
+    Scale=1.0,
+    Ligatures=TeX
+]
+\newfontfamily\displayfont{Sarabun}[
+    Scale=1.0,
+    Ligatures=TeX
+]
+\setmonofont{Menlo}[Scale=0.82]
+\newfontfamily\thaifonttt{Sarabun}[Script=Thai, Scale=0.9]
+
+% Thai captions & standard frontmatter names (No colons!)
+\gappto\captionsthai{%
+    \renewcommand{\contentsname}{สารบัญ}%
+    \renewcommand{\listfigurename}{สารบัญภาพ}%
+    \renewcommand{\listtablename}{สารบัญตาราง}%
+    \renewcommand{\bibname}{เอกสารอ้างอิงและบรรณานุกรม}%
+    \renewcommand{\indexname}{ดัชนีคำค้นและศัพท์วิชาการ (Subject Index)}%
+    \renewcommand{\figurename}{ภาพที่}%
+    \renewcommand{\tablename}{ตารางที่}%
+    \renewcommand{\chaptername}{บทที่}%
+    \renewcommand{\appendixname}{ภาคผนวก}%
+}
+
+% Thai line-breaking and spacing
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.5pt
+\linespread{1.22}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+
+% Caption formatting (Strict: space separator, NO colon!)
+\captionsetup{
+    labelsep=space,
+    font=small,
+    labelfont={bf, color=sfNavy},
+    justification=raggedright,
+    singlelinecheck=true
+}
+\captionsetup[table]{
+    labelsep=space,
+    position=top,
+    skip=4pt
+}
+\captionsetup[figure]{
+    labelsep=space,
+    position=bottom,
+    skip=6pt
+}
+
+% Prevent overfull/underfull hbox & widow/orphan lines
+\tolerance=2500
+\emergencystretch=3.5em
+\hbadness=10000
+\vbadness=10000
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Safe helper macro
+\providecommand{\XeLaTeX}{Xe\LaTeX}
+
+% ---------- 5. Chapter & Section Styling (titlesec) ----------
+\RequirePackage[indentafter]{titlesec}
+
+\titleformat{\chapter}[display]
+  {\normalfont\displayfont\bfseries\color{sfNavy}}
+  {\hfill\fontsize{12}{14}\selectfont\colorbox{sfTeal}{\textcolor{white}{\hspace{8pt}\chaptername\ \thechapter\hspace{8pt}}}}
+  {6pt}
+  {\fontsize{17}{23}\selectfont\raggedright}
+  [\vspace{4pt}{\color{sfTeal}\titlerule[1.5pt]}]
+
+\titlespacing*{\chapter}{0pt}{-12pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\displayfont\bfseries\fontsize{13.5}{18}\selectfont\color{sfNavy}}
+  {\thesection}{0.6em}{}
+  [\vspace{-2pt}{\color{sfNavy!20}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt plus 2pt}
+
+\titleformat{\subsection}
+  {\normalfont\displayfont\bfseries\fontsize{11.8}{16}\selectfont\color{sfTeal!90!black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\displayfont\bfseries\fontsize{11}{15}\selectfont\color{sfSlate}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% ---------- 6. Two-Page Spread Header & Footer (fancyhdr) ----------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sfNavy!25}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\displayfont\small\color{sfNavy!75}\thepage}
+\fancyhead[LE]{\displayfont\footnotesize\color{sfNavy!65}\leftmark}
+\fancyhead[RO]{\displayfont\footnotesize\color{sfNavy!65}การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (4123932)}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter\ #1}{}}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\displayfont\small\color{sfNavy!75}\thepage}
+}
+
+% ---------- 7. TikZ & Vector Diagram Libraries ----------
+\RequirePackage{tikz}
+\usetikzlibrary{
+    fadings,
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    shapes.symbols,
+    calc,
+    backgrounds,
+    fit,
+    shadows,
+    patterns,
+    decorations.pathreplacing,
+    decorations.markings
+}
+
+% ---------- 8. Academic Tcolorbox Environments ----------
+\RequirePackage[most]{tcolorbox}
+
+% กล่องแนวคิดสำคัญ (Key Concept)
+\newtcolorbox{keyconcept}[1][แนวคิดสำคัญ]{
+    enhanced, breakable,
+    colback=agriGrayBox, colframe=agriGreen,
+    boxrule=0.6pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    toptitle=3pt, bottomtitle=3pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=agriGreen, arc=2pt, boxrule=0pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% กล่องการประยุกต์ใช้ (Application)
+\newtcolorbox{application}[1][การประยุกต์ใช้ในห้องปฏิบัติการ]{
+    enhanced, breakable,
+    colback=agriBrown!6, colframe=agriBrown,
+    boxrule=0.6pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=agriBrown, arc=2pt, boxrule=0pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% กล่องตัวอย่างคำนวณและวิธีทำ (Worked Example)
+\newtcolorbox{worked}[1][ตัวอย่างการคำนวณ]{
+    enhanced, breakable,
+    colback=white, colframe=sfNavy!40,
+    borderline west={3pt}{0pt}{sfTeal},
+    boxrule=0.6pt, arc=3pt, left=11pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{sfNavy},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=white, colframe=sfNavy!30, arc=2pt, boxrule=0.5pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% กล่องข้อควรระวังความปลอดภัย / ชีวนิรภัย (Pathogen / Safety Alert)
+\newtcolorbox{pathogen}[1][ข้อควรระวังด้านความปลอดภัย]{
+    enhanced, breakable,
+    colback=agriRed!5, colframe=agriRed,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=agriRed, arc=2pt, boxrule=0pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% กล่องสถาปัตยกรรม 3D/AR & AI Virtual Lab (Deep Learning / Tech Box)
+\newtcolorbox{deeplearningbox}[1][สถาปัตยกรรม 3D/AR Virtual Lab และ AI]{
+    enhanced, breakable,
+    colback=mbCyan!6, colframe=mbCyan!85!black,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=mbCyan!85!black, arc=2pt, boxrule=0pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% กล่องชุดคำสั่งพรอมพ์ AI (Prompt Box)
+\newtcolorbox{promptbox}[1][ชุดคำสั่งพรอมพ์สำหรับการเรียนรู้]{
+    enhanced, breakable,
+    colback=mbLightGreen!35, colframe=mbGreen!90!black,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=mbGreen!90!black, arc=2pt, boxrule=0pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% กล่องกิจกรรมการเรียนรู้ตามชัยพฤกษ์โมเดล (RBRU Chaiyaphruek Model)
+\newtcolorbox{chaiyapruekbox}[1][กิจกรรมการเรียนรู้ตามชัยพฤกษ์โมเดล (RBRU Chaiyaphruek Model)]{
+    enhanced, breakable,
+    colback=yellow!6!white, colframe=amberGold!85!black,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2.5mm, xshift=8pt},
+    boxed title style={colback=amberGold!85!black, arc=2pt, boxrule=0pt},
+    before skip=10pt, after skip=10pt,
+    title={#1}
+}
+
+% ---------- 9. Listings (Code Blocks with Thai Comment Support) ----------
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    commentstyle=\thaifonttt\color{sfTeal!80!black},
+    keywordstyle=\bfseries\color{sfNavy},
+    stringstyle=\color{agriBrown},
+    backgroundcolor=\color{sfNavy!3},
+    frame=single,
+    rulecolor=\color{sfNavy!20},
+    breaklines=true,
+    columns=flexible,
+    tabsize=2
+}
+
+% ---------- 10. Bilingual Subject Index (MakeIndex) ----------
+\RequirePackage{imakeidx}
+\makeindex[
+    columns=2,
+    title={ดัชนีคำค้นและศัพท์วิชาการ (Subject Index)},
+    intoc
+]
+
+% ---------- 11. Hyperref (Load Last) ----------
+\RequirePackage[
+    unicode,
+    colorlinks=true,
+    linkcolor=sfNavy,
+    citecolor=sfTeal,
+    urlcolor=mbCyan!80!black,
+    bookmarksnumbered=true,
+    pdfauthor={Asst. Prof. Dr. Chewa Thassana; Asst. Prof. Dr. Winyu Phakdee},
+    pdftitle={International Science Laboratory Management (4123932) - RBRU},
+    pdfsubject={Associate Professor Academic Textbook - RBRU Faculty of Science and Technology}
+]{hyperref}
+
+\endinput
