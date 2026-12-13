@@ -28,6 +28,20 @@ latex_textbook/*.fls
 latex_textbook/*.fdb_latexmk
 latex_textbook/*.synctex.gz
 latex_textbook/*.xdv
+docs_gsheets_manual/latex/*.aux
+docs_gsheets_manual/latex/*.log
+docs_gsheets_manual/latex/*.toc
+docs_gsheets_manual/latex/*.lof
+docs_gsheets_manual/latex/*.lot
+docs_gsheets_manual/latex/*.idx
+docs_gsheets_manual/latex/*.ilg
+docs_gsheets_manual/latex/*.ind
+docs_gsheets_manual/latex/*.out
+docs_gsheets_manual/latex/*.fls
+docs_gsheets_manual/latex/*.fdb_latexmk
+docs_gsheets_manual/latex/*.synctex.gz
+docs_gsheets_manual/latex/*.xdv
+docs_gsheets_manual/latex/main.pdf
 
 # Node / Python caches
 node_modules/

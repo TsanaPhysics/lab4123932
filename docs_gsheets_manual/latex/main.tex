@@ -1,0 +1,525 @@
+\documentclass[11pt,twoside,openany]{book}
+\usepackage{gsheets_style}
+
+\begin{document}
+
+% ============================================================================
+% FRONT COVER (ct-cover 3D Pixar meets Studio Ghibli Full-Bleed B5 Overlay)
+% ============================================================================
+\thispagestyle{empty}
+\begingroup
+\XeTeXlinebreakskip = 0pt
+\begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \node[anchor=center, inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth, height=\paperheight]{figures/cover_gsheets_art.jpg}%
+    };
+  \end{scope}
+
+  % Atmospheric dark scrims for crisp dual-layer typography
+  \fill[sfNavy!95!black, opacity=0.80, path fading=south]
+    (current page.north west) rectangle ([yshift=-8.4cm]current page.north east);
+  \fill[sfNavy!95!black, opacity=0.86, path fading=north]
+    (current page.south west) rectangle ([yshift=5.2cm]current page.south east);
+
+  % Top Series Pill
+  \node[anchor=north, yshift=-1.0cm, fill=sfTeal!95!black, draw=sfAmber!90, line width=1pt,
+        rounded corners=10pt, inner xsep=13pt, inner ysep=4.5pt,
+        text=white, font=\displayfont\bfseries\fontsize{8.6}{10.5}\selectfont]
+    at (current page.north)
+    {ชุดคู่มือวิชาการเทคโนโลยีการศึกษาและคลาวด์ • RBRU CLOUD \& EDTECH SERIES};
+
+  % Prominent English Title (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-2.08cm, xshift=1.6pt, align=center,
+        text=black!90, font=\displayfont\bfseries\fontsize{24}{28}\selectfont]
+    at (current page.north) {GITHUB PAGES \&\\GOOGLE SHEETS DB};
+  \node[anchor=north, yshift=-2.02cm, align=center,
+        text=white, font=\displayfont\bfseries\fontsize{24}{28}\selectfont]
+    at (current page.north) {GITHUB PAGES \&\\GOOGLE SHEETS DB};
+
+  \draw[sfAmber!95!yellow, line width=2pt]
+    ([xshift=-5.2cm, yshift=-4.45cm]current page.north) --
+    ([xshift=5.2cm, yshift=-4.45cm]current page.north);
+
+  % Thai Title (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-4.75cm, xshift=1.2pt, align=center,
+        text=black!90, font=\displayfont\bfseries\fontsize{14.2}{19.5}\selectfont]
+    at (current page.north) {คู่มือการเชื่อมต่อเว็บ Static บน GitHub Pages\\เข้ากับ Google Sheets เป็นฐานข้อมูลเรียลไทม์};
+  \node[anchor=north, yshift=-4.70cm, align=center,
+        text=white, font=\displayfont\bfseries\fontsize{14.2}{19.5}\selectfont]
+    at (current page.north) {คู่มือการเชื่อมต่อเว็บ Static บน GitHub Pages\\เข้ากับ Google Sheets เป็นฐานข้อมูลเรียลไทม์};
+
+  % Bottom Solo Author Metadata
+  \node[anchor=south, yshift=2.88cm, align=center,
+        text=sfAmber!35!yellow!50!white, font=\displayfont\bfseries\fontsize{9.6}{13}\selectfont]
+    at (current page.south) {สถาปัตยกรรม Dual-Sync • JSON Google Drive • Offline Queue • กรณีศึกษา มรภ.รำไพพรรณี};
+  \node[anchor=south, yshift=1.80cm, xshift=1pt, align=center,
+        text=black!90, font=\displayfont\bfseries\fontsize{15}{18.5}\selectfont]
+    at (current page.south) {ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา};
+  \node[anchor=south, yshift=1.84cm, align=center,
+        text=white, font=\displayfont\bfseries\fontsize{15}{18.5}\selectfont]
+    at (current page.south) {ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา};
+  \node[anchor=south, yshift=0.72cm, align=center,
+        text=white!95, font=\displayfont\fontsize{9.8}{13}\selectfont]
+    at (current page.south)
+    {สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี • พ.ศ. ๒๕๖๙};
+\end{tikzpicture}
+\endgroup
+\null
+\clearpage
+
+% ============================================================================
+% FRONT MATTER (CIP & Copyright)
+% ============================================================================
+\frontmatter
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{center}
+\textbf{\large ข้อมูลทางบรรณานุกรมของสำนักหอสมุดแห่งชาติ}\\
+\textbf{National Library of Thailand Cataloging in Publication Data}
+\end{center}
+
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=white, colframe=black, boxrule=0.8pt, arc=0pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+\small
+ชีวะ ทัศนา.\\
+\hspace*{1.5em}\textbf{คู่มือการเชื่อมต่อเว็บ Static บน GitHub Pages เข้ากับ Google Sheets เป็นฐานข้อมูลเรียลไทม์} = GitHub Pages \& Google Sheets Real-Time Cloud Database Manual / ชีวะ ทัศนา. -- พิมพ์ครั้งที่ 1. -- จันทบุรี คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี, 2569.\\
+\hspace*{1.5em}เอกสารวิชาการมาตรฐาน B5 (176 $\times$ 250 มม.) ภาพประกอบ แผนผังเวกเตอร์ ตาราง และโค้ดต้นแบบ.
+
+\vspace{0.25cm}
+\hspace*{1.5em}1. การพัฒนาเว็บแอปพลิเคชัน. 2. ฐานข้อมูลคลาวด์. 3. กูเกิลชีตส์และแอปส์สคริปต์. 4. ระบบจัดการการเรียนรู้ออนไลน์. I. ชื่อเรื่อง.
+
+\vspace{0.25cm}
+\noindent\textbf{LC Code TK5105.888} \hfill \textbf{Dewey Code 006.76}\\
+\textbf{RBRU Cloud \& EdTech Technical Manual Series (e-book PDF \& Interactive MOOC)}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+\noindent{\footnotesize ลิขสิทธิ์ \copyright\ พ.ศ. 2569 ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จังหวัดจันทบุรี สงวนสิทธิ์เพื่อการศึกษา การวิจัย และการพัฒนาสื่อการเรียนรู้เชิงรุก}
+\clearpage
+
+% Preface
+\chapter*{คำนำ}
+\addcontentsline{toc}{chapter}{คำนำ}
+การพัฒนาสื่อการเรียนรู้ออนไลน์ ห้องปฏิบัติการเสมือนจริง และระบบทดสอบประเมินผลในยุคดิจิทัลสำหรับคณาจารย์และนักศึกษาในระดับอุดมศึกษามักเผชิญอุปสรรคสำคัญ 2 ประการ ได้แก่ ต้นทุนการเช่าเซิร์ฟเวอร์ฐานข้อมูลและการดูแลความปลอดภัยของระบบหลังบ้าน แม้ว่าบริการโฮสติ้งเว็บสแตติกอย่าง \textbf{GitHub Pages}\index{GitHub Pages} จะให้บริการฟรี มีความเสถียรสูงผ่านเครือข่ายกระจายเนื้อหาทั่วโลก (Global CDN) และรองรับ HTTPS อัตโนมัติ แต่เว็บสแตติกไม่สามารถประมวลผลภาษาฝั่งเซิร์ฟเวอร์ เช่น PHP หรือเขียนข้อมูลลงไฟล์ SQLite ได้โดยตรง
+
+คู่มือฉบับนี้ได้รับการเรียบเรียงขึ้นจากประสบการณ์การออกแบบและใช้งานจริงในระบบนิเวศการเรียนรู้ \textbf{InterLab 2027} ของมหาวิทยาลัยราชภัฏรำไพพรรณี เพื่อถ่ายทอดสถาปัตยกรรม \textbf{Dual-Sync}\index{Dual-Sync} ที่เชื่อมโยงเว็บสแตติกบน GitHub Pages เข้ากับ \textbf{Google Sheets}\index{Google Sheets} ผ่าน \textbf{Google Apps Script Web App}\index{Google Apps Script} ให้ทำหน้าที่เป็นฐานข้อมูลเรียลไทม์ พร้อมระบบป้องกันข้อมูลชนกัน (\texttt{LockService}) การสำรองฐานข้อมูลเป็นไฟล์ \textbf{JSON บน Google Drive}\index{Google Drive JSON Snapshot} อัตโนมัติ และระบบคิวออฟไลน์ (\textbf{Offline Queue})\index{Offline Queue} ที่ป้องกันข้อมูลสูญหายเมื่อสัญญาณอินเทอร์เน็ตขาดช่วง
+
+ผู้เขียนหวังเป็นอย่างยิ่งว่าคู่มือเล่มนี้และเว็บสื่อการเรียนรู้แบบโต้ตอบที่จัดทำควบคู่กันจะเป็นประโยชน์ต่อคณาจารย์ นักศึกษาครู และนักพัฒนาระบบการศึกษาในการนำไปประยุกต์ใช้สร้างระบบเก็บคะแนน แบบทดสอบก่อนเรียน-หลังเรียน และฐานข้อมูลงานวิจัยได้อย่างมีประสิทธิภาพโดยไม่มีค่าใช้จ่ายด้านโครงสร้างพื้นฐาน
+
+\vspace{0.8cm}
+\hfill ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา\\
+\hfill สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี\\
+\hfill มหาวิทยาลัยราชภัฏรำไพพรรณี พ.ศ. 2569
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ============================================================================
+% MAIN MATTER (6 CHAPTERS)
+% ============================================================================
+\mainmatter
+
+% ----------------------------------------------------------------------------
+% CHAPTER 1
+% ----------------------------------------------------------------------------
+\chapter{สถาปัตยกรรมเว็บสแตติกและฐานข้อมูลคลาวด์แบบไร้เซิร์ฟเวอร์}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item อธิบายข้อจำกัดของเว็บสแตติกบน GitHub Pages และหลักการทำงานของฐานข้อมูลคลาวด์ผ่าน Google Apps Script ได้อย่างถูกต้อง
+  \item เปรียบเทียบสถาปัตยกรรม Dual-Sync กับเซิร์ฟเวอร์ PHP/MySQL แบบดั้งเดิมในมิติต้นทุน ความปลอดภัย และความพร้อมใช้งานได้
+  \item คำนวณอัตราการรับส่งข้อมูลและประเมินความเพียงพอของโควตา Google Apps Script สำหรับชั้นเรียนขนาด 20--200 คนได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{ข้อจำกัดของโฮสติ้งเว็บสแตติกและแนวคิดไร้เซิร์ฟเวอร์}
+บริการ \textbf{GitHub Pages}\index{GitHub Pages} เป็นแพลตฟอร์มเผยแพร่เว็บไซต์แบบสแตติก (Static Site Hosting)\index{Static Site Hosting} ที่ส่งไฟล์ HTML, CSS, JavaScript, รูปภาพ และไฟล์สื่อต่าง ๆ ไปยังเบราว์เซอร์ของผู้เรียนโดยตรงผ่านโครงข่าย CDN ความเร็วสูง ข้อจำกัดเชิงโครงสร้างที่นักพัฒนาต้องทำความเข้าใจมี 2 ประการหลัก คือ (1) ไม่มีเอนจินฝั่งเซิร์ฟเวอร์สำหรับรันโค้ด PHP, Python หรือ SQLite3 และ (2) เบราว์เซอร์ไม่สามารถเขียนไฟล์ \texttt{.json} กลับเข้าสู่ GitHub Repository โดยตรงได้ เนื่องจากห้ามฝังรหัสผ่านหรือ Personal Access Token (PAT)\index{Personal Access Token} ไว้ในโค้ดฝั่งผู้ใช้งาน
+
+แนวทางแก้ปัญหาที่มีประสิทธิภาพและไม่มีค่าใช้จ่ายคือสถาปัตยกรรมแบบไร้เซิร์ฟเวอร์ (\textbf{Serverless Micro-Backend})\index{Serverless} โดยใช้ \textbf{Google Apps Script Web App} ทำหน้าที่เป็นตัวกลาง API รับคำร้องขอ HTTP GET และ POST จากหน้าเว็บ GitHub Pages แล้วบันทึกลงตาราง \textbf{Google Sheets} พร้อมสร้างสำเนาไฟล์ \textbf{JSON} ลงใน \textbf{Google Drive} โดยอัตโนมัติ ดังแสดงในภาพที่ \ref{fig:arch-dual-sync}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    box/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!10, thick, minimum width=3.4cm, minimum height=1.05cm, align=center, font=\displayfont\footnotesize},
+    arr/.style={-{Stealth[length=2.4mm]}, thick, color=sfNavy}
+]
+  \node[box=sfCyan] (web) {\textbf{เว็บ Static บน GitHub Pages}\\HTML5 / 2D-3D Lab / LMS};
+  \node[box=sfAmber, below=of web] (ls) {\textbf{Offline Queue (localStorage)}\\เก็บสำรองทันที กันเน็ตหลุด};
+  \node[box=sfTeal, right=1.35cm of web] (gas) {\textbf{Google Apps Script Web App}\\doGet() / doPost() + LockService};
+  \node[box=sfEmerald, above right=0.35cm and 1.1cm of gas] (sheet) {\textbf{Google Sheets}\\ฐานข้อมูลหลายชีต};
+  \node[box=sfNavy, below right=0.35cm and 1.1cm of gas] (drive) {\textbf{Google Drive}\\ไฟล์ JSON Snapshot};
+
+  \draw[arr] (web) -- node[left, font=\scriptsize]{1. แคชทันที} (ls);
+  \draw[arr] (web) -- node[above, font=\scriptsize]{2. POST text/plain} (gas);
+  \draw[arr, dashed] (ls.east) -| node[below, pos=0.25, font=\scriptsize]{Auto-Flush} (gas.south);
+  \draw[arr] (gas.east) -- (sheet.west);
+  \draw[arr] (gas.east) -- (drive.west);
+\end{tikzpicture}
+\caption{สถาปัตยกรรม Dual-Sync เชื่อมต่อเว็บ Static บน GitHub Pages เข้ากับ Google Sheets และ Google Drive JSON}
+\label{fig:arch-dual-sync}
+\end{figure}
+
+\section{การเปรียบเทียบสถาปัตยกรรมฐานข้อมูลสำหรับระบบการศึกษา}
+ตารางที่ \ref{tab:arch-compare} เปรียบเทียบคุณลักษณะสำคัญระหว่างเซิร์ฟเวอร์ PHP/SQLite แบบดั้งเดิม ฐานข้อมูลคลาวด์เชิงพาณิชย์ และระบบ Dual-Sync บน GitHub Pages ร่วมกับ Google Sheets
+
+\begin{table}[htbp]
+\centering
+\caption{การเปรียบเทียบสถาปัตยกรรมจัดเก็บข้อมูลสำหรับเว็บการเรียนรู้ระดับอุดมศึกษา}
+\label{tab:arch-compare}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{มิติเปรียบเทียบ} & \textbf{XAMPP / PHP มหาวิทยาลัย} & \textbf{Firebase / Supabase} & \textbf{GitHub Pages + Google Sheets Dual-Sync} \\
+\midrule
+ต้นทุนโครงสร้างพื้นฐาน & ต้องดูแลเซิร์ฟเวอร์เอง & ฟรีระดับเริ่มต้น มีโควตาจำกัด & ฟรี 100\% ไม่มีค่าเช่ารายเดือน \\
+ความสะดวกสำหรับผู้สอน & ต้องเข้าฐานข้อมูลผ่าน SQL & ต้องจัดการ Dashboard เฉพาะทาง & เปิดดู แก้ไข และส่งออก Excel ได้ทันทีบน Google Sheets \\
+การทำงานเมื่อออฟไลน์ & บันทึกไม่ได้หากเซิร์ฟเวอร์ล่ม & ต้องตั้งค่า SDK ซับซ้อน & มี Offline Queue ใน \texttt{localStorage} ส่งซ้ำอัตโนมัติ \\
+การสำรองไฟล์ JSON & ต้องเขียน Cron Script เพิ่ม & ต้องตั้งค่า Cloud Function & สร้างไฟล์ \texttt{.json} ลง Google Drive อัตโนมัติทุกครั้ง \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{worked}[ตัวอย่างที่ 1.1 การคำนวณภาระการใช้งานและโควตาห้องเรียนขนาด 60 คน]
+\textbf{โจทย์} รายวิชาปฏิบัติการมีนักศึกษา 60 คน ทำแบบทดสอบก่อนเรียน 1 ครั้ง หลังเรียน 1 ครั้ง และส่งผลปฏิบัติการ 8 โมดูล ตลอดภาคเรียน หากนักศึกษาทั้ง 60 คนส่งคะแนนพร้อมกันภายใน 1 นาที ระบบจะรองรับได้หรือไม่
+
+\textbf{วิธีทำ} จำนวนคำร้องขอเขียนข้อมูลทั้งหมดต่อภาคเรียนคือ
+\[
+N_{\text{write}} = 60 \times (1 + 1 + 8) = 600\ \text{ครั้งต่อภาคเรียน}
+\]
+หากแต่ละคำร้องขอใช้เวลาประมวลผลใน \texttt{LockService} เฉลี่ย $\tau = 0.8\ \text{วินาที}$ และตั้งเวลารอคิวสูงสุด $T_{\text{lock}} = 15\ \text{วินาที}$ จำนวนผู้ใช้ที่ส่งชนกันในวินาทีเดียวกันที่รองรับได้ต่อรอบคือ
+\[
+C_{\text{burst}} = \left\lfloor \frac{T_{\text{lock}}}{\tau} \right\rfloor = \left\lfloor \frac{15}{0.8} \right\rfloor = 18\ \text{คำร้องขอพร้อมกัน}
+\]
+\textbf{สรุปผล} จำนวน 600 ครั้งต่อภาคเรียนต่ำกว่าโควตาฟรีของ Google Apps Script (20,000 ครั้งต่อวัน) อย่างมาก และหากมีช่วงส่งพร้อมกันเกิน 18 คนในวินาทีเดียว ระบบ \textbf{Offline Retry Queue} ฝั่งไคลเอนต์จะจัดคิวส่งซ้ำอัตโนมัติภายใน 15 วินาที ทำให้ไม่มีคะแนนสูญหายแม้แต่รายการเดียว
+\end{worked}
+
+\section{คำถามท้ายบทที่ 1}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความเข้าใจ} เหตุใดจึงไม่สามารถฝัง GitHub Personal Access Token ลงในโค้ด JavaScript เพื่อเขียนไฟล์ JSON กลับเข้าสู่ Repository โดยตรง
+  \item \textbf{ระดับการวิเคราะห์} หากชั้นเรียนมีนักศึกษา 120 คน และเวลาประมวลผลต่อคำร้องขอเพิ่มขึ้นเป็น $\tau = 1.2\ \text{วินาที}$ จงคำนวณค่า $C_{\text{burst}}$ เมื่อกำหนด $T_{\text{lock}} = 20\ \text{วินาที}$
+  \item \textbf{ระดับการประยุกต์} ออกแบบผังการเก็บข้อมูลสำหรับรายวิชาที่ต้องการใช้งานทั้งในห้องแล็บคอมพิวเตอร์ที่ไม่มีอินเทอร์เน็ตภายนอกและผ่านโทรศัพท์มือถือของนักศึกษา
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 2
+% ----------------------------------------------------------------------------
+\chapter{การออกแบบฐานข้อมูลหลายชีตและสคริปต์หลังบ้านด้วย Google Apps Script}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item ออกแบบโครงสร้างฐานข้อมูลเชิงสัมพันธ์แบบหลายชีตใน Google Sheets สำหรับระบบ LMS และงานวิจัยได้
+  \item เขียนฟังก์ชัน \texttt{doGet()} และ \texttt{doPost()} ที่ปลอดภัยด้วย \texttt{LockService} และ \texttt{ADMIN\_KEY} ได้
+  \item ตั้งค่าการเผยแพร่ Web App ด้วยบัญชี \texttt{@gmail.com} เพื่อหลีกเลี่ยงข้อผิดพลาด \texttt{HTTP 403} จากนโยบายองค์กรได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{การออกแบบโครงสร้างตารางหลายชีตแบบอัตโนมัติ}
+การเก็บข้อมูลทั้งหมดไว้ในชีตเดียวจะทำให้การวิเคราะห์ผลสัมฤทธิ์และการคำนวณสถิติซับซ้อนขึ้น ระบบฐานข้อมูลมาตรฐานควรแยกออกเป็น 5 ชีตหลักที่สร้างขึ้นเองอัตโนมัติเมื่อเปิดใช้งานครั้งแรก (\texttt{ensureSheets\_}) ได้แก่
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{\texttt{Students\_20}} เก็บทะเบียนผู้เรียน รหัสนักศึกษา ชื่อ-นามสกุล สาขา หมู่เรียน รหัส PIN 4 หลัก และบทบาท (\texttt{student} หรือ \texttt{teacher})\index{Students\_20}
+  \item \textbf{\texttt{Scores\_Log}} เก็บประวัติการส่งคะแนนทุกครั้งแบบ Append-Only พร้อม \texttt{module\_id}, \texttt{clo}, \texttt{score}, \texttt{max\_score}, \texttt{payload\_json} และเวลาที่ส่ง\index{Scores\_Log}
+  \item \textbf{\texttt{Summary\_Gradebook}} ตารางสรุปคะแนนรายบุคคลที่คำนวณใหม่ทันทีเมื่อมีคะแนนเข้า ประกอบด้วย Pre-Test, Post-Test, Hake's Gain, CLO 1--4 และสถานะผ่านเกณฑ์ร้อยละ 80\index{Summary\_Gradebook}
+  \item \textbf{\texttt{Assignments}} เก็บเนื้อหาใบงาน ลิงก์แนบ คะแนนตรวจอัตโนมัติ และข้อเสนอแนะจากผู้สอน\index{Assignments}
+  \item \textbf{\texttt{Lab\_Settings}} ควบคุมสวิตช์เปิด-ปิดรับคะแนน (\texttt{is\_open}) และกำหนดส่ง (\texttt{due\_date}) รายโมดูล\index{Lab\_Settings}
+\end{itemize}
+
+\section{กลไกป้องกันข้อมูลชนกันและการสำรองไฟล์ JSON ลง Google Drive}
+เมื่อผู้เรียนหลายคนส่งคำตอบพร้อมกันในเวลาใกล้เคียงกัน หากไม่มีการล็อกคิวการเขียน ข้อมูลอาจเขียนทับแถวเดียวกันได้ จึงต้องใช้ \texttt{LockService.getScriptLock()}\index{LockService} ร่วมกับบล็อก \texttt{try...finally} เพื่อปลดล็อกทุกครั้งไม่ว่าจะเกิดข้อผิดพลาดหรือไม่ ดังตัวอย่างโค้ดแกนกลางด้านล่าง
+
+\begin{lstlisting}[caption={โครงสร้าง LockService และ DriveApp JSON Snapshot ใน Google Apps Script}]
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(15000); // รอคิวสูงสุด 15 วินาที
+    const body = JSON.parse(e.postData.contents || '{}');
+    const ss = SPREADSHEET_ID
+      ? SpreadsheetApp.openById(SPREADSHEET_ID)
+      : SpreadsheetApp.getActiveSpreadsheet();
+    // บันทึกแถวลงชีต + สำรอง JSON ลง Google Drive
+    saveSnapshotToDrive_(ss);
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
+}
+\end{lstlisting}
+
+\begin{alertbox}[ข้อควรระวังสำคัญเรื่องบัญชีองค์กรกับข้อผิดพลาด HTTP 403]
+หากเผยแพร่ Google Apps Script Web App ด้วยบัญชี Google Workspace ของหน่วยงานหรือมหาวิทยาลัย (เช่น \texttt{@rbru.ac.th}) นโยบายความปลอดภัยขององค์กรมักจำกัดสิทธิ์ไม่ให้บุคคลภายนอกเรียกใช้งานแบบไม่ล็อกอิน ส่งผลให้เบราว์เซอร์หรือคำสั่ง \texttt{curl} ได้รับหน้า HTML ข้อความ \textit{``คุณไม่มีสิทธิ์เข้าถึงเอกสารที่ต้องการ''} (\texttt{HTTP 403}) ก่อนที่ \texttt{doGet()} จะทำงาน\\
+\textbf{วิธีแก้ไขมาตรฐาน} ให้สร้างไฟล์ Google Sheet และเผยแพร่ Apps Script ด้วยบัญชี \textbf{\texttt{@gmail.com} ส่วนตัว}, กำหนด \texttt{const SPREADSHEET\_ID = '';} และตั้งค่า Deploy เป็น \textbf{Execute as: Me} ร่วมกับ \textbf{Who has access: Anyone (ทุกคน)}
+\end{alertbox}
+
+\section{คำถามท้ายบทที่ 2}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความเข้าใจ} การกำหนด \texttt{const SPREADSHEET\_ID = '';} มีข้อดีอย่างไรเมื่อต้องย้ายสคริปต์ไปใช้งานกับรายวิชาใหม่
+  \item \textbf{ระดับการวิเคราะห์} หากลืมใส่ \texttt{lock.releaseLock()} ในบล็อก \texttt{finally} จะส่งผลกระทบต่อผู้ใช้คนถัดไปอย่างไรเมื่อเกิดข้อผิดพลาดระหว่างการรัน
+  \item \textbf{ระดับการประยุกต์} ออกแบบชีตเพิ่มเติมสำหรับเก็บข้อมูลการยืม-คืนครุภัณฑ์ห้องปฏิบัติการวิทยาศาสตร์พร้อมระบุคอลัมน์หลักทั้งหมด
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 3
+% ----------------------------------------------------------------------------
+\chapter{การพัฒนาไลบรารีเชื่อมต่อฝั่งไคลเอนต์และระบบคิวออฟไลน์}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item อธิบายสาเหตุของปัญหา CORS Preflight เมื่อเรียกใช้ Google Apps Script จาก GitHub Pages และแก้ไขด้วย \texttt{text/plain} ได้
+  \item พัฒนาระบบ Transparent Fetch Interceptor สำหรับสลับโหมด PHP/SQLite และ Cloud Google Sheets อัตโนมัติได้
+  \item ออกแบบระบบ Offline Queue และ Auto-Flush ใน \texttt{localStorage} เพื่อรับประกันความครบถ้วนของข้อมูลได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{การแก้ปัญหา CORS Preflight ด้วยหลักการ Simple Request}
+มาตรฐานความปลอดภัยของเบราว์เซอร์ (Cross-Origin Resource Sharing หรือ \textbf{CORS})\index{CORS} จะส่งคำร้องขอตรวจสอบสิทธิ์ล่วงหน้าแบบ \texttt{HTTP OPTIONS} (Preflight) ทันทีเมื่อคำร้องขอ \texttt{POST} ระบุส่วนหัว \texttt{Content-Type: application/json} แต่เนื่องจาก Google Apps Script Web App ไม่รองรับเมธอด \texttt{OPTIONS} คำร้องขอจึงถูกบล็อกก่อนส่งข้อมูล
+
+วิธีแก้ปัญหาที่เป็นมาตรฐานสากลคือการส่งคำร้องขอแบบ \textbf{Simple Request} โดยใช้ \texttt{Content-Type: text/plain;charset=utf-8}\index{text/plain POST} พร้อมแปลงข้อมูลเป็นสตริง JSON ด้วย \texttt{JSON.stringify(payload)} ดังแสดงในภาพที่ \ref{fig:seq-cors} และโค้ดด้านล่าง
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    actor/.style={rectangle, rounded corners=3pt, draw=sfNavy, fill=sfNavy!8, thick, minimum width=2.9cm, minimum height=0.75cm, font=\displayfont\footnotesize\bfseries},
+    msg/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[actor] (br) {GitHub Pages Browser};
+  \node[actor, right=4.6cm of br] (gs) {Google Apps Script};
+
+  \draw[dashed, color=sfSlate] (br.south) -- ++(0,-4.1);
+  \draw[dashed, color=sfSlate] (gs.south) -- ++(0,-4.1);
+
+  \draw[msg, color=sfRed] ([yshift=-0.9cm]br.south) -- node[above, font=\scriptsize, color=sfRed]{OPTIONS (ถ้าใช้ application/json) $\times$ ถูกบล็อก} ([yshift=-0.9cm]gs.south);
+  \draw[msg, color=sfEmerald] ([yshift=-1.9cm]br.south) -- node[above, font=\scriptsize, color=sfEmerald!80!black]{POST Content-Type: text/plain;charset=utf-8} ([yshift=-1.9cm]gs.south);
+  \draw[msg, color=sfCyan] ([yshift=-2.8cm]gs.south) -- node[above, font=\scriptsize, color=sfNavy]{302 Redirect $\to$ JSON \{ok: true, score: 95\}} ([yshift=-2.8cm]br.south);
+  \draw[msg, color=sfAmber] ([yshift=-3.6cm]br.south) -- node[above, font=\scriptsize, color=sfAmber!85!black]{กรณีออฟไลน์: เก็บลง localStorage Queue $\to$ Auto-Flush} ([yshift=-3.6cm]gs.south);
+\end{tikzpicture}
+\caption{ลำดับการส่งข้อมูลแบบปลอด CORS Preflight ระหว่าง GitHub Pages กับ Google Apps Script}
+\label{fig:seq-cors}
+\end{figure}
+
+\begin{lstlisting}[caption={การส่งคำร้องขอ POST แบบไม่ติด CORS และการเข้าคิวออฟไลน์}]
+async function postToGas(gasUrl, payload) {
+  const res = await fetch(gasUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return JSON.parse(await res.text());
+}
+\end{lstlisting}
+
+\section{สถาปัตยกรรม Transparent Dual-Sync Fetch Interceptor}
+สำหรับเว็บไซต์ที่พัฒนาไว้แล้วและเรียกใช้ปลายทาง \texttt{api/lms.php} หรือ \texttt{api/inventory.php} บนเครื่อง XAMPP การแก้ไขโค้ดทุกหน้าใหม่ทั้งหมดอาจเกิดความผิดพลาดได้ ไฟล์ \texttt{core/js/cloud-sync.js}\index{cloud-sync.js} จึงใช้รูปแบบ \textbf{Transparent Fetch Interceptor}\index{Fetch Interceptor} โดยตรวจสอบโดเมนอัตโนมัติ:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{โหมด Static Host} (\texttt{*.github.io}, \texttt{file:}, \texttt{*.pages.dev}) ดักจับคำร้องขอที่ส่งไปยัง \texttt{api/*.php} แล้วเปลี่ยนเส้นทางไปเรียก Google Apps Script Web App พร้อมบันทึกสำเนาลง \texttt{localStorage} ทันที
+  \item \textbf{โหมด PHP Host} (\texttt{localhost}, \texttt{chewa.rbru.ac.th}) ส่งคำร้องขอไปยังไฟล์ PHP/SQLite ตามปกติ และเมื่อเป็นการบันทึกคะแนนหรือใบงาน ระบบจะส่งสำเนาคู่ขนานไปยัง Google Sheets ในเบื้องหลัง (\textbf{Dual-Sync}) อัตโนมัติ
+  \item \textbf{โหมด Auto-Flush เมื่อเครือข่ายกลับมา} ติดตั้งตัวดักจับเหตุการณ์ \texttt{window.addEventListener('online', flushQueue)} เพื่อทยอยส่งรายการที่ค้างอยู่ในคิวออฟไลน์จนครบทุกรายการ
+\end{enumerate}
+
+\section{คำถามท้ายบทที่ 3}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความเข้าใจ} อธิบายความแตกต่างระหว่างคำร้องขอแบบ Simple Request กับ Preflighted Request ในระบบ CORS
+  \item \textbf{ระดับการวิเคราะห์} เหตุใดจึงต้องโหลดสคริปต์ \texttt{core/js/cloud-sync.js} ไว้ในส่วน \texttt{<head>} ก่อนสคริปต์หลักของหน้าเว็บ
+  \item \textbf{ระดับการประยุกต์} เขียนฟังก์ชันตรวจสอบสถานะคิวค้างส่งและแสดงป้ายเตือนสีอำพันให้ผู้ใช้งานทราบเมื่อมีรายการรอซิงค์มากกว่า 0 รายการ
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 4
+% ----------------------------------------------------------------------------
+\chapter{การบูรณาการกับระบบจัดการการเรียนรู้และการวิเคราะห์สถิติวิจัย}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item คำนวณดัชนีประสิทธิผลการเรียนรู้ Hake's Normalized Gain และสถิติทดสอบ Paired $t$-test จากข้อมูลฐานข้อมูล JSON ได้
+  \item ป้องกันข้อผิดพลาด Schema Mismatch ระหว่างข้อมูลจาก Google Sheets กับแดชบอร์ดผู้สอน (Admin CMS) ได้อย่างสมบูรณ์
+  \item เชื่อมโยงผลสัมฤทธิ์ทางการเรียน CLO 1--4 เข้าสู่การสังเคราะห์รายงาน มคอ.5 และต้นฉบับงานวิจัยได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{แบบจำลองคณิตศาสตร์สำหรับประเมินผลสัมฤทธิ์ทางการเรียน}
+เมื่อระบบจัดเก็บคะแนนก่อนเรียน ($S_{\text{pre}}$) และคะแนนหลังเรียน ($S_{\text{post}}$) ลงใน Google Sheets และ JSON Database แล้ว ระบบวิเคราะห์อัตโนมัติจะประเมินพัฒนาการของผู้เรียนแต่ละคนด้วยดัชนี \textbf{Hake's Normalized Gain}\index{Hake's Normalized Gain} ($\langle g \rangle$) ตามสมการ
+\begin{equation}
+\langle g \rangle = \frac{S_{\text{post}} - S_{\text{pre}}}{100 - S_{\text{pre}}}, \qquad S_{\text{pre}} < 100
+\label{eq:hake}
+\end{equation}
+โดยหาก $S_{\text{pre}} \ge 100$ ระบบต้องคืนค่า \texttt{null} เพื่อป้องกันการหารด้วยศูนย์ (Division by Zero) สำหรับการเปรียบเทียบผลสัมฤทธิ์ทั้งรุ่นจำนวน $n$ คน กำหนดผลต่างรายบุคคล $d_i = S_{\text{post},i} - S_{\text{pre},i}$ ค่าสถิติ \textbf{Paired-samples $t$-test}\index{Paired t-test} และขนาดอิทธิพล \textbf{Cohen's $d$}\index{Cohen's d} คำนวณจาก
+\begin{equation}
+t = \frac{\bar{d}}{s_d / \sqrt{n}}, \qquad d_{\text{Cohen}} = \frac{\bar{d}}{s_d}, \qquad s_d = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(d_i - \bar{d})^2}
+\label{eq:ttest}
+\end{equation}
+
+\begin{worked}[ตัวอย่างที่ 4.1 การประเมินผลสัมฤทธิ์ของบัญชีทดสอบอาจารย์ TEACHER01]
+ในการทดสอบระบบจริงผ่าน Google Apps Script Web App ด้วยบัญชี \texttt{TEACHER01} ได้คะแนนทดสอบก่อนเรียน $S_{\text{pre}} = 60.0\%$ คะแนนหลังเรียน $S_{\text{post}} = 93.0\%$ คะแนนเฉลี่ยปฏิบัติการ 9 โมดูล $L = 93.22\%$ และคะแนนใบงาน $A = 86.60\%$
+
+\textbf{ขั้นที่ 1 คำนวณ Hake's Normalized Gain}
+\[
+\langle g \rangle = \frac{93.0 - 60.0}{100 - 60.0} = \frac{33.0}{40.0} = 0.825 \quad (\text{ระดับสูง High Gain } \ge 0.70)
+\]
+
+\textbf{ขั้นที่ 2 คำนวณคะแนนผลสัมฤทธิ์รวมตามน้ำหนัก มคอ.3 (60 : 20 : 20)}
+\[
+S_{\text{total}} = 0.60(93.22) + 0.20(93.00) + 0.20(86.60) = 55.93 + 18.60 + 17.32 = 91.85\%
+\]
+ผลสัมฤทธิ์สูงกว่าเกณฑ์มาตรฐานร้อยละ 80 และไม่ปะปนกับข้อมูลรุ่นนักศึกษาจริง 20 คน เนื่องจากระบบคัดกรองบัญชีที่มี \texttt{role = "teacher"} ออกจากตัวแปรสถิติ \texttt{tqf5} โดยอัตโนมัติ
+\end{worked}
+
+\section{การป้องกันข้อผิดพลาด Schema Parity ในหน้า Admin CMS}
+ปัญหาที่พบบ่อยในการเชื่อมเว็บสแตติกกับ Backend คลาวด์คือชื่อคีย์ JSON ไม่ตรงกัน เช่น ฝั่งหน้าเว็บเรียก \texttt{cloObj.average.toFixed(0)} แต่ฝั่งสคริปต์ส่งคีย์ชื่อ \texttt{avg} ทำให้เกิดข้อผิดพลาด \texttt{Cannot read properties of undefined (reading 'toFixed')} ทางแก้เชิงสถาปัตยกรรมคือการสร้างชั้น \textbf{Schema Normalizer}\index{Schema Parity} ใน \texttt{cloud-sync.js} เพื่อแปลงโครงสร้างข้อมูลจากทั้ง Google Sheets และ Local JSON ให้มีคีย์ครบถ้วนตรงกับมาตรฐาน PHP API พร้อมตรวจค่าว่าง (\texttt{val == null}) ทุกครั้งก่อนเรียก \texttt{.toFixed()}
+
+\begin{chaiyapruekbox}[การบูรณาการชัยพฤกษ์โมเดลในวงจรการเรียนรู้ด้วยฐานข้อมูลคลาวด์]
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ขั้น Know} นักศึกษาทำ Pre-Test บน GitHub Pages ข้อมูลถูกบันทึกเข้าชีต \texttt{Scores\_Log} เพื่อวินิจฉัยความรู้พื้นฐาน (ไม่นับรวมในคะแนนเก็บ 60\%)
+  \item \textbf{ขั้น Drills} ฝึกปฏิบัติซ้ำในห้องแล็บ 2D, 3D/AR และ Hybrid 2D+3D โดยระบบเก็บค่า Shield HP, Combo และ XP เป็น JSON Payload
+  \item \textbf{ขั้น Action} ลงมือปฏิบัติจริง ส่งใบงาน และทำ Post-Test จากนั้นผู้สอนดึงไฟล์ JSON จาก Google Drive มาวิเคราะห์วิจัยและออกรายงาน มคอ.5 ได้ทันที
+\end{itemize}
+\end{chaiyapruekbox}
+
+\section{คำถามท้ายบทที่ 4}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความเข้าใจ} เหตุใดจึงต้องแยกคะแนน \texttt{pretest} ออกจากการคำนวณค่าเฉลี่ย CLO และคะแนนเก็บปฏิบัติการ
+  \item \textbf{ระดับการวิเคราะห์} นักศึกษาได้คะแนน Pre-Test ร้อยละ 45 และ Post-Test ร้อยละ 89 จงคำนวณค่า Hake's Normalized Gain และแปลผลระดับพัฒนาการ
+  \item \textbf{ระดับการประยุกต์} ระบุคีย์ข้อมูลที่จำเป็นในชั้น Schema Normalizer เพื่อให้หน้าแดชบอร์ดแสดงตารางกระจายเกรด A ถึง F ได้โดยไม่เกิดข้อผิดพลาดเมื่อยังไม่มีนักศึกษาส่งงาน
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 5
+% ----------------------------------------------------------------------------
+\chapter{การปรับใช้บน GitHub Pages ความปลอดภัย และการแก้ปัญหาภาคสนาม}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item จัดเตรียมไฟล์ \texttt{.gitignore} และใช้ SSH Key สำหรับ Push ข้อมูลขึ้น GitHub ได้อย่างปลอดภัย
+  \item ดำเนินการตรวจสอบปลายทาง Google Apps Script และตรวจสอบสิทธิ์ก่อนเปิดใช้งานจริงกับนักศึกษาได้
+  \item วิเคราะห์และแก้ไขปัญหาภาคสนาม (HTTP 403, CORS, Keychain สลับบัญชี, แคชเบราว์เซอร์) ได้อย่างรวดเร็ว
+\end{enumerate}
+\end{keyconcept}
+
+\section{ความปลอดภัยข้อมูลและการจัดการ Git Repository}
+ก่อนอัปโหลดโปรเจกต์ขึ้นสู่สาธารณะบน GitHub Repository นักพัฒนาต้องสร้างไฟล์ \texttt{.gitignore}\index{.gitignore} เพื่อคัดกรองไฟล์ฐานข้อมูลท้องถิ่น (\texttt{*.sqlite*}, \texttt{*.db}), ไฟล์การตั้งค่ารหัสผ่าน (\texttt{.env}, \texttt{config.local.php}), ไฟล์ระบบ (\texttt{.DS\_Store}) และไฟล์ชั่วคราวจากการคอมไพล์ LaTeX ออกทั้งหมด
+
+สำหรับการ Push บนเครื่อง macOS ที่มีบัญชี GitHub มากกว่าหนึ่งบัญชี หากใช้ HTTPS อาจพบข้อผิดพลาด \texttt{Permission denied to <wrong-user>} เนื่องจาก \texttt{osxkeychain} จดจำบัญชีอื่นไว้ แนวทางมาตรฐานคือการตรวจสอบตัวตนด้วยคำสั่ง \texttt{ssh -T git@github.com}\index{SSH Authentication} แล้วตั้งค่ารีโมตเป็นรูปแบบ SSH (\texttt{git@github.com:<OWNER>/<REPO>.git})
+
+\section{คู่มือตรวจสอบและแก้ปัญหาภาคสนาม}
+ตารางที่ \ref{tab:troubleshoot} รวบรวมปัญหาจริงที่พบในการปรับใช้ระบบพร้อมแนวทางแก้ไขที่ผ่านการพิสูจน์แล้ว
+
+\begin{table}[htbp]
+\centering
+\caption{ตารางวินิจฉัยและแก้ไขปัญหาภาคสนามของระบบ GitHub Pages และ Google Sheets}
+\label{tab:troubleshoot}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{อาการที่พบ} & \textbf{สาเหตุรากเหง้า} & \textbf{แนวทางแก้ไขที่ยืนยันผลแล้ว} \\
+\midrule
+เปิด \texttt{?action=ping} ได้หน้า HTML ``คุณไม่มีสิทธิ์เข้าถึงเอกสาร'' & สิทธิ์ Deploy ไม่เป็น Anyone หรือบัญชีองค์กรบล็อก Web App สาธารณะ & ย้ายไปสร้างบน \texttt{@gmail.com} ส่วนตัว, ตั้ง \texttt{SPREADSHEET\_ID = ''}, Deploy เป็น Execute as Me + Anyone \\
+\texttt{fetch POST} ถูกบล็อกด้วย CORS Error & ส่ง Header \texttt{Content-Type: application/json} & เปลี่ยนเป็น \texttt{text/plain;charset=utf-8} \\
+Admin CMS ค้างหน้า Login พร้อม Error \texttt{toFixed} & Schema คีย์จาก Cloud ไม่ตรงกับโค้ดหน้า Admin & เพิ่ม \texttt{buildNormalizedOverview()} ใน \texttt{cloud-sync.js} และเพิ่ม \texttt{?v=...} ล้างแคช \\
+\texttt{git push} ติด \texttt{403 Permission denied} & Keychain ของเครื่องล็อกอินบัญชี GitHub ผิดบัญชี & ใช้ SSH remote (\texttt{git@github.com:...}) และเช็กด้วย \texttt{ssh -T git@github.com} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{คำถามท้ายบทที่ 5}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความเข้าใจ} ไฟล์ประเภทใดบ้างที่ต้องระบุใน \texttt{.gitignore} ก่อนอัปโหลดขึ้น GitHub Public Repository
+  \item \textbf{ระดับการวิเคราะห์} เพราะเหตุใดการเปิดลิงก์ \texttt{?action=ping} ในหน้าต่างไม่ระบุตัวตน (Incognito) จึงช่วยยืนยันสิทธิ์การเข้าถึงได้แม่นยำกว่าการเปิดในหน้าต่างปกติ
+  \item \textbf{ระดับการประยุกต์} เขียนเช็กลิสต์ 5 ขั้นตอนก่อนแจกลิงก์ GitHub Pages ให้นักศึกษาทำข้อสอบ Pre-Test ในชั่วโมงเรียนแรก
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 6
+% ----------------------------------------------------------------------------
+\chapter{กรณีศึกษาเชิงประจักษ์และชุดปฏิบัติการพร้อมใช้งาน}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item ถอดบทเรียนสถาปัตยกรรมจริงจากระบบนิเวศ InterLab 2027 รหัสวิชา 4123932 ของ มรภ.รำไพพรรณี ได้
+  \item นำชุดสกิล \texttt{github-pages-gsheets-db} ไปขยายผลสร้างระบบฐานข้อมูลสำหรับรายวิชาอื่นในคณะวิทยาศาสตร์และเทคโนโลยีได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{กรณีศึกษาระบบนิเวศ InterLab 2027 รหัสวิชา 4123932}
+\begin{application}[ผลลัพธ์เชิงประจักษ์จากการปรับใช้จริงที่ มรภ.รำไพพรรณี]
+ระบบ \textbf{InterLab 2027} (\texttt{https://tsanaphysics.github.io/lab4123932/}) บูรณาการหน้าใช้งานจริง 16 หน้า ครอบคลุม Pre/Post-Test, 2D Interactive Labs, เกมความปลอดภัยสารเคมี ChemSafe Guard 2027, ห้องปฏิบัติการ 3D PBR/WebAR และ 4 ปฏิบัติการ Adaptive Hybrid 2D+3D Studio เข้ากับไฟล์ \texttt{core/js/cloud-sync.js} และ \texttt{InterLab2027\_GoogleSheets\_Sync.gs} เพียงชุดเดียว ผลการทดสอบครบวงจรด้วยบัญชี \texttt{TEACHER01} ยืนยันการส่งคะแนนสำเร็จ 11/11 โมดูล พร้อมอัปเดตไฟล์ฐานข้อมูล JSON บน Google Drive อัตโนมัติภายในเวลาไม่ถึง 3 วินาที
+\end{application}
+
+\section{แนวทางการขยายผลด้วยสกิลสำเร็จรูป}
+เพื่อให้คณาจารย์และนักศึกษาสามารถนำสถาปัตยกรรมนี้ไปใช้กับโครงงานหรือรายวิชาใหม่ได้อย่างรวดเร็ว จึงได้รวบรวมเป็นสกิลมาตรฐานชื่อ \textbf{\texttt{github-pages-gsheets-db}}\index{github-pages-gsheets-db} ประกอบด้วยไฟล์ต้นแบบ 3 ไฟล์ ได้แก่ \texttt{gsheets\_backend\_template.gs}, \texttt{cloud\_sync\_template.js} และ \texttt{cloud-config.json} ซึ่งสามารถปรับแก้ชื่อตารางใน \texttt{TABLES\_SCHEMA} เพื่อประยุกต์ใช้กับระบบลงทะเบียน ระบบเช็กชื่อ ระบบคลังอุปกรณ์ หรือแบบสำรวจงานวิจัยเชิงพื้นที่ในจังหวัดจันทบุรีได้ภายใน 5 นาที
+
+\section{คำถามท้ายบทที่ 6}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความเข้าใจ} ไฟล์ต้นแบบ 3 ไฟล์ในชุดสกิล \texttt{github-pages-gsheets-db} มีหน้าที่แตกต่างกันอย่างไร
+  \item \textbf{ระดับการวิเคราะห์} หากต้องการเพิ่มระบบเช็กชื่อเข้าห้องเรียนรายสัปดาห์ในเว็บ GitHub Pages ต้องเพิ่มชีตและคอลัมน์ใดใน \texttt{TABLES\_SCHEMA}
+  \item \textbf{ระดับการประยุกต์} ออกแบบแผนการนำเว็บสแตติกและ Google Sheets ไปใช้เก็บข้อมูลการวัดคุณภาพดินหรือสภาพอากาศจากนักศึกษาภาคสนามในจังหวัดจันทบุรี
+\end{enumerate}
+
+% ============================================================================
+% APPENDICES
+% ============================================================================
+\appendix
+\chapter{โค้ดต้นแบบ Google Apps Script Web App}
+โค้ดต้นแบบฉบับย่อสำหรับติดตั้งใน Google Sheets (\texttt{Extensions > Apps Script}) สามารถคัดลอกฉบับเต็มได้จากไฟล์ \texttt{templates/gsheets\_backend\_template.gs} ในชุดสกิล \texttt{github-pages-gsheets-db}
+\begin{lstlisting}[caption={โครงสร้างตารางและการรองรับ CRUD ใน gsheets\_backend\_template.gs}]
+const SPREADSHEET_ID = '';
+const ADMIN_KEY = 'CHANGE_ME_ADMIN_KEY';
+const TABLES_SCHEMA = {
+  Users: ['id', 'code', 'full_name', 'role', 'created_at'],
+  Records: ['id', 'user_code', 'category', 'title', 'score', 'payload_json', 'created_at'],
+  Settings: ['key', 'value', 'updated_at']
+};
+\end{lstlisting}
+
+\chapter{โค้ดต้นแบบไคลเอนต์ cloud\_sync\_template.js และ cloud-config.json}
+\begin{lstlisting}[caption={ตัวอย่างการเรียกใช้งานไลบรารี GSheetsDB ในเว็บ Static}]
+// 1. โหลดค่าจาก data/cloud-config.json
+await GSheetsDB.init('data/cloud-config.json');
+
+// 2. บันทึกข้อมูลใหม่ (พร้อม Offline Queue อัตโนมัติ)
+await GSheetsDB.insert('Records', {
+  user_code: '6714611001',
+  category: 'pretest',
+  title: 'Pre-Test 4123932',
+  score: 85
+});
+
+// 3. ดึงรายการข้อมูลเฉพาะรหัสนักศึกษา
+const res = await GSheetsDB.list('Records', { user_code: '6714611001' });
+
+// 4. ส่งออกฐานข้อมูล JSON Snapshot
+await GSheetsDB.exportJson('CHANGE_ME_ADMIN_KEY');
+\end{lstlisting}
+
+% ============================================================================
+% GLOSSARY & REFERENCES & INDEX
+% ============================================================================
+\chapter*{อภิธานศัพท์}
+\addcontentsline{toc}{chapter}{อภิธานศัพท์}
+\begin{description}[leftmargin=1.5em, style=nextline, itemsep=4pt]
+  \item[\textbf{CORS (Cross-Origin Resource Sharing)}\index{CORS}] กลไกความปลอดภัยของเว็บเบราว์เซอร์ที่ควบคุมการส่งคำร้องขอข้อมูลข้ามโดเมนระหว่างเว็บไซต์ต้นทางกับเซิร์ฟเวอร์ปลายทาง
+  \item[\textbf{Dual-Sync Architecture}\index{Dual-Sync}] สถาปัตยกรรมที่รองรับการทำงานร่วมกันของฐานข้อมูล 2 แหล่ง เช่น PHP/SQLite บนเครื่องแม่ข่ายท้องถิ่นควบคู่กับการสำรองข้อมูลแบบเรียลไทม์ขึ้น Google Sheets
+  \item[\textbf{Google Apps Script Web App}\index{Google Apps Script}] บริการสคริปต์คลาวด์ของ Google ที่สามารถเผยแพร่เป็นปลายทาง HTTP GET/POST เพื่ออ่านและเขียนข้อมูลใน Google Sheets และ Google Drive ได้โดยไม่ต้องตั้งเซิร์ฟเวอร์เอง
+  \item[\textbf{Hake's Normalized Gain ($\langle g \rangle$)}\index{Hake's Normalized Gain}] ดัชนีวัดประสิทธิผลการเรียนรู้ที่คำนวณจากสัดส่วนคะแนนที่เพิ่มขึ้นจริงเทียบกับคะแนนสูงสุดที่ยังสามารถพัฒนาได้
+  \item[\textbf{LockService}\index{LockService}] บริการจัดการคิวการเข้าถึงทรัพยากรใน Google Apps Script เพื่อป้องกันปัญหาข้อมูลทับกันเมื่อมีคำร้องขอเขียนพร้อมกันหลายรายการ
+  \item[\textbf{Offline Retry Queue}\index{Offline Queue}] คิวพักข้อมูลใน \texttt{localStorage} ของเบราว์เซอร์สำหรับเก็บคำร้องขอที่ไม่สามารถส่งได้ขณะออฟไลน์และส่งซ้ำอัตโนมัติเมื่อเชื่อมต่อเครือข่ายได้
+  \item[\textbf{Schema Parity}\index{Schema Parity}] ความสอดคล้องของชื่อคีย์และชนิดข้อมูล JSON ระหว่างแหล่งข้อมูลต่างระบบเพื่อให้ส่วนแสดงผลทำงานได้ตรงกันทุกสภาพแวดล้อม
+\end{description}
+
+\chapter*{เอกสารอ้างอิงและบรรณานุกรม}
+\addcontentsline{toc}{chapter}{เอกสารอ้างอิงและบรรณานุกรม}
+\begin{itemize}[leftmargin=1.5em, label={}, itemsep=4pt]
+  \item Google Developers. (2025). \textit{Google Apps Script Web Apps, LockService, and DriveApp Reference}. Google Cloud Documentation.
+  \item Hake, R. R. (1998). Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses. \textit{American Journal of Physics}, 66(1), 64--74.
+  \item Mozilla Developer Network (MDN). (2025). \textit{Cross-Origin Resource Sharing (CORS) and Fetch API Specification}. Mozilla Foundation.
+  \item Thassana, C., Phuengkum, N., Srikongrug, S., Petpaiboon, J., \& Noenrimnong, W. (2018). The effect of zinc oxide nanoparticles on growth of sweet chilli. \textit{ASEAN Journal of Scientific and Technological Reports}, 21(3), 51--57.
+  \item มหาวิทยาลัยราชภัฏรำไพพรรณี. (2565). \textit{แนวปฏิบัติที่ดีในการจัดการเรียนการสอน ชัยพฤกษ์โมเดล (Chaiyaphruek Model)}. จันทบุรี มหาวิทยาลัยราชภัฏรำไพพรรณี.
+\end{itemize}
+
+\printindex
+
+\end{document}

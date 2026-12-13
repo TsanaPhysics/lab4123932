@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการเชื่อมต่อเว็บ Static บน GitHub Pages เข้ากับ Google Sheets | RBRU MOOC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060b16;
+            --bg-card: rgba(15, 23, 42, 0.78);
+            --border: rgba(56, 189, 248, 0.24);
+            --cyan: #38bdf8;
+            --emerald: #34d399;
+            --amber: #fbbf24;
+            --rose: #fb7185;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Sarabun', sans-serif;
+            background: radial-gradient(circle at top right, #0f2544, #060b16 60%);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        .topbar {
+            position: sticky; top: 0; z-index: 40;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            padding: 12px 24px;
+            background: rgba(6, 11, 22, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand { font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: var(--cyan); font-size: 1.05rem; text-decoration: none; }
+        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.7); color: var(--text);
+            font-family: 'Sarabun', sans-serif; font-size: 0.9rem; font-weight: 600;
+            text-decoration: none; cursor: pointer; transition: all 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22); }
+        .btn.primary { background: linear-gradient(135deg, #0284c7, #0d9488); border-color: transparent; color: #fff; }
+        .btn.amber { background: linear-gradient(135deg, #d97706, #b45309); border-color: transparent; color: #fff; }
+
+        .container { max-width: 1220px; margin: 0 auto; padding: 24px 18px 80px; }
+
+        /* 3D Animated SVG Cover (rbru-mooc-course-builder standard 760x220) */
+        .cover-svg-wrapper {
+            border-radius: 18px; overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+            margin-bottom: 24px;
+            background: #020617;
+        }
+        .cover-svg-anim { width: 100%; height: auto; display: block; }
+        @keyframes pulse-slow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes dash-flow { to { stroke-dashoffset: -28; } }
+        .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulse-slow 3s infinite ease-in-out; }
+        .anim-spin-slow { transform-box: fill-box; transform-origin: center; animation: spin-slow 24s linear infinite; }
+        .anim-ray { animation: dash-flow 1.1s linear infinite; }
+
+        /* Book Showcase Hero */
+        .hero-grid {
+            display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: center;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 20px; margin-bottom: 26px;
+        }
+        @media (max-width: 720px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero-grid img { max-width: 200px; margin: 0 auto; } }
+        .hero-cover { width: 100%; border-radius: 12px; border: 2px solid rgba(251, 191, 36, 0.55); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .pill {
+            font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc;
+        }
+        .pill.gold { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+        .pill.green { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+        h1 { font-family: 'Chakra Petch', sans-serif; font-size: 1.55rem; margin: 0 0 8px; color: #fff; }
+        h2.sec-title { font-family: 'Chakra Petch', sans-serif; font-size: 1.25rem; color: var(--cyan); margin: 30px 0 14px; }
+
+        /* 3D Interactive Topic Cards Grid (rbru-mooc-course-builder) */
+        .topics-grid-3d {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px;
+        }
+        .topic-card-3d {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(7, 12, 24, 0.96));
+            border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .topic-card-3d:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 14px 34px rgba(56, 189, 248, 0.18); }
+        .card-top-header { display: flex; align-items: center; justify-content: space-between; }
+        .card-icon-3d { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); }
+        .topic-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--emerald); background: rgba(52, 211, 153, 0.12); padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(52, 211, 153, 0.3); }
+        .topic-title { margin: 0; font-size: 1.08rem; color: #fff; font-weight: 700; }
+        .formula-badge {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #facc15;
+            background: #020617; border-left: 4px solid #00f0ff; padding: 6px 10px; border-radius: 8px;
+        }
+        .topic-summary { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+        /* Live Dual-Sync & CORS Interactive Simulator */
+        .sim-panel {
+            background: var(--bg-card); border: 1px solid rgba(52, 211, 153, 0.38); border-radius: 18px;
+            padding: 20px; margin-top: 12px;
+        }
+        .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .ctrl-box { background: rgba(2, 6, 23, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+        .ctrl-box label { display: block; font-size: 0.82rem; color: #7dd3fc; margin-bottom: 6px; font-weight: 600; }
+        .ctrl-box select {
+            width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #0f172a; color: #f8fafc; font-family: 'Sarabun', sans-serif; font-size: 0.9rem;
+        }
+        .sim-stage {
+            display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch;
+        }
+        @media (max-width: 860px) { .sim-stage { grid-template-columns: 1fr; } }
+        .sim-log {
+            background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #cbd5e1;
+            min-height: 195px; overflow-x: auto; white-space: pre-wrap;
+        }
+        .sim-result {
+            background: rgba(15, 23, 42, 0.88); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+        }
+        .status-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+            font-weight: 700; font-size: 0.88rem; width: fit-content;
+        }
+        .status-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.5); }
+        .status-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+        .status-err { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.5); }
+
+        /* Quiz & Code Cards */
+        .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+        .quiz-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+        .quiz-opt {
+            display: block; width: 100%; text-align: left; margin-top: 8px; padding: 8px 12px;
+            border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(2, 6, 23, 0.55); color: var(--text); font-family: 'Sarabun', sans-serif;
+            font-size: 0.88rem; cursor: pointer; transition: all 0.15s ease;
+        }
+        .quiz-opt:hover { border-color: var(--cyan); }
+        .quiz-opt.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); color: #a7f3d0; }
+        .quiz-opt.wrong { background: rgba(244, 63, 94, 0.2); border-color: var(--rose); color: #fecdd3; }
+        .quiz-fb { margin-top: 8px; font-size: 0.84rem; color: var(--amber); min-height: 20px; }
+
+        pre.code-box {
+            background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0;
+            overflow-x: auto; line-height: 1.5; margin: 10px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="../index.html" class="brand">⚡ RBRU MOOC • GitHub Pages &amp; Google Sheets DB</a>
+        <div class="top-actions">
+            <a href="GitHubPages_GoogleSheets_Manual_B5.pdf" target="_blank" class="btn amber">📥 ดาวน์โหลดคู่มือ PDF (B5)</a>
+            <a href="cover_front_1800x2700.png" target="_blank" class="btn">🖼️ ปก 3D (1800×2700)</a>
+            <a href="../index.html" class="btn primary">🏠 กลับหน้าหลัก InterLab 2027</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 3D Animated SVG Cover Banner (760x220) -->
+        <div class="cover-svg-wrapper">
+            <svg class="cover-svg-anim" viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพแอนิเมชัน 3 มิติ การเชื่อมต่อ GitHub Pages กับ Google Sheets และ Google Drive">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0" y1="0" x2="760" y2="220" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#061224"/>
+                        <stop offset="50%" stop-color="#0b1f3a"/>
+                        <stop offset="100%" stop-color="#052e2b"/>
+                    </linearGradient>
+                    <linearGradient id="beamGrad" x1="190" y1="110" x2="570" y2="110" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="50%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#34d399"/>
+                    </linearGradient>
+                </defs>
+                <rect width="760" height="220" fill="url(#bgGrad)"/>
+                <!-- Perspective Grid -->
+                <g opacity="0.16" stroke="#38bdf8" stroke-width="0.8">
+                    <line x1="0" y1="175" x2="760" y2="175"/><line x1="0" y1="198" x2="760" y2="198"/>
+                    <line x1="120" y1="150" x2="40" y2="220"/><line x1="260" y1="150" x2="210" y2="220"/>
+                    <line x1="380" y1="150" x2="380" y2="220"/><line x1="500" y1="150" x2="550" y2="220"/>
+                    <line x1="640" y1="150" x2="720" y2="220"/>
+                </g>
+                <!-- Left Node: GitHub Pages Static Web -->
+                <g class="anim-pulse">
+                    <rect x="44" y="54" width="150" height="106" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="44" y="54" width="150" height="24" rx="14" fill="#0284c7" opacity="0.35"/>
+                    <circle cx="62" cy="66" r="3.5" fill="#fb7185"/><circle cx="74" cy="66" r="3.5" fill="#fbbf24"/><circle cx="86" cy="66" r="3.5" fill="#34d399"/>
+                    <text x="119" y="106" text-anchor="middle" fill="#e0f2fe" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">GitHub Pages</text>
+                    <text x="119" y="126" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">HTML5 + cloud-sync.js</text>
+                    <text x="119" y="144" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9">Offline Queue Ready</text>
+                </g>
+                <!-- Animated Data Stream Beams -->
+                <line x1="196" y1="96" x2="318" y2="96" stroke="url(#beamGrad)" stroke-width="3" stroke-dasharray="10 6" class="anim-ray"/>
+                <line x1="442" y1="96" x2="564" y2="96" stroke="url(#beamGrad)" stroke-width="3" stroke-dasharray="10 6" class="anim-ray"/>
+                <line x1="442" y1="124" x2="564" y2="148" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 6" class="anim-ray"/>
+                <!-- Center Node: Apps Script Orbit Core -->
+                <g>
+                    <circle cx="380" cy="106" r="52" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.65" class="anim-spin-slow"/>
+                    <circle cx="380" cy="106" r="38" fill="#0b1f3a" stroke="#facc15" stroke-width="2.2"/>
+                    <text x="380" y="102" text-anchor="middle" fill="#fef08a" font-family="Chakra Petch, sans-serif" font-size="11.5" font-weight="700">Apps Script</text>
+                    <text x="380" y="118" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9">LockService</text>
+                </g>
+                <!-- Right Top Node: Google Sheets -->
+                <g class="anim-pulse">
+                    <rect x="566" y="42" width="152" height="72" rx="12" fill="#06281e" stroke="#34d399" stroke-width="2"/>
+                    <text x="642" y="72" text-anchor="middle" fill="#a7f3d0" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Google Sheets</text>
+                    <text x="642" y="92" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9.5">Real-Time Multi-Sheet DB</text>
+                </g>
+                <!-- Right Bottom Node: Google Drive JSON -->
+                <g>
+                    <rect x="566" y="126" width="152" height="52" rx="12" fill="#1e1b0a" stroke="#fbbf24" stroke-width="1.8"/>
+                    <text x="642" y="149" text-anchor="middle" fill="#fde68a" font-family="Chakra Petch, sans-serif" font-size="12" font-weight="700">Google Drive JSON</text>
+                    <text x="642" y="166" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="9">Auto Snapshot .json</text>
+                </g>
+                <!-- Formula Footer Strip -->
+                <text x="380" y="204" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">POST text/plain;charset=utf-8  •  Zero CORS Preflight  •  Hake Gain &lt;g&gt; = (Post - Pre)/(100 - Pre)</text>
+            </svg>
+        </div>
+
+        <!-- Book & Cover Showcase -->
+        <section class="hero-grid">
+            <a href="cover_front_1800x2700.png" target="_blank">
+                <img src="cover_front_1800x2700.png" alt="ปกคู่มือการเชื่อมต่อเว็บ Static บน GitHub Pages เข้ากับ Google Sheets" class="hero-cover">
+            </a>
+            <div>
+                <div class="pill-row">
+                    <span class="pill gold">📘 มาตรฐาน B5 XeLaTeX (176 × 250 มม.)</span>
+                    <span class="pill green">☁️ Dual-Sync • Google Sheets &amp; Drive JSON</span>
+                    <span class="pill">🎨 หน้าปก 3D Pixar-Ghibli (ct-cover)</span>
+                </div>
+                <h1>คู่มือการเชื่อมต่อเว็บ Static บน GitHub Pages เข้ากับ Google Sheets เป็นฐานข้อมูลเรียลไทม์</h1>
+                <p style="color:var(--muted); margin:0 0 14px;">
+                    โดย <strong>ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา</strong> สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+                    รวบรวมสถาปัตยกรรม Dual-Sync ครบ 6 บท พร้อมแผนผัง TikZ ตัวอย่างคำนวณ โค้ดต้นแบบ Google Apps Script และไลบรารีไคลเอนต์พร้อมระบบจำลองการส่งข้อมูลแบบโต้ตอบ
+                </p>
+                <div class="top-actions">
+                    <a href="GitHubPages_GoogleSheets_Manual_B5.pdf" target="_blank" class="btn amber">📥 เปิด/ดาวน์โหลดตำรา PDF ฉบับสมบูรณ์</a>
+                    <a href="#simulator" class="btn primary">🧪 ทดลองจำลอง Dual-Sync &amp; CORS สด</a>
+                    <a href="#templates" class="btn">💻 คัดลอกโค้ดต้นแบบ</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 Interactive 3D Topic Cards Grid -->
+        <h2 class="sec-title">บทเรียนหลัก 6 บทตามโครงสร้างคู่มือวิชาการ</h2>
+        <div class="topics-grid-3d">
+            <article class="topic-card-3d">
+                <div>
+                    <div class="card-top-header"><div class="card-icon-3d">🌐</div><span class="topic-badge">บทที่ 1</span></div>
+                    <h3 class="topic-title" style="margin-top:10px;">สถาปัตยกรรมเว็บสแตติกและฐานข้อมูลคลาวด์แบบไร้เซิร์ฟเวอร์</h3>
+                    <div class="formula-badge" style="margin:10px 0;">C_burst = floor(T_lock / τ)</div>
+                    <p class="topic-summary">ทำความเข้าใจข้อจำกัด Static Hosting การออกแบบ Dual-Sync และการคำนวณโควตารองรับชั้นเรียน 20–200 คน</p>
+                </div>
+            </article>
+            <article class="topic-card-3d">
+                <div>
+                    <div class="card-top-header"><div class="card-icon-3d">📊</div><span class="topic-badge">บทที่ 2</span></div>
+                    <h3 class="topic-title" style="margin-top:10px;">การออกแบบฐานข้อมูลหลายชีตและสคริปต์หลังบ้าน</h3>
+                    <div class="formula-badge" style="margin:10px 0;">LockService + DriveApp JSON</div>
+                    <p class="topic-summary">โครงสร้าง 5 ชีตอัตโนมัติ การล็อกคิวเขียนป้องกันแถวชนกัน และกฎบัญชี @gmail.com กัน HTTP 403</p>
+                </div>
+            </article>
+            <article class="topic-card-3d">
+                <div>
+                    <div class="card-top-header"><div class="card-icon-3d">⚡</div><span class="topic-badge">บทที่ 3</span></div>
+                    <h3 class="topic-title" style="margin-top:10px;">การพัฒนาไลบรารีเชื่อมต่อฝั่งไคลเอนต์และระบบคิวออฟไลน์</h3>
+                    <div class="formula-badge" style="margin:10px 0;">POST text/plain;charset=utf-8</div>
+                    <p class="topic-summary">แก้ปัญหา CORS Preflight ด้วย Simple Request พร้อม Transparent Fetch Interceptor และ Auto-Flush Queue</p>
+                </div>
+            </article>
+            <article class="topic-card-3d">
+                <div>
+                    <div class="card-top-header"><div class="card-icon-3d">📈</div><span class="topic-badge">บทที่ 4</span></div>
+                    <h3 class="topic-title" style="margin-top:10px;">การบูรณาการกับระบบจัดการการเรียนรู้และสถิติวิจัย</h3>
+                    <div class="formula-badge" style="margin:10px 0;">&lt;g&gt; = (Post - Pre) / (100 - Pre)</div>
+                    <p class="topic-summary">การคำนวณ Hake's Gain, Paired t-test, Cohen's d, CLO 1–4 และชั้น Schema Normalizer ป้องกันบั๊ก Admin CMS</p>
+                </div>
+            </article>
+            <article class="topic-card-3d">
+                <div>
+                    <div class="card-top-header"><div class="card-icon-3d">🛡️</div><span class="topic-badge">บทที่ 5</span></div>
+                    <h3 class="topic-title" style="margin-top:10px;">การปรับใช้บน GitHub Pages ความปลอดภัย และการแก้ปัญหา</h3>
+                    <div class="formula-badge" style="margin:10px 0;">ssh -T git@github.com</div>
+                    <p class="topic-summary">การตั้งค่า .gitignore กรองไฟล์ฐานข้อมูลท้องถิ่น การสลับ SSH Remote และตารางวินิจฉัยปัญหาภาคสนาม</p>
+                </div>
+            </article>
+            <article class="topic-card-3d">
+                <div>
+                    <div class="card-top-header"><div class="card-icon-3d">🚀</div><span class="topic-badge">บทที่ 6</span></div>
+                    <h3 class="topic-title" style="margin-top:10px;">กรณีศึกษาเชิงประจักษ์และชุดปฏิบัติการพร้อมใช้งาน</h3>
+                    <div class="formula-badge" style="margin:10px 0;">github-pages-gsheets-db Skill</div>
+                    <p class="topic-summary">ถอดบทเรียน InterLab 2027 รหัสวิชา 4123932 และขยายผลใช้กับรายวิชาอื่นของคณะวิทยาศาสตร์ฯ ภายใน 5 นาที</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Interactive Dual-Sync & CORS Simulator -->
+        <h2 id="simulator" class="sec-title">ห้องทดลองจำลองการส่งข้อมูล Dual-Sync และวินิจฉัย CORS / HTTP 403</h2>
+        <section class="sim-panel">
+            <div class="sim-controls">
+                <div class="ctrl-box">
+                    <label for="simHost">สภาพแวดล้อมโฮสต์</label>
+                    <select id="simHost">
+                        <option value="github">GitHub Pages (*.github.io)</option>
+                        <option value="xampp">XAMPP / PHP Server (localhost)</option>
+                    </select>
+                </div>
+                <div class="ctrl-box">
+                    <label for="simHeader">ส่วนหัว Content-Type</label>
+                    <select id="simHeader">
+                        <option value="text">text/plain;charset=utf-8 (แนะนำ)</option>
+                        <option value="json">application/json (เสี่ยง CORS)</option>
+                    </select>
+                </div>
+                <div class="ctrl-box">
+                    <label for="simPolicy">สิทธิ์ Google Apps Script</label>
+                    <select id="simPolicy">
+                        <option value="gmail_anyone">@gmail.com • Who has access Anyone</option>
+                        <option value="org_403">@rbru.ac.th • ล็อกเฉพาะองค์กร</option>
+                    </select>
+                </div>
+                <div class="ctrl-box">
+                    <label for="simNet">สถานะเครือข่ายผู้เรียน</label>
+                    <select id="simNet">
+                        <option value="online">ออนไลน์ปกติ</option>
+                        <option value="offline">ออฟไลน์ (เน็ตหลุด)</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <button type="button" class="btn primary" id="btnSimRun">🚀 ยิงคำร้องขอจำลอง (Submit Score)</button>
+                <button type="button" class="btn" id="btnSimFlush">🔄 จำลองเน็ตกลับมา (Auto-Flush Queue)</button>
+                <span id="simQueueBadge" class="pill gold" style="align-self:center;">คิวออฟไลน์ 0 รายการ</span>
+            </div>
+            <div class="sim-stage">
+                <pre id="simLog" class="sim-log">// กด "ยิงคำร้องขอจำลอง" เพื่อดูลำดับ Packet และผลตอบกลับจริง</pre>
+                <div class="sim-result">
+                    <div>
+                        <div id="simChip" class="status-chip status-ok">พร้อมจำลองการทำงาน</div>
+                        <p id="simExplain" style="font-size:0.9rem; color:var(--muted); margin:10px 0 0;">
+                            ลองสลับค่า Content-Type เป็น application/json หรือเปลี่ยนสิทธิ์เป็น @rbru.ac.th เพื่อดูอาการที่เกิดขึ้นจริงและวิธีแก้ไข
+                        </p>
+                    </div>
+                    <div class="formula-badge" id="simRoute">Route: Static Web → Apps Script → Sheets + Drive JSON</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept Check Quiz -->
+        <h2 class="sec-title">แบบทดสอบตรวจสอบความเข้าใจประจำคู่มือ</h2>
+        <div class="quiz-grid">
+            <div class="quiz-card" data-ans="1">
+                <strong>ข้อ 1 เหตุใดการส่ง POST จาก GitHub Pages ไปยัง Google Apps Script จึงต้องใช้ Content-Type เป็น text/plain</strong>
+                <button class="quiz-opt" data-idx="0">เพราะ Google Apps Script อ่าน JSON ไม่ได้</button>
+                <button class="quiz-opt" data-idx="1">เพื่อหลีกเลี่ยง CORS Preflight (HTTP OPTIONS) ที่ Apps Script ไม่รองรับ</button>
+                <button class="quiz-opt" data-idx="2">เพื่อบีบอัดขนาดไฟล์ให้เล็กลงครึ่งหนึ่ง</button>
+                <div class="quiz-fb"></div>
+            </div>
+            <div class="quiz-card" data-ans="2">
+                <strong>ข้อ 2 หากเปิดลิงก์ ?action=ping ในหน้าต่าง Incognito แล้วได้หน้า HTML "คุณไม่มีสิทธิ์เข้าถึงเอกสาร" ควรแก้จุดใด</strong>
+                <button class="quiz-opt" data-idx="0">เปลี่ยนสีธีมของหน้าเว็บ HTML</button>
+                <button class="quiz-opt" data-idx="1">เพิ่มขนาดแรมของเครื่องคอมพิวเตอร์</button>
+                <button class="quiz-opt" data-idx="2">Deploy ด้วยบัญชี @gmail.com ส่วนตัว ตั้ง SPREADSHEET_ID = '' และ Who has access = Anyone</button>
+                <div class="quiz-fb"></div>
+            </div>
+            <div class="quiz-card" data-ans="0">
+                <strong>ข้อ 3 ฟังก์ชันใดใน Google Apps Script ที่ใช้ป้องกันแถวข้อมูลทับกันเมื่อมีนักศึกษา 20 คนส่งคะแนนพร้อมกัน</strong>
+                <button class="quiz-opt" data-idx="0">LockService.getScriptLock()</button>
+                <button class="quiz-opt" data-idx="1">Math.random()</button>
+                <button class="quiz-opt" data-idx="2">console.log()</button>
+                <div class="quiz-fb"></div>
+            </div>
+        </div>
+
+        <!-- Quick Copy Templates -->
+        <h2 id="templates" class="sec-title">ชุดโค้ดต้นแบบพร้อมคัดลอกใช้งาน</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px;">
+            <div class="quiz-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>1. data/cloud-config.json</strong>
+                    <button class="btn" type="button" onclick="copyCode('codeCfg')">📋 คัดลอก</button>
+                </div>
+                <pre id="codeCfg" class="code-box">{
+  "mode": "auto",
+  "gas_webapp_url": "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec",
+  "drive_json_filename": "database_snapshot.json",
+  "dual_sync_on_php": true
+}</pre>
+            </div>
+            <div class="quiz-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>2. การเรียกใช้ GSheetsDB ในหน้าเว็บ Static</strong>
+                    <button class="btn" type="button" onclick="copyCode('codeJs')">📋 คัดลอก</button>
+                </div>
+                <pre id="codeJs" class="code-box">await GSheetsDB.init('data/cloud-config.json');
+await GSheetsDB.insert('Records', {
+  user_code: '6714611001',
+  category: 'pretest',
+  score: 90
+});
+const { rows } = await GSheetsDB.list('Records');</pre>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+            let queueCount = 0;
+
+            function playBeep(freq, dur) {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.value = 0.08;
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + dur / 1000);
+                } catch (_) {}
+            }
+
+            function updateQueueBadge() {
+                document.getElementById('simQueueBadge').textContent = 'คิวออฟไลน์ ' + queueCount + ' รายการ';
+            }
+
+            document.getElementById('btnSimRun').addEventListener('click', function () {
+                const host = document.getElementById('simHost').value;
+                const hdr = document.getElementById('simHeader').value;
+                const pol = document.getElementById('simPolicy').value;
+                const net = document.getElementById('simNet').value;
+                const log = document.getElementById('simLog');
+                const chip = document.getElementById('simChip');
+                const exp = document.getElementById('simExplain');
+                const route = document.getElementById('simRoute');
+
+                if (net === 'offline') {
+                    queueCount++;
+                    updateQueueBadge();
+                    playBeep(440, 140);
+                    chip.className = 'status-chip status-warn';
+                    chip.textContent = '⚠️ ออฟไลน์ — บันทึกลงคิว localStorage แล้ว';
+                    exp.textContent = 'ข้อมูลไม่สูญหาย! cloud-sync.js เก็บ payload ลง interlab2027_sync_queue และจะส่งซ้ำอัตโนมัติทันทีที่เครือข่ายกลับมา';
+                    route.textContent = 'Route: Browser → localStorage Offline Queue (Pending: ' + queueCount + ')';
+                    log.textContent = JSON.stringify({ status: 'queued_offline', pending_queue: queueCount, payload: { student_id: '6714611001', module_id: 'pretest', score: 85 } }, null, 2);
+                    return;
+                }
+
+                if (hdr === 'json' && host === 'github') {
+                    playBeep(220, 220);
+                    chip.className = 'status-chip status-err';
+                    chip.textContent = '❌ ถูกบล็อกโดย CORS Preflight (OPTIONS)';
+                    exp.textContent = 'เบราว์เซอร์ส่ง OPTIONS ล่วงหน้าเมื่อใช้ application/json แต่ Google Apps Script ไม่รองรับ OPTIONS — ต้องเปลี่ยนเป็น text/plain;charset=utf-8';
+                    route.textContent = 'Route: GitHub Pages ✕ BLOCKED at CORS Preflight';
+                    log.textContent = 'OPTIONS https://script.google.com/macros/s/.../exec\nError: Access to fetch has been blocked by CORS policy (No Access-Control-Allow-Origin header).';
+                    return;
+                }
+
+                if (pol === 'org_403' && host === 'github') {
+                    playBeep(240, 220);
+                    chip.className = 'status-chip status-err';
+                    chip.textContent = '❌ HTTP 403 คุณไม่มีสิทธิ์เข้าถึงเอกสาร';
+                    exp.textContent = 'บัญชีองค์กรบล็อก Web App สาธารณะ ทำให้ doGet/doPost ไม่ทำงาน — แก้โดยสร้าง Google Sheet บน @gmail.com ส่วนตัวและตั้ง Who has access = Anyone';
+                    route.textContent = 'Route: GitHub Pages → script.google.com ✕ HTTP 403 HTML';
+                    log.textContent = 'HTTP/2 403 Forbidden\nContent-Type: text/html\nBody: "คุณไม่มีสิทธิ์เข้าถึงเอกสารที่ต้องการ"';
+                    return;
+                }
+
+                playBeep(880, 100);
+                chip.className = 'status-chip status-ok';
+                if (host === 'xampp') {
+                    chip.textContent = '✅ 200 OK — Dual-Sync (SQLite + Google Sheets)';
+                    exp.textContent = 'บันทึกเข้า SQLite3 บนเครื่องแม่ข่าย PHP เป็นหลัก พร้อมส่งสำเนาคู่ขนานขึ้น Google Sheets และอัปเดต JSON บน Google Drive อัตโนมัติ';
+                    route.textContent = 'Route: XAMPP PHP/SQLite3 ⇄ Async Mirror → Google Sheets + Drive JSON';
+                } else {
+                    chip.textContent = '✅ 200 OK — บันทึก Google Sheets + JSON Drive สำเร็จ';
+                    exp.textContent = 'Simple Request (text/plain) ผ่านฉลุย LockService ป้องกันแถวชนกัน และอัปเดตไฟล์ .json บน Google Drive เรียบร้อย';
+                    route.textContent = 'Route: GitHub Pages → Apps Script (LockService) → Google Sheets + Drive JSON';
+                }
+                log.textContent = JSON.stringify({
+                    ok: true,
+                    saved_to: host === 'xampp' ? 'sqlite3 + google_sheets' : 'google_sheets',
+                    student_id: '6714611001',
+                    module_id: 'pretest',
+                    score: 85,
+                    drive_json: 'InterLab2027_4123932_JSON_DB/database_snapshot.json',
+                    timestamp: new Date().toISOString()
+                }, null, 2);
+            });
+
+            document.getElementById('btnSimFlush').addEventListener('click', function () {
+                const flushed = queueCount;
+                queueCount = 0;
+                updateQueueBadge();
+                playBeep(1046, 120);
+                const chip = document.getElementById('simChip');
+                chip.className = 'status-chip status-ok';
+                chip.textContent = '✅ Auto-Flush สำเร็จ ' + flushed + ' รายการ';
+                document.getElementById('simLog').textContent = JSON.stringify({ ok: true, action: 'flushQueue', flushed: flushed, remaining: 0 }, null, 2);
+            });
+
+            // Concept Check Quiz
+            document.querySelectorAll('.quiz-card[data-ans]').forEach(function (card) {
+                const ans = Number(card.getAttribute('data-ans'));
+                const fb = card.querySelector('.quiz-fb');
+                card.querySelectorAll('.quiz-opt').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        card.querySelectorAll('.quiz-opt').forEach(function (b) { b.classList.remove('correct', 'wrong'); });
+                        const idx = Number(btn.getAttribute('data-idx'));
+                        if (idx === ans) {
+                            btn.classList.add('correct');
+                            fb.textContent = '✅ ถูกต้อง! เข้าใจหลักการเชื่อมต่อคลาวด์อย่างแม่นยำ';
+                            playBeep(880, 90);
+                        } else {
+                            btn.classList.add('wrong');
+                            fb.textContent = '❌ ยังไม่ถูกต้อง ลองทบทวนในหัวข้อจำลองด้านบนอีกครั้ง';
+                            playBeep(260, 140);
+                        }
+                    });
+                });
+            });
+
+            window.copyCode = function (id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                navigator.clipboard.writeText(el.textContent).then(function () { playBeep(980, 80); });
+            };
+        })();
+    </script>
+    <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>
