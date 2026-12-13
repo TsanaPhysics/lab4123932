@@ -3,7 +3,7 @@
   "course_code": "4123932",
   "course_name_th": "การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล",
   "mode": "auto",
-  "gas_webapp_url": "https://script.google.com/macros/s/AKfycbwKpel37zP46QxAdsvNOuFY4nauikbaPWmaQ4Mij65vaqhryvBV4ms7OGETi08aRLnoQw/exec",
+  "gas_webapp_url": "https://script.google.com/macros/s/AKfycbxoo_mLyFu5qlc24OZzOOL98RhlTumDqTnsFymsJyIZa30obCvuzC-krKE0UC980CbRdA/exec",
   "spreadsheet_id": "19hYzsCglQL_Jz5pE3tyVBM64A8AmcosFCgtFuqPw1fw",
   "drive_json_filename": "interlab2027_4123932_scores.json",
   "dual_sync_on_php": true,
