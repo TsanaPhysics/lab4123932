@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotebookLM Learning Hub &amp; กิจกรรมออนไลน์ (เดี่ยว/กลุ่ม) | InterLab 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../core/css/theme.css">
+    <style>
+        .nb-wrap { max-width: 1280px; margin: 0 auto; padding: 1.4rem 1.25rem 5rem; }
+        .nb-hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(6, 78, 59, 0.42));
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 20px; padding: 1.6rem; margin-bottom: 1.5rem;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+        }
+        .nb-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.7rem; }
+        .nb-pill {
+            font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc;
+        }
+        .nb-pill.emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.5); color: #6ee7b7; }
+        .nb-pill.amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.5); color: #fde68a; }
+        .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+        .sim-card {
+            background: rgba(15, 23, 42, 0.86); border: 1px solid var(--border-subtle); border-radius: 16px;
+            padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .sim-card:hover { transform: translateY(-4px); border-color: var(--accent-cyan); }
+        .sim-card h3 { font-family: var(--font-heading); font-size: 1.05rem; margin: 0.25rem 0 0.4rem; color: var(--text-primary); }
+        .sim-card p { font-size: 0.86rem; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+        .comic-strip {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1.8rem;
+        }
+        .comic-card {
+            background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(251, 191, 36, 0.28); border-radius: 12px;
+            padding: 0.9rem 1rem; font-size: 0.86rem;
+        }
+        .submit-panel {
+            background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.42);
+            border-radius: 20px; padding: 1.5rem;
+        }
+        .mode-tabs { display: inline-flex; gap: 8px; background: rgba(2, 6, 23, 0.65); padding: 5px; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 1.2rem; }
+        .mode-tab {
+            padding: 8px 16px; border-radius: 9px; border: none; background: transparent; color: var(--text-secondary);
+            font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.2s ease;
+        }
+        .mode-tab.active { background: linear-gradient(135deg, #0284c7, #0d9488); color: #fff; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .field label { display: block; font-size: 0.84rem; font-weight: 600; color: #7dd3fc; margin-bottom: 5px; }
+        .field input, .field select, .field textarea {
+            width: 100%; padding: 0.62rem 0.8rem; border-radius: 10px;
+            border: 1px solid var(--border-subtle); background: rgba(2, 6, 23, 0.72);
+            color: var(--text-primary); font-family: inherit; font-size: 0.9rem;
+        }
+        .group-box {
+            display: none; background: rgba(6, 78, 59, 0.16); border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 14px; padding: 1rem; margin-bottom: 1rem;
+        }
+        .group-box.show { display: block; }
+        .member-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 8px;
+            max-height: 220px; overflow-y: auto; padding: 8px; background: rgba(2, 6, 23, 0.5);
+            border-radius: 10px; border: 1px solid var(--border-subtle);
+        }
+        .member-item {
+            display: flex; align-items: center; gap: 7px; font-size: 0.82rem;
+            padding: 5px 8px; border-radius: 8px; background: rgba(30, 41, 59, 0.55); cursor: pointer;
+        }
+        .member-item input { width: auto; }
+        .result-box {
+            margin-top: 1rem; padding: 1rem; border-radius: 12px; display: none;
+            background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); font-size: 0.88rem;
+        }
+        .result-box.show { display: block; }
+        .result-box.err { background: rgba(244, 63, 94, 0.12); border-color: rgba(251, 113, 133, 0.5); color: #fecdd3; }
+    </style>
+    <script src="../core/js/cloud-sync.js?v=202706"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="brand-logo">⚡ InterLab 2027 • NotebookLM Hub</a>
+            <div class="header-tools">
+                <a href="../lms/index.html" class="btn-tool">🎓 ระบบ LMS</a>
+                <a href="../labs_hybrid/index.html" class="btn-tool">◫ Hybrid 2D+3D</a>
+                <a href="../index.html" class="btn-tool primary">🏠 หน้าหลัก</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="nb-wrap">
+        <!-- Hero: Official Public NotebookLM -->
+        <section class="nb-hero">
+            <div class="nb-pills">
+                <span class="nb-pill emerald">🧪 Google NotebookLM • สาธารณะ (Public)</span>
+                <span class="nb-pill">📚 95 แหล่งข้อมูลมาตรฐานสากล (ESPreL / ACS / OSHA / NSTA / ANSI)</span>
+                <span class="nb-pill amber">☁️ ส่งงานแบบเดี่ยว &amp; กลุ่ม → Google Sheets + JSON Drive อัตโนมัติ</span>
+            </div>
+            <h1 style="font-family:var(--font-heading); font-size:1.55rem; margin:0 0 0.5rem;">
+                ศูนย์การเรียนรู้ NotebookLM มาตรฐานห้องปฏิบัติการวิทยาศาสตร์สากล (4123932)
+            </h1>
+            <p style="font-size:0.93rem; color:var(--text-secondary); margin:0 0 1.1rem; max-width:920px; line-height:1.65;">
+                เชื่อมต่อโดยตรงกับคลังความรู้ 95 แหล่งข้อมูล (ตำรา InterLab 2027, รายงาน Deep Research 3 ฉบับ, มาตรฐาน ESPreL, ACS, OSHA, CLEAPSS, ANSI Z358.1/Z136.1) พร้อมสื่อโต้ตอบ 2D/3D Simulators 4 ชุด การ์ตูน AI 4 เรื่อง และแผนผังความคิด ให้นักศึกษาฝึกปฏิบัติแล้วนำไฟล์รายงาน (<code>.csv</code> / <code>.txt</code>) มาส่งเป็น <strong>รายบุคคล</strong> หรือ <strong>รายกลุ่ม</strong> ได้ทันที
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a href="https://notebook.google.com/notebook/cb2a409f-c930-45b2-ab78-228c8fd64f66" target="_blank" rel="noopener" class="btn-tool primary">
+                    🚀 เปิดคลัง NotebookLM หลัก (95 แหล่ง + AI Q&amp;A)
+                </a>
+                <a href="#submitSection" class="btn-tool" style="border-color:rgba(52,211,153,0.55); color:#6ee7b7;">
+                    📤 ไปยังฟอร์มส่งงาน (รายบุคคล / กลุ่ม)
+                </a>
+                <a href="../docs_gsheets_manual/index.html" class="btn-tool">📘 คู่มือระบบ GSheet + JSON</a>
+            </div>
+        </section>
+
+        <!-- 4 Interactive 2D/3D Simulators in NotebookLM Studio -->
+        <h2 style="font-family:var(--font-heading); font-size:1.22rem; color:var(--accent-cyan); margin:0 0 0.85rem;">
+            4 กิจกรรมออนไลน์ Interactive 2D/3D Simulators ใน NotebookLM Studio
+        </h2>
+        <div class="sim-grid">
+            <article class="sim-card">
+                <div>
+                    <div class="nb-pills"><span class="nb-pill emerald">กิจกรรมที่ 1</span><span class="nb-pill">ส่งออก .CSV</span></div>
+                    <h3>PrimaryLab SafeSim 3D (ห้องแล็บระดับประถม ป.1–ป.6)</h3>
+                    <p>สำรวจจุดเสี่ยง ESPreL 7 จุด ออกแบบผังห้องตามเกณฑ์ NSTA (≥2.5 ตร.ม./คน) ซ้อมเหตุฉุกเฉิน Code-Red (KDA) และประเมินเมทริกซ์ความเสี่ยง 5×5 ตามหลัก <em>In Loco Parentis</em></p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <a href="https://notebook.google.com/notebook/cb2a409f-c930-45b2-ab78-228c8fd64f66/artifact/6d2224a6-095e-4cef-bef3-8433b6cf11b2" target="_blank" rel="noopener" class="btn-tool primary">🧪 เปิด Simulator 1</a>
+                    <button type="button" class="btn-tool" onclick="selectActivity('nb_primary_safesim', 'PrimaryLab SafeSim 3D (ป.1–ป.6)')">📤 ส่งงานนี้</button>
+                </div>
+            </article>
+
+            <article class="sim-card">
+                <div>
+                    <div class="nb-pills"><span class="nb-pill emerald">กิจกรรมที่ 2</span><span class="nb-pill">ส่งออก .CSV</span></div>
+                    <h3>ห้องปฏิบัติการเคมีปลอดภัย 2D/3D (RAMP &amp; Microscale)</h3>
+                    <p>จำลองห้องแล็บเคมีโรงเรียน คำนวณดัชนีความปลอดภัย ภาระไอระเหย (ppm) ระยะอ่างล้างตา ANSI Z358.1 (≤10 วินาที) และการลดของเสียสารเคมี 70–80%</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <a href="https://notebook.google.com/notebook/cb2a409f-c930-45b2-ab78-228c8fd64f66/artifact/0242566e-7b16-4a1e-a84f-fac0cfcc0512" target="_blank" rel="noopener" class="btn-tool primary">⚗️ เปิด Simulator 2</a>
+                    <button type="button" class="btn-tool" onclick="selectActivity('nb_chem_safe_2d3d', 'ห้องปฏิบัติการเคมีปลอดภัย 2D/3D (RAMP & Microscale)')">📤 ส่งงานนี้</button>
+                </div>
+            </article>
+
+            <article class="sim-card">
+                <div>
+                    <div class="nb-pills"><span class="nb-pill emerald">กิจกรรมที่ 3</span><span class="nb-pill">ส่งออก .CSV</span></div>
+                    <h3>ความปลอดภัยห้องปฏิบัติการฟิสิกส์ (เลเซอร์ / LOTO / ODH)</h3>
+                    <p>จำลอง 5 สถานการณ์วิกฤต: เลเซอร์ 100 mW ไร้ Beam Dump, ไฟฟ้ารั่วไร้ RCD 30 mA/LOTO, ถังอาร์กอนรั่วภาวะพร่องออกซิเจน (ODH &lt;19.5%) และตรวจประเมิน MIT EHS/ESPreL</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <a href="https://notebook.google.com/notebook/cb2a409f-c930-45b2-ab78-228c8fd64f66/artifact/da3e8622-d4a0-493e-bb39-ddcb5039c53a" target="_blank" rel="noopener" class="btn-tool primary">⚡ เปิด Simulator 3</a>
+                    <button type="button" class="btn-tool" onclick="selectActivity('nb_physics_safe_2d3d', 'ความปลอดภัยห้องปฏิบัติการฟิสิกส์ (Laser/LOTO/ODH)')">📤 ส่งงานนี้</button>
+                </div>
+            </article>
+
+            <article class="sim-card">
+                <div>
+                    <div class="nb-pills"><span class="nb-pill emerald">กิจกรรมที่ 4</span><span class="nb-pill amber">ส่งออก .TXT + สอบ 5 ข้อ</span></div>
+                    <h3>ภาษาสากลแห่งความปลอดภัยเคมีภัณฑ์ (SDS · GHS · NFPA 704)</h3>
+                    <p>ฝึกอ่าน SDS 16 หัวข้อ (GHS Rev.10) เจือจางกรด Acid-to-Water คุมความเร็วลมหน้าตู้ดูดควัน (0.40–0.60 m/s) กฎหมายไทย และทำแบบทดสอบ Competency Drill 5 ข้อ (≥80%)</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <a href="https://notebook.google.com/notebook/cb2a409f-c930-45b2-ab78-228c8fd64f66/artifact/d2791b10-82e8-4844-b76a-813d4e1b494c" target="_blank" rel="noopener" class="btn-tool primary">☣️ เปิด Simulator 4</a>
+                    <button type="button" class="btn-tool" onclick="selectActivity('nb_sds_ghs_nfpa', 'ภาษาสากลแห่งความปลอดภัยเคมีภัณฑ์ (SDS/GHS/NFPA 704)')">📤 ส่งงานนี้</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- AI Comics & Mind Map -->
+        <h2 style="font-family:var(--font-heading); font-size:1.15rem; color:#fde68a; margin:0 0 0.75rem;">
+            สื่อเสริมการเรียนรู้ใน NotebookLM Studio (การ์ตูน AI 4 เรื่อง &amp; Mind Map)
+        </h2>
+        <div class="comic-strip">
+            <div class="comic-card">📖 <strong>การ์ตูน 1</strong> ความปลอดภัยห้องปฏิบัติการวิทยาศาสตร์กายภาพ (ไฟฟ้า แสง สี เสียง) ระดับมัธยมศึกษา</div>
+            <div class="comic-card">📖 <strong>การ์ตูน 2</strong> 5 ขั้นเซฟห้องแล็บประถม เมื่อแค่แว่นตานิรภัยเอาไม่อยู่</div>
+            <div class="comic-card">📖 <strong>การ์ตูน 3</strong> 5 ขั้นกู้วิกฤตแล็บวิทย์สุดเสี่ยง</div>
+            <div class="comic-card">📖 <strong>การ์ตูน 4 &amp; Mind Map</strong> ม่านอากาศล่องหนกั้นเชื้อในตู้ชีวนิรภัย + แผนที่ความคิดการจัดการห้องแล็บ</div>
+        </div>
+
+        <!-- Dual-Mode Submission Panel (Individual & Group -> Google Sheets + JSON) -->
+        <section id="submitSection" class="submit-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:0.85rem;">
+                <div>
+                    <h2 style="font-family:var(--font-heading); font-size:1.25rem; margin:0; color:#fff;">
+                        📤 ส่งงานกิจกรรม NotebookLM (บันทึกลง Google Sheets + ไฟล์ JSON อัตโนมัติ)
+                    </h2>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin:4px 0 0;">
+                        เลือกส่งแบบ <strong>รายบุคคล</strong> หรือ <strong>ส่งเป็นกลุ่ม</strong> (หัวหน้ากลุ่มส่งครั้งเดียว ระบบลงบันทึกคะแนนและชื่อสมาชิกทุกคนในกลุ่มให้พร้อมกัน)
+                    </p>
+                </div>
+                <div class="mode-tabs" role="tablist">
+                    <button type="button" class="mode-tab active" id="tabIndividual" data-mode="individual">👤 ส่งรายบุคคล</button>
+                    <button type="button" class="mode-tab" id="tabGroup" data-mode="group">👥 ส่งเป็นกลุ่ม</button>
+                </div>
+            </div>
+
+            <form id="nbSubmitForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nbStudent">ผู้ส่งงาน / หัวหน้ากลุ่ม (เลือกจาก 20 นักศึกษา หรือ TEACHER01)</label>
+                        <select id="nbStudent" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="nbPin">รหัส PIN 4 หลัก (4 ตัวท้ายรหัสนักศึกษา)</label>
+                        <input id="nbPin" type="password" maxlength="6" placeholder="เช่น 1001" required>
+                    </div>
+                    <div class="field">
+                        <label for="nbActivity">กิจกรรม NotebookLM ที่ส่ง</label>
+                        <select id="nbActivity" required>
+                            <option value="nb_primary_safesim">1. PrimaryLab SafeSim 3D (ป.1–ป.6)</option>
+                            <option value="nb_chem_safe_2d3d">2. ห้องปฏิบัติการเคมีปลอดภัย 2D/3D (RAMP &amp; Microscale)</option>
+                            <option value="nb_physics_safe_2d3d">3. ความปลอดภัยห้องปฏิบัติการฟิสิกส์ (Laser/LOTO/ODH)</option>
+                            <option value="nb_sds_ghs_nfpa">4. ภาษาสากลแห่งความปลอดภัยเคมีภัณฑ์ (SDS/GHS/NFPA 704)</option>
+                            <option value="nb_comics_mindmap">5. สรุปบทเรียนจากการ์ตูน AI 4 เรื่อง &amp; Mind Map</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="nbScoreSelf">คะแนนที่ได้จาก Simulator (0–100, ถ้ามี)</label>
+                        <input id="nbScoreSelf" type="number" min="0" max="100" step="1" value="85">
+                    </div>
+                </div>
+
+                <!-- Group Mode Extra Panel -->
+                <div id="groupBox" class="group-box">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="nbGroupName">ชื่อกลุ่ม / หมายเลขกลุ่ม</label>
+                            <input id="nbGroupName" type="text" placeholder="เช่น กลุ่มที่ 1 — ทีม Safety Officer">
+                        </div>
+                        <div class="field">
+                            <label for="nbGroupRoles">การแบ่งบทบาทในกลุ่ม (Safety Officer / Risk Assessor / Emergency / Auditor)</label>
+                            <input id="nbGroupRoles" type="text" placeholder="เช่น ขวัญใจ: Safety Officer, ธัญลักษณ์: Risk Assessor">
+                        </div>
+                    </div>
+                    <label style="display:block; font-size:0.84rem; font-weight:600; color:#6ee7b7; margin-bottom:6px;">
+                        ติ๊กเลือกสมาชิกทุกคนในกลุ่ม (ระบบจะบันทึกผลคะแนนให้สมาชิกที่เลือกทุกคนอัตโนมัติ):
+                    </label>
+                    <div id="memberGrid" class="member-grid"></div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nbFileInput">แนบไฟล์รายงานจาก Simulator (.csv หรือ .txt — อ่านอัตโนมัติ)</label>
+                        <input id="nbFileInput" type="file" accept=".csv,.txt,.json">
+                    </div>
+                    <div class="field">
+                        <label for="nbLink">ลิงก์งานเพิ่มเติม (Google Docs / Drive / Canva ถ้ามี)</label>
+                        <input id="nbLink" type="url" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="field" style="margin-bottom:1rem;">
+                    <label for="nbReflection">บทวิเคราะห์ สะท้อนคิด และสรุปผลจากกิจกรรม (หรือข้อมูลจากไฟล์ .csv/.txt)</label>
+                    <textarea id="nbReflection" rows="5" required placeholder="ระบุจุดเสี่ยงที่พบใน Simulator, แนวทางป้องกันตาม ESPreL/GHS/LOTO, และการประยุกต์ใช้ในโรงเรียน..."></textarea>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <button type="submit" class="btn-tool primary" id="btnSubmitNb">☁️ ส่งงานเข้า Google Sheets + JSON ทันที</button>
+                    <button type="button" class="btn-tool" id="btnDownloadJson">📥 ดาวน์โหลดใบส่งงาน (.json)</button>
+                    <span id="nbSyncHint" style="font-size:0.82rem; color:var(--text-muted);"></span>
+                </div>
+            </form>
+
+            <div id="nbResultBox" class="result-box"></div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+            let submitMode = 'individual';
+            let studentList = [];
+            let attachedFileName = '';
+            let attachedFileContent = '';
+            let lastSubmissionJson = null;
+
+            const ACTIVITY_TITLES = {
+                nb_primary_safesim: 'NotebookLM 1: PrimaryLab SafeSim 3D (ป.1–ป.6)',
+                nb_chem_safe_2d3d: 'NotebookLM 2: ห้องปฏิบัติการเคมีปลอดภัย 2D/3D (RAMP & Microscale)',
+                nb_physics_safe_2d3d: 'NotebookLM 3: ความปลอดภัยห้องปฏิบัติการฟิสิกส์ (Laser/LOTO/ODH)',
+                nb_sds_ghs_nfpa: 'NotebookLM 4: ภาษาสากลแห่งความปลอดภัยเคมีภัณฑ์ (SDS/GHS/NFPA 704)',
+                nb_comics_mindmap: 'NotebookLM 5: สรุปบทเรียนจากการ์ตูน AI 4 เรื่อง & Mind Map'
+            };
+
+            window.selectActivity = function (key) {
+                const sel = document.getElementById('nbActivity');
+                if (sel) sel.value = key;
+                document.getElementById('submitSection').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            function setMode(mode) {
+                submitMode = mode;
+                document.getElementById('tabIndividual').classList.toggle('active', mode === 'individual');
+                document.getElementById('tabGroup').classList.toggle('active', mode === 'group');
+                document.getElementById('groupBox').classList.toggle('show', mode === 'group');
+            }
+            document.getElementById('tabIndividual').addEventListener('click', () => setMode('individual'));
+            document.getElementById('tabGroup').addEventListener('click', () => setMode('group'));
+
+            // Load students via cloud-sync intercepted ../api/lms.php
+            async function loadStudents() {
+                try {
+                    const res = await fetch('../api/lms.php?action=students');
+                    const data = await res.json();
+                    studentList = (data && data.students) ? data.students : [];
+                } catch (_) {
+                    studentList = [];
+                }
+                const sel = document.getElementById('nbStudent');
+                const grid = document.getElementById('memberGrid');
+                sel.innerHTML = '';
+                grid.innerHTML = '';
+                const savedSid = localStorage.getItem('interlab2027_student_id') || '';
+                const savedPin = localStorage.getItem('interlab2027_pin') || '';
+                if (savedPin) document.getElementById('nbPin').value = savedPin;
+
+                studentList.forEach(function (s) {
+                    const opt = document.createElement('option');
+                    opt.value = s.student_id;
+                    opt.textContent = (s.no <= 20 ? String(s.no).padStart(2, '0') + '. ' : '★ ') + s.student_id + ' ' + s.full_name;
+                    sel.appendChild(opt);
+
+                    if (s.role !== 'teacher') {
+                        const lbl = document.createElement('label');
+                        lbl.className = 'member-item';
+                        lbl.innerHTML = '<input type="checkbox" class="grp-chk" value="' + s.student_id + '" data-name="' + s.full_name.replace(/"/g, '&quot;') + '"> <span>' + String(s.no).padStart(2, '0') + '. ' + s.student_id + ' ' + s.full_name + '</span>';
+                        grid.appendChild(lbl);
+                    }
+                });
+                if (savedSid) sel.value = savedSid;
+            }
+
+            // Read uploaded .csv/.txt report from NotebookLM Simulator
+            document.getElementById('nbFileInput').addEventListener('change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                attachedFileName = file.name;
+                const reader = new FileReader();
+                reader.onload = function () {
+                    attachedFileContent = String(reader.result || '').slice(0, 3500);
+                    const ta = document.getElementById('nbReflection');
+                    if (ta && !ta.value.includes('[แนบไฟล์')) {
+                        ta.value = (ta.value ? ta.value + '\n\n' : '') + '[แนบไฟล์ ' + attachedFileName + ']\n' + attachedFileContent.slice(0, 1200);
+                    }
+                    document.getElementById('nbSyncHint').textContent = 'อ่านไฟล์ ' + attachedFileName + ' เรียบร้อย (' + attachedFileContent.length + ' ตัวอักษร)';
+                };
+                reader.readAsText(file, 'UTF-8');
+            });
+
+            function buildSubmissionObject() {
+                const sid = document.getElementById('nbStudent').value;
+                const leaderObj = studentList.find((x) => x.student_id === sid) || { student_id: sid, full_name: sid };
+                const actKey = document.getElementById('nbActivity').value;
+                const actTitle = ACTIVITY_TITLES[actKey] || actKey;
+                const scoreVal = Math.max(0, Math.min(100, Number(document.getElementById('nbScoreSelf').value || 85)));
+                const reflection = document.getElementById('nbReflection').value.trim();
+                const link = document.getElementById('nbLink').value.trim();
+
+                let members = [{ student_id: leaderObj.student_id, full_name: leaderObj.full_name }];
+                let groupName = '';
+                let groupRoles = '';
+                if (submitMode === 'group') {
+                    groupName = document.getElementById('nbGroupName').value.trim() || ('กลุ่มของ ' + leaderObj.full_name);
+                    groupRoles = document.getElementById('nbGroupRoles').value.trim();
+                    const checked = [...document.querySelectorAll('.grp-chk:checked')].map((el) => ({
+                        student_id: el.value,
+                        full_name: el.getAttribute('data-name') || el.value
+                    }));
+                    if (checked.length > 0) {
+                        members = checked;
+                        if (!members.some((m) => m.student_id === leaderObj.student_id) && leaderObj.role !== 'teacher') {
+                            members.unshift({ student_id: leaderObj.student_id, full_name: leaderObj.full_name });
+                        }
+                    }
+                }
+
+                return {
+                    submitted_at: new Date().toISOString(),
+                    source: 'NotebookLM_cb2a409f',
+                    notebook_url: 'https://notebook.google.com/notebook/cb2a409f-c930-45b2-ab78-228c8fd64f66',
+                    mode: submitMode,
+                    activity_id: actKey,
+                    activity_title: actTitle,
+                    leader: { student_id: leaderObj.student_id, full_name: leaderObj.full_name },
+                    group_name: groupName,
+                    group_roles: groupRoles,
+                    members: members,
+                    score: scoreVal,
+                    link: link,
+                    attached_file: attachedFileName || null,
+                    reflection: reflection
+                };
+            }
+
+            document.getElementById('nbSubmitForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const btn = document.getElementById('btnSubmitNb');
+                const box = document.getElementById('nbResultBox');
+                const pin = document.getElementById('nbPin').value.trim();
+                const sub = buildSubmissionObject();
+                lastSubmissionJson = sub;
+
+                btn.disabled = true;
+                btn.textContent = '⏳ กำลังบันทึกเข้า Google Sheets & JSON...';
+                box.className = 'result-box';
+
+                try {
+                    const memberSummary = sub.mode === 'group'
+                        ? '【งานกลุ่ม: ' + sub.group_name + ' | สมาชิก ' + sub.members.length + ' คน: ' + sub.members.map((m) => m.student_id + ' ' + m.full_name).join(', ') + (sub.group_roles ? ' | บทบาท: ' + sub.group_roles : '') + '】\n'
+                        : '【งานรายบุคคล】\n';
+
+                    // 1. Submit full assignment record for leader (saves to Assignments sheet + AI Rubric + Drive JSON)
+                    const resAssign = await fetch('../api/lms.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'submit_assignment',
+                            student_id: sub.leader.student_id,
+                            pin: pin,
+                            week: 12,
+                            title: (sub.mode === 'group' ? '[กลุ่ม] ' : '[เดี่ยว] ') + sub.activity_title,
+                            content: memberSummary + sub.reflection,
+                            link: sub.link || sub.notebook_url
+                        })
+                    });
+                    const dataAssign = await resAssign.json();
+                    if (!dataAssign.ok) throw new Error(dataAssign.error || 'ส่งงานไม่สำเร็จ กรุณาตรวจรหัส PIN');
+
+                    // 2. Record activity score in Scores_Log for leader AND all group members
+                    let syncedMembers = 0;
+                    for (const m of sub.members) {
+                        const rSc = await fetch('../api/lms.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                action: 'submit_score',
+                                student_id: m.student_id,
+                                pin: m.student_id === sub.leader.student_id ? pin : '',
+                                module_id: sub.activity_id,
+                                module_type: 'notebooklm_' + sub.mode,
+                                title: sub.activity_title,
+                                score: sub.score,
+                                max_score: 100,
+                                clo: 'CLO1,CLO2,CLO4',
+                                payload: {
+                                    mode: sub.mode,
+                                    group_name: sub.group_name,
+                                    group_size: sub.members.length,
+                                    leader_id: sub.leader.student_id,
+                                    attached_file: sub.attached_file
+                                }
+                            })
+                        });
+                        const dSc = await rSc.json();
+                        if (dSc && dSc.ok) syncedMembers++;
+                    }
+
+                    localStorage.setItem('interlab2027_student_id', sub.leader.student_id);
+                    localStorage.setItem('interlab2027_pin', pin);
+
+                    const aiTxt = dataAssign.ai_evaluation ? (' • คะแนนตรวจเบื้องต้น AI: <strong>' + dataAssign.ai_evaluation.score + '/100</strong>') : '';
+                    box.innerHTML = '✅ <strong>ส่งงานสำเร็จเข้า Google Sheets + JSON เรียบร้อยแล้ว!</strong><br>' +
+                        'รูปแบบ: <strong>' + (sub.mode === 'group' ? 'งานกลุ่ม (' + sub.group_name + ')' : 'รายบุคคล') + '</strong> • บันทึกคะแนนให้สมาชิก <strong>' + syncedMembers + '/' + sub.members.length + ' คน</strong>' + aiTxt +
+                        '<br><small style="opacity:0.85;">สามารถกดปุ่ม "📥 ดาวน์โหลดใบส่งงาน (.json)" เพื่อเก็บเป็นหลักฐานไว้ในเครื่องได้ทันที</small>';
+                    box.classList.add('show');
+                } catch (err) {
+                    box.innerHTML = '❌ ' + (err.message || 'เกิดข้อผิดพลาดในการส่งงาน');
+                    box.classList.add('show', 'err');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = '☁️ ส่งงานเข้า Google Sheets + JSON ทันที';
+                }
+            });
+
+            document.getElementById('btnDownloadJson').addEventListener('click', function () {
+                const sub = lastSubmissionJson || buildSubmissionObject();
+                const blob = new Blob([JSON.stringify(sub, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'notebooklm_' + sub.mode + '_' + sub.leader.student_id + '_' + new Date().toISOString().slice(0, 10) + '.json';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+
+            loadStudents();
+        })();
+    </script>
+    <script src="../core/js/interlab-shell.js?v=202705"></script>
+    <script src="../core/js/ai-agent-bot.js?v=202705"></script>
+</body>
+</html>
