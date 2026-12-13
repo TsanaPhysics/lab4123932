@@ -483,7 +483,7 @@
             }
         }
     </style>
-    <script src="../core/js/cloud-sync.js?v=202705"></script>
+    <script src="../core/js/cloud-sync.js?v=202706"></script>
 </head>
 <body>
     <!-- Universal Navigation Bar -->
@@ -1256,7 +1256,7 @@
 
             // TAB 1: Students
             function formatCloBadge(cloObj) {
-                if (!cloObj || cloObj.average === null) {
+                if (!cloObj || cloObj.average == null) {
                     return '<span class="badge badge-muted">-</span>';
                 }
                 const cls = cloObj.average >= 80 ? 'badge-emerald' : (cloObj.average >= 60 ? 'badge-amber' : 'badge-rose');

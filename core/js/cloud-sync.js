@@ -278,7 +278,12 @@
     ['CLO1', 'CLO2', 'CLO3', 'CLO4'].forEach((k) => {
       const arr = cloB[k];
       const avg = arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 100) / 100 : 0;
-      clo[k] = { avg, passed: avg >= PASS_CRITERION, count: arr.length };
+      clo[k] = {
+        average: arr.length ? avg : null,
+        avg,
+        passed: arr.length > 0 && avg >= PASS_CRITERION,
+        count: arr.length,
+      };
     });
 
     return {
