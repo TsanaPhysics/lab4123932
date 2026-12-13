@@ -221,6 +221,18 @@
     return Math.max(0, Math.min(100, Math.round((s / m) * 10000) / 100));
   }
 
+  function computeGrade(score, hasActivity) {
+    if (!hasActivity) return '-';
+    if (score >= 80) return 'A';
+    if (score >= 75) return 'B+';
+    if (score >= 70) return 'B';
+    if (score >= 65) return 'C+';
+    if (score >= 60) return 'C';
+    if (score >= 55) return 'D+';
+    if (score >= 50) return 'D';
+    return 'F';
+  }
+
   function computeMetrics(studentScores, studentAssignments) {
     const latest = {};
     (studentScores || []).forEach((s) => { latest[String(s.module_id)] = s; });
@@ -242,8 +254,8 @@
     });
 
     const gradedA = (studentAssignments || []).filter((a) => a.teacher_score !== null && a.teacher_score !== '' && !isNaN(Number(a.teacher_score)));
-    const assignAvg = gradedA.length ? Math.round((gradedA.reduce((a, b) => a + Number(b.teacher_score), 0) / gradedA.length) * 100) / 100 : 0;
-    const labAvg = labPcts.length ? Math.round((labPcts.reduce((a, b) => a + b, 0) / labPcts.length) * 100) / 100 : 0;
+    const assignAvg = gradedA.length ? Math.round((gradedA.reduce((a, b) => a + Number(b.teacher_score), 0) / gradedA.length) * 100) / 100 : null;
+    const labAvg = labPcts.length ? Math.round((labPcts.reduce((a, b) => a + b, 0) / labPcts.length) * 100) / 100 : null;
 
     let hake = null;
     if (pre !== null && post !== null && pre < 100) {
@@ -252,32 +264,118 @@
     }
 
     const parts = [];
-    if (labPcts.length) parts.push({ w: 0.6, v: labAvg });
+    if (labAvg !== null) parts.push({ w: 0.6, v: labAvg });
     if (post !== null) parts.push({ w: 0.2, v: post });
-    if (gradedA.length) parts.push({ w: 0.2, v: assignAvg });
+    if (assignAvg !== null) parts.push({ w: 0.2, v: assignAvg });
     let totalPct = 0;
     if (parts.length) {
       const wSum = parts.reduce((a, p) => a + p.w, 0);
       totalPct = Math.round((parts.reduce((a, p) => a + p.w * p.v, 0) / wSum) * 100) / 100;
     }
 
+    const hasActivity = uniq.length > 0 || (studentAssignments || []).length > 0;
     const clo = {};
     ['CLO1', 'CLO2', 'CLO3', 'CLO4'].forEach((k) => {
       const arr = cloB[k];
-      clo[k] = arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 100) / 100 : 0;
+      const avg = arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 100) / 100 : 0;
+      clo[k] = { avg, passed: avg >= PASS_CRITERION, count: arr.length };
     });
 
     return {
+      has_activity: hasActivity,
       pretest_pct: pre,
       posttest_pct: post,
       hake_gain: hake,
       lab_avg: labAvg,
       assignment_avg: assignAvg,
       total_pct: totalPct,
-      passed: totalPct >= PASS_CRITERION,
+      total_score: totalPct,
+      pass_criterion: PASS_CRITERION,
+      passed: hasActivity && totalPct >= PASS_CRITERION,
+      grade: computeGrade(totalPct, hasActivity),
       clo,
       modules_done: uniq.length,
     };
+  }
+
+  function buildNormalizedOverview(rawStudents, rawAssignments, rawSettings, sourceLabel) {
+    const students = (rawStudents || []).map((st) => {
+      const sc = Array.isArray(st.scores) ? st.scores : [];
+      const asg = Array.isArray(st.assignments) ? st.assignments : [];
+      const m = computeMetrics(sc, asg);
+      return Object.assign({}, st, {
+        scores: sc,
+        assignments: asg,
+        scores_count: sc.length,
+        assignments_count: asg.length,
+        metrics: m,
+      });
+    });
+
+    const real = students.filter((s) => s.role !== 'teacher');
+    const evald = real.filter((s) => s.metrics.has_activity);
+    const totals = evald.map((s) => s.metrics.total_score);
+    const tStats = meanSd(totals);
+    const passedCount = real.filter((s) => s.metrics.passed).length;
+    const gradeDist = { A: 0, 'B+': 0, B: 0, 'C+': 0, C: 0, 'D+': 0, D: 0, F: 0 };
+    const gradeAf = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+    const cloBuckets = { CLO1: [], CLO2: [], CLO3: [], CLO4: [] };
+
+    evald.forEach((s) => {
+      const g = s.metrics.grade;
+      if (g in gradeDist) gradeDist[g]++;
+      const gMain = g === 'B+' ? 'B' : (g === 'C+' ? 'C' : (g === 'D+' ? 'D' : g));
+      if (gMain in gradeAf) gradeAf[gMain]++;
+      ['CLO1', 'CLO2', 'CLO3', 'CLO4'].forEach((k) => {
+        if (s.metrics.clo[k] && s.metrics.clo[k].count > 0) cloBuckets[k].push(s.metrics.clo[k].avg);
+      });
+    });
+
+    const cloAverages = {};
+    ['CLO1', 'CLO2', 'CLO3', 'CLO4'].forEach((k) => {
+      cloAverages[k] = meanSd(cloBuckets[k]).mean;
+    });
+
+    const pendingAssign = (rawAssignments || []).filter((a) => String(a.status || '') === 'submitted' || a.teacher_score === '' || a.teacher_score === null).length;
+
+    return {
+      ok: true,
+      source: sourceLabel || 'cloud_json',
+      course: (seedData && seedData.course) || { course_code: '4123932', course_name_th: 'การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล', clo_definitions: {} },
+      students,
+      assignments: rawAssignments || [],
+      lab_settings: rawSettings || [],
+      tqf5: {
+        n_enrolled: real.length,
+        n_evaluated: evald.length,
+        mean: tStats.mean,
+        sd: tStats.sd,
+        min: tStats.min,
+        max: tStats.max,
+        pass_criterion: PASS_CRITERION,
+        passed_count: passedCount,
+        pass_rate: real.length ? Math.round((passedCount / real.length) * 10000) / 100 : 0,
+        pass_rate_evaluated: evald.length ? Math.round((passedCount / evald.length) * 10000) / 100 : 0,
+        pending_assignments: pendingAssign,
+        grade_distribution: gradeDist,
+        grade_af: gradeAf,
+        clo_averages: cloAverages,
+      },
+    };
+  }
+
+  function computeInventorySummary(items) {
+    const list = Array.isArray(items) ? items : [];
+    const summary = { total: list.length, normal: 0, low: 0, maintenance: 0, by_category: { bio: 0, chem: 0, physics: 0, safety: 0 } };
+    list.forEach((it) => {
+      const st = String(it.status || 'normal').toLowerCase();
+      if (st === 'low') summary.low++;
+      else if (st === 'maintenance') summary.maintenance++;
+      else summary.normal++;
+      const cat = String(it.category || '').toLowerCase();
+      if (cat in summary.by_category) summary.by_category[cat]++;
+    });
+    return summary;
   }
 
   function meanSd(arr) {
@@ -370,7 +468,18 @@
       if (gasUrl) {
         try {
           const remote = await getFromGas(meta.params);
-          if (remote && remote.ok) return makeJsonResponse(remote, 200);
+          if (remote && remote.ok) {
+            if (action === 'admin_overview') {
+              return makeJsonResponse(
+                buildNormalizedOverview(remote.students, remote.assignments, remote.lab_settings, 'google_sheets'),
+                200
+              );
+            }
+            if (action === 'progress' && remote.student) {
+              remote.metrics = computeMetrics(remote.scores || [], remote.assignments || []);
+            }
+            return makeJsonResponse(remote, 200);
+          }
         } catch (_) {}
       }
 
@@ -401,34 +510,16 @@
         }
         const enriched = db.students.map((st) => {
           const sid = String(st.student_id);
-          const sc = db.scores.filter((s) => String(s.student_id) === sid);
-          const asg = db.assignments.filter((a) => String(a.student_id) === sid);
           return Object.assign({}, st, {
             pin: getExpectedPin(db, sid),
-            metrics: computeMetrics(sc, asg),
-            scores: sc,
-            assignments: asg,
+            scores: db.scores.filter((s) => String(s.student_id) === sid),
+            assignments: db.assignments.filter((a) => String(a.student_id) === sid),
           });
         });
-        const real = enriched.filter((s) => s.role !== 'teacher');
-        const evald = real.filter((s) => s.metrics.modules_done > 0);
-        const passed = real.filter((s) => s.metrics.passed).length;
-        const totArr = evald.map((s) => s.metrics.total_pct);
-        return makeJsonResponse({
-          ok: true,
-          source: 'local_json',
-          course: (seedData && seedData.course) || { course_code: '4123932', course_name_th: 'การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล' },
-          students: enriched,
-          assignments: db.assignments,
-          lab_settings: db.lab_settings,
-          tqf5: {
-            total_students: real.length,
-            evaluated_students: evald.length,
-            passed_count: passed,
-            pass_rate_pct: real.length ? Math.round((passed / real.length) * 10000) / 100 : 0,
-            mean_total_pct: meanSd(totArr).mean,
-          },
-        }, 200);
+        return makeJsonResponse(
+          buildNormalizedOverview(enriched, db.assignments, db.lab_settings, 'local_json'),
+          200
+        );
       }
       return makeJsonResponse({ ok: false, error: 'ไม่รู้จักคำสั่ง ' + action }, 400);
     }
@@ -562,7 +653,12 @@
     const db = loadLocalDb();
     const action = String(meta.body.action || meta.params.action || 'list').trim();
     if (action === 'list') {
-      return makeJsonResponse({ ok: true, source: 'local_json', items: db.lab_inventory }, 200);
+      return makeJsonResponse({
+        ok: true,
+        source: 'local_json',
+        items: db.lab_inventory,
+        summary: computeInventorySummary(db.lab_inventory),
+      }, 200);
     }
     if (String(meta.body.admin_key || meta.params.admin_key || '') !== ADMIN_KEY_FALLBACK) {
       return makeJsonResponse({ ok: false, error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' }, 401);
@@ -633,7 +729,7 @@
           diffs.push(m.posttest_pct - m.pretest_pct);
           if (m.hake_gain !== null) hakes.push(m.hake_gain);
         }
-        ['CLO1', 'CLO2', 'CLO3', 'CLO4'].forEach((k) => { if (m.clo[k] > 0) cloArr[k].push(m.clo[k]); });
+        ['CLO1', 'CLO2', 'CLO3', 'CLO4'].forEach((k) => { if (m.clo[k] && m.clo[k].count > 0) cloArr[k].push(m.clo[k].avg); });
       });
 
       const dStats = meanSd(diffs);
