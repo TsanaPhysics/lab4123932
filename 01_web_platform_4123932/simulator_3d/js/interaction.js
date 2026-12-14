@@ -38,7 +38,10 @@ export class LabInteraction {
       return true;
     });
     const hits = this.raycaster.intersectObjects(visibleTargets, false);
-    return hits.length > 0 ? hits[0].object : null;
+    if (hits.length === 0) return null;
+    // Prioritize active ESPreL hazard pins even when inside a larger station hitbox (e.g. Eyewash/Fume Hood)
+    const hazardHit = hits.find((h) => h.object.userData && h.object.userData.type === 'hazard');
+    return hazardHit ? hazardHit.object : hits[0].object;
   }
 
   _onMove(e) {

@@ -68,7 +68,7 @@
       "id": "hz_eyewash_blocked",
       "title": "สถานีอ่างล้างตาและฝักบัวฉุกเฉินมีอุปกรณ์วางขวาง",
       "esprel": 5,
-      "pos": [-4.7, 1.15, 2.8],
+      "pos": [-4.25, 1.15, 2.8],
       "likelihood": 3,
       "severity": 5,
       "correctRisk": "สูงมาก (Extreme)",
