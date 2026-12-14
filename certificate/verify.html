@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตรวจสอบความถูกต้องเกียรติบัตรออนไลน์ — InterLab 2027 RBRU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="../core/js/cloud-sync.js?v=202707"></script>
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: rgba(15, 28, 48, 0.92);
+      --border: rgba(56, 189, 248, 0.25);
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --gold: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: radial-gradient(circle at 20% 10%, #0e2444 0%, #07111f 55%, #040812 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(7, 17, 31, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+    }
+    .nav-btn:hover { border-color: var(--cyan); color: #fff; }
+
+    .container {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      color: #fff;
+    }
+    .sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-row input {
+      flex: 1 1 240px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-family: 'Prompt', monospace;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .search-row input:focus { border-color: var(--cyan); }
+    .search-row button {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 24px;
+      border-radius: 16px;
+      padding: 22px;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .result-box.valid {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+    .result-box.invalid {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+    .result-box.loading {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .badge-fail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px 14px;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 560px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .dt { color: var(--muted); font-size: 0.84rem; }
+    .dd { color: #fff; font-weight: 600; }
+    .issuer-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">🏛️ InterLab 2027 · RBRU Certificate Verification</a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">🏠 หน้าหลัก</a>
+      <a class="nav-btn" href="./index.html">🏆 ออกใบเกียรติบัตร</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>🔍 ตรวจสอบความถูกต้องเกียรติบัตรออนไลน์</h1>
+      <p class="sub">
+        กรอกเลขที่เกียรติบัตร (เช่น <strong>RBRU-4123932-2569-0001</strong>) หรือสแกน QR Code จากใบเกียรติบัตร
+        เพื่อตรวจสอบข้อมูลผู้ได้รับเกียรติบัตรจากฐานข้อมูลคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+      </p>
+
+      <form id="verifyForm" class="search-row">
+        <input type="text" id="certInput" placeholder="RBRU-4123932-2569-0001" required>
+        <button type="submit" id="verifyBtn">ตรวจสอบ</button>
+      </form>
+
+      <div id="resultBox" class="result-box"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const certInput = document.getElementById('certInput');
+      const resultBox = document.getElementById('resultBox');
+      const verifyBtn = document.getElementById('verifyBtn');
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      async function runVerify(code) {
+        const clean = String(code || '').trim().toUpperCase();
+        if (!clean) return;
+        certInput.value = clean;
+        verifyBtn.disabled = true;
+        resultBox.className = 'result-box show loading';
+        resultBox.innerHTML = '⏳ กำลังตรวจสอบเลขที่เกียรติบัตร <strong>' + esc(clean) + '</strong> กับฐานข้อมูลกลาง RBRU...';
+
+        try {
+          const res = await window.InterLabCloudSync.verifyCertificate(clean);
+          if (res && res.ok && res.valid && res.certificate) {
+            const c = res.certificate;
+            const srcLabel = res.source === 'google_sheets'
+              ? 'ยืนยันตรงกับฐานข้อมูลกลาง Google Sheets (RBRU)'
+              : 'ยืนยันจากแคชอุปกรณ์นี้ (รอซิงก์ฐานข้อมูลกลาง)';
+            resultBox.className = 'result-box show valid';
+            resultBox.innerHTML = `
+              <div class="badge-ok">✅ เกียรติบัตรถูกต้องและมีอยู่จริงในระบบ</div>
+              <div class="detail-grid">
+                <div class="dt">เลขที่เกียรติบัตร</div>
+                <div class="dd" style="color:#fcd34d;">${esc(c.cert_no)}</div>
+                <div class="dt">ชื่อ-นามสกุล</div>
+                <div class="dd">${esc(c.full_name)}</div>
+                <div class="dt">หน่วยงาน/โรงเรียน</div>
+                <div class="dd">${esc(c.affiliation || '-')}</div>
+                <div class="dt">ประเภทผู้เรียน</div>
+                <div class="dd">${esc(c.learner_type || 'บุคคลภายนอก')}</div>
+                <div class="dt">โมดูลที่ผ่านการประเมิน</div>
+                <div class="dd">${esc(c.module_title || c.module_id)}</div>
+                <div class="dt">ผลคะแนน</div>
+                <div class="dd" style="color:#6ee7b7;">${esc(c.score)}% (ผ่านเกณฑ์ ≥ 80%)</div>
+                <div class="dt">วันที่ออกเกียรติบัตร</div>
+                <div class="dd">${esc(c.issued_at || '-')}</div>
+              </div>
+              <div class="issuer-note">
+                🏛️ ออกโดย: คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี (รายวิชา 4123932)<br>
+                ผู้รับผิดชอบ: ผศ.ดร.ชีวะ ทัศนา และ ผศ.ดร.วิญญู ภักดี · แหล่งยืนยัน: ${esc(srcLabel)}
+              </div>
+            `;
+          } else {
+            resultBox.className = 'result-box show invalid';
+            resultBox.innerHTML = `
+              <div class="badge-fail">❌ ไม่พบข้อมูลเกียรติบัตร</div>
+              <div style="font-size:0.9rem;line-height:1.6;">
+                ไม่พบเลขที่ <strong>${esc(clean)}</strong> ในระบบฐานข้อมูล InterLab 2027<br>
+                <span style="color:#94a3b8;font-size:0.84rem;">${esc((res && res.error) || 'โปรดตรวจสอบตัวสะกดและเครื่องหมายขีด (-) อีกครั้ง')}</span>
+              </div>
+            `;
+          }
+        } catch (err) {
+          resultBox.className = 'result-box show invalid';
+          resultBox.innerHTML = `<div class="badge-fail">⚠️ เกิดข้อผิดพลาดในการเชื่อมต่อ</div><div>${esc(err.message || err)}</div>`;
+        } finally {
+          verifyBtn.disabled = false;
+        }
+      }
+
+      document.getElementById('verifyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runVerify(certInput.value);
+      });
+
+      const qs = new URLSearchParams(location.search);
+      const qCert = qs.get('cert') || qs.get('cert_no');
+      if (qCert) runVerify(qCert);
+    })();
+  </script>
+</body>
+</html>

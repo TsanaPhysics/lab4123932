@@ -41,6 +41,10 @@
           <input id="hlms-pin" class="hs-input" type="password" maxlength="6" placeholder="1001">
         </div>
         <div id="hlms-msg" style="font-size:0.8rem;color:#fcd34d;min-height:18px;"></div>
+        <div id="hlms-guest-cert-wrap" style="display:none;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);margin:4px 0;">
+          <div style="font-size:0.78rem;color:#fde68a;margin-bottom:6px;">🌍 บุคคลภายนอก / นักเรียน (ไม่ต้องใช้รหัสนักศึกษาและ PIN)</div>
+          <a id="hlms-guest-cert-link" href="../certificate/index.html" class="hs-btn" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0b1120;font-weight:700;border:none;">🏆 รับใบเกียรติบัตรออนไลน์ (ผ่านเกณฑ์ ≥ 80%)</a>
+        </div>
         <div class="hs-btn-row">
           <button id="hlms-cancel" class="hs-btn" type="button">ปิดหน้าต่าง</button>
           <button id="hlms-confirm" class="hs-btn primary" type="button">ยืนยันส่งคะแนนเข้า LMS</button>
@@ -188,6 +192,11 @@
     }
 
     function submitToLMS(params = {}) {
+      const safeScorePre = Math.max(0, Math.min(100, Math.round(Number(params.score || 0) * 100) / 100));
+      if (root.InterLabCloudSync && typeof root.InterLabCloudSync.recordGuestScore === 'function') {
+        root.InterLabCloudSync.recordGuestScore(params.moduleId || 'lab_hybrid', safeScorePre, params.title || params.moduleId);
+      }
+
       const savedId = (localStorage.getItem('interlab2027_student_id') || '').trim();
       const savedPin = (sessionStorage.getItem('interlab2027_pin') || localStorage.getItem('interlab2027_pin') || '').trim();
 
@@ -202,9 +211,19 @@
         const msgEl = backdrop.querySelector('#hlms-msg');
         const summaryEl = backdrop.querySelector('#hlms-summary');
         const confirmBtn = backdrop.querySelector('#hlms-confirm');
+        const certWrap = backdrop.querySelector('#hlms-guest-cert-wrap');
+        const certLink = backdrop.querySelector('#hlms-guest-cert-link');
 
         const safeScore = Math.max(0, Math.min(100, Math.round(Number(params.score || 0))));
         summaryEl.textContent = `${params.title || params.moduleId} — คะแนน ${safeScore} / 100 (${params.clo || 'CLO1,CLO4'})`;
+        if (certWrap && certLink) {
+          if (safeScore >= 80) {
+            certWrap.style.display = 'block';
+            certLink.href = `../certificate/index.html?module=${encodeURIComponent(params.moduleId || 'lab_fume_dilution')}&score=${encodeURIComponent(safeScore)}`;
+          } else {
+            certWrap.style.display = 'none';
+          }
+        }
         idInput.value = savedId;
         pinInput.value = savedPin;
         msgEl.textContent = '';

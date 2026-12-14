@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบออกใบเกียรติบัตรออนไลน์ (บุคคลภายนอก/นักเรียน) — InterLab 2027 RBRU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../core/js/cloud-sync.js?v=202707"></script>
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: rgba(15, 28, 48, 0.92);
+      --border: rgba(56, 189, 248, 0.25);
+      --gold: #d4a63a;
+      --gold-light: #f3d783;
+      --navy: #0c2340;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: radial-gradient(circle at 18% 12%, #0e2444 0%, #07111f 55%, #040812 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(7, 17, 31, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      background: linear-gradient(135deg, #ffffff 10%, #fcd34d 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f8fafc;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--cyan);
+    }
+
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .score-banner.pass {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .score-banner.fail {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .score-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(245, 158, 11, 0.45);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-action {
+      flex: 1 1 160px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-action:hover { background: rgba(56, 189, 248, 0.28); }
+    .btn-action.print-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-action.print-btn:hover { filter: brightness(1.08); }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .status-msg.err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+
+    .quick-games {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .quick-games h3 {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .game-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      transition: border-color 0.2s;
+    }
+    .game-link-card:hover { border-color: var(--gold); color: #fff; }
+
+    /* Certificate Preview Wrapper */
+    .cert-stage {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .cert-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cert-status-badge {
+      font-size: 0.8rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .cert-status-badge.issued {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* A4 Landscape Official Certificate Sheet */
+    .cert-viewport {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .certificate-sheet {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 297 / 210;
+      min-width: 680px;
+      background:
+        radial-gradient(circle at 50% 45%, #ffffff 0%, #fdfbf5 70%, #f6efe0 100%);
+      color: #0c2340;
+      border-radius: 6px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      padding: 22px;
+      overflow: hidden;
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+    }
+    .cert-border-outer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 4px solid #0c2340;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cert-border-inner {
+      position: relative;
+      flex: 1;
+      border: 2px solid #c9972c;
+      padding: 18px 34px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background-image:
+        radial-gradient(circle at 0 0, rgba(201, 151, 44, 0.16) 0, transparent 70px),
+        radial-gradient(circle at 100% 0, rgba(201, 151, 44, 0.16) 0, transparent 70px),
+        radial-gradient(circle at 0 100%, rgba(201, 151, 44, 0.16) 0, transparent 70px),
+        radial-gradient(circle at 100% 100%, rgba(201, 151, 44, 0.16) 0, transparent 70px);
+    }
+    .cert-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #c9972c;
+    }
+    .cert-corner.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .cert-corner.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+    .cert-corner.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+    .cert-corner.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+    .cert-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.045;
+      font-family: 'Playfair Display', serif;
+      font-size: 7.5rem;
+      font-weight: 700;
+      color: #0c2340;
+      letter-spacing: 0.08em;
+    }
+
+    .cert-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #475569;
+      position: relative;
+      z-index: 2;
+    }
+    .cert-no-tag {
+      font-family: 'Prompt', monospace;
+      font-weight: 700;
+      color: #0c2340;
+      background: rgba(201, 151, 44, 0.15);
+      border: 1px solid rgba(201, 151, 44, 0.5);
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+
+    .cert-header {
+      position: relative;
+      z-index: 2;
+      margin-top: -4px;
+    }
+    .cert-crest {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 4px;
+    }
+    .cert-org {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0c2340;
+      letter-spacing: 0.02em;
+    }
+    .cert-org-sub {
+      font-size: 0.72rem;
+      color: #475569;
+    }
+    .cert-title-th {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #0c2340;
+      margin: 6px 0 0;
+      letter-spacing: 0.04em;
+    }
+    .cert-title-en {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #b4831e;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 2px 0 0;
+    }
+
+    .cert-body {
+      position: relative;
+      z-index: 2;
+      margin: 4px 0;
+    }
+    .cert-presented {
+      font-size: 0.86rem;
+      color: #334155;
+      margin: 0;
+    }
+    .cert-recipient {
+      font-family: 'Prompt', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      color: #0c2340;
+      margin: 4px auto 2px;
+      padding: 2px 24px 4px;
+      display: inline-block;
+      border-bottom: 2px solid #c9972c;
+    }
+    .cert-affiliation {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 600;
+      margin: 3px 0 6px;
+    }
+    .cert-desc {
+      font-size: 0.86rem;
+      color: #1e293b;
+      line-height: 1.55;
+      max-width: 88%;
+      margin: 0 auto;
+    }
+    .cert-module-highlight {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+    .cert-score-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 12px;
+      border-radius: 999px;
+      background: #0c2340;
+      color: #f3d783;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .cert-date-line {
+      font-size: 0.8rem;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .cert-footer {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .sig-block {
+      text-align: center;
+    }
+    .sig-line {
+      width: 78%;
+      margin: 0 auto 4px;
+      border-bottom: 1.2px solid #64748b;
+      padding-bottom: 2px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #0c2340;
+    }
+    .sig-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0c2340;
+    }
+    .sig-role {
+      font-size: 0.68rem;
+      color: #475569;
+    }
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .qr-box img {
+      width: 64px;
+      height: 64px;
+      border: 2px solid #0c2340;
+      border-radius: 4px;
+      background: #fff;
+      padding: 2px;
+    }
+    .qr-caption {
+      font-size: 0.6rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Recent issued certs */
+    .history-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.82rem;
+    }
+    .history-item button {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--cyan);
+      background: transparent;
+      color: var(--cyan);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+
+    /* Print A4 Landscape */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      .container, .grid-layout, .cert-stage, .cert-viewport {
+        display: block !important;
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      .certificate-sheet {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-width: 0 !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="../index.html">
+      <span>🏛️ InterLab 2027 · RBRU</span>
+      <span class="brand-badge">Public E-Certificate</span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">🏠 หน้าหลัก</a>
+      <a class="nav-btn" href="../chem_safety_game/index.html">🎮 เกม ChemSafe</a>
+      <a class="nav-btn" href="../01_web_platform_4123932/simulator_3d/index.html">🧊 3D Lab</a>
+      <a class="nav-btn" href="../labs_hybrid/index.html">🔬 Hybrid 2D+3D</a>
+      <a class="nav-btn" href="./verify.html">🔍 ตรวจสอบเกียรติบัตร</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <div class="hero-pill">🌍 เปิดให้บุคคลภายนอก · นักศึกษานอกสาขา · นักเรียน เรียนรู้ฟรี ไม่มีรหัส PIN</div>
+      <h1>ระบบออกใบเกียรติบัตรออนไลน์ (Public E-Certificate)</h1>
+      <p>
+        ผู้ที่ผ่านภารกิจความปลอดภัยห้องปฏิบัติการวิทยาศาสตร์สากล (ESPreL / GHS-SDS / 3D Virtual Lab / Hybrid 2D+3D)
+        ด้วยคะแนนตั้งแต่ <strong>80% ขึ้นไป</strong> สามารถกรอกชื่อ-นามสกุลเพื่อรับใบเกียรติบัตรออนไลน์พร้อม
+        <strong>เลขที่อ้างอิงและ QR Code ตรวจสอบความถูกต้องได้จริง</strong> โดยไม่กระทบฐานข้อมูลนักศึกษาในรายวิชา 4123932
+      </p>
+    </section>
+
+    <div class="grid-layout">
+      <!-- Left: Registration Form -->
+      <aside class="panel no-print">
+        <h2>🏆 กรอกข้อมูลผู้รับเกียรติบัตร</h2>
+
+        <div id="scoreBanner" class="score-banner fail">
+          <div>
+            <div style="font-weight:700;" id="bannerTitle">ยังไม่มีคะแนนผ่านเกณฑ์ 80%</div>
+            <div style="font-size:0.78rem;opacity:0.9;" id="bannerSub">กรุณาเล่นเกมหรือทำปฏิบัติการด้านล่างให้ได้ ≥ 80% ก่อนรับเกียรติบัตร</div>
+          </div>
+          <div class="score-val" id="bannerScore">0%</div>
+        </div>
+
+        <form id="certForm">
+          <div class="form-group">
+            <label for="moduleSelect">โมดูล / เกมปฏิบัติการที่ผ่านเกณฑ์</label>
+            <select id="moduleSelect" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">ชื่อ-นามสกุล (ไทย หรือ อังกฤษ) *</label>
+            <input type="text" id="fullName" placeholder="เช่น นายสมชาย ใจดี หรือ ด.ญ.กานดา รักเรียน" required minlength="2" maxlength="100">
+          </div>
+
+          <div class="form-group">
+            <label for="affiliation">โรงเรียน / มหาวิทยาลัย / หน่วยงาน *</label>
+            <input type="text" id="affiliation" placeholder="เช่น โรงเรียนเบญจมราชูทิศ จันทบุรี หรือ บุคคลทั่วไป" required maxlength="120">
+          </div>
+
+          <div class="form-group">
+            <label for="learnerType">ประเภทผู้เรียน</label>
+            <select id="learnerType">
+              <option value="นักเรียน (ประถม/มัธยม)">นักเรียน (ประถม/มัธยม)</option>
+              <option value="นักศึกษานอกสาขา">นักศึกษานอกสาขา</option>
+              <option value="ครู/บุคลากรทางการศึกษา">ครู/บุคลากรทางการศึกษา</option>
+              <option value="บุคคลทั่วไป">บุคคลทั่วไป / ผู้สนใจอิสระ</option>
+              <option value="นักศึกษารายวิชา 4123932">นักศึกษารายวิชา 4123932 (มรภ.รำไพพรรณี)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="email">อีเมล (ไม่บังคับ — สำหรับอ้างอิง)</label>
+            <input type="email" id="email" placeholder="example@email.com">
+          </div>
+
+          <button type="submit" id="issueBtn" class="btn-primary" disabled>
+            🏅 ออกเลขที่เกียรติบัตรออนไลน์ (บันทึกฐานข้อมูล)
+          </button>
+        </form>
+
+        <div id="statusMsg" class="status-msg"></div>
+
+        <div class="quick-games">
+          <h3>🚀 ยังไม่ครบ 80%? เลือกเล่นเกม/ปฏิบัติการฟรีได้เลย:</h3>
+          <a class="game-link-card" href="../chem_safety_game/index.html">
+            <span>🎮 เกม ChemSafe Guard 2027 (4 ด่าน)</span>
+            <span>เริ่มเล่น →</span>
+          </a>
+          <a class="game-link-card" href="../01_web_platform_4123932/simulator_3d/index.html">
+            <span>🧊 ห้องปฏิบัติการเสมือนจริง 3D/AR (10 ด่าน)</span>
+            <span>เข้าห้อง 3D →</span>
+          </a>
+          <a class="game-link-card" href="../labs_hybrid/index.html">
+            <span>🔬 ชุดปฏิบัติการ Hybrid 2D+3D (4 แล็บ)</span>
+            <span>เข้าทำแล็บ →</span>
+          </a>
+        </div>
+
+        <div id="historySection" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.2);">
+          <h3 style="margin:0 0 8px;font-size:0.88rem;color:#cbd5e1;">📜 เกียรติบัตรที่เคยออกบนอุปกรณ์นี้</h3>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </aside>
+
+      <!-- Right: Live A4 Landscape Certificate Preview -->
+      <section class="cert-stage">
+        <div class="cert-toolbar no-print">
+          <div style="font-weight:600;font-size:0.95rem;">📄 ตัวอย่างใบเกียรติบัตร (มาตรฐาน A4 แนวนอน)</div>
+          <span id="certStatusBadge" class="cert-status-badge">โหมดตัวอย่าง (รอออกเลขที่อ้างอิง)</span>
+        </div>
+
+        <div class="cert-viewport">
+          <div class="certificate-sheet" id="certificateSheet">
+            <div class="cert-border-outer">
+              <div class="cert-border-inner">
+                <div class="cert-corner tl"></div>
+                <div class="cert-corner tr"></div>
+                <div class="cert-corner bl"></div>
+                <div class="cert-corner br"></div>
+                <div class="cert-watermark">RBRU</div>
+
+                <div class="cert-top-row">
+                  <span>หลักสูตรเปิดการเรียนรู้สาธารณะ · InterLab 2027 (4123932)</span>
+                  <span class="cert-no-tag" id="pvCertNo">เลขที่: RBRU-4123932-2569-PREVIEW</span>
+                </div>
+
+                <div class="cert-header">
+                  <svg class="cert-crest" viewBox="0 0 80 80" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f3d783"/>
+                        <stop offset="50%" stop-color="#c9972c"/>
+                        <stop offset="100%" stop-color="#8c6313"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="40" cy="40" r="36" fill="#0c2340" stroke="url(#goldGrad)" stroke-width="3.5"/>
+                    <circle cx="40" cy="40" r="29" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <path d="M40 16 L47 32 L63 32 L50 42 L55 58 L40 48 L25 58 L30 42 L17 32 L33 32 Z" fill="url(#goldGrad)" opacity="0.22"/>
+                    <text x="40" y="38" text-anchor="middle" fill="#f3d783" font-size="13" font-weight="700" font-family="Prompt, sans-serif">RBRU</text>
+                    <text x="40" y="51" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="600" font-family="Prompt, sans-serif">INTERLAB</text>
+                  </svg>
+                  <div class="cert-org">คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</div>
+                  <div class="cert-org-sub">Faculty of Science and Technology, Rambhai Barni Rajabhat University</div>
+                  <div class="cert-title-th">เกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</div>
+                  <div class="cert-title-en">Certificate of Achievement</div>
+                </div>
+
+                <div class="cert-body">
+                  <div class="cert-recipient" id="pvName">ชื่อ-นามสกุล ผู้รับเกียรติบัตร</div>
+                  <div class="cert-affiliation" id="pvAffiliation">โรงเรียน / หน่วยงาน · บุคคลภายนอก</div>
+                  <p class="cert-desc">
+                    ได้ผ่านการทดสอบและฝึกปฏิบัติการห้องปฏิบัติการวิทยาศาสตร์สากลเสมือนจริง ตามมาตรฐาน ESPreL &amp; GHS/SDS<br>
+                    ในหัวข้อ <span class="cert-module-highlight" id="pvModule">เกมปฏิบัติการความปลอดภัยสารเคมี ChemSafe Guard 2027</span>
+                  </p>
+                  <div class="cert-score-pill" id="pvScorePill">ผลคะแนนประเมิน: 0% (เกณฑ์ผ่าน ≥ 80%)</div>
+                  <div class="cert-date-line" id="pvDate">ให้ไว้ ณ วันที่ 14 ธันวาคม พ.ศ. 2569</div>
+                </div>
+
+                <div class="cert-footer">
+                  <div class="sig-block">
+                    <div class="sig-line">Asst. Prof. Dr. Chewa Thassana</div>
+                    <div class="sig-name">(ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา)</div>
+                    <div class="sig-role">อาจารย์ประจำสาขาวิชาฟิสิกส์ · ผู้รับผิดชอบรายวิชา</div>
+                  </div>
+                  <div class="qr-box">
+                    <img id="pvQrImg" alt="QR Code ตรวจสอบเกียรติบัตร" src="">
+                    <span class="qr-caption">สแกนตรวจสอบความถูกต้อง</span>
+                  </div>
+                  <div class="sig-block">
+                    <div class="sig-line">Asst. Prof. Dr. Winyu Phakdee</div>
+                    <div class="sig-name">(ผู้ช่วยศาสตราจารย์ ดร.วิญญู ภักดี)</div>
+                    <div class="sig-role">อาจารย์ประจำสาขาวิชาจุลชีววิทยา · ผู้รับผิดชอบรายวิชา</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row no-print">
+          <button type="button" id="printBtn" class="btn-action print-btn" disabled>🖨️ พิมพ์ / บันทึก PDF (A4 แนวนอน)</button>
+          <button type="button" id="copyVerifyBtn" class="btn-action" disabled>📋 คัดลอกลิงก์ตรวจสอบเกียรติบัตร</button>
+          <a id="openVerifyBtn" class="btn-action" href="./verify.html" target="_blank" rel="noopener">🔍 เปิดหน้าตรวจสอบ</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const MODULE_CATALOG = {
+        chem_safety_game: 'เกมปฏิบัติการความปลอดภัยสารเคมี ChemSafe Guard 2027 (ESPreL & GHS/SDS)',
+        lab_3d_ar_suite: 'ชุดห้องปฏิบัติการเสมือนจริง 3D PBR & WebAR (10 ภารกิจ ESPreL/BSL-2/LOTO)',
+        lab_fume_dilution: 'ปฏิบัติการ Hybrid 2D+3D: Fume Hood Airflow (ACH) & Acid Dilution',
+        lab_spill_firstaid: 'ปฏิบัติการ Hybrid 2D+3D: Code-Red Spill, First-Aid & UN Transport Triage',
+        lab_labkit_builder: 'ปฏิบัติการ Hybrid 2D+3D: School Science Lab Kit & Microscale Builder',
+        lab_iso17025_calib: 'ปฏิบัติการ Hybrid 2D+3D: ISO/IEC 17025 Calibration & Gas Cylinder',
+        lab_2d_suite: 'ชุดปฏิบัติการ 2D Interactive Labs (ชีวะ-เคมี-ไฟฟ้า)'
+      };
+
+      const THAI_MONTHS = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+
+      function formatThaiDate(dateInput) {
+        const d = dateInput ? new Date(String(dateInput).replace(' ', 'T')) : new Date();
+        if (isNaN(d.getTime())) return 'ให้ไว้ ณ วันที่ ' + new Date().toLocaleDateString('th-TH');
+        const day = d.getDate();
+        const month = THAI_MONTHS[d.getMonth()];
+        const yearBE = d.getFullYear() + 543;
+        return `ให้ไว้ ณ วันที่ ${day} ${month} พ.ศ. ${yearBE}`;
+      }
+
+      function buildVerifyUrl(certNo) {
+        const base = 'https://tsanaphysics.github.io/lab4123932/certificate/verify.html';
+        return certNo ? `${base}?cert=${encodeURIComponent(certNo)}` : base;
+      }
+
+      function buildQrUrl(targetUrl) {
+        return `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(targetUrl)}`;
+      }
+
+      const qs = new URLSearchParams(location.search);
+      const qModule = (qs.get('module') || '').trim();
+      const qScore = qs.has('score') ? Math.max(0, Math.min(100, Number(qs.get('score')) || 0)) : null;
+      const qName = (qs.get('name') || '').trim();
+      const qOrg = (qs.get('org') || '').trim();
+
+      // Record incoming query score into guest scores so reloading keeps it
+      if (qModule && qScore !== null && window.InterLabCloudSync) {
+        window.InterLabCloudSync.recordGuestScore(qModule, qScore, MODULE_CATALOG[qModule] || qModule);
+      }
+
+      const guestScores = (window.InterLabCloudSync && window.InterLabCloudSync.getGuestScores()) || {};
+      const moduleSelect = document.getElementById('moduleSelect');
+      const fullNameEl = document.getElementById('fullName');
+      const affiliationEl = document.getElementById('affiliation');
+      const learnerTypeEl = document.getElementById('learnerType');
+      const emailEl = document.getElementById('email');
+      const issueBtn = document.getElementById('issueBtn');
+      const printBtn = document.getElementById('printBtn');
+      const copyVerifyBtn = document.getElementById('copyVerifyBtn');
+      const openVerifyBtn = document.getElementById('openVerifyBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      if (qName) fullNameEl.value = qName;
+      if (qOrg) affiliationEl.value = qOrg;
+
+      // Populate module dropdown with recorded scores
+      Object.keys(MODULE_CATALOG).forEach((mid) => {
+        const rec = guestScores[mid];
+        const sc = rec ? Number(rec.score) : 0;
+        const opt = document.createElement('option');
+        opt.value = mid;
+        opt.textContent = `${MODULE_CATALOG[mid]} ${sc > 0 ? `(คะแนนสูงสุด ${sc}%)` : '(ยังไม่มีคะแนน)'}`;
+        moduleSelect.appendChild(opt);
+      });
+
+      if (qModule && MODULE_CATALOG[qModule]) {
+        moduleSelect.value = qModule;
+      } else {
+        // Select first passing module if available
+        const firstPass = Object.keys(MODULE_CATALOG).find((m) => guestScores[m] && Number(guestScores[m].score) >= 80);
+        if (firstPass) moduleSelect.value = firstPass;
+      }
+
+      let activeIssuedCert = null;
+
+      function getCurrentScore() {
+        const mid = moduleSelect.value;
+        if (mid === qModule && qScore !== null) {
+          const rec = guestScores[mid];
+          return Math.max(qScore, rec ? Number(rec.score) || 0 : 0);
+        }
+        return guestScores[mid] ? Number(guestScores[mid].score) || 0 : 0;
+      }
+
+      function updatePreview() {
+        const mid = moduleSelect.value;
+        const score = activeIssuedCert ? Number(activeIssuedCert.score) : getCurrentScore();
+        const title = activeIssuedCert ? activeIssuedCert.module_title : (MODULE_CATALOG[mid] || mid);
+        const name = activeIssuedCert ? activeIssuedCert.full_name : (fullNameEl.value.trim() || 'ชื่อ-นามสกุล ผู้รับเกียรติบัตร');
+        const org = activeIssuedCert ? activeIssuedCert.affiliation : (affiliationEl.value.trim() || 'โรงเรียน / หน่วยงาน');
+        const lType = activeIssuedCert ? activeIssuedCert.learner_type : learnerTypeEl.value;
+        const certNo = activeIssuedCert ? activeIssuedCert.cert_no : 'RBRU-4123932-2569-PREVIEW';
+        const issuedAt = activeIssuedCert ? activeIssuedCert.issued_at : null;
+
+        document.getElementById('pvCertNo').textContent = 'เลขที่: ' + certNo;
+        document.getElementById('pvName').textContent = name;
+        document.getElementById('pvAffiliation').textContent = `${org} · ${lType}`;
+        document.getElementById('pvModule').textContent = title;
+        document.getElementById('pvScorePill').textContent = `ผลคะแนนประเมิน: ${score}% (เกณฑ์ผ่าน ≥ 80%)`;
+        document.getElementById('pvDate').textContent = formatThaiDate(issuedAt);
+
+        const verifyUrl = buildVerifyUrl(activeIssuedCert ? certNo : '');
+        document.getElementById('pvQrImg').src = buildQrUrl(verifyUrl);
+        openVerifyBtn.href = activeIssuedCert ? `./verify.html?cert=${encodeURIComponent(certNo)}` : './verify.html';
+
+        const banner = document.getElementById('scoreBanner');
+        const currentScore = getCurrentScore();
+        document.getElementById('bannerScore').textContent = currentScore + '%';
+        if (currentScore >= 80) {
+          banner.className = 'score-banner pass';
+          document.getElementById('bannerTitle').textContent = '✅ ผ่านเกณฑ์รับเกียรติบัตร (≥ 80%)';
+          document.getElementById('bannerSub').textContent = 'กรอกชื่อ-นามสกุลและหน่วยงาน แล้วกดปุ่มออกเลขที่เกียรติบัตรด้านล่าง';
+          issueBtn.disabled = false;
+        } else {
+          banner.className = 'score-banner fail';
+          document.getElementById('bannerTitle').textContent = '⚠️ คะแนนในโมดูลนี้ยังไม่ถึง 80%';
+          document.getElementById('bannerSub').textContent = 'เลือกโมดูลที่ผ่านแล้ว หรือกดเข้าเล่นเกม/ปฏิบัติการด้านล่างให้ได้ ≥ 80%';
+          issueBtn.disabled = true;
+        }
+
+        const badge = document.getElementById('certStatusBadge');
+        if (activeIssuedCert) {
+          badge.className = 'cert-status-badge issued';
+          badge.textContent = '✅ ออกเลขที่เกียรติบัตรแล้ว: ' + certNo;
+          printBtn.disabled = false;
+          copyVerifyBtn.disabled = false;
+        } else {
+          badge.className = 'cert-status-badge';
+          badge.textContent = 'โหมดตัวอย่าง (กดออกเลขที่ก่อนพิมพ์)';
+          printBtn.disabled = true;
+          copyVerifyBtn.disabled = true;
+        }
+      }
+
+      function renderHistory() {
+        const list = (window.InterLabCloudSync && window.InterLabCloudSync.loadLocalCerts()) || [];
+        const sec = document.getElementById('historySection');
+        const box = document.getElementById('historyList');
+        if (!list.length) {
+          sec.style.display = 'none';
+          return;
+        }
+        sec.style.display = 'block';
+        box.innerHTML = '';
+        list.slice(0, 6).forEach((c) => {
+          const div = document.createElement('div');
+          div.className = 'history-item';
+          div.innerHTML = `
+            <div>
+              <div style="font-weight:700;color:#fcd34d;">${c.cert_no}</div>
+              <div style="color:#cbd5e1;">${c.full_name} · ${c.score}%</div>
+            </div>
+            <button type="button">เปิดดู / พิมพ์</button>
+          `;
+          div.querySelector('button').addEventListener('click', () => {
+            activeIssuedCert = c;
+            updatePreview();
+            document.getElementById('certificateSheet').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          box.appendChild(div);
+        });
+      }
+
+      ['input', 'change'].forEach((ev) => {
+        fullNameEl.addEventListener(ev, () => { activeIssuedCert = null; updatePreview(); });
+        affiliationEl.addEventListener(ev, () => { activeIssuedCert = null; updatePreview(); });
+        learnerTypeEl.addEventListener(ev, () => { activeIssuedCert = null; updatePreview(); });
+        moduleSelect.addEventListener(ev, () => { activeIssuedCert = null; updatePreview(); });
+      });
+
+      document.getElementById('certForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const score = getCurrentScore();
+        if (score < 80) return;
+
+        issueBtn.disabled = true;
+        issueBtn.textContent = '⏳ กำลังบันทึกและออกเลขที่เกียรติบัตร...';
+        statusMsg.className = 'status-msg';
+
+        try {
+          const mid = moduleSelect.value;
+          const res = await window.InterLabCloudSync.issueCertificate({
+            full_name: fullNameEl.value.trim(),
+            affiliation: affiliationEl.value.trim(),
+            learner_type: learnerTypeEl.value,
+            email: emailEl.value.trim(),
+            module_id: mid,
+            module_title: MODULE_CATALOG[mid] || mid,
+            score: score
+          });
+
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || 'ไม่สามารถออกเกียรติบัตรได้');
+          }
+
+          activeIssuedCert = res.certificate;
+          updatePreview();
+          renderHistory();
+
+          statusMsg.className = 'status-msg show ok';
+          if (res.source === 'google_sheets') {
+            statusMsg.innerHTML = `✅ ออกเลขที่เกียรติบัตร <strong>${res.certificate.cert_no}</strong> และบันทึกลงฐานข้อมูล Google Sheets เรียบร้อยแล้ว! กดปุ่ม <strong>พิมพ์ / บันทึก PDF</strong> ได้ทันที`;
+          } else {
+            statusMsg.innerHTML = `✅ ออกเกียรติบัตร <strong>${res.certificate.cert_no}</strong> สำเร็จ (โหมดออฟไลน์/สำรองบนเครื่อง และเข้าคิวซิงก์ขึ้น Google Sheets อัตโนมัติ)`;
+          }
+        } catch (err) {
+          statusMsg.className = 'status-msg show err';
+          statusMsg.textContent = '❌ ' + (err.message || err);
+        } finally {
+          issueBtn.textContent = '🏅 ออกเลขที่เกียรติบัตรออนไลน์ (บันทึกฐานข้อมูล)';
+          issueBtn.disabled = getCurrentScore() < 80;
+        }
+      });
+
+      printBtn.addEventListener('click', () => {
+        if (!activeIssuedCert) return;
+        window.print();
+      });
+
+      copyVerifyBtn.addEventListener('click', async () => {
+        if (!activeIssuedCert) return;
+        const url = buildVerifyUrl(activeIssuedCert.cert_no);
+        try {
+          await navigator.clipboard.writeText(url);
+          copyVerifyBtn.textContent = '✅ คัดลอกลิงก์แล้ว!';
+          setTimeout(() => { copyVerifyBtn.textContent = '📋 คัดลอกลิงก์ตรวจสอบเกียรติบัตร'; }, 2000);
+        } catch (_) {
+          prompt('คัดลอกลิงก์ตรวจสอบเกียรติบัตร:', url);
+        }
+      });
+
+      updatePreview();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>

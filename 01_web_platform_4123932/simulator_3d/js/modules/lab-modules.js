@@ -796,7 +796,15 @@ export class LabModulesController {
   openAssessmentReport() {
     this.audio.playClick();
     const summary = this.hud.updateProgress(this.progress);
+    if (window.InterLabCloudSync && typeof window.InterLabCloudSync.recordGuestScore === 'function') {
+      window.InterLabCloudSync.recordGuestScore(
+        'lab_3d_ar_suite',
+        summary.overall,
+        'ชุดห้องปฏิบัติการเสมือนจริง 3D PBR & WebAR (10 ภารกิจ ESPreL/BSL-2/LOTO)'
+      );
+    }
     const nowStr = new Date().toLocaleString('th-TH');
+    const certUrl = `../../certificate/index.html?module=lab_3d_ar_suite&score=${encodeURIComponent(summary.overall)}`;
     const body = `
       <div style="margin-bottom:10px;">
         <strong>รายวิชา:</strong> 4123932 การจัดการห้องปฏิบัติการวิทยาศาสตร์สากล (คณะครุศาสตร์ มรภ.รำไพพรรณี)<br>
@@ -818,6 +826,7 @@ export class LabModulesController {
     `;
     const footer = `
       <button class="hud-btn" id="modal-ok-btn">ปิด</button>
+      <a class="hud-btn" href="${certUrl}" style="border-color:rgba(245,158,11,0.65);color:#fcd34d;text-decoration:none;">🏆 รับเกียรติบัตร (บุคคลภายนอก${summary.overall >= 80 ? ' · ผ่านแล้ว!' : ' · ต้อง ≥80%'})</a>
       <button class="hud-btn accent" id="btn-print-report">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
     `;
     this.hud.openModal('📋 รายงานผลการฝึกปฏิบัติการเสมือนจริง 3 มิติ (Lab Audit Report)', body, footer);

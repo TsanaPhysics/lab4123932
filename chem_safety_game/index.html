@@ -223,7 +223,7 @@
       .cert-card { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
     }
   </style>
-    <script src="../core/js/cloud-sync.js?v=202706"></script>
+    <script src="../core/js/cloud-sync.js?v=202707"></script>
 </head>
 <body>
   <canvas id="bgCanvas"></canvas>
@@ -1116,24 +1116,36 @@
           clo: 'CLO1,CLO2,CLO3'
         });
       }
+      if (window.InterLabCloudSync && typeof window.InterLabCloudSync.recordGuestScore === 'function') {
+        window.InterLabCloudSync.recordGuestScore(
+          'chem_safety_game',
+          pctScore,
+          'เกมปฏิบัติการความปลอดภัยสารเคมี ChemSafe Guard 2027 (ESPreL & GHS/SDS)'
+        );
+      }
       updateHUD();
 
       const sid = localStorage.getItem('interlab2027_student_id') || '';
       const sname = localStorage.getItem('interlab2027_student_name') || '';
-      const displayStudent = sid ? `${sid} ${sname}`.trim() : 'ผู้เข้าฝึกปฏิบัติการรายวิชา 4123932';
+      const displayStudent = sid ? `${sid} ${sname}`.trim() : 'ผู้เข้าฝึกปฏิบัติการ (บุคคลภายนอก / รายวิชา 4123932)';
+      const certUrl = `../certificate/index.html?module=chem_safety_game&score=${encodeURIComponent(pctScore)}`;
+      const certBtnHtml = pctScore >= 80
+        ? `<a href="${certUrl}" class="btn-tool primary" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0b1120;font-weight:700;">🏆 รับใบเกียรติบัตรออนไลน์ (บุคคลภายนอก/นักเรียน)</a>`
+        : `<a href="${certUrl}" class="btn-tool" title="ต้องได้คะแนน ≥ 80% จึงจะออกเกียรติบัตรได้">🏆 เกียรติบัตร (ต้องการ ≥ 80%)</a>`;
       document.getElementById('stageContainer').innerHTML = `
         <div class="cert-card">
           <div style="font-size:0.9rem;color:#34d399;font-family:var(--font-heading);letter-spacing:0.06em;">INTERLAB 2027 · 4123932-62 RBRU CERTIFICATION</div>
           <h2 style="font-family:var(--font-heading);font-size:1.85rem;margin:0.5rem 0;">🏆 ผ่านการฝึกปฏิบัติการความปลอดภัยห้องปฏิบัติการเคมี</h2>
-          <p style="color:var(--text-secondary);">นักศึกษา <strong>${displayStudent}</strong> • สาขาวิชาวิทยาศาสตร์ทั่วไป คณะครุศาสตร์</p>
+          <p style="color:var(--text-secondary);">ผู้เรียน <strong>${displayStudent}</strong> • คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี</p>
           <div class="rank-badge">${rank}</div>
           <div style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem;font-family:var(--font-mono);">
-            <div>📊 คะแนน LMS <strong>${pctScore} / 100</strong></div>
+            <div>📊 คะแนนประเมิน <strong>${pctScore} / 100</strong></div>
             <div>⚡ คะแนนรวม <strong>${state.score} XP</strong></div>
             <div>❤️ Safety HP คงเหลือ <strong>${state.hp} / 100</strong></div>
             <div>🎯 ผ่านครบ <strong>${state.cleared.size} / 4 ด่าน</strong></div>
           </div>
           <div class="no-print" style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+            ${certBtnHtml}
             <button class="btn-tool primary" onclick="syncGameToLMS()">📤 ส่งคะแนนเข้าสู่ระบบ LMS (${pctScore}/100)</button>
             <button class="btn-tool" onclick="window.print()">🖨️ พิมพ์ใบรับรองคะแนน</button>
             <button class="btn-tool" onclick="resetGame()">🔄 เล่นใหม่อีกครั้ง</button>

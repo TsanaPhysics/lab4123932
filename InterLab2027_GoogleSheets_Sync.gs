@@ -18,7 +18,7 @@
  * ============================================================================
  */
 
-const SPREADSHEET_ID = '19hYzsCglQL_Jz5pE3tyVBM64A8AmcosFCgtFuqPw1fw';
+const SPREADSHEET_ID = '';
 const ADMIN_KEY = 'rbru4123932';
 const PASS_CRITERION = 80.0;
 const DRIVE_JSON_FILENAME = 'interlab2027_4123932_scores.json';
@@ -29,6 +29,7 @@ const SHEET_SCORES = 'Scores_Log';
 const SHEET_SUMMARY = 'Summary_Gradebook';
 const SHEET_ASSIGNMENTS = 'Assignments';
 const SHEET_SETTINGS = 'Lab_Settings';
+const SHEET_CERTS = 'Public_Certificates';
 
 const DEFAULT_STUDENTS = [
   [1, '6714611001', 'นางสาวขวัญใจ นาคทอง', 'ครุศาสตร์', 'วิทยาศาสตร์ทั่วไป', 'SEC 1', '1001', 'student'],
@@ -127,7 +128,14 @@ function ensureSheets_(ss) {
     DEFAULT_SETTINGS.forEach(function (r) { shSettings.appendRow(r); });
   }
 
-  return { shStudents, shScores, shSummary, shAssign, shSettings };
+  let shCerts = ss.getSheetByName(SHEET_CERTS);
+  if (!shCerts) {
+    shCerts = ss.insertSheet(SHEET_CERTS);
+    shCerts.appendRow(['cert_no', 'full_name', 'affiliation', 'learner_type', 'email', 'module_id', 'module_title', 'score', 'issued_at']);
+    shCerts.setFrozenRows(1);
+  }
+
+  return { shStudents, shScores, shSummary, shAssign, shSettings, shCerts };
 }
 
 function readTable_(sheet) {
@@ -311,6 +319,7 @@ function buildFullJsonSnapshot_(sheets) {
   const scores = readTable_(sheets.shScores);
   const assignments = readTable_(sheets.shAssign);
   const lab_settings = readTable_(sheets.shSettings);
+  const public_certificates = sheets.shCerts ? readTable_(sheets.shCerts) : [];
   return {
     exported_at: nowIso_(),
     course: {
@@ -324,7 +333,8 @@ function buildFullJsonSnapshot_(sheets) {
     students: students,
     scores: scores,
     assignments: assignments,
-    lab_settings: lab_settings
+    lab_settings: lab_settings,
+    public_certificates: public_certificates
   };
 }
 
@@ -356,7 +366,38 @@ function doGet(e) {
     const sheets = ensureSheets_(ss);
 
     if (action === 'ping') {
-      return jsonOut_({ ok: true, service: 'InterLab 2027 Google Sheets Dual-Sync', timestamp: nowIso_() });
+      return jsonOut_({ ok: true, service: 'InterLab 2027 Google Sheets Dual-Sync', version: '2.1-certs', timestamp: nowIso_() });
+    }
+
+    if (action === 'verify_certificate') {
+      const certNo = String(params.cert_no || '').trim().toUpperCase();
+      if (!certNo) return jsonOut_({ ok: false, valid: false, error: 'กรุณาระบุเลขที่เกียรติบัตร (cert_no)' });
+      const certs = readTable_(sheets.shCerts);
+      const found = certs.find(function (c) { return String(c.cert_no || '').trim().toUpperCase() === certNo; });
+      if (!found) {
+        return jsonOut_({ ok: true, valid: false, cert_no: certNo, error: 'ไม่พบเลขที่เกียรติบัตรนี้ในฐานข้อมูล RBRU InterLab 2027' });
+      }
+      return jsonOut_({
+        ok: true,
+        valid: true,
+        certificate: {
+          cert_no: String(found.cert_no),
+          full_name: String(found.full_name),
+          affiliation: String(found.affiliation || ''),
+          learner_type: String(found.learner_type || 'บุคคลภายนอก'),
+          module_id: String(found.module_id || ''),
+          module_title: String(found.module_title || ''),
+          score: Number(found.score || 0),
+          issued_at: String(found.issued_at || '')
+        }
+      });
+    }
+
+    if (action === 'list_certificates') {
+      const key = String(params.admin_key || '').trim();
+      if (key !== ADMIN_KEY) return jsonOut_({ ok: false, error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+      const certs = readTable_(sheets.shCerts);
+      return jsonOut_({ ok: true, total: certs.length, certificates: certs });
     }
 
     if (action === 'students') {
@@ -646,6 +687,66 @@ function doPost(e) {
         }
         return jsonOut_({ ok: false, error: 'ไม่พบรหัสนักศึกษา ' + sid });
       }
+    }
+
+    if (action === 'issue_certificate') {
+      const fullName = String(body.full_name || '').trim();
+      const affiliation = String(body.affiliation || 'บุคคลทั่วไป / ผู้เรียนอิสระ').trim();
+      const learnerType = String(body.learner_type || 'บุคคลภายนอก').trim();
+      const email = String(body.email || '').trim();
+      const moduleId = String(body.module_id || 'chem_safety_game').trim();
+      const moduleTitle = String(body.module_title || moduleId).trim();
+      const score = Math.max(0, Math.min(100, Math.round((Number(body.score) || 0) * 100) / 100));
+
+      if (!fullName || fullName.length < 2) {
+        return jsonOut_({ ok: false, error: 'กรุณาระบุชื่อ-นามสกุลผู้รับเกียรติบัตร' });
+      }
+      if (score < PASS_CRITERION) {
+        return jsonOut_({ ok: false, error: 'คะแนนต้องไม่ต่ำกว่า ' + PASS_CRITERION + '% จึงจะสามารถออกเกียรติบัตรได้ (คะแนนปัจจุบัน ' + score + '%)' });
+      }
+
+      const existing = readTable_(sheets.shCerts);
+      let maxSeq = existing.length;
+      existing.forEach(function (row) {
+        const m = String(row.cert_no || '').match(/(\d{4,})$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (!isNaN(n) && n > maxSeq) maxSeq = n;
+        }
+      });
+      const nextSeq = maxSeq + 1;
+      const padded = ('0000' + nextSeq).slice(-4);
+      const certNo = 'RBRU-4123932-2569-' + padded;
+      const stamp = nowIso_();
+
+      sheets.shCerts.appendRow([
+        certNo,
+        fullName,
+        affiliation,
+        learnerType,
+        email,
+        moduleId,
+        moduleTitle,
+        score,
+        stamp
+      ]);
+
+      saveJsonSnapshotToDrive_(sheets);
+      return jsonOut_({
+        ok: true,
+        saved_to: 'google_sheets',
+        certificate: {
+          cert_no: certNo,
+          full_name: fullName,
+          affiliation: affiliation,
+          learner_type: learnerType,
+          email: email,
+          module_id: moduleId,
+          module_title: moduleTitle,
+          score: score,
+          issued_at: stamp
+        }
+      });
     }
 
     return jsonOut_({ ok: false, error: 'ไม่รู้จักคำสั่ง POST action: ' + action });

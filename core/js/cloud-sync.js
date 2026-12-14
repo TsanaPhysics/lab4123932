@@ -16,6 +16,8 @@
   const LS_DB_KEY = 'interlab2027_cloud_db_v1';
   const LS_QUEUE_KEY = 'interlab2027_sync_queue_v1';
   const LS_GAS_URL_KEY = 'interlab2027_gas_url';
+  const LS_CERTS_KEY = 'interlab2027_public_certs_v1';
+  const LS_GUEST_SCORES_KEY = 'interlab2027_guest_scores_v1';
   const ADMIN_KEY_FALLBACK = 'rbru4123932';
   const PASS_CRITERION = 80.0;
 
@@ -881,6 +883,143 @@
     if (getGasUrl() && loadQueue().length > 0) flushQueue().catch(() => {});
   });
 
+  // ---- Public E-Certificate & Guest Score Helpers ----
+  function loadLocalCerts() {
+    try {
+      const raw = root.localStorage && root.localStorage.getItem(LS_CERTS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalCert(cert) {
+    if (!cert || !cert.cert_no) return;
+    const list = loadLocalCerts().filter((c) => String(c.cert_no).toUpperCase() !== String(cert.cert_no).toUpperCase());
+    list.unshift(cert);
+    try {
+      if (root.localStorage) root.localStorage.setItem(LS_CERTS_KEY, JSON.stringify(list.slice(0, 50)));
+    } catch (_) {}
+  }
+
+  function getGuestScores() {
+    try {
+      const raw = root.localStorage && root.localStorage.getItem(LS_GUEST_SCORES_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function recordGuestScore(moduleId, score, moduleTitle) {
+    const mid = String(moduleId || '').trim();
+    if (!mid) return null;
+    const pct = Math.max(0, Math.min(100, Math.round((Number(score) || 0) * 100) / 100));
+    const map = getGuestScores();
+    const prev = map[mid];
+    const best = prev ? Math.max(Number(prev.score) || 0, pct) : pct;
+    const entry = {
+      module_id: mid,
+      module_title: String(moduleTitle || (prev && prev.module_title) || mid),
+      score: best,
+      last_score: pct,
+      updated_at: new Date().toISOString(),
+    };
+    map[mid] = entry;
+    try {
+      if (root.localStorage) root.localStorage.setItem(LS_GUEST_SCORES_KEY, JSON.stringify(map));
+    } catch (_) {}
+    return entry;
+  }
+
+  async function issueCertificate(data) {
+    await ensureInit();
+    const fullName = String((data && data.full_name) || '').trim();
+    const affiliation = String((data && data.affiliation) || 'บุคคลทั่วไป / ผู้เรียนอิสระ').trim();
+    const learnerType = String((data && data.learner_type) || 'บุคคลภายนอก').trim();
+    const email = String((data && data.email) || '').trim();
+    const moduleId = String((data && data.module_id) || 'chem_safety_game').trim();
+    const moduleTitle = String((data && data.module_title) || moduleId).trim();
+    const score = Math.max(0, Math.min(100, Math.round((Number(data && data.score) || 0) * 100) / 100));
+
+    if (!fullName || fullName.length < 2) {
+      return { ok: false, error: 'กรุณาระบุชื่อ-นามสกุลผู้รับเกียรติบัตร' };
+    }
+    if (score < PASS_CRITERION) {
+      return { ok: false, error: 'คะแนนต้องไม่ต่ำกว่า ' + PASS_CRITERION + '% จึงจะสามารถออกเกียรติบัตรได้' };
+    }
+
+    const payload = {
+      action: 'issue_certificate',
+      full_name: fullName,
+      affiliation,
+      learner_type: learnerType,
+      email,
+      module_id: moduleId,
+      module_title: moduleTitle,
+      score,
+    };
+
+    if (getGasUrl()) {
+      try {
+        const resp = await postToGas(payload);
+        if (resp && resp.ok && resp.certificate) {
+          saveLocalCert(resp.certificate);
+          return { ok: true, source: 'google_sheets', certificate: resp.certificate };
+        }
+      } catch (_) {}
+    }
+
+    // Graceful offline / pre-redeploy fallback so public learners can still receive a certificate immediately
+    const randCode = String(Math.floor(1000 + Math.random() * 9000));
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    const localCert = {
+      cert_no: 'RBRU-4123932-2569-L' + randCode,
+      full_name: fullName,
+      affiliation,
+      learner_type: learnerType,
+      email,
+      module_id: moduleId,
+      module_title: moduleTitle,
+      score,
+      issued_at: nowStr,
+    };
+    saveLocalCert(localCert);
+    enqueueSync(payload);
+    return { ok: true, source: 'local_offline', pending_cloud_sync: true, certificate: localCert };
+  }
+
+  async function verifyCertificate(certNo) {
+    await ensureInit();
+    const code = String(certNo || '').trim().toUpperCase();
+    if (!code) return { ok: false, valid: false, error: 'กรุณาระบุเลขที่เกียรติบัตร' };
+
+    if (getGasUrl()) {
+      try {
+        const resp = await getFromGas({ action: 'verify_certificate', cert_no: code });
+        if (resp && resp.ok && resp.valid && resp.certificate) {
+          return { ok: true, valid: true, source: 'google_sheets', certificate: resp.certificate };
+        }
+        if (resp && resp.ok && resp.valid === false) {
+          // Also check local cache in case it was just issued locally on this device
+          const localMatch = loadLocalCerts().find((c) => String(c.cert_no || '').toUpperCase() === code);
+          if (localMatch) {
+            return { ok: true, valid: true, source: 'local_device', certificate: localMatch };
+          }
+          return { ok: true, valid: false, source: 'google_sheets', error: resp.error || 'ไม่พบเลขที่เกียรติบัตรนี้ในระบบ' };
+        }
+      } catch (_) {}
+    }
+
+    const localMatch = loadLocalCerts().find((c) => String(c.cert_no || '').toUpperCase() === code);
+    if (localMatch) {
+      return { ok: true, valid: true, source: 'local_device', certificate: localMatch };
+    }
+    return { ok: true, valid: false, source: 'offline', error: 'ไม่พบเลขที่เกียรติบัตรนี้ในฐานข้อมูล (หรือยังไม่ได้อัปเดต Apps Script)' };
+  }
+
   root.InterLabCloudSync = {
     ensureInit,
     getStatus,
@@ -890,5 +1029,10 @@
     exportJsonBackup,
     importJsonBackup,
     syncDriveSnapshot,
+    issueCertificate,
+    verifyCertificate,
+    recordGuestScore,
+    getGuestScores,
+    loadLocalCerts,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
