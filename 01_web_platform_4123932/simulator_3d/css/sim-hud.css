@@ -272,7 +272,11 @@ html, body {
 .module-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  max-height: 190px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding-right: 4px;
 }
 
 .mod-btn {

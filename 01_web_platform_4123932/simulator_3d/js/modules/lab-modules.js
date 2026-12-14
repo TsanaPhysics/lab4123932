@@ -92,6 +92,9 @@ export class LabModulesController {
 
     this.renderActiveModule();
     this._syncMissionHud();
+    if (this.controlsEl && typeof this.controlsEl.scrollIntoView === 'function') {
+      this.controlsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   _syncMissionHud() {
