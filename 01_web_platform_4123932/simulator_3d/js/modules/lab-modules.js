@@ -202,6 +202,7 @@ export class LabModulesController {
           const solvedNow = lab.questions.filter((item) => this.state.extSolved.has(item.id)).length;
           this.progress[modKey] = (solvedNow / lab.questions.length) * 100;
           this.hud.updateProgress(this.progress);
+          this._syncMissionHud();
           this.hud.addLog(`ผ่าน ${lab.code} (${lab.zone})`, 'ok');
           this.hud.showToast(opt.note, 'success', 3800);
           this._renderExtendedLab(modKey);
@@ -311,6 +312,7 @@ export class LabModulesController {
         this.audio.playSuccess();
         this.progress.m1 = (this.state.m1Resolved.size / this.data.esprel.hazards.length) * 100;
         this.hud.updateProgress(this.progress);
+        this._syncMissionHud();
         this.hud.addLog(`แก้ไขจุดเสี่ยง ESPreL: ${hz.title}`, 'ok');
         this.hud.showToast(`แก้ไข "${hz.title}" สำเร็จ!`, 'success');
         this.hud.closeModal();
@@ -396,12 +398,17 @@ export class LabModulesController {
           this.audio.playSuccess();
           this.progress.m2 = (this.state.m2Completed.size / chems.length) * 100;
           this.hud.updateProgress(this.progress);
+          this._syncMissionHud();
           this.hud.addLog(`ติดฉลาก GHS (${picked}) ให้ ${active.formula} ถูกต้อง`, 'ok');
           this.hud.showToast(`ถูกต้อง! ${active.formula} อยู่ในกลุ่ม ${picked}`, 'success');
+          // Auto-select next incomplete chemical for smoother Gen Z gameplay
+          const nextChem = chems.find((c) => !this.state.m2Completed.has(c.id));
+          if (nextChem) this.state.m2SelectedChem = nextChem.id;
           this._renderM2();
         } else {
+          this._adjustHp(-5);
           this.audio.playError();
-          this.hud.showToast(`ยังไม่ถูกต้อง! กรุณาเปิดอ่าน SDS หมวดที่ 2 ของ ${active.formula} อีกครั้ง`, 'error');
+          this.hud.showToast(`ยังไม่ถูกต้อง! (-5 HP) กรุณาเปิดอ่าน SDS หมวดที่ 2 ของ ${active.formula} อีกครั้ง`, 'error');
         }
       });
     });
@@ -473,13 +480,15 @@ export class LabModulesController {
       this.audio.playSuccess();
       this.progress.m3 = (this.state.m3Placed.size / this.data.chemicals.chemicals.length) * 100;
       this.hud.updateProgress(this.progress);
+      this._syncMissionHud();
       this.hud.addLog(`จัดเก็บ ${chem.formula} เข้าตู้ที่ถูกต้อง`, 'ok');
       this.hud.showToast(`จัดเก็บ ${chem.nameTh} ถูกต้องตามหลักความเข้ากันของสาร!`, 'success');
       this._renderM3();
     } else {
+      this._adjustHp(-5);
       this.audio.playAlarm();
       this.hud.addLog(`⚠️ เตือน! วาง ${chem.formula} ผิดตู้ (${zoneId})`, 'warn');
-      this.hud.showToast(`อันตราย! วางผิดตู้ — ${chem.incompatibilityNote}`, 'error', 5000);
+      this.hud.showToast(`อันตราย! (-5 HP) วางผิดตู้ — ${chem.incompatibilityNote}`, 'error', 5000);
     }
   }
 
@@ -537,13 +546,15 @@ export class LabModulesController {
       this.audio.playSuccess();
       this.progress.m4 = (this.state.m4Sorted.size / this.data.scenarios.wasteItems.length) * 100;
       this.hud.updateProgress(this.progress);
+      this._syncMissionHud();
       this.hud.addLog(`คัดแยกของเสียถูกต้อง: ${item.name}`, 'ok');
       this.hud.showToast(`ถูกต้อง! ${item.explain}`, 'success', 3800);
       this._renderM4();
     } else {
+      this._adjustHp(-5);
       this.audio.playError();
       this.hud.addLog(`⚠️ ทิ้งของเสียผิดประเภท: ${item.name}`, 'warn');
-      this.hud.showToast(`ผิดถัง! ${item.explain}`, 'error', 4500);
+      this.hud.showToast(`ผิดถัง! (-5 HP) ${item.explain}`, 'error', 4500);
     }
   }
 
@@ -624,6 +635,7 @@ export class LabModulesController {
       this.audio.playSuccess();
       this.progress.m5 = (this.state.m5CompletedMissions.size / missions.length) * 100;
       this.hud.updateProgress(this.progress);
+      this._syncMissionHud();
       this.hud.addLog(`จัดเตรียมอุปกรณ์แล็บ ${m.level} สำเร็จ`, 'ok');
       this.hud.showToast(`ยอดเยี่ยม! ชุดอุปกรณ์สำหรับ ${m.level} ปลอดภัยและครบถ้วนตามมาตรฐาน`, 'success');
       this._renderM5();
@@ -760,6 +772,7 @@ export class LabModulesController {
         this.labScene.setEmergencyVisual(null);
         this.progress.m6 = (this.state.m6CompletedDrills.size / this.data.scenarios.emergencyDrills.length) * 100;
         this.hud.updateProgress(this.progress);
+        this._syncMissionHud();
         this.hud.addLog(`ระงับเหตุฉุกเฉินสำเร็จ: ${drill.title}`, 'ok');
         this.hud.showToast(`🎉 ระงับเหตุฉุกเฉินสำเร็จอย่างปลอดภัย!`, 'success', 4000);
       }
@@ -791,12 +804,16 @@ export class LabModulesController {
         <strong>คะแนนความปลอดภัยรวม:</strong> <span style="color:#34d399;font-weight:700;font-size:16px;">${summary.overall} / 100</span>
       </div>
       <div class="sds-grid">
-        <div class="sds-row"><strong>M1 ESPreL 3D Safety Audit</strong>ความคืบหน้า ${Math.round(this.progress.m1)}% (${this.state.m1Resolved.size}/${this.data.esprel.hazards.length} จุดเสี่ยง)</div>
-        <div class="sds-row"><strong>M2 GHS &amp; SDS Chemical Inspector</strong>ความคืบหน้า ${Math.round(this.progress.m2)}% (${this.state.m2Completed.size}/${this.data.chemicals.chemicals.length} สารเคมี)</div>
-        <div class="sds-row"><strong>M3 Chemical Compatibility Storage</strong>ความคืบหน้า ${Math.round(this.progress.m3)}% (${this.state.m3Placed.size}/${this.data.chemicals.chemicals.length} ขวด)</div>
-        <div class="sds-row"><strong>M4 Hazardous Waste Segregation</strong>ความคืบหน้า ${Math.round(this.progress.m4)}% (${this.state.m4Sorted.size}/${this.data.scenarios.wasteItems.length} รายการ)</div>
-        <div class="sds-row"><strong>M5 School Lab Setup (ป.6 &amp; ม.ต้น)</strong>ความคืบหน้า ${Math.round(this.progress.m5)}% (${this.state.m5CompletedMissions.size}/${this.data.scenarios.equipmentMissions.length} ภารกิจ)</div>
-        <div class="sds-row"><strong>M6 Emergency Response Drill</strong>ความคืบหน้า ${Math.round(this.progress.m6)}% (${this.state.m6CompletedDrills.size}/${this.data.scenarios.emergencyDrills.length} สถานการณ์)</div>
+        <div class="sds-row"><strong>01 ESPreL 3D Safety Audit</strong>ความคืบหน้า ${Math.round(this.progress.m1)}% (${this.state.m1Resolved.size}/${this.data.esprel.hazards.length} จุดเสี่ยง)</div>
+        <div class="sds-row"><strong>02 GHS &amp; SDS Decoder</strong>ความคืบหน้า ${Math.round(this.progress.m2)}% (${this.state.m2Completed.size}/${this.data.chemicals.chemicals.length} สารเคมี)</div>
+        <div class="sds-row"><strong>03 Incompatibility Vault</strong>ความคืบหน้า ${Math.round(this.progress.m3)}% (${this.state.m3Placed.size}/${this.data.chemicals.chemicals.length} ขวด)</div>
+        <div class="sds-row"><strong>04 Zero-Leak Waste Station</strong>ความคืบหน้า ${Math.round(this.progress.m4)}% (${this.state.m4Sorted.size}/${this.data.scenarios.wasteItems.length} รายการ)</div>
+        <div class="sds-row"><strong>05 Bio-Lab Tactics</strong>ความคืบหน้า ${Math.round(this.progress.m5_bio || 0)}%</div>
+        <div class="sds-row"><strong>06 BSL-2 Containment</strong>ความคืบหน้า ${Math.round(this.progress.m6_micro || 0)}%</div>
+        <div class="sds-row"><strong>07 High-Volt Grid &amp; LOTO</strong>ความคืบหน้า ${Math.round(this.progress.m7_phys_elec || 0)}%</div>
+        <div class="sds-row"><strong>08 Laser &amp; Mechanics</strong>ความคืบหน้า ${Math.round(this.progress.m8_phys_laser || 0)}%</div>
+        <div class="sds-row"><strong>09 Classroom Architect (ป.6 &amp; ม.ต้น)</strong>ความคืบหน้า ${Math.round(this.progress.m5)}% (${this.state.m5CompletedMissions.size}/${this.data.scenarios.equipmentMissions.length} ภารกิจ)</div>
+        <div class="sds-row"><strong>10 CODE RED Boss Raid</strong>ความคืบหน้า ${Math.round(this.progress.m6)}% (${this.state.m6CompletedDrills.size}/${this.data.scenarios.emergencyDrills.length} สถานการณ์)</div>
       </div>
     `;
     const footer = `
